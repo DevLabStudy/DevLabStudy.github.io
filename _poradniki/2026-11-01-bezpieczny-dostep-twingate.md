@@ -2,7 +2,7 @@
 layout: poradnik
 title: "Jak skonfigurować bezpieczny dostęp do domowej sieci z każdego miejsca przez Twingate?"
 description: "Porzuć skomplikowane przekierowywanie portów i tradycyjne VPN-y. Wdróż nowoczesny dostęp Zero Trust do swojego homelaba w kilkanaście minut."
-date: 2026-11-02
+date: 2026-11-01
 category: "SIECI / HOMELAB"
 pdf_url: "/assets/downloads/pdfs/twingate.pdf"
 ---
