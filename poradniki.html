@@ -1,0 +1,189 @@
+---
+layout: default
+title: "Baza Poradników & Instrukcji PDF"
+description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki w formacie PDF."
+---
+
+<style>
+    .guides-hero {
+        max-width: 1200px;
+        margin: 3rem auto 2rem auto;
+        padding: 0 1.5rem;
+    }
+    .guides-category-tag {
+        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-size: 0.75rem;
+        color: var(--accent-orange, #ff5e00);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+    }
+    .guides-main-title {
+        font-size: clamp(2rem, 3.5vw, 3rem);
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 0.8rem;
+        font-family: var(--font-sans, 'Inter', sans-serif);
+    }
+    .guides-subtitle {
+        color: var(--text-muted, #8b9bb4);
+        font-size: 0.85rem;
+        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        letter-spacing: 0.5px;
+    }
+
+    /* Pasek wyszukiwania */
+    .guides-search-bar {
+        max-width: 1200px;
+        margin: 2rem auto 3rem auto;
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: flex-end;
+    }
+    .guides-search-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 380px;
+    }
+    .guides-search-wrapper input {
+        width: 100%;
+        background: rgba(8, 12, 20, 0.95);
+        border: 1px solid rgba(255, 94, 0, 0.2);
+        border-radius: 8px;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        color: #fff;
+        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-size: 0.82rem;
+        transition: all 0.25s ease;
+    }
+    .guides-search-wrapper input:focus {
+        outline: none;
+        border-color: var(--accent-orange, #ff5e00);
+        box-shadow: 0 0 15px rgba(255, 94, 0, 0.15);
+    }
+    .guides-search-wrapper svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        stroke: var(--text-muted, #8b9bb4);
+    }
+
+    /* Siatka kafelków */
+    .guides-grid {
+        max-width: 1200px;
+        margin: 0 auto 5rem auto;
+        padding: 0 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+    .guide-item-card {
+        background: rgba(8, 12, 20, 0.95);
+        border: 1px solid rgba(255, 94, 0, 0.15);
+        border-radius: 12px;
+        padding: 1.8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.25s cubic-bezier(0.15, 0.85, 0.35, 1.2);
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(12px);
+    }
+    .guide-item-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 94, 0, 0.6);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 94, 0, 0.1);
+    }
+    .guide-item-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-size: 0.72rem;
+        color: var(--accent-orange, #ff5e00);
+    }
+    .guide-item-title {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #fff;
+        font-family: var(--font-sans, 'Inter', sans-serif);
+    }
+    .guide-item-desc {
+        color: var(--text-muted, #8b9bb4);
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+    .guide-item-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.5rem;
+        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-size: 0.75rem;
+        color: var(--accent-blue, #00d2ff);
+    }
+    .guide-item-footer span {
+        color: var(--text-muted, #8b9bb4);
+    }
+</style>
+
+<div class="guides-hero">
+    <div class="guides-category-tag">// Baza Wiedzy & Inżynieria</div>
+    <h1 class="guides-main-title">Darmowe Poradniki &amp; Instrukcje PDF</h1>
+    <div class="guides-subtitle">// Praktyczne rozwiązania problemów technicznych, sieciowych i homelabowych</div>
+</div>
+
+<!-- Wyszukiwarka (bez filtrów) -->
+<div class="guides-search-bar">
+    <div class="guides-search-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="liveSearchInput" placeholder="Szukasz konkretnego problemu...">
+    </div>
+</div>
+
+<!-- Dynamiczna lista poradników z folderu _poradniki (sortowana od najnowszych) -->
+<div class="guides-grid" id="guidesGrid">
+    {% assign sorted_guides = site.poradniki | sort: "date" | reverse %}
+    {% for guide in sorted_guides %}
+    <a href="{{ guide.url | relative_url }}" class="guide-item-card">
+        <div class="guide-item-meta">
+            <span>[{{ guide.category | default: "PORADNIK" }}]</span>
+            <span>// {{ guide.date | date: "%Y.%m.%d" }}</span>
+        </div>
+        <h2 class="guide-item-title">{{ guide.title }}</h2>
+        <p class="guide-item-desc">{{ guide.description }}</p>
+        <div class="guide-item-footer">
+            <span>Zawiera artykuł krok po kroku + PDF do pobrania</span>
+            <span>Czytaj i pobierz PDF &rarr;</span>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+<script>
+    // Live wyszukiwarka filtrująca kafelki po wpisaniu tekstu
+    const searchInput = document.getElementById('liveSearchInput');
+    const guideCards = document.querySelectorAll('.guide-item-card');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            guideCards.forEach(card => {
+                const title = card.querySelector('.guide-item-title').textContent.toLowerCase();
+                const desc = card.querySelector('.guide-item-desc').textContent.toLowerCase();
+                if (title.includes(term) || desc.includes(term)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    }
+</script>
