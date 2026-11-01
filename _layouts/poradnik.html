@@ -3,20 +3,23 @@ layout: default
 ---
 
 <style>
-    /* Główny kontener strony z układem dwukolumnowym */
+    /* Główny kontener strony z układem dwukolumnowym – idealnie wycentrowany */
     .guide-page-wrapper {
+        width: 100%;
         max-width: 1350px;
-        margin: 2.5rem auto 5rem auto;
-        padding: 0 1.5rem;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 5rem 1.5rem;
         display: grid;
         grid-template-columns: 1fr 320px;
         gap: 2.5rem;
         align-items: start;
+        box-sizing: border-box;
     }
 
     @media (max-width: 1024px) {
         .guide-page-wrapper {
             grid-template-columns: 1fr;
+            padding: 1.5rem 1rem 3rem 1rem;
         }
         .guide-sidebar {
             position: static !important;
@@ -31,6 +34,7 @@ layout: default
         border-radius: 14px;
         padding: 2.5rem;
         backdrop-filter: blur(12px);
+        box-sizing: border-box;
     }
 
     .guide-header-tag {
@@ -75,6 +79,7 @@ layout: default
         gap: 1.5rem;
         margin-bottom: 2.5rem;
         flex-wrap: wrap;
+        box-sizing: border-box;
     }
 
     .pdf-info h4 {
@@ -106,6 +111,7 @@ layout: default
         transition: 0.2s;
         box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
         white-space: nowrap;
+        box-sizing: border-box;
     }
 
     .btn-download-pdf:hover {
@@ -143,7 +149,7 @@ layout: default
     /* Prawa kolumna: Panel boczny wsparcia (Sidebar) */
     .guide-sidebar {
         position: sticky;
-        top: 2rem;
+        top: 5rem; /* Zachowuje odstęp od górnego paska nawigacji */
         display: flex;
         flex-direction: column;
         gap: 1.5rem;
@@ -157,6 +163,7 @@ layout: default
         backdrop-filter: blur(12px);
         text-align: center;
         box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        box-sizing: border-box;
     }
 
     .support-widget-card h3 {
@@ -173,6 +180,7 @@ layout: default
         margin-bottom: 1.2rem;
     }
 
+    /* Poprawione przyciski wsparcia – wyśrodkowane i zablokowane przed wystawaniem */
     .btn-patreon {
         display: flex;
         align-items: center;
@@ -190,6 +198,7 @@ layout: default
         text-transform: uppercase;
         margin-bottom: 0.8rem;
         transition: 0.2s;
+        box-sizing: border-box;
     }
     .btn-patreon:hover { background: #ff5c65; box-shadow: 0 0 15px rgba(255, 66, 77, 0.4); }
 
@@ -209,6 +218,7 @@ layout: default
         text-decoration: none;
         text-transform: uppercase;
         transition: 0.2s;
+        box-sizing: border-box;
     }
     .btn-buymeacoffee:hover { background: #ffea3b; box-shadow: 0 0 15px rgba(255, 221, 0, 0.4); }
 </style>
