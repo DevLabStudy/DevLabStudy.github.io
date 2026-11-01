@@ -611,10 +611,11 @@
             
             <!-- ROZWIJANA SEKCJA USŁUGI -->
             <div class="dropdown" id="dropdownServices">
-                <a href="/webcraft" class="nav-link-btn dropbtn {% if page.url contains 'webcraft' %}active-page{% endif %}" onclick="return false;">Usługi ▾</a>
+                <a href="/webcraft" class="nav-link-btn dropbtn {% if page.url contains 'webcraft' or page.url contains 'szablony' %}active-page{% endif %}" onclick="return false;">Usługi ▾</a>
                 <div class="dropdown-content">
                     <div class="dropdown-links-wrapper">
                         <a href="/webcraft">Tworzenie Stron WWW <span class="badge-pro">Pro</span></a>
+                        <a href="/szablony">Katalog Szablonów <span class="badge-new">New</span></a>
                     </div>
                 </div>
             </div>
