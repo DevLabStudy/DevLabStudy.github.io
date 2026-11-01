@@ -13,3 +13,6 @@ collections:
   hardware:
     output: true
     permalink: /hardware/:path/
+  poradniki:
+    output: true
+    permalink: /poradniki/:path/
