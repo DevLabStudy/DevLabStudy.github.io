@@ -4,6 +4,24 @@ title: Katalog Szablonów // WebCraft Studio by DevLabStudy
 description: Czyste, ultraszybkie szablony HTML/CSS/React bez zbędnych CMS-ów.
 ---
 
+<!-- ŁADOWANIE TAILWIND CSS I CZCIONEK DLA TEJ PODSTRONY -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+
+<style>
+    .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+    }
+    .card-border {
+        border: 1px solid rgba(0, 210, 255, 0.15);
+        transition: all 0.2s ease-in-out;
+    }
+    .card-border:hover {
+        border-color: #ff5e00;
+        transform: translateY(-2px);
+    }
+</style>
+
 <!-- MAIN CONTENT -->
 <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
     
@@ -30,12 +48,12 @@ description: Czyste, ultraszybkie szablony HTML/CSS/React bez zbędnych CMS-ów.
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
         <!-- KARTA SZABLONU 1 -->
-        <div class="bg-[#0f172a]/60 rounded-xl overflow-hidden card-border flex flex-col justify-between">
+        <div class="bg-[#0a0f19]/80 rounded-xl overflow-hidden card-border flex flex-col justify-between">
             <div>
                 <!-- Miniaturka -->
-                <div class="h-48 bg-slate-900 border-b border-slate-800 relative flex items-center justify-center overflow-hidden group">
+                <div class="h-48 bg-slate-950 border-b border-slate-800 relative flex items-center justify-center overflow-hidden group">
                     <div class="text-slate-600 font-mono text-xs">// PODGLĄD_DEMO</div>
-                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <a href="https://webcraft.devlabstudy.ovh/szablony" target="_blank" rel="noopener" class="px-4 py-2 bg-orange-500 text-black font-mono font-bold text-xs rounded shadow-lg">DEMO LIVE &rarr;</a>
                     </div>
                 </div>
@@ -56,7 +74,7 @@ description: Czyste, ultraszybkie szablony HTML/CSS/React bez zbędnych CMS-ów.
             <!-- Przekierowanie do oferty -->
             <div class="p-5 pt-0">
                 <div class="border-t border-slate-800/80 pt-4">
-                    <a href="https://webcraft.devlabstudy.ovh/szablony" class="w-full text-center py-2.5 bg-slate-800 hover:bg-orange-500 hover:text-black text-slate-200 text-xs font-mono font-bold rounded transition-colors block">
+                    <a href="https://webcraft.devlabstudy.ovh/szablony" class="w-full text-center py-2.5 bg-slate-900 hover:bg-orange-500 hover:text-black text-slate-200 text-xs font-mono font-bold rounded transition-colors block border border-slate-800">
                         ZOBACZ OFERTĘ I CENNIK &rarr;
                     </a>
                 </div>
@@ -64,11 +82,11 @@ description: Czyste, ultraszybkie szablony HTML/CSS/React bez zbędnych CMS-ów.
         </div>
 
         <!-- KARTA SZABLONU 2 -->
-        <div class="bg-[#0f172a]/60 rounded-xl overflow-hidden card-border flex flex-col justify-between">
+        <div class="bg-[#0a0f19]/80 rounded-xl overflow-hidden card-border flex flex-col justify-between">
             <div>
-                <div class="h-48 bg-slate-900 border-b border-slate-800 relative flex items-center justify-center overflow-hidden group">
+                <div class="h-48 bg-slate-950 border-b border-slate-800 relative flex items-center justify-center overflow-hidden group">
                     <div class="text-slate-600 font-mono text-xs">// PODGLĄD_DEMO</div>
-                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <a href="https://webcraft.devlabstudy.ovh/szablony" target="_blank" rel="noopener" class="px-4 py-2 bg-orange-500 text-black font-mono font-bold text-xs rounded shadow-lg">DEMO LIVE &rarr;</a>
                     </div>
                 </div>
@@ -85,7 +103,7 @@ description: Czyste, ultraszybkie szablony HTML/CSS/React bez zbędnych CMS-ów.
             </div>
             <div class="p-5 pt-0">
                 <div class="border-t border-slate-800/80 pt-4">
-                    <a href="https://webcraft.devlabstudy.ovh/szablony" class="w-full text-center py-2.5 bg-slate-800 hover:bg-orange-500 hover:text-black text-slate-200 text-xs font-mono font-bold rounded transition-colors block">
+                    <a href="https://webcraft.devlabstudy.ovh/szablony" class="w-full text-center py-2.5 bg-slate-900 hover:bg-orange-500 hover:text-black text-slate-200 text-xs font-mono font-bold rounded transition-colors block border border-slate-800">
                         ZOBACZ OFERTĘ I CENNIK &rarr;
                     </a>
                 </div>
@@ -93,9 +111,9 @@ description: Czyste, ultraszybkie szablony HTML/CSS/React bez zbędnych CMS-ów.
         </div>
 
         <!-- KARTA DEDYKOWANA -->
-        <div class="bg-[#0f172a]/30 rounded-xl overflow-hidden border border-dashed border-slate-800 flex flex-col justify-between p-6">
+        <div class="bg-[#0a0f19]/40 rounded-xl overflow-hidden border border-dashed border-slate-800 flex flex-col justify-between p-6">
             <div>
-                <div class="inline-block px-2 py-0.5 bg-slate-800 text-slate-400 font-mono text-[10px] rounded mb-3">CUSTOM_PROJECT</div>
+                <div class="inline-block px-2 py-0.5 bg-slate-900 text-slate-400 font-mono text-[10px] rounded mb-3 border border-slate-800">CUSTOM_PROJECT</div>
                 <h3 class="text-lg font-bold text-white mb-2">Potrzebujesz dedykowanego projektu?</h3>
                 <p class="text-slate-400 text-xs leading-relaxed mb-6">
                     Nie znalazłeś szablonu pod swoją branżę? Możemy stworzyć unikalną stronę dostosowaną w 100% pod Twoje wymagania i markę.
