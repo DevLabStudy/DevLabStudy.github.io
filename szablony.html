@@ -6,19 +6,23 @@ description: Czyste, ultraszybkie szablony HTML/CSS/React bez zbędnych CMS-ów.
 
 <!-- ŁADOWANIE TAILWIND CSS I CZCIONEK DLA TEJ PODSTRONY -->
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+    body {
+        font-family: 'Inter', sans-serif;
+    }
     .font-mono {
         font-family: 'JetBrains Mono', monospace;
     }
     .card-border {
         border: 1px solid rgba(0, 210, 255, 0.15);
-        transition: all 0.2s ease-in-out;
+        transition: all 0.25s ease-in-out;
     }
     .card-border:hover {
         border-color: #ff5e00;
-        transform: translateY(-2px);
+        box-shadow: 0 0 25px rgba(255, 94, 0, 0.15);
+        transform: translateY(-3px);
     }
 </style>
 
@@ -27,38 +31,40 @@ description: Czyste, ultraszybkie szablony HTML/CSS/React bez zbędnych CMS-ów.
     
     <!-- NAGŁÓWEK SEKCJI -->
     <div class="mb-10">
-        <div class="inline-block px-2 py-1 bg-orange-500/10 border border-orange-500/30 text-orange-400 font-mono text-xs font-semibold rounded mb-3">
+        <div class="inline-block px-2.5 py-1 bg-orange-500/10 border border-orange-500/30 text-orange-400 font-mono text-xs font-semibold rounded mb-3">
             // WEBCRAFT_TEMPLATES
         </div>
         <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Gotowe Szablony Stron WWW</h1>
         <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
-            Czysty, bezpieczny i ultraszybki kod bez zbędnych wtyczek czy ciężkich CMS-ów. Pełna oferta i cennik dostępne są bezpośrednio w studiu WebCraft.
+            Czysty, bezpieczny i ultraszybki kod bez zbędnych wtyczek czy ciężkich CMS-ów. Wybierz gotową bazę i dopasuj ją do swojego biznesu.
         </p>
     </div>
 
     <!-- FILTRY KATEGORII -->
     <div class="flex flex-wrap gap-2 mb-8 font-mono text-xs">
-        <button class="px-3 py-1.5 bg-orange-500 text-black font-semibold rounded">Wszystkie</button>
-        <button class="px-3 py-1.5 bg-slate-900 text-slate-400 hover:text-white border border-slate-800 rounded transition-colors">Wizytówki Firmowe</button>
-        <button class="px-3 py-1.5 bg-slate-900 text-slate-400 hover:text-white border border-slate-800 rounded transition-colors">Portfolio / CV</button>
-        <button class="px-3 py-1.5 bg-slate-900 text-slate-400 hover:text-white border border-slate-800 rounded transition-colors">Landing Page</button>
+        <button class="px-3.5 py-1.5 bg-orange-500 text-black font-bold rounded">Wszystkie</button>
+        <button class="px-3.5 py-1.5 bg-slate-900 text-slate-400 hover:text-white border border-slate-800 rounded transition-colors">Wizytówki Firmowe</button>
+        <button class="px-3.5 py-1.5 bg-slate-900 text-slate-400 hover:text-white border border-slate-800 rounded transition-colors">Portfolio / CV</button>
+        <button class="px-3.5 py-1.5 bg-slate-900 text-slate-400 hover:text-white border border-slate-800 rounded transition-colors">Landing Page</button>
     </div>
 
     <!-- SIATKA SZABLONÓW (GRID) -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <!-- KARTA SZABLONU 1 -->
+        <!-- KARTA SZABLONU 1: AutoService -->
         <div class="bg-[#0a0f19]/80 rounded-xl overflow-hidden card-border flex flex-col justify-between">
             <div>
-                <!-- Miniaturka -->
+                <!-- Podgląd z jednym przyciskiem DEMO -->
                 <div class="h-48 bg-slate-950 border-b border-slate-800 relative flex items-center justify-center overflow-hidden group">
                     <div class="text-slate-600 font-mono text-xs">// PODGLĄD_DEMO</div>
-                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <a href="https://webcraft.devlabstudy.ovh/szablony" target="_blank" rel="noopener" class="px-4 py-2 bg-orange-500 text-black font-mono font-bold text-xs rounded shadow-lg">DEMO LIVE &rarr;</a>
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <a href="/szablony/autoservice/" target="_blank" rel="noopener" class="px-4 py-2 bg-orange-500 hover:bg-orange-400 text-black font-mono font-bold text-xs rounded shadow-lg transition-colors">
+                            ZOBACZ DEMO &amp; SZCZEGÓŁY &rarr;
+                        </a>
                     </div>
                 </div>
                 
-                <!-- Opis Szablonu -->
+                <!-- Obszerniejszy Opis Szablonu -->
                 <div class="p-5">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-[10px] font-mono text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded border border-orange-500/20">WIZYTÓWKA USŁUGOWA</span>
@@ -66,60 +72,67 @@ description: Czyste, ultraszybkie szablony HTML/CSS/React bez zbędnych CMS-ów.
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">AutoService / Local Business</h3>
                     <p class="text-slate-400 text-xs leading-relaxed mb-4">
-                        Lekka i elegancka strona przeznaczona dla serwisu samochodowego lub lokalnych usług. Wbudowana sekcja oferty, cennik oraz formularz kontaktowy.
+                        Kompleksowy szablon zaprojektowany dla warsztatów samochodowych, serwisów oraz lokalnych firm usługowych. Zawiera moduł przedstawienia zakladki usług, interaktywny cennik, sekcję opinii klientów oraz zintegrowany formularz rezerwacji wizyty. Zbudowany na lekkim kodzie gwarantującym błyskawiczne ładowanie i wysokie wyniki w Google (Core Web Vitals).
                     </p>
                 </div>
             </div>
 
-            <!-- Przekierowanie do oferty -->
+            <!-- Pojedynczy przycisk w stopce karty -->
             <div class="p-5 pt-0">
                 <div class="border-t border-slate-800/80 pt-4">
-                    <a href="https://webcraft.devlabstudy.ovh/szablony" class="w-full text-center py-2.5 bg-slate-900 hover:bg-orange-500 hover:text-black text-slate-200 text-xs font-mono font-bold rounded transition-colors block border border-slate-800">
-                        ZOBACZ OFERTĘ I CENNIK &rarr;
+                    <a href="/szablony/autoservice/" class="w-full text-center py-2.5 bg-slate-900 hover:bg-orange-500 hover:text-black text-slate-200 text-xs font-mono font-bold rounded transition-colors block border border-slate-800">
+                        ZOBACZ PEŁNY PODGLĄD &rarr;
                     </a>
                 </div>
             </div>
         </div>
 
-        <!-- KARTA SZABLONU 2 -->
+        <!-- KARTA SZABLONU 2: DevFolio -->
         <div class="bg-[#0a0f19]/80 rounded-xl overflow-hidden card-border flex flex-col justify-between">
             <div>
+                <!-- Podgląd z jednym przyciskiem DEMO -->
                 <div class="h-48 bg-slate-950 border-b border-slate-800 relative flex items-center justify-center overflow-hidden group">
                     <div class="text-slate-600 font-mono text-xs">// PODGLĄD_DEMO</div>
-                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <a href="https://webcraft.devlabstudy.ovh/szablony" target="_blank" rel="noopener" class="px-4 py-2 bg-orange-500 text-black font-mono font-bold text-xs rounded shadow-lg">DEMO LIVE &rarr;</a>
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <a href="/szablony/devfolio/" target="_blank" rel="noopener" class="px-4 py-2 bg-orange-500 hover:bg-orange-400 text-black font-mono font-bold text-xs rounded shadow-lg transition-colors">
+                            ZOBACZ DEMO &amp; SZCZEGÓŁY &rarr;
+                        </a>
                     </div>
                 </div>
+                
+                <!-- Obszerniejszy Opis Szablonu -->
                 <div class="p-5">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">PORTFOLIO</span>
+                        <span class="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">PORTFOLIO / CV</span>
                         <span class="text-xs font-mono font-bold text-slate-300">TAILWIND / JS</span>
                     </div>
                     <h3 class="text-lg font-bold text-white mb-2">DevFolio Dark Tech</h3>
                     <p class="text-slate-400 text-xs leading-relaxed mb-4">
-                        Nowoczesne portfolio dla programisty, sysadmina lub twórcy cyfrowego. Ciemny motyw, czytelna sekcja projektów i pełna responsywność.
+                        Nowoczesny układ przygotowany z myślą o programistach, administratorach sieci, technikach IT oraz twórcach cyfrowych. Posiada estetyczny, ciemny motyw z akcentami neonowymi, dedykowaną sekcję ekspozycji projektów GitHub/GitLab, interaktywną listę stosu technologicznego (stack) oraz sekcję kontaktową z walidacją.
                     </p>
                 </div>
             </div>
+            
+            <!-- Pojedynczy przycisk w stopce karty -->
             <div class="p-5 pt-0">
                 <div class="border-t border-slate-800/80 pt-4">
-                    <a href="https://webcraft.devlabstudy.ovh/szablony" class="w-full text-center py-2.5 bg-slate-900 hover:bg-orange-500 hover:text-black text-slate-200 text-xs font-mono font-bold rounded transition-colors block border border-slate-800">
-                        ZOBACZ OFERTĘ I CENNIK &rarr;
+                    <a href="/szablony/devfolio/" class="w-full text-center py-2.5 bg-slate-900 hover:bg-orange-500 hover:text-black text-slate-200 text-xs font-mono font-bold rounded transition-colors block border border-slate-800">
+                        ZOBACZ PEŁNY PODGLĄD &rarr;
                     </a>
                 </div>
             </div>
         </div>
 
-        <!-- KARTA DEDYKOWANA -->
+        <!-- KARTA DEDYKOWANA (CUSTOM PROJECT) -->
         <div class="bg-[#0a0f19]/40 rounded-xl overflow-hidden border border-dashed border-slate-800 flex flex-col justify-between p-6">
             <div>
-                <div class="inline-block px-2 py-0.5 bg-slate-900 text-slate-400 font-mono text-[10px] rounded mb-3 border border-slate-800">CUSTOM_PROJECT</div>
-                <h3 class="text-lg font-bold text-white mb-2">Potrzebujesz dedykowanego projektu?</h3>
+                <div class="inline-block px-2 py-0.5 bg-slate-900 text-slate-400 font-mono text-[10px] rounded mb-3 border border-slate-800">// CUSTOM_PROJECT</div>
+                <h3 class="text-lg font-bold text-white mb-2">Projekt Indywidualny</h3>
                 <p class="text-slate-400 text-xs leading-relaxed mb-6">
-                    Nie znalazłeś szablonu pod swoją branżę? Możemy stworzyć unikalną stronę dostosowaną w 100% pod Twoje wymagania i markę.
+                    Nie znalazłeś szablonu idealnie pasującego do profilu Twojej działalności? Tworzymy unikalne strony www od zera — dopasowane w 100% pod wymagania Twojej marki, z dedykowanymi integracjami API, formularzami oraz optymalizacją pod e-commerce lub SaaS.
                 </p>
             </div>
-            <a href="https://webcraft.devlabstudy.ovh/szablony" class="w-full text-center py-3 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-black font-mono font-bold text-xs rounded-lg shadow-lg hover:shadow-orange-500/20 transition-all duration-200 flex items-center justify-center gap-2 group">
+            <a href="/#kontakt" class="w-full text-center py-3 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-black font-mono font-bold text-xs rounded-lg shadow-lg hover:shadow-orange-500/20 transition-all duration-200 flex items-center justify-center gap-2 group">
                 <span>ZAMÓW PROJEKT INDYWIDUALNY</span>
                 <span class="text-sm group-hover:translate-x-1 transition-transform">&rarr;</span>
             </a>
