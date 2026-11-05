@@ -5,44 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="DevLabStudy - Homelab documentation, Proxmox clusters, and Project Orbit.">
     <title>DevLabStudy | {{ page.title }}</title>
-    
+
     <!-- Google tag (gtag.js) - Google Analytics z Consent Mode v2 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4MKVDPE216"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
 
-      // Domyślne blokowanie śledzenia analitycznego przed wyborem użytkownika
-      gtag('consent', 'default', {
-        'analytics_storage': 'denied'
-      });
+        // Domyślne blokowanie śledzenia analitycznego przed wyborem użytkownika
+        gtag('consent', 'default', {
+            'analytics_storage': 'denied'
+        });
 
-      gtag('js', new Date());
-      gtag('config', 'G-4MKVDPE216');
+        gtag('js', new Date());
+        gtag('config', 'G-4MKVDPE216');
     </script>
 
     <!-- Favicon w SVG -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5e00' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 17 10 11 4 5'></polyline><line x1='12' y1='19' x2='20' y2='19'></line></svg>">
-    
+
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        :root { 
-            --bg-body: #030305; 
-            --bg-nav: #030305; 
-            --text-main: #f1f5f9; 
-            --text-muted: #8b9bb4; 
-            --border: rgba(0, 210, 255, 0.15); 
+        :root {
+            --bg-body: #030305;
+            --bg-nav: #030305;
+            --text-main: #f1f5f9;
+            --text-muted: #8b9bb4;
+            --border: rgba(0, 210, 255, 0.15);
             --accent-blue: #00d2ff;
             --accent-contrast: #ff5e00;
             --card-bg: rgba(10, 15, 25, 0.6);
         }
-        
-        body { 
-            font-family: 'Inter', sans-serif; 
+
+        body {
+            font-family: 'Inter', sans-serif;
             background: radial-gradient(circle at top right, #0b192c, var(--bg-body) 60%);
-            background-color: var(--bg-body); 
-            color: var(--text-main); 
-            margin: 0; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -50,39 +50,53 @@
             overflow-x: hidden;
         }
 
-        a { color: inherit; text-decoration: none; }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
         /* NAVBAR - Zoptymalizowany układ dla oszczędności miejsca */
-        .navbar { 
-            background: var(--bg-nav); 
-            border-bottom: 1px solid var(--border); 
-            padding: 18px 40px; 
-            display: grid; 
-            grid-template-columns: auto 1fr; 
-            align-items: center; 
+        .navbar {
+            background: var(--bg-nav);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 40px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
             gap: 20px;
-            position: sticky; 
-            top: 0; 
+            position: sticky;
+            top: 0;
             z-index: 1000;
             width: 100%;
             box-sizing: border-box;
         }
 
-        .nav-left { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-        .nav-brand { 
-            font-size: 1.25rem; 
-            font-weight: 900; 
-            text-decoration: none; 
-            color: #fff; 
-            letter-spacing: 1px; 
-            text-transform: uppercase; 
-            display: flex; 
-            align-items: center; 
-            gap: 10px; 
+        .nav-left {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .nav-brand {
+            font-size: 1.25rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: #fff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-family: 'JetBrains Mono', monospace;
         }
-        .nav-brand svg { width: 22px; height: 22px; stroke: var(--accent-contrast); }
-        
+
+            .nav-brand svg {
+                width: 22px;
+                height: 22px;
+                stroke: var(--accent-contrast);
+            }
+
         .terminal-cursor {
             display: inline-block;
             width: 9px;
@@ -92,16 +106,22 @@
             vertical-align: -2px;
             animation: terminalBlink 1s infinite steps(1);
         }
+
         @keyframes terminalBlink {
-            0%, 50% { opacity: 1; }
-            50.1%, 100% { opacity: 0; }
+            0%, 50% {
+                opacity: 1;
+            }
+
+            50.1%, 100% {
+                opacity: 0;
+            }
         }
-        
-        .nav-center { 
-            display: flex; 
-            justify-content: flex-end; 
-            align-items: center; 
-            gap: 4px; 
+
+        .nav-center {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 4px;
             position: relative;
         }
 
@@ -117,14 +137,19 @@
             align-items: center;
             justify-content: center;
         }
-        .mobile-menu-toggle svg { width: 22px; height: 22px; stroke: var(--accent-blue); }
 
-        .nav-link-btn { 
-            text-decoration: none; 
-            color: var(--text-muted); 
-            font-weight: 600; 
-            font-size: 0.85rem; 
-            transition: color 0.3s; 
+            .mobile-menu-toggle svg {
+                width: 22px;
+                height: 22px;
+                stroke: var(--accent-blue);
+            }
+
+        .nav-link-btn {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: color 0.3s;
             padding: 7px 12px;
             border-radius: 6px;
             z-index: 2;
@@ -139,11 +164,11 @@
             white-space: nowrap;
         }
 
-        .nav-link-btn:hover, 
-        .nav-link-btn.active-page,
-        .dropdown:hover > .nav-link-btn { 
-            color: var(--accent-blue); 
-        }
+            .nav-link-btn:hover,
+            .nav-link-btn.active-page,
+            .dropdown:hover > .nav-link-btn {
+                color: var(--accent-blue);
+            }
 
         /* PŁYWAJĄCY WSKAŹNIK (PILL) */
         .nav-indicator {
@@ -160,27 +185,27 @@
             transition: none;
         }
 
-        .nav-indicator.animated {
-            transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+            .nav-indicator.animated {
+                transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            }
 
         /* DROPDOWN */
-        .dropdown { 
-            position: relative; 
-            display: inline-block; 
+        .dropdown {
+            position: relative;
+            display: inline-block;
         }
-        
-        .dropdown-content { 
-            position: absolute; 
-            right: 0; 
-            top: 100%; 
-            padding-top: 10px; 
-            min-width: 230px; 
-            opacity: 0; 
-            visibility: hidden; 
+
+        .dropdown-content {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            padding-top: 10px;
+            min-width: 250px;
+            opacity: 0;
+            visibility: hidden;
             transform: translateY(-8px);
-            transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease; 
-            z-index: 1001; 
+            transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+            z-index: 1001;
         }
 
         .dropdown:hover .dropdown-content,
@@ -190,29 +215,78 @@
             transform: translateY(0);
         }
 
-        .dropdown-links-wrapper { 
-            background: rgba(10, 15, 25, 0.98); 
-            border: 1px solid var(--border); 
-            border-radius: 8px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8); 
-            overflow: hidden; 
-            backdrop-filter: blur(10px); 
+        .dropdown-links-wrapper {
+            background: rgba(10, 15, 25, 0.98);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
         }
-        .dropdown-content a, .dropdown-content .disabled-link { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            color: var(--text-main); 
-            padding: 11px 16px; 
-            text-decoration: none; 
-            font-size: 0.82rem; 
-            font-weight: 600; 
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03); 
+
+        .dropdown-content a, .dropdown-content .disabled-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-main);
+            padding: 11px 16px;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
         }
-        .dropdown-content a:hover { color: var(--accent-blue); background: rgba(0, 210, 255, 0.05); }
-        .badge-work { font-size: 0.62rem; background: rgba(255, 94, 0, 0.15); color: var(--accent-contrast); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255, 94, 0, 0.3); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
-        .badge-new { font-size: 0.62rem; background: rgba(0, 210, 255, 0.15); color: var(--accent-blue); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(0, 210, 255, 0.3); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
-        .badge-pro { font-size: 0.62rem; background: rgba(255, 94, 0, 0.15); color: var(--accent-contrast); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255, 94, 0, 0.3); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+
+            .dropdown-content a:hover {
+                color: var(--accent-blue);
+                background: rgba(0, 210, 255, 0.05);
+            }
+
+        .badge-work {
+            font-size: 0.62rem;
+            background: rgba(255, 94, 0, 0.15);
+            color: var(--accent-contrast);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 94, 0, 0.3);
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .badge-new {
+            font-size: 0.62rem;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--accent-blue);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .badge-pro {
+            font-size: 0.62rem;
+            background: rgba(255, 94, 0, 0.15);
+            color: var(--accent-contrast);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 94, 0, 0.3);
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+        }
+
+        .badge-api-alert {
+            font-size: 0.58rem;
+            background: rgba(255, 165, 0, 0.15);
+            color: #ffa500;
+            padding: 2px 5px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 165, 0, 0.3);
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            max-width: 110px;
+            text-align: right;
+            line-height: 1.2;
+        }
 
         .disabled-link {
             color: var(--text-muted);
@@ -221,37 +295,56 @@
             background: transparent;
             transition: 0.25s;
         }
-        .disabled-link .link-text {
-            display: inline-block;
-            transition: opacity 0.2s ease;
-        }
-        .disabled-link .beta-hover-text {
-            position: absolute;
-            left: 16px;
-            opacity: 0;
-            color: var(--accent-contrast);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            letter-spacing: 0.5px;
-            transition: opacity 0.2s ease;
-        }
-        .disabled-link:hover { background: rgba(255, 94, 0, 0.04); }
-        .disabled-link:hover .link-text { opacity: 0; }
-        .disabled-link:hover .beta-hover-text { opacity: 1; }
+
+            .disabled-link .link-text {
+                display: inline-block;
+                transition: opacity 0.2s ease;
+            }
+
+            .disabled-link .beta-hover-text {
+                position: absolute;
+                left: 16px;
+                opacity: 0;
+                color: var(--accent-contrast);
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.72rem;
+                letter-spacing: 0.5px;
+                transition: opacity 0.2s ease;
+            }
+
+            .disabled-link:hover {
+                background: rgba(255, 94, 0, 0.04);
+            }
+
+                .disabled-link:hover .link-text {
+                    opacity: 0;
+                }
+
+                .disabled-link:hover .beta-hover-text {
+                    opacity: 1;
+                }
 
         /* DASHBOARD */
-        .dashboard { width: 100%; max-width: 1500px; padding: 40px 40px; margin: 0 auto; box-sizing: border-box; flex: 1; }
+        .dashboard {
+            width: 100%;
+            max-width: 1500px;
+            padding: 40px 40px;
+            margin: 0 auto;
+            box-sizing: border-box;
+            flex: 1;
+        }
 
-        /* STOPKA – Przeprojektowana i uporządkowana (4 zbalansowane kolumny) */
-        .dashboard-footer { 
+        /* STOPKA */
+        .dashboard-footer {
             background: #010204;
-            border-top: 1px solid var(--border); 
-            padding: 60px 40px 30px 40px; 
+            border-top: 1px solid var(--border);
+            padding: 60px 40px 30px 40px;
             margin-top: 80px;
-            box-sizing: border-box; 
+            box-sizing: border-box;
             font-family: 'JetBrains Mono', monospace;
             width: 100%;
         }
+
         .footer-grid {
             width: 100%;
             max-width: 1500px;
@@ -261,30 +354,43 @@
             gap: 40px;
             box-sizing: border-box;
         }
-        .footer-col h4 { color: #fff; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 18px; letter-spacing: 1.5px; }
-        .footer-col p { color: var(--text-muted); font-size: 0.8rem; line-height: 1.6; margin: 0; font-family: 'Inter', sans-serif; }
-        .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-        .footer-col ul a, .footer-col ul .disabled-footer-link { color: var(--text-muted); font-size: 0.8rem; transition: 0.2s; font-family: 'Inter', sans-serif; text-decoration: none; }
-        .footer-col ul a:hover { color: var(--accent-blue); }
-        
-        .disabled-footer-link {
-            cursor: default;
-            position: relative;
-            display: inline-block;
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            letter-spacing: 1.5px;
         }
-        .disabled-footer-link .footer-link-text { transition: opacity 0.2s ease; }
-        .disabled-footer-link .footer-beta-text {
-            position: absolute;
-            left: 0;
-            top: 0;
-            opacity: 0;
-            color: var(--accent-contrast);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            transition: opacity 0.2s ease;
+
+        .footer-col p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.6;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
         }
-        .disabled-footer-link:hover .footer-link-text { opacity: 0; }
-        .disabled-footer-link:hover .footer-beta-text { opacity: 1; }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+            .footer-col ul a, .footer-col ul .disabled-footer-link {
+                color: var(--text-muted);
+                font-size: 0.8rem;
+                transition: 0.2s;
+                font-family: 'Inter', sans-serif;
+                text-decoration: none;
+            }
+
+                .footer-col ul a:hover {
+                    color: var(--accent-blue);
+                }
 
         .social-icons-grid {
             display: flex;
@@ -293,6 +399,7 @@
             max-width: 320px;
             margin-top: 15px;
         }
+
         .social-icon-btn {
             width: 34px;
             height: 34px;
@@ -306,14 +413,20 @@
             text-decoration: none;
             transition: 0.25s;
         }
-        .social-icon-btn svg { width: 14px; height: 14px; fill: currentColor; }
-        .social-icon-btn:hover {
-            background: var(--accent-blue);
-            color: #030305;
-            border-color: var(--accent-blue);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
-        }
+
+            .social-icon-btn svg {
+                width: 14px;
+                height: 14px;
+                fill: currentColor;
+            }
+
+            .social-icon-btn:hover {
+                background: var(--accent-blue);
+                color: #030305;
+                border-color: var(--accent-blue);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+            }
 
         .footer-divider {
             width: 100%;
@@ -332,14 +445,16 @@
             font-size: 0.75rem;
             font-family: 'Inter', sans-serif;
         }
-        .footer-sublinks-bar a {
-            color: var(--text-muted);
-            transition: color 0.2s;
-            text-decoration: none;
-        }
-        .footer-sublinks-bar a:hover {
-            color: var(--accent-blue);
-        }
+
+            .footer-sublinks-bar a {
+                color: var(--text-muted);
+                transition: color 0.2s;
+                text-decoration: none;
+            }
+
+                .footer-sublinks-bar a:hover {
+                    color: var(--accent-blue);
+                }
 
         .footer-meta-bar {
             width: 100%;
@@ -354,10 +469,11 @@
             font-family: 'JetBrains Mono', monospace;
             gap: 12px;
         }
-        .footer-meta-bar span {
-            color: #fff;
-            font-weight: 700;
-        }
+
+            .footer-meta-bar span {
+                color: #fff;
+                font-weight: 700;
+            }
 
         /* BANNER COOKIES / RODO */
         #cookieBanner {
@@ -408,14 +524,14 @@
             backdrop-filter: blur(10px);
         }
 
-        .wa-rotating-bubble span {
-            color: var(--accent-blue);
-            display: block;
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 2px;
-        }
+            .wa-rotating-bubble span {
+                color: var(--accent-blue);
+                display: block;
+                font-size: 0.65rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 2px;
+            }
 
         .wa-float-btn {
             width: 54px;
@@ -433,12 +549,16 @@
             flex-shrink: 0;
         }
 
-        .wa-float-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 6px 22px rgba(37, 211, 102, 0.65);
-        }
+            .wa-float-btn:hover {
+                transform: scale(1.08);
+                box-shadow: 0 6px 22px rgba(37, 211, 102, 0.65);
+            }
 
-        .wa-float-btn svg { width: 28px; height: 28px; fill: #fff; }
+            .wa-float-btn svg {
+                width: 28px;
+                height: 28px;
+                fill: #fff;
+            }
 
         .wa-chat-box {
             display: none;
@@ -456,8 +576,15 @@
         }
 
         @keyframes waFadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .wa-chat-header {
@@ -469,7 +596,9 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .wa-avatar-status { position: relative; }
+        .wa-avatar-status {
+            position: relative;
+        }
 
         .wa-avatar {
             width: 38px;
@@ -496,9 +625,23 @@
             border: 2px solid #030305;
         }
 
-        .wa-chat-header-info h4 { color: #fff; font-size: 0.85rem; margin: 0; font-family: 'JetBrains Mono', monospace; }
-        .wa-chat-header-info p { color: var(--text-muted); font-size: 0.72rem; margin: 0; }
-        .wa-chat-body { padding: 16px; background: rgba(10, 15, 25, 0.95); }
+        .wa-chat-header-info h4 {
+            color: #fff;
+            font-size: 0.85rem;
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .wa-chat-header-info p {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            margin: 0;
+        }
+
+        .wa-chat-body {
+            padding: 16px;
+            background: rgba(10, 15, 25, 0.95);
+        }
 
         .wa-msg-bubble {
             background: rgba(0, 210, 255, 0.08);
@@ -528,41 +671,80 @@
             transition: 0.2s;
         }
 
-        .wa-start-btn:hover {
-            background: #20bd5a;
-            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+            .wa-start-btn:hover {
+                background: #20bd5a;
+                box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+            }
+
+        /* CUSTOM ALERT TOAST DLA API (Dla Mobile App) */
+        #apiAlertToast {
+            display: none;
+            position: fixed;
+            top: 85px;
+            right: 30px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 165, 0, 0.4);
+            border-left: 4px solid #ffa500;
+            color: #f1f5f9;
+            padding: 14px 18px;
+            border-radius: 8px;
+            z-index: 99999;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            font-size: 0.82rem;
+            max-width: 340px;
+            backdrop-filter: blur(10px);
+            font-family: 'Inter', sans-serif;
+            animation: toastSlideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes toastSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* RESPONSYWNOŚĆ MOBILNA */
-        @media (max-width: 1024px) { 
-            .navbar { 
-                grid-template-columns: 1fr; 
-                gap: 15px; 
-                padding: 15px 20px; 
+        @media (max-width: 1024px) {
+            .navbar {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                padding: 15px 20px;
             }
+
             .mobile-menu-toggle {
                 display: flex;
             }
-            .nav-center { 
-                display: none; 
-                flex-direction: column; 
-                width: 100%; 
+
+            .nav-center {
+                display: none;
+                flex-direction: column;
+                width: 100%;
                 align-items: stretch;
-                gap: 6px; 
+                gap: 6px;
                 padding-top: 15px;
                 border-top: 1px solid var(--border);
             }
-            .nav-center.mobile-active {
-                display: flex;
-            }
+
+                .nav-center.mobile-active {
+                    display: flex;
+                }
+
             .nav-indicator {
                 display: none !important;
             }
+
             .nav-link-btn {
                 justify-content: flex-start;
                 padding: 10px 14px;
                 width: 100%;
             }
+
             .dropdown-content {
                 position: static;
                 opacity: 1;
@@ -573,22 +755,64 @@
                 min-width: 100%;
                 box-shadow: none;
             }
+
             .dropdown-links-wrapper {
                 background: rgba(5, 10, 18, 0.95);
             }
-            .dashboard { padding: 30px 20px; }
-            .dashboard-footer { padding: 40px 20px 30px 20px; }
-            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
-            .footer-meta-bar { flex-direction: column; text-align: center; gap: 10px; }
-            .social-icons-grid { max-width: 100%; justify-content: center; }
-            #cookieBanner { bottom: 10px; left: 10px; right: 10px; padding: 16px; }
-            .wa-rotating-bubble { display: none; }
-            .wa-widget-wrapper { bottom: 15px; right: 15px; }
-            .wa-chat-box { width: 280px; }
+
+            .dashboard {
+                padding: 30px 20px;
+            }
+
+            .dashboard-footer {
+                padding: 40px 20px 30px 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-meta-bar {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .social-icons-grid {
+                max-width: 100%;
+                justify-content: center;
+            }
+
+            #cookieBanner {
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+                padding: 16px;
+            }
+
+            .wa-rotating-bubble {
+                display: none;
+            }
+
+            .wa-widget-wrapper {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .wa-chat-box {
+                width: 280px;
+            }
         }
     </style>
 </head>
 <body>
+
+    <!-- TOAST POWIADOMIENIA O API (Dla Mobile App) -->
+    <div id="apiAlertToast">
+        <div style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #ffa500; margin-bottom: 4px; font-size: 0.78rem;">[!] API MAINTENANCE NOTICE</div>
+        <div id="apiAlertMsg" style="color: var(--text-muted); line-height: 1.4;">Prace nad API w toku – dodawanie kluczy produktu jest chwilowo niedostępne, ale sama apka działa poprawnie. Kliknij ponownie, aby wejść!</div>
+    </div>
 
     <nav class="navbar">
         <div class="nav-left">
@@ -611,7 +835,7 @@
             <a href="/blog" class="nav-link-btn {% if page.url contains 'blog' %}active-page{% endif %}">Blog</a>
             <a href="/poradniki" class="nav-link-btn {% if page.url contains 'poradniki' %}active-page{% endif %}">Poradniki</a>
             <a href="/homelab" class="nav-link-btn {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}active-page{% endif %}">HomeLab</a>
-            
+
             <!-- ROZWIJANA SEKCJA USŁUGI -->
             <div class="dropdown" id="dropdownServices">
                 <a href="/webcraft" class="nav-link-btn dropbtn {% if page.url contains 'webcraft' or page.url contains 'szablony' %}active-page{% endif %}" onclick="return false;">Usługi ▾</a>
@@ -624,22 +848,33 @@
             </div>
 
             <a href="/sponsors" class="nav-link-btn {% if page.url contains 'sponsors' %}active-page{% endif %}">Sponsors</a>
-            
+
             <!-- DROPDOWN APPS -->
             <div class="dropdown" id="dropdownApps">
                 <a href="#" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'apps' %}active-page{% endif %}" onclick="return false;">Apps ▾</a>
                 <div class="dropdown-content">
                     <div class="dropdown-links-wrapper">
                         <a href="/orbit">Orbit <span>↗</span></a>
-                        <a href="/homelab-cc">Homelab Control Center <span class="badge-new">New</span></a>
-                        <a href="/dinstall">dinstall CLI <span class="badge-new">DEB</span></a>
-                        <a href="/pulse">Pulse Lang (DSL) <span class="badge-new">Rust</span></a>
+
+                        <!-- HOMELAB CONTROL CENTER - ZABLOKOWANY (INSTALATOR & CERTYFIKAT) -->
                         <div class="disabled-link">
-                            <span class="link-text">Garmin</span>
-                            <span class="beta-hover-text">[ In Beta Tests ]</span>
+                            <span class="link-text">Homelab Control Center</span>
+                            <span class="beta-hover-text">[ Setup & Cert In Work ]</span>
                             <span class="badge-work">In Work</span>
                         </div>
-                        <a href="/phone">Mobile App <span>↗</span></a>
+
+                        <a href="/dinstall">dinstall CLI <span class="badge-new">DEB</span></a>
+                        <a href="/pulse">Pulse Lang (DSL) <span class="badge-new">Rust</span></a>
+
+                        <!-- GARMIN ZABLOKOWANY (TESTY TARCZ / LAYOUT) -->
+                        <div class="disabled-link">
+                            <span class="link-text">Garmin</span>
+                            <span class="beta-hover-text">[ Watch Face Tests ]</span>
+                            <span class="badge-work">In Work</span>
+                        </div>
+
+                        <!-- MOBILE APP Z LOGIKĄ DWUKROTNEGO KLIKNIĘCIA DLA API -->
+                        <a href="/phone" id="mobileAppColorsLink">Mobile App <span class="badge-api-alert" id="mobileBadgeText">API Maintenance</span></a>
                     </div>
                 </div>
             </div>
@@ -653,7 +888,7 @@
         {{ content }}
     </main>
 
-    <!-- PŁYWAJĄCY WIDGET WHATSAPP DLA STRONY GŁÓWNEJ -->
+    <!-- PŁYWAJĄCY WIDGET WHATSAPP -->
     <div class="wa-widget-wrapper">
         <div class="wa-rotating-bubble" id="waBubble" title="Kliknij, aby zapytać">
             <span id="waBubbleCategory">// DevLabStudy Hub</span>
@@ -675,18 +910,18 @@
                 <div class="wa-msg-bubble">
                     Cześć! Masz pytanie odnośnie homelabu, kodu lub projektów? Napisz śmiało! 🚀
                 </div>
-                <a href="https://wa.me/48334454122?text=Cze%C5%9B%C4%87!%20Pisze%20z%20g%C5%82%C3%B3wnej%20strony%20DevLabStudy%20-%20mam%20pytanie%20techniczne." 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
+                <a href="https://wa.me/48334454122?text=Cze%C5%9B%C4%87!%20Pisze%20z%20g%C5%82%C3%B3wnej%20strony%20DevLabStudy%20-%20mam%20pytanie%20techniczne."
+                   target="_blank"
+                   rel="noopener noreferrer"
                    class="wa-start-btn">
-                    <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                    <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" /></svg>
                     Napisz na WhatsApp
                 </a>
             </div>
         </div>
 
         <button class="wa-float-btn" id="waToggleBtn" aria-label="Otwórz czat WhatsApp">
-            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" /></svg>
         </button>
     </div>
 
@@ -698,7 +933,7 @@
                 Używamy plików cookies w celu zapewnienia prawidłowego działania strony (wymagane) oraz do zbierania analityki ruchu przez Google Analytics (opcjonalne). Poznaj szczegóły w naszej <a href="/polityka-prywatnosci" style="color: var(--accent-blue); text-decoration: underline;">Polityce Prywatności</a>.
             </p>
         </div>
-        
+
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; width: 100%;">
             <button id="btnAcceptNecessary" style="background: rgba(255,255,255,0.06); color: var(--text-main); border: 1px solid rgba(255,255,255,0.15); padding: 9px 14px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: 0.2s;">Wymagane tylko</button>
             <button id="btnRejectAll" style="background: rgba(255, 94, 0, 0.1); color: var(--accent-contrast); border: 1px solid rgba(255, 94, 0, 0.3); padding: 9px 14px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: 0.2s;">Odrzuć opcjonalne</button>
@@ -738,8 +973,7 @@
                     <li><a href="/webcraft">WebCraft (Tworzenie WWW)</a></li>
                     <li><a href="/newsy">Centrum Newsów &amp; Media</a></li>
                     <li><a href="/orbit">Orbit Dashboard</a></li>
-                    <li><a href="/homelab-cc">Homelab Control Center</a></li>
-                    <li><a href="https://www.devlabstudy.ovh/assets/downloads/HomelabControlCentersetup.exe" download>Pobierz Homelab Control Center</a></li>
+                    <li><a href="/homelab-cc" style="color: var(--text-muted); cursor: not-allowed;">Homelab Control Center (In Work)</a></li>
                     <li><a href="/sponsors">Partnerzy &amp; Sponsors</a></li>
                 </ul>
             </div>
@@ -751,36 +985,36 @@
                 <div class="social-icons-grid">
                     <!-- Facebook -->
                     <a href="https://www.facebook.com/devlabstudy" target="_blank" class="social-icon-btn" title="Facebook">
-                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
                     </a>
                     <!-- Instagram -->
                     <a href="https://www.instagram.com/devlabstudy/" target="_blank" class="social-icon-btn" title="Instagram">
-                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
                     </a>
                     <!-- TikTok -->
                     <a href="https://www.tiktok.com/@devlabstudy_official" target="_blank" class="social-icon-btn" title="TikTok">
-                        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg>
                     </a>
                     <!-- Discord -->
                     <a href="https://discord.gg/uwUTgEQcwj" target="_blank" class="social-icon-btn" title="Discord">
-                        <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" /></svg>
                     </a>
                     <!-- LinkedIn -->
                     <a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" class="social-icon-btn" title="LinkedIn">
-                        <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
                     </a>
                     <!-- YouTube -->
                     <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" class="social-icon-btn" title="YouTube">
-                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
                     </a>
                     <!-- GitHub -->
                     <a href="https://github.com/DevLabStudy" target="_blank" class="social-icon-btn" title="GitHub">
-                        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
                     </a>
                 </div>
             </div>
         </div>
-        
+
         <div class="footer-divider"></div>
 
         <div class="footer-sublinks-bar">
@@ -819,7 +1053,7 @@
 
             function positionIndicator(targetEl, enableAnimation = true) {
                 if (!targetEl || window.innerWidth <= 1024) return;
-                
+
                 const parentRect = navCenter.getBoundingClientRect();
                 const targetRect = targetEl.getBoundingClientRect();
                 const leftOffset = targetRect.left - parentRect.left;
@@ -861,6 +1095,34 @@
                 }
             });
 
+            /* LOGIKA DWUKROTNEGO KLIKNIĘCIA DLA MOBILE APP (API MAINTENANCE) */
+            const mobileAppColorsLink = document.getElementById('mobileAppColorsLink');
+            const apiAlertToast = document.getElementById('apiAlertToast');
+            let mobileClickCount = 0;
+            let mobileToastTimeout = null;
+
+            if (mobileAppColorsLink) {
+                mobileAppColorsLink.addEventListener('click', (e) => {
+                    mobileClickCount++;
+                    if (mobileClickCount === 1) {
+                        // Pierwsze kliknięcie - blokujemy przejście i pokazujemy ostrzeżenie o API
+                        e.preventDefault();
+                        if (apiAlertToast) {
+                            apiAlertToast.style.display = 'block';
+                            if (mobileToastTimeout) clearTimeout(mobileToastTimeout);
+                            mobileToastTimeout = setTimeout(() => {
+                                apiAlertToast.style.display = 'none';
+                                mobileClickCount = 0; // reset po określonym czasie
+                            }, 5000);
+                        }
+                    } else if (mobileClickCount >= 2) {
+                        // Drugie kliknięcie - puszczamy użytkownika normalnie do /phone
+                        if (apiAlertToast) apiAlertToast.style.display = 'none';
+                        return true;
+                    }
+                });
+            }
+
             const bubbleData = [
                 { cat: "// DevLabStudy Hub", text: "Masz pytanie do dokumentacji homelabu?" },
                 { cat: "// Open Source & Kod", text: "Chcesz omówić projekty w repozytorium?" },
@@ -878,7 +1140,7 @@
                 if (!waBubble) return;
                 waBubble.style.opacity = '0';
                 waBubble.style.transform = 'translateY(4px)';
-                
+
                 setTimeout(() => {
                     currentBubbleIndex = (currentBubbleIndex + 1) % bubbleData.length;
                     bubbleCatEl.textContent = bubbleData[currentBubbleIndex].cat;

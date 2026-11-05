@@ -2,105 +2,101 @@
 layout: default
 title: DevLabStudy Installer (dinstall)
 permalink: /dinstall/
----
+---<div class="dinstall-container" style="max-width: 850px; margin: 0 auto; padding: 20px 0; font-family: 'Inter', sans-serif;">
 
-<div class="dinstall-container" style="max-width: 850px; margin: 0 auto; padding: 20px 0; font-family: 'Inter', sans-serif;">
-  
-  <!-- Header -->
-  <header style="border-bottom: 1px solid rgba(0, 210, 255, 0.2); padding-bottom: 20px; margin-bottom: 30px;">
-    <h1 style="font-size: 2.2rem; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #fff; margin: 0 0 10px 0;">
-      DevLabStudy Installer 
-      <span style="font-size: 0.95rem; color: #00d2ff; background: rgba(0,210,255,0.1); border: 1px solid rgba(0,210,255,0.3); padding: 4px 12px; border-radius: 12px; vertical-align: middle;">v0.1-beta</span>
-    </h1>
-    <p style="font-size: 1.05rem; color: #8b9bb4; line-height: 1.6; margin: 0;">
-      An interactive, terminal-based package installer (TUI) designed for Debian and Ubuntu Linux systems.
-    </p>
-  </header>
+    <!-- Header -->
+    <header style="border-bottom: 1px solid rgba(0, 210, 255, 0.2); padding-bottom: 20px; margin-bottom: 30px;">
+        <h1 style="font-size: 2.2rem; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #fff; margin: 0 0 10px 0;">
+            DevLabStudy Installer
+            <span style="font-size: 0.95rem; color: #00d2ff; background: rgba(0,210,255,0.1); border: 1px solid rgba(0,210,255,0.3); padding: 4px 12px; border-radius: 12px; vertical-align: middle;">v0.2-beta</span>
+        </h1>
+        <p style="font-size: 1.05rem; color: #8b9bb4; line-height: 1.6; margin: 0;">
+            An interactive, terminal-based multi-distribution package manager and homelab hub utility.
+        </p>
+    </header>
 
-  <!-- Overview -->
-  <section style="margin-bottom: 35px;">
-    <h2 style="font-family: 'JetBrains Mono', monospace; color: #00d2ff; font-size: 1.3rem; margin-bottom: 12px;">About the Project</h2>
-    <p style="color: #f1f5f9; line-height: 1.7; margin: 0;">
-      <strong>dinstall</strong> (package name: <code>devlab-installer</code>) is a lightweight CLI utility built to streamline software provisioning on fresh Linux installations, Proxmox LXC containers, and homelab test benches. Powered by <code>whiptail</code>, it provides a clean Text User Interface (TUI) to select, search, and install essential software packages without re-typing lengthy <code>apt</code> commands.
-    </p>
-  </section>
+    <!-- Overview -->
+    <section style="margin-bottom: 35px;">
+        <h2 style="font-family: 'JetBrains Mono', monospace; color: #00d2ff; font-size: 1.3rem; margin-bottom: 12px;">About the Project</h2>
+        <p style="color: #f1f5f9; line-height: 1.7; margin: 0;">
+            <strong>dinstall</strong> is a lightweight, universal CLI/TUI utility built under the <strong>DevLabStudy</strong> framework to streamline software provisioning on fresh Linux installations, Proxmox LXC containers, and homelab test benches. It automatically detects the host system and package manager (supporting <code>apt</code>, <code>dnf</code>, <code>pacman</code>, and <code>zypper</code>), providing a clean interface to search, bundle, and install essential software and modern network stacks like Kea DHCP.
+        </p>
+    </section>
 
-  <!-- Key Features -->
-  <section style="margin-bottom: 35px;">
-    <h2 style="font-family: 'JetBrains Mono', monospace; color: #00d2ff; font-size: 1.3rem; margin-bottom: 12px;">Key Features</h2>
-    <ul style="color: #8b9bb4; line-height: 1.8; margin: 0; padding-left: 20px;">
-      <li><strong style="color: #f1f5f9;">Categorized Presets:</strong> Pre-configured lists for System Utilities, Services & Servers, and Networking/Homelab tools.</li>
-      <li><strong style="color: #f1f5f9;">APT Repository Search:</strong> Live search directly against Debian/Ubuntu package archives via <code>apt-cache</code>.</li>
-      <li><strong style="color: #f1f5f9;">Batch Installation:</strong> Accumulate software selections across multiple categories before executing a single combined installation.</li>
-      <li><strong style="color: #f1f5f9;">Privilege Aware:</strong> Automatically handles execution under both <code>root</code> and <code>sudo</code> environments.</li>
-    </ul>
-  </section>
+    <!-- Key Features -->
+    <section style="margin-bottom: 35px;">
+        <h2 style="font-family: 'JetBrains Mono', monospace; color: #00d2ff; font-size: 1.3rem; margin-bottom: 12px;">Key Features</h2>
+        <ul style="color: #8b9bb4; line-height: 1.8; margin: 0; padding-left: 20px;">
+            <li><strong style="color: #f1f5f9;">Cross-Distribution Support:</strong> Automatically adapts to Debian/Ubuntu (<code>apt</code>), Fedora/RHEL (<code>dnf</code>), Arch Linux (<code>pacman</code>), and openSUSE (<code>zypper</code>).</li>
+            <li><strong style="color: #f1f5f9;">Smart Bundles:</strong> Pre-configured sets for modern services (such as Kea DHCP and BIND9 DNS), web stacks, and advanced network toolkits.</li>
+            <li><strong style="color: #f1f5f9;">Repository Search:</strong> Direct live querying of package archives tailored to the active package manager.</li>
+            <li><strong style="color: #f1f5f9;">Privilege Aware:</strong> Automatically verifies root execution to ensure seamless system deployments.</li>
+        </ul>
+    </section>
 
-  <!-- Installation Methods -->
-  <section style="margin-bottom: 40px; background: rgba(10, 15, 25, 0.6); border: 1px solid rgba(0, 210, 255, 0.2); border-radius: 16px; padding: 25px; backdrop-filter: blur(10px);">
-    <h2 style="font-family: 'JetBrains Mono', monospace; color: #fff; font-size: 1.3rem; margin-top: 0; margin-bottom: 15px;">
-      🚀 Installation Commands
-    </h2>
-    
-    <!-- Option 1: curl -->
-    <div style="margin-bottom: 20px;">
-      <p style="color: #00d2ff; font-weight: 600; font-size: 0.92rem; margin: 0 0 6px 0; font-family: 'JetBrains Mono', monospace;">
-        Option 1: Quick Install via cURL (Recommended)
-      </p>
-      <pre style="background: #010204; color: #f1f5f9; border: 1px solid rgba(255,255,255,0.1); padding: 14px 18px; border-radius: 8px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin: 0;"><code>curl -sSL https://www.devlabstudy.ovh/assets/downloads/install.sh | bash</code></pre>
-    </div>
+    <!-- Installation Methods -->
+    <section style="margin-bottom: 40px; background: rgba(10, 15, 25, 0.6); border: 1px solid rgba(0, 210, 255, 0.2); border-radius: 16px; padding: 25px; backdrop-filter: blur(10px);">
+        <h2 style="font-family: 'JetBrains Mono', monospace; color: #fff; font-size: 1.3rem; margin-top: 0; margin-bottom: 15px;">
+            🚀 Installation Commands
+        </h2>
 
-    <!-- Option 2: wget -->
-    <div style="margin-bottom: 20px;">
-      <p style="color: #00d2ff; font-weight: 600; font-size: 0.92rem; margin: 0 0 6px 0; font-family: 'JetBrains Mono', monospace;">
-        Option 2: Quick Install via Wget
-      </p>
-      <pre style="background: #010204; color: #f1f5f9; border: 1px solid rgba(255,255,255,0.1); padding: 14px 18px; border-radius: 8px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin: 0;"><code>wget -qO- https://www.devlabstudy.ovh/assets/downloads/install.sh | bash</code></pre>
-    </div>
+        <!-- Option 1: curl -->
+        <div style="margin-bottom: 20px;">
+            <p style="color: #00d2ff; font-weight: 600; font-size: 0.92rem; margin: 0 0 6px 0; font-family: 'JetBrains Mono', monospace;">
+                Option 1: Quick Install via cURL (Recommended)
+            </p>
+            <pre style="background: #010204; color: #f1f5f9; border: 1px solid rgba(255,255,255,0.1); padding: 14px 18px; border-radius: 8px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin: 0;"><code>curl -sSL https://www.devlabstudy.ovh/assets/downloads/install.sh | bash</code></pre>
+        </div>
 
-    <!-- Option 3: Manual DEB Package -->
-    <div>
-      <p style="color: #ff5e00; font-weight: 600; font-size: 0.92rem; margin: 0 0 6px 0; font-family: 'JetBrains Mono', monospace;">
-        Option 3: Manual .DEB Package Download & Installation
-      </p>
-      <pre style="background: #010204; color: #f1f5f9; border: 1px solid rgba(255,255,255,0.1); padding: 14px 18px; border-radius: 8px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; margin: 0;"><code>wget https://www.devlabstudy.ovh/assets/downloads/devlab-installer.deb
-sudo apt update && sudo apt install -y whiptail python3
-sudo dpkg -i devlab-installer.deb || sudo apt-get install -f -y
-rm -f devlab-installer.deb</code></pre>
-    </div>
+        <!-- Option 2: wget -->
+        <div style="margin-bottom: 20px;">
+            <p style="color: #00d2ff; font-weight: 600; font-size: 0.92rem; margin: 0 0 6px 0; font-family: 'JetBrains Mono', monospace;">
+                Option 2: Quick Install via Wget
+            </p>
+            <pre style="background: #010204; color: #f1f5f9; border: 1px solid rgba(255,255,255,0.1); padding: 14px 18px; border-radius: 8px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin: 0;"><code>wget -qO- https://www.devlabstudy.ovh/assets/downloads/install.sh | bash</code></pre>
+        </div>
 
-    <!-- How to Run -->
-    <div style="margin-top: 25px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.1);">
-      <p style="color: #8b9bb4; font-size: 0.9rem; margin: 0 0 8px 0;">After successful installation, launch the TUI application by executing:</p>
-      <pre style="background: #010204; color: #00d2ff; border: 1px solid rgba(0,210,255,0.3); padding: 10px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; margin: 0; display: inline-block;"><code>dinstall</code></pre>
-    </div>
-  </section>
+        <!-- Option 3: Manual Git Clone -->
+        <div>
+            <p style="color: #ff5e00; font-weight: 600; font-size: 0.92rem; margin: 0 0 6px 0; font-family: 'JetBrains Mono', monospace;">
+                Option 3: Manual Clone & Direct Execution
+            </p>
+            <pre style="background: #010204; color: #f1f5f9; border: 1px solid rgba(255,255,255,0.1); padding: 14px 18px; border-radius: 8px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; margin: 0;"><code>git clone https://github.com/DevLabStudy/dinstall.git
+cd dinstall
+sudo python3 dinstall.py</code></pre>
+        </div>
 
-  <!-- Release Info Table -->
-  <section style="margin-bottom: 30px;">
-    <h2 style="font-family: 'JetBrains Mono', monospace; color: #00d2ff; font-size: 1.3rem; margin-bottom: 15px;">Package Metadata</h2>
-    <table style="width: 100%; border-collapse: collapse; text-align: left; color: #8b9bb4; font-size: 0.92rem;">
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-        <td style="padding: 12px 0; font-weight: bold; color: #f1f5f9; width: 35%;">Release Version:</td>
-        <td style="padding: 12px 0;">0.1-beta</td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-        <td style="padding: 12px 0; font-weight: bold; color: #f1f5f9;">Debian Package Name:</td>
-        <td style="padding: 12px 0;"><code style="color: #00d2ff;">devlab-installer</code></td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-        <td style="padding: 12px 0; font-weight: bold; color: #f1f5f9;">Terminal Executable:</td>
-        <td style="padding: 12px 0;"><code style="color: #00d2ff;">dinstall</code></td>
-      </tr>
-      <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-        <td style="padding: 12px 0; font-weight: bold; color: #f1f5f9;">Direct Package Link:</td>
-        <td style="padding: 12px 0;"><a href="https://www.devlabstudy.ovh/assets/downloads/devlab-installer.deb" style="color: #00d2ff; text-decoration: underline;">devlab-installer.deb</a></td>
-      </tr>
-      <tr>
-        <td style="padding: 12px 0; font-weight: bold; color: #f1f5f9;">Bootstrap Script:</td>
-        <td style="padding: 12px 0;"><a href="https://www.devlabstudy.ovh/assets/downloads/install.sh" style="color: #00d2ff; text-decoration: underline;">install.sh</a></td>
-      </tr>
-    </table>
-  </section>
+        <!-- How to Run -->
+        <div style="margin-top: 25px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.1);">
+            <p style="color: #8b9bb4; font-size: 0.9rem; margin: 0 0 8px 0;">Launch the interactive terminal hub directly with administrator privileges:</p>
+            <pre style="background: #010204; color: #00d2ff; border: 1px solid rgba(0,210,255,0.3); padding: 10px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; margin: 0; display: inline-block;"><code>sudo python3 dinstall.py</code></pre>
+        </div>
+    </section>
 
+    <!-- Release Info Table -->
+    <section style="margin-bottom: 30px;">
+        <h2 style="font-family: 'JetBrains Mono', monospace; color: #00d2ff; font-size: 1.3rem; margin-bottom: 15px;">Package Metadata</h2>
+        <table style="width: 100%; border-collapse: collapse; text-align: left; color: #8b9bb4; font-size: 0.92rem;">
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 12px 0; font-weight: bold; color: #f1f5f9; width: 35%;">Release Version:</td>
+                <td style="padding: 12px 0;">0.2-beta</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 12px 0; font-weight: bold; color: #f1f5f9;">Supported Managers:</td>
+                <td style="padding: 12px 0;"><code style="color: #00d2ff;">apt</code>, <code style="color: #00d2ff;">dnf</code>, <code style="color: #00d2ff;">pacman</code>, <code style="color: #00d2ff;">zypper</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 12px 0; font-weight: bold; color: #f1f5f9;">Terminal Executable:</td>
+                <td style="padding: 12px 0;"><code style="color: #00d2ff;">dinstall</code></td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 12px 0; font-weight: bold; color: #f1f5f9;">Repository Source:</td>
+                <td style="padding: 12px 0;"><a href="https://github.com/DevLabStudy/dinstall" style="color: #00d2ff; text-decoration: underline;" target="_blank">GitHub / DevLabStudy</a></td>
+            </tr>
+            <tr>
+                <td style="padding: 12px 0; font-weight: bold; color: #f1f5f9;">Bootstrap Script:</td>
+                <td style="padding: 12px 0;"><a href="https://www.devlabstudy.ovh/assets/downloads/install.sh" style="color: #00d2ff; text-decoration: underline;">install.sh</a></td>
+            </tr>
+        </table>
+    </section>
 </div>
