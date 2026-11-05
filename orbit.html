@@ -38,8 +38,20 @@ permalink: /orbit/
     .orbit-links a { display: flex; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--border); border-radius: 9px; color: var(--text-main); font-size: .84rem; transition: .2s; }
     .orbit-links a:hover { border-color: var(--accent-blue); color: var(--accent-blue); transform: translateX(3px); }
     .orbit-note { padding: 18px; border: 1px dashed rgba(255,94,0,.4); border-radius: 12px; color: var(--text-muted); background: rgba(255,94,0,.04); font-size: .82rem; line-height: 1.6; }
+    .orbit-docs-backdrop { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(2, 6, 12, .82); backdrop-filter: blur(7px); }
+    .orbit-docs-backdrop.is-open { display: flex; }
+    .orbit-docs-modal { position: relative; width: min(940px, 100%); max-height: min(88vh, 900px); overflow-y: auto; padding: 32px; border: 1px solid rgba(0,210,255,.3); border-radius: 18px; color: var(--text-muted); background: #0b111c; box-shadow: 0 24px 80px rgba(0,0,0,.45); }
+    .orbit-docs-modal h2, .orbit-docs-modal h3 { color: var(--text-main); }
+    .orbit-docs-modal h2 { margin: 0 42px 8px 0; font: 1.45rem 'JetBrains Mono', monospace; }
+    .orbit-docs-modal h3 { margin: 26px 0 8px; font-size: 1rem; }
+    .orbit-docs-modal p, .orbit-docs-modal li { font-size: .9rem; line-height: 1.7; }
+    .orbit-docs-modal ul { padding-left: 20px; }
+    .orbit-docs-modal code { padding: 2px 5px; border-radius: 4px; color: #a7f3d0; background: #05080e; font-family: 'JetBrains Mono', monospace; font-size: .8em; }
+    .orbit-docs-close { position: absolute; top: 14px; right: 16px; width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%; color: var(--text-main); background: transparent; font-size: 1.3rem; cursor: pointer; }
+    .orbit-docs-close:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+    .orbit-docs-modal .orbit-code { margin: 10px 0 16px; }
     @media (max-width: 800px) { .orbit-hero { padding: 30px 22px; } .orbit-hero:after { right: -25px; font-size: 9rem; } .orbit-grid, .orbit-layout { grid-template-columns: 1fr; } }
-    @media (max-width: 500px) { .orbit-feature-grid { grid-template-columns: 1fr; } .orbit-actions a { width: 100%; } }
+    @media (max-width: 500px) { .orbit-feature-grid { grid-template-columns: 1fr; } .orbit-actions a { width: 100%; } .orbit-docs-modal { padding: 24px 18px; } }
 </style>
 
 <div class="orbit-page">
@@ -49,9 +61,88 @@ permalink: /orbit/
         <p>Orbit to lekki panel do zarządzania Dockerem, który łączy panel webowy, API oraz aplikacje desktopowe i mobilne w jeden ekosystem dla homelabu.</p>
         <div class="orbit-actions">
             <a class="orbit-btn primary" href="https://github.com/DevLabStudy/orbit" target="_blank" rel="noopener">Kod źródłowy ↗</a>
-            <a class="orbit-btn" href="https://github.com/DevLabStudy/orbit#readme" target="_blank" rel="noopener">Dokumentacja ↗</a>
+            <a class="orbit-btn" href="#orbit-documentation" data-orbit-docs-open>Dokumentacja</a>
             <a class="orbit-btn" href="https://github.com/DevLabStudy/HomelabControlCenter" target="_blank" rel="noopener">Aplikacja PC ↗</a>
         </div>
+
+        <div class="orbit-docs-backdrop" id="orbit-documentation" role="dialog" aria-modal="true" aria-labelledby="orbit-docs-title">
+            <article class="orbit-docs-modal">
+                <button class="orbit-docs-close" type="button" aria-label="Zamknij dokumentację" data-orbit-docs-close>&times;</button>
+                <h2 id="orbit-docs-title">Orbit Control — dokumentacja</h2>
+                <p>Orbit to lekki panel webowy do zarządzania Dockerem. Udostępnia interfejs dla przeglądarki oraz wersjonowane API, z którego mogą korzystać aplikacje desktopowe i mobilne.</p>
+
+                <h3>1. Wymagania</h3>
+                <ul>
+                    <li>Docker Engine oraz Docker Compose v2.</li>
+                    <li>Dostęp do Docker socket: <code>/var/run/docker.sock</code> na Linuxie.</li>
+                    <li>Wolny port <code>5001</code> dla panelu webowego.</li>
+                </ul>
+
+                <h3>2. Uruchomienie</h3>
+                <p>Skopiuj repozytorium i uruchom usługę:</p>
+                <div class="orbit-code">git clone https://github.com/DevLabStudy/orbit.git<br>cd orbit<br>cp .env.example .env<br>docker compose up -d --build</div>
+                <p>Panel będzie dostępny pod adresem <code>http://localhost:5001</code>. Przy pierwszym uruchomieniu utwórz konto administratora.</p>
+
+                <h3>3. Konfiguracja sekretu</h3>
+                <p>W pliku <code>.env</code> ustaw długi, losowy sekret:</p>
+                <div class="orbit-code">ORBIT_SECRET_KEY=zmien-na-losowy-sekret<br>ORBIT_PORT=5001</div>
+                <p>Nie publikuj pliku <code>.env</code> i nie udostępniaj Docker socketu poza zaufaną siecią bez dodatkowego zabezpieczenia.</p>
+
+                <h3>4. Najważniejsze funkcje</h3>
+                <ul>
+                    <li><strong>Kontenery:</strong> lista, status, start, stop, restart, logi i konfiguracja.</li>
+                    <li><strong>Porty:</strong> podgląd mapowań oraz szybkie przejście do wystawionych usług.</li>
+                    <li><strong>Obrazy:</strong> przeglądanie, pobieranie i usuwanie obrazów.</li>
+                    <li><strong>Sieci i volume:</strong> podgląd zasobów Dockera.</li>
+                    <li><strong>Stacki Compose:</strong> podstawowe zarządzanie usługami.</li>
+                    <li><strong>API:</strong> integracja z klientem PC i przyszłą aplikacją mobilną.</li>
+                </ul>
+
+                <h3>5. API</h3>
+                <p>API znajduje się pod prefiksem <code>/api/v1</code> i wymaga tokenu Bearer wygenerowanego w panelu.</p>
+                <div class="orbit-code">Authorization: Bearer &lt;TWÓJ_TOKEN&gt;<br><br>GET  /api/v1/containers<br>POST /api/v1/containers/&lt;id&gt;/start<br>POST /api/v1/containers/&lt;id&gt;/stop<br>POST /api/v1/containers/&lt;id&gt;/restart</div>
+                <p>Dokładne odpowiedzi i dodatkowe endpointy są dostępne w kodzie API projektu. Tokenów nie zapisuj w repozytorium ani w publicznych logach.</p>
+
+                <h3>6. Rozwiązywanie problemów</h3>
+                <ul>
+                    <li>Jeżeli panel nie działa, sprawdź <code>docker compose ps</code> oraz <code>docker compose logs -f</code>.</li>
+                    <li>Jeżeli nie ma kontenerów, sprawdź, czy kontener Orbit ma zamontowany Docker socket.</li>
+                    <li>Jeżeli port jest zajęty, zmień mapowanie w <code>docker-compose.yml</code>, np. na <code>5002:5001</code>.</li>
+                    <li>Po zmianie <code>.env</code> uruchom ponownie usługę poleceniem <code>docker compose up -d --force-recreate</code>.</li>
+                </ul>
+
+                <h3>7. Projekt i wsparcie</h3>
+                <p>Orbit jest rozwijany w ramach DevLabStudy. Błędy i propozycje możesz zgłaszać w repozytorium GitHub projektu.</p>
+            </article>
+        </div>
+
+        <script>
+            (() => {
+                const modal = document.getElementById('orbit-documentation');
+                if (!modal) return;
+                const open = () => {
+                    modal.classList.add('is-open');
+                    document.body.style.overflow = 'hidden';
+                };
+                const close = () => {
+                    modal.classList.remove('is-open');
+                    document.body.style.overflow = '';
+                };
+                document.querySelectorAll('[data-orbit-docs-open]').forEach((button) => {
+                    button.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        open();
+                    });
+                });
+                modal.querySelector('[data-orbit-docs-close]').addEventListener('click', close);
+                modal.addEventListener('click', (event) => {
+                    if (event.target === modal) close();
+                });
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape' && modal.classList.contains('is-open')) close();
+                });
+            })();
+        </script>
         <div class="orbit-status"><i></i> Projekt aktywnie rozwijany · Docker Control Layer</div>
     </section>
 
