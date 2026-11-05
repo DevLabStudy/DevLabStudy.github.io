@@ -1,141 +1,102 @@
 ---
 layout: default
-title: Orbit™ Project
+title: Orbit™ Control
+permalink: /orbit/
 ---
 
 <style>
-    .orbit-header { 
-        border-bottom: 1px solid var(--border); 
-        padding-bottom: 20px; 
-        margin-bottom: 30px; 
-    }
-    .orbit-title { 
-        font-size: 2.2rem; 
-        font-weight: 900; 
-        color: var(--accent-blue); 
-        margin: 0; 
-        letter-spacing: -1px; 
-        font-family: 'JetBrains Mono', monospace;
-    }
-    
-    .orbit-card { 
-        background: var(--card-bg); 
-        border: 1px solid var(--border); 
-        padding: 30px; 
-        border-radius: 12px; 
-        margin-bottom: 30px; 
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-        backdrop-filter: blur(10px);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
-    .orbit-card:hover {
-        border-color: var(--accent-blue);
-        box-shadow: 0 10px 30px rgba(0, 210, 255, 0.1);
-        background: rgba(10, 15, 25, 0.8);
-    }
-
-    .orbit-content-card {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-blue);
-        padding: 30px;
-        border-radius: 12px;
-        margin-bottom: 25px;
-        backdrop-filter: blur(10px);
-    }
-
-    .tech-pill {
-        display: inline-block;
-        background: rgba(0, 210, 255, 0.08);
-        border: 1px solid rgba(0, 210, 255, 0.25);
-        padding: 4px 12px;
-        border-radius: 6px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
-        color: var(--accent-blue);
-        margin-right: 8px;
-        margin-bottom: 8px;
-        font-weight: 700;
-    }
-
-    .github-btn {
-        background: rgba(0, 210, 255, 0.08);
-        color: var(--accent-blue);
-        padding: 12px 24px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 800;
-        font-size: 0.85rem;
-        font-family: 'JetBrains Mono', monospace;
-        transition: all 0.2s ease;
-        border: 1px solid rgba(0, 210, 255, 0.3);
-        white-space: nowrap;
-        text-align: center;
-    }
-    .github-btn:hover { 
-        background: var(--accent-blue); 
-        color: #0a0f19; 
-        box-shadow: 0 4px 12px rgba(0, 210, 255, 0.2);
-        transform: translateY(-2px); 
-    }
-
-    .orbit-note-card {
-        margin-top: 25px;
-        border: 1px dashed var(--border);
-        text-align: center;
-        background: transparent;
-        padding: 20px;
-        border-radius: 12px;
-    }
-
-    @media (max-width: 768px) {
-        .orbit-card { flex-direction: column; align-items: stretch; text-align: left; padding: 20px; }
-        .github-btn { width: 100%; box-sizing: border-box; }
-    }
+    .orbit-page { max-width: 1120px; margin: 0 auto; }
+    .orbit-hero { position: relative; overflow: hidden; padding: 48px; margin-bottom: 22px; border: 1px solid rgba(0,210,255,.25); border-radius: 22px; background: linear-gradient(125deg, rgba(0,210,255,.12), rgba(8,12,22,.86) 55%, rgba(255,94,0,.08)); }
+    .orbit-hero:after { content: "◌"; position: absolute; right: 45px; top: 10px; color: rgba(0,210,255,.12); font-size: 15rem; line-height: 1; pointer-events: none; }
+    .orbit-kicker { color: var(--accent-blue); font: .75rem 'JetBrains Mono', monospace; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .orbit-hero h1 { position: relative; z-index: 1; max-width: 700px; margin: 14px 0 15px; color: var(--text-main); font-size: clamp(2.2rem, 5vw, 4.3rem); line-height: 1; letter-spacing: -.07em; }
+    .orbit-hero h1 span { color: var(--accent-blue); }
+    .orbit-hero p { position: relative; z-index: 1; max-width: 650px; margin: 0; color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; }
+    .orbit-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .orbit-btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 16px; border: 1px solid rgba(0,210,255,.35); border-radius: 9px; color: var(--accent-blue); background: rgba(0,210,255,.08); font: .8rem 'JetBrains Mono', monospace; font-weight: 800; transition: .2s ease; }
+    .orbit-btn:hover { color: #061018; background: var(--accent-blue); box-shadow: 0 8px 22px rgba(0,210,255,.2); transform: translateY(-2px); }
+    .orbit-btn.primary { border-color: var(--accent-contrast); color: #fff; background: var(--accent-contrast); }
+    .orbit-btn.primary:hover { color: #fff; filter: brightness(1.12); }
+    .orbit-status { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--text-muted); font: .75rem 'JetBrains Mono', monospace; }
+    .orbit-status i { width: 8px; height: 8px; border-radius: 50%; background: #00d084; box-shadow: 0 0 12px #00d084; }
+    .orbit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+    .orbit-stat, .orbit-card { padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }
+    .orbit-stat strong { display: block; color: var(--accent-blue); font: 1.7rem 'JetBrains Mono', monospace; }
+    .orbit-stat span { display: block; margin-top: 6px; color: var(--text-muted); font-size: .82rem; }
+    .orbit-layout { display: grid; grid-template-columns: 1.35fr .85fr; gap: 18px; }
+    .orbit-card { margin-bottom: 18px; }
+    .orbit-card h2 { margin: 0 0 12px; color: var(--text-main); font: 1.15rem 'JetBrains Mono', monospace; }
+    .orbit-card h2:before { content: "// "; color: var(--accent-contrast); }
+    .orbit-card p, .orbit-card li { color: var(--text-muted); font-size: .92rem; line-height: 1.7; }
+    .orbit-card ul { margin: 0; padding-left: 20px; }
+    .orbit-feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .orbit-feature { padding: 14px; border: 1px solid rgba(0,210,255,.12); border-radius: 10px; background: rgba(0,210,255,.035); }
+    .orbit-feature strong { display: block; margin-bottom: 4px; color: var(--text-main); font-size: .86rem; }
+    .orbit-feature span { color: var(--text-muted); font-size: .78rem; line-height: 1.5; }
+    .orbit-code { padding: 16px; overflow-x: auto; border: 1px solid rgba(0,210,255,.15); border-radius: 9px; color: #a7f3d0; background: #05080e; font: .75rem/1.7 'JetBrains Mono', monospace; }
+    .orbit-links { display: grid; gap: 8px; }
+    .orbit-links a { display: flex; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--border); border-radius: 9px; color: var(--text-main); font-size: .84rem; transition: .2s; }
+    .orbit-links a:hover { border-color: var(--accent-blue); color: var(--accent-blue); transform: translateX(3px); }
+    .orbit-note { padding: 18px; border: 1px dashed rgba(255,94,0,.4); border-radius: 12px; color: var(--text-muted); background: rgba(255,94,0,.04); font-size: .82rem; line-height: 1.6; }
+    @media (max-width: 800px) { .orbit-hero { padding: 30px 22px; } .orbit-hero:after { right: -25px; font-size: 9rem; } .orbit-grid, .orbit-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 500px) { .orbit-feature-grid { grid-template-columns: 1fr; } .orbit-actions a { width: 100%; } }
 </style>
 
-<div class="orbit-header">
-    <h2 class="orbit-title">Orbit™ <span style="color: var(--text-main);">Environment</span></h2>
-    <p style="color: var(--accent-contrast); margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700;">> System_Status: In_Development</p>
-</div>
-
-<div class="orbit-card">
-    <div>
-        <h3 style="margin: 0 0 10px 0; font-size: 1.2rem; color: var(--text-main); font-family: 'JetBrains Mono', monospace;">Core Infrastructure Repository</h3>
-        <p style="margin: 0 0 15px 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; font-family: 'JetBrains Mono', monospace;">
-            Główny kod źródłowy systemu Orbit™. Architektura oparta na mikroserwisach, konteneryzacji i bezpiecznej komunikacji między węzłami klastra.
-        </p>
-        <div>
-            <span class="tech-pill">Docker</span>
-            <span class="tech-pill">Android Studio</span>
-            <span class="tech-pill">Twingate API</span>
-            <span class="tech-pill">Zero-Trust</span>
+<div class="orbit-page">
+    <section class="orbit-hero">
+        <div class="orbit-kicker">DevLabStudy / Infrastructure Platform</div>
+        <h1>Control your homelab <span>from orbit.</span></h1>
+        <p>Orbit to lekki panel do zarządzania Dockerem, który łączy panel webowy, API oraz aplikacje desktopowe i mobilne w jeden ekosystem dla homelabu.</p>
+        <div class="orbit-actions">
+            <a class="orbit-btn primary" href="https://github.com/DevLabStudy/orbit" target="_blank" rel="noopener">Kod źródłowy ↗</a>
+            <a class="orbit-btn" href="https://github.com/DevLabStudy/orbit#readme" target="_blank" rel="noopener">Dokumentacja ↗</a>
+            <a class="orbit-btn" href="https://github.com/DevLabStudy/HomelabControlCenter" target="_blank" rel="noopener">Aplikacja PC ↗</a>
         </div>
+        <div class="orbit-status"><i></i> Projekt aktywnie rozwijany · Docker Control Layer</div>
+    </section>
+
+    <div class="orbit-grid">
+        <div class="orbit-stat"><strong>Docker</strong><span>Kontenery, obrazy, sieci, volume i stacki Compose</span></div>
+        <div class="orbit-stat"><strong>API v1</strong><span>Gotowa warstwa komunikacji dla desktopu i mobile</span></div>
+        <div class="orbit-stat"><strong>with Orbit</strong><span>Jeden backend dla całego ekosystemu DevLabStudy</span></div>
     </div>
-    <a href="https://github.com/DevLabStudy/orbit" target="_blank" class="github-btn">VIEW ON GITHUB ↗</a>
-</div>
 
-<div class="orbit-content-card">
-    <h3 style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--accent-blue); margin-bottom: 15px;">[ PROJECT_DESCRIPTION ]</h3>
-    <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main); margin-bottom: 20px; font-family: 'JetBrains Mono', monospace;">
-        Orbit™ to autorski ekosystem zaprojektowany do pełnej kontroli nad rozproszoną infrastrukturą HomeLab. Celem projektu jest stworzenie bezpiecznego mostu pomiędzy fizycznymi serwerami Proxmox a użytkownikiem mobilnym.
-    </p>
-    
-    <h4 style="color: var(--text-main); margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;">Główne założenia:</h4>
-    <ul style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; padding-left: 20px; font-family: 'JetBrains Mono', monospace;">
-        <li>Zdalne zarządzanie węzłami klastra poprzez dedykowaną aplikację Android.</li>
-        <li>Integracja powiadomień o stanie usług (Proxmox / Docker / NoMachine).</li>
-        <li>Wykorzystanie technologii Zero-Trust (Twingate) do bezpiecznego dostępu z dowolnej lokalizacji.</li>
-        <li>Automatyzacja procesów backupu i monitorowania zasobów sprzętowych.</li>
-    </ul>
-</div>
+    <div class="orbit-layout">
+        <main>
+            <section class="orbit-card">
+                <h2>Co daje Orbit?</h2>
+                <p>Orbit powstał jako prostsza, czytelna alternatywa dla dużych paneli administracyjnych. Zamiast ukrywać najważniejsze akcje, pokazuje stan środowiska, porty i podstawowe operacje w jednym miejscu.</p>
+                <div class="orbit-feature-grid">
+                    <div class="orbit-feature"><strong>Kontenery</strong><span>Start, stop, restart, logi, konfiguracja sieci i portów.</span></div>
+                    <div class="orbit-feature"><strong>Obrazy</strong><span>Pobieranie, budowanie z Dockerfile, inspekcja i czyszczenie.</span></div>
+                    <div class="orbit-feature"><strong>Stacki Compose</strong><span>Tworzenie, uruchamianie, zatrzymywanie i podgląd usług.</span></div>
+                    <div class="orbit-feature"><strong>Bezpieczne API</strong><span>Wersjonowane endpointy i tokeny Bearer dla aplikacji.</span></div>
+                </div>
+            </section>
 
-<div class="orbit-note-card">
-    <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text-muted); margin: 0;">
-        // Więcej modułów i dokumentacji technicznej pojawi się w miarę postępów w kodowaniu.
-    </p>
+            <section class="orbit-card">
+                <h2>Jak działa ekosystem</h2>
+                <div class="orbit-code">[ Desktop / Mobile ]<br>          │<br>          ▼<br>     Orbit API v1<br>          │<br>          ▼<br>  Docker Engine / Compose<br>          │<br>     Containers &amp; Services</div>
+                <p>Panel webowy jest centrum administracyjnym, a API pozwala aplikacjom korzystać z tych samych danych i operacji bez kopiowania logiki.</p>
+            </section>
+        </main>
+
+        <aside>
+            <section class="orbit-card">
+                <h2>Szybki start</h2>
+                <p>Uruchom Orbit lokalnie, skonfiguruj sekret i podłącz Docker socket.</p>
+                <div class="orbit-code">git clone https://github.com/DevLabStudy/orbit.git<br>cd orbit<br>docker compose up -d --build</div>
+            </section>
+            <section class="orbit-card">
+                <h2>Linki projektu</h2>
+                <div class="orbit-links">
+                    <a href="https://github.com/DevLabStudy/orbit" target="_blank" rel="noopener">GitHub Orbit <span>↗</span></a>
+                    <a href="https://github.com/DevLabStudy/HomelabControlCenter" target="_blank" rel="noopener">Klient PC <span>↗</span></a>
+                    <a href="https://www.devlabstudy.ovh/homelab-cc/" target="_blank" rel="noopener">Homelab Control Center <span>↗</span></a>
+                    <a href="https://www.devlabstudy.ovh/polityka-prywatnosci/" target="_blank" rel="noopener">Prywatność <span>↗</span></a>
+                </div>
+            </section>
+            <div class="orbit-note">Orbit jest projektem rozwijanym przez DevLabStudy. Sugestie, błędy i pomysły możesz zgłaszać w GitHub Issues.</div>
+        </aside>
+    </div>
 </div>
