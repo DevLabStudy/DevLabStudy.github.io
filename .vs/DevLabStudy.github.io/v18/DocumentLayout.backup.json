@@ -1,0 +1,75 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\tobia\\source\\repos\\DevLabStudy\\DevLabStudy.github.io\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\tobia\\source\\repos\\DevLabStudy\\DevLabStudy.github.io\\_layouts\\default.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:_layouts\\default.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\tobia\\source\\repos\\DevLabStudy\\DevLabStudy.github.io\\homelab-cc.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:homelab-cc.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\tobia\\source\\repos\\DevLabStudy\\DevLabStudy.github.io\\dinstall.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:dinstall.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "default.html",
+              "DocumentMoniker": "C:\\Users\\tobia\\source\\repos\\DevLabStudy\\DevLabStudy.github.io\\_layouts\\default.html",
+              "RelativeDocumentMoniker": "_layouts\\default.html",
+              "ToolTip": "C:\\Users\\tobia\\source\\repos\\DevLabStudy\\DevLabStudy.github.io\\_layouts\\default.html",
+              "RelativeToolTip": "_layouts\\default.html",
+              "ViewState": "AgIAAK8EAAAAAAAAAAAkwNcEAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-11-06T16:12:41.933Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "homelab-cc.html",
+              "DocumentMoniker": "C:\\Users\\tobia\\source\\repos\\DevLabStudy\\DevLabStudy.github.io\\homelab-cc.html",
+              "RelativeDocumentMoniker": "homelab-cc.html",
+              "ToolTip": "C:\\Users\\tobia\\source\\repos\\DevLabStudy\\DevLabStudy.github.io\\homelab-cc.html",
+              "RelativeToolTip": "homelab-cc.html",
+              "ViewState": "AgIAAP0AAAAAAAAAAAAkwCUBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-11-06T16:12:17.336Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "dinstall.html",
+              "DocumentMoniker": "C:\\Users\\tobia\\source\\repos\\DevLabStudy\\DevLabStudy.github.io\\dinstall.html",
+              "RelativeDocumentMoniker": "dinstall.html",
+              "ToolTip": "C:\\Users\\tobia\\source\\repos\\DevLabStudy\\DevLabStudy.github.io\\dinstall.html",
+              "RelativeToolTip": "dinstall.html",
+              "ViewState": "AgIAABwAAAAAAAAAAAAkwGUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-11-06T16:09:47.816Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
