@@ -1,18 +1,20 @@
-title: "DevLabStudy Blog"
-description: "Infrastructure, HomeLab, Docker and more."
-markdown: kramdown
-permalink: /blog/:year/:month/:day/:title/
+# Adres strony (kluczowy dla poprawnych linków kanonicznych i Open Graph)
+url: "https://www.devlabstudy.ovh"
+baseurl: ""
 
-collections:
-  updates:
-    output: true
-    permalink: /updates/:path/
-  newsy:
-    output: true
-    permalink: /newsy/:year/:month/:day/:title/
-  hardware:
-    output: true
-    permalink: /hardware/:path/
-  poradniki:
-    output: true
-    permalink: /poradniki/:path/
+# Strefa czasowa (przydatna przy wpisach z datami)
+timezone: "Europe/Warsaw"
+
+# Opcjonalnie: domyślne ustawienia dla wpisów lub kolekcji, 
+# żeby nie wpisywać layoutu ręcznie w każdym pliku markdown
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "default"
+  - scope:
+      path: ""
+      type: "newsy"
+    values:
+      layout: "default"
