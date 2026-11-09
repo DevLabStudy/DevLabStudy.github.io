@@ -6,6 +6,19 @@
     <meta name="description" content="DevLabStudy - Homelab documentation, Proxmox clusters, and Project Orbit.">
     <title>DevLabStudy | {{ page.title }}</title>
 
+    <!-- Open Graph / Social Preview (WhatsApp, Discord, Facebook) -->
+    <meta property="og:title" content="{{ page.title | default: 'Home' }} | DevLabStudy" />
+    <meta property="og:description" content="Dokumentuję rozbudowę środowiska homelab (Cisco, MikroTik, Proxmox VE), konfigurację sieci LAN/VLAN oraz zarządzanie pamięcią masową." />
+    <meta property="og:image" content="https://devlabstudy.ovh/assets/images/social-preview.jpg" />
+    <meta property="og:url" content="https://www.devlabstudy.ovh{{ page.url }}" />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ page.title | default: 'Home' }} | DevLabStudy" />
+    <meta name="twitter:description" content="Dokumentuję rozbudowę środowiska homelab (Cisco, MikroTik, Proxmox VE), konfigurację sieci LAN/VLAN oraz zarządzanie pamięcią masową." />
+    <meta name="twitter:image" content="https://devlabstudy.ovh/assets/images/social-preview.jpg" />
+
     <!-- Google tag (gtag.js) - Google Analytics z Consent Mode v2 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4MKVDPE216"></script>
     <script>
