@@ -393,7 +393,7 @@
             gap: 10px;
         }
 
-            .footer-col ul a, .footer-col ul .disabled-footer-link {
+            .footer-col ul a {
                 color: var(--text-muted);
                 font-size: 0.8rem;
                 transition: 0.2s;
@@ -689,7 +689,7 @@
                 box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
             }
 
-        /* CUSTOM ALERT TOAST DLA API (Dla Mobile App) */
+        /* CUSTOM ALERT TOAST DLA API */
         #apiAlertToast {
             display: none;
             position: fixed;
@@ -821,7 +821,7 @@
 </head>
 <body>
 
-    <!-- TOAST POWIADOMIENIA O API (Dla Mobile App) -->
+    <!-- TOAST POWIADOMIENIA O API -->
     <div id="apiAlertToast">
         <div style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #ffa500; margin-bottom: 4px; font-size: 0.78rem;">[!] API MAINTENANCE NOTICE</div>
         <div id="apiAlertMsg" style="color: var(--text-muted); line-height: 1.4;">Prace nad API w toku – dodawanie kluczy produktu jest chwilowo niedostępne, ale sama apka działa poprawnie. Kliknij ponownie, aby wejść!</div>
@@ -851,10 +851,11 @@
 
             <!-- ROZWIJANA SEKCJA USŁUGI -->
             <div class="dropdown" id="dropdownServices">
-                <a href="/webcraft" class="nav-link-btn dropbtn {% if page.url contains 'webcraft' or page.url contains 'szablony' %}active-page{% endif %}" onclick="return false;">Usługi ▾</a>
+                <a href="/webcraft" class="nav-link-btn dropbtn {% if page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}" onclick="return false;">Usługi ▾</a>
                 <div class="dropdown-content">
                     <div class="dropdown-links-wrapper">
                         <a href="/webcraft">WebCraft Studio <span class="badge-pro">Pro</span></a>
+                        <a href="/script">ScriptCraft CLI <span class="badge-new">Rust</span></a>
                     </div>
                 </div>
             </div>
@@ -867,25 +868,18 @@
                 <div class="dropdown-content">
                     <div class="dropdown-links-wrapper">
                         <a href="/orbit">Orbit <span>↗</span></a>
-
-                        <!-- HOMELAB CONTROL CENTER - ZABLOKOWANY (INSTALATOR & CERTYFIKAT) -->
                         <div class="disabled-link">
                             <span class="link-text">Homelab Control Center</span>
                             <span class="beta-hover-text">[ Setup & Cert In Work ]</span>
                             <span class="badge-work">In Work</span>
                         </div>
-
                         <a href="/dinstall">dinstall CLI <span class="badge-new">DEB</span></a>
                         <a href="/pulse">Pulse Lang (DSL) <span class="badge-new">Rust</span></a>
-
-                        <!-- GARMIN ZABLOKOWANY (TESTY TARCZ / LAYOUT) -->
                         <div class="disabled-link">
                             <span class="link-text">Garmin</span>
                             <span class="beta-hover-text">[ Watch Face Tests ]</span>
                             <span class="badge-work">In Work</span>
                         </div>
-
-                        <!-- MOBILE APP Z LOGIKĄ DWUKROTNEGO KLIKNIĘCIA DLA API -->
                         <a href="/phone" id="mobileAppColorsLink">Mobile App <span class="badge-api-alert" id="mobileBadgeText">API Maintenance</span></a>
                     </div>
                 </div>
@@ -942,7 +936,7 @@
         <div style="flex: 1; min-width: 280px;">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 6px; font-weight: 700; letter-spacing: 0.5px;">// Prywatność &amp; Pliki Cookies</div>
             <p style="color: var(--text-muted); font-size: 0.82rem; line-height: 1.55; margin: 0; font-family: 'Inter', sans-serif;">
-                Używamy plików cookies w celu zapewnienia prawidłowego działania strony (wymagane) oraz do zbierania analityki ruchu przez Google Analytics (opcjonalne). Poznaj szczegóły w naszej <a href="/polityka-prywatnosci" style="color: var(--accent-blue); text-decoration: underline;">Polityce Prywatności</a>.
+                Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics. Poznaj szczegóły w naszej <a href="/polityka-prywatnosci" style="color: var(--accent-blue); text-decoration: underline;">Polityce Prywatności</a>.
             </p>
         </div>
 
@@ -955,18 +949,18 @@
 
     <footer class="dashboard-footer">
         <div class="footer-grid">
-            <!-- KOLUMNA 1: O MARCE -->
+            <!-- KOLUMNA 1 -->
             <div class="footer-col">
                 <h4 style="color: var(--accent-contrast);">DevLabStudy_</h4>
                 <p style="margin-bottom: 12px;">
                     Prywatny ekosystem technologiczny i marka badawcza. Zajmujemy się dokumentacją infrastruktury homelab, klastrów Proxmox, konfiguracją sieci enterprise oraz tworzeniem dedykowanego oprogramowania.
                 </p>
                 <p>
-                    Rozwijamy autorskie narzędzia, skrypty instalacyjne CLI, rozwiązania IoT/Wearables oraz dedykowane strony WWW dla klientów komercyjnych.
+                    Rozwijamy autorskie narzędzia, skrypty instalacyjne CLI, rozwiązania IoT/Wearables oraz dedykowane strony WWW.
                 </p>
             </div>
 
-            <!-- KOLUMNA 2: NAWIGACJA & BAZA -->
+            <!-- KOLUMNA 2 -->
             <div class="footer-col">
                 <h4>Nawigacja &amp; Baza</h4>
                 <ul>
@@ -974,23 +968,23 @@
                     <li><a href="/homelab">Infrastruktura HomeLab</a></li>
                     <li><a href="/benchmarks">Baza Benchmarks &amp; Testy</a></li>
                     <li><a href="/blog">Dziennik / Blog Techniczny</a></li>
-                    <li><a href="/poradniki" style="color: var(--accent-blue);">Baza Poradników &amp; PDF</a></li>
+                    <li><a href="/poradniki">Baza Poradników &amp; PDF</a></li>
                 </ul>
             </div>
 
-            <!-- KOLUMNA 3: USŁUGI & PROJEKTY -->
+            <!-- KOLUMNA 3 -->
             <div class="footer-col">
                 <h4>Usługi &amp; Projekty</h4>
                 <ul>
                     <li><a href="/webcraft">WebCraft Studio</a></li>
+                    <li><a href="/script">ScriptCraft CLI</a></li>
                     <li><a href="/newsy">Centrum Newsów &amp; Media</a></li>
                     <li><a href="/orbit">Orbit Dashboard</a></li>
-                    <li><a href="/homelab-cc" style="color: var(--text-muted); cursor: not-allowed;">Homelab Control Center (In Work)</a></li>
                     <li><a href="/sponsors">Partnerzy &amp; Sponsors</a></li>
                 </ul>
             </div>
 
-            <!-- KOLUMNA 4: SPOŁECZNOŚĆ & KONTAKT -->
+            <!-- KOLUMNA 4 -->
             <div class="footer-col">
                 <h4>Społeczność</h4>
                 <p style="margin-bottom: 12px; font-size: 0.78rem;">Śledź nasze media i dołącz do społeczności technicznej:</p>
@@ -1043,7 +1037,7 @@
         </div>
 
         <div class="footer-meta-bar">
-            <div>Page Last Updated: <span>November 1, 2026</span></div>
+            <div>Page Last Updated: <span>November 9, 2026</span></div>
             <div>Page Editor: <span>Tobiasz Kajzer</span></div>
             <div>System Official: <span>DevLabStudy Administrator</span></div>
         </div>
@@ -1107,7 +1101,7 @@
                 }
             });
 
-            /* LOGIKA DWUKROTNEGO KLIKNIĘCIA DLA MOBILE APP (API MAINTENANCE) */
+            /* LOGIKA DWUKROTNEGO KLIKNIĘCIA DLA MOBILE APP */
             const mobileAppColorsLink = document.getElementById('mobileAppColorsLink');
             const apiAlertToast = document.getElementById('apiAlertToast');
             let mobileClickCount = 0;
@@ -1117,18 +1111,16 @@
                 mobileAppColorsLink.addEventListener('click', (e) => {
                     mobileClickCount++;
                     if (mobileClickCount === 1) {
-                        // Pierwsze kliknięcie - blokujemy przejście i pokazujemy ostrzeżenie o API
                         e.preventDefault();
                         if (apiAlertToast) {
                             apiAlertToast.style.display = 'block';
                             if (mobileToastTimeout) clearTimeout(mobileToastTimeout);
                             mobileToastTimeout = setTimeout(() => {
                                 apiAlertToast.style.display = 'none';
-                                mobileClickCount = 0; // reset po określonym czasie
+                                mobileClickCount = 0;
                             }, 5000);
                         }
                     } else if (mobileClickCount >= 2) {
-                        // Drugie kliknięcie - puszczamy użytkownika normalnie do /phone
                         if (apiAlertToast) apiAlertToast.style.display = 'none';
                         return true;
                     }
