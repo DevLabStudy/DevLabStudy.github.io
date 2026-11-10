@@ -1,0 +1,72 @@
+---
+layout: default
+title: Apps | DevLabStudy
+permalink: /apps/
+---
+
+<style>
+    .catalog-page { max-width: 1100px; margin: 0 auto; }
+    .catalog-header { margin-bottom: 32px; }
+    .catalog-kicker { color: var(--accent-blue); font: .75rem 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .catalog-header h1 { margin: 12px 0; color: var(--text-main); font: 800 clamp(2rem, 5vw, 3rem) 'JetBrains Mono', monospace; }
+    .catalog-header p { max-width: 760px; color: var(--text-muted); line-height: 1.7; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .catalog-card { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }
+    .catalog-card-label { color: var(--accent-contrast); font: .72rem 'JetBrains Mono', monospace; text-transform: uppercase; }
+    .catalog-card h2 { margin: 12px 0 8px; color: var(--text-main); font: 700 1.2rem 'JetBrains Mono', monospace; }
+    .catalog-card p { flex: 1; margin: 0 0 20px; color: var(--text-muted); font-size: .9rem; line-height: 1.65; }
+    .catalog-button { display: inline-flex; align-self: flex-start; padding: 10px 14px; border: 1px solid rgba(0, 210, 255, .35); border-radius: 8px; color: var(--accent-blue); background: rgba(0, 210, 255, .08); font: 700 .78rem 'JetBrains Mono', monospace; text-decoration: none; transition: .2s ease; }
+    .catalog-button:hover { color: #061018; background: var(--accent-blue); }
+</style>
+
+<section class="catalog-page">
+    <header class="catalog-header">
+        <span class="catalog-kicker">DevLabStudy // Apps</span>
+        <h1>Aplikacje i projekty</h1>
+        <p>Przegląd autorskich aplikacji i narzędzi. Otwórz wybraną pozycję, aby poznać jej opis, dokumentację lub dostępne pliki.</p>
+    </header>
+
+    <div class="catalog-grid">
+        <article class="catalog-card">
+            <span class="catalog-card-label">Homelab // Docker</span>
+            <h2>Orbit</h2>
+            <p>Lekki panel do zarządzania Dockerem, łączący interfejs webowy, API oraz klientów desktopowych i mobilnych.</p>
+            <a class="catalog-button" href="/orbit/">Przejdź do Orbit</a>
+        </article>
+
+        <article class="catalog-card">
+            <span class="catalog-card-label">Windows // Administracja</span>
+            <h2>Homelab Control Center</h2>
+            <p>Aplikacja administracyjna do obsługi sesji SSH, monitorowania sprzętu i korzystania z narzędzi sieciowych.</p>
+            <a class="catalog-button" href="/homelab-cc/">Przejdź do aplikacji</a>
+        </article>
+
+        <article class="catalog-card">
+            <span class="catalog-card-label">Linux // CLI / TUI</span>
+            <h2>dinstall</h2>
+            <p>Interaktywny, wielodystrybucyjny menedżer pakietów i narzędzie do konfigurowania świeżych instalacji Linuxa oraz środowisk homelabowych.</p>
+            <a class="catalog-button" href="/dinstall">Przejdź do dinstall</a>
+        </article>
+
+        <article class="catalog-card">
+            <span class="catalog-card-label">Rust // DSL</span>
+            <h2>Pulse</h2>
+            <p>Autorski język dziedzinowy do definiowania reguł i automatyzacji organizowania plików.</p>
+            <a class="catalog-button" href="/pulse">Przejdź do Pulse</a>
+        </article>
+
+        <article class="catalog-card">
+            <span class="catalog-card-label">Wearables // Monkey C</span>
+            <h2>Garmin Connect Apps</h2>
+            <p>Autorskie aplikacje i tarcze zegarków na urządzenia Garmin, w tym lekkie narzędzia dostępne bezpośrednio na nadgarstku.</p>
+            <a class="catalog-button" href="/garmin">Przejdź do Garmin</a>
+        </article>
+
+        <article class="catalog-card">
+            <span class="catalog-card-label">Android // Narzędzia sieciowe</span>
+            <h2>DevLab Network Toolkit</h2>
+            <p>Mobilny zestaw narzędzi diagnostycznych dla administratorów i pasjonatów sieci, z funkcjami takimi jak traceroute i skaner LAN.</p>
+            <a class="catalog-button" href="/phone/">Przejdź do aplikacji</a>
+        </article>
+    </div>
+</section>
