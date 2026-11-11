@@ -15,7 +15,7 @@ Smartfony marki Motorola od lat cieszą się zasłużoną reputacją urządzeń 
 
 ![Motorola](/assets/images/motka.jpg)
 
-Sprawdź aktualne oferty i promocje na smartfony Motorola w x-komie:
+Sprawdź aktualne oferty i promocje na smartfony Motorola w x-kom:
 [Oferta smartfonów Motorola w x-kom](https://www.x-kom.pl/szukaj?sort_by=accuracy_desc&producent=338-motorola&q=Motorola&grupa=4-smartfony-i-smartwatche&kategoria=1590-smartfony-i-telefony&sm=ae70U25J)
 
 ## 2. Samsung – flagowce i średniaki warte uwagi
@@ -24,7 +24,7 @@ Jeżeli Twoim priorytetem jest wieloletnie, gwarantowane wsparcie dużymi aktual
 
 ![Samsung](/assets/images/samsung.jpg)
 
-Sprawdź wyselekcjonowane modele Samsung w x-komie:
+Sprawdź wyselekcjonowane modele Samsung w x-kom:
 [Oferta smartfonów Samsung w x-kom](https://www.x-kom.pl/szukaj?q=1351817%2B1309400%2B1309394%2B1309403%2B1309397%2B1351822%2B1309401%2B1309395%2B1309404%2B1309398%2B1351823%2B1309402%2B1309396%2B1309405%2B1309399%2B1352488%2B1352484%2B1352486%2B1352489%2B1352485%2B1486470%2B1486461%2B1486463%2B1486459%2B1486471%2B1486462%2B1486469%2B1486460%2B1576486%2B1576490%2B1576484%2B1576488%2B1576491%2B1576485%2B1576489%2B1486489%2B1486483%2B1486486%2B1486480%2B1486490%2B1486484%2B1486487%2B1486481%2B1486491%2B1486485%2B1486488%2B1486482%2B1486478%2B1486474%2B1486476%2B1486472%2B1486479%2B1486475%2B1486477%2B1486473&sm=TncGApZv)
 
 ## 3. OPPO – szybkie ładowanie i nowoczesny design
@@ -33,7 +33,7 @@ Marka OPPO od dłuższego czasu mocno zaznacza swoją obecność w segmencie mob
 
 ![OPPO](/assets/images/oppo.jpg)
 
-Zobacz smartfony OPPO objęte promocją w x-komie:
+Zobacz smartfony OPPO objęte promocją w x-kom:
 [Oferta smartfonów OPPO w x-kom](https://www.x-kom.pl/g-4/c/1590-smartfony-i-telefony.html?producent=1791-oppo&sm=Noqse2W3)
 
 ## FAQ – Często zadawane pytania
