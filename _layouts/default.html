@@ -864,14 +864,22 @@
 
             <!-- DROPDOWN APPS -->
             <div class="dropdown" id="dropdownApps">
-                <a href="#" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'apps' %}active-page{% endif %}" onclick="return false;">Apps ▾</a>
+                <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Apps ▾</a>
                 <div class="dropdown-content">
                     <div class="dropdown-links-wrapper">
                         <a href="/orbit">Orbit <span>↗</span></a>
-                        <a href="/homelab-cc/">Homelab Control Center</a>
+                        <div class="disabled-link">
+                            <span class="link-text">Homelab Control Center</span>
+                            <span class="beta-hover-text">[ Awaiting Certificate ]</span>
+                            <span class="badge-work">In Work</span>
+                        </div>
                         <a href="/dinstall">dinstall CLI <span class="badge-new">DEB</span></a>
                         <a href="/pulse">Pulse Lang (DSL) <span class="badge-new">Rust</span></a>
-                        <a href="/garmin">Garmin</a>
+                        <div class="disabled-link">
+                            <span class="link-text">Garmin</span>
+                            <span class="beta-hover-text">[ Watch Face Tests ]</span>
+                            <span class="badge-work">In Work</span>
+                        </div>
                         <a href="/phone" id="mobileAppColorsLink">Mobile App <span class="badge-api-alert" id="mobileBadgeText">API Maintenance</span></a>
                     </div>
                 </div>
