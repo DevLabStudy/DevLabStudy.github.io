@@ -5,6 +5,100 @@ permalink: /phone/
 ---
 
 <style>
+    .phone-page {
+        max-width: 1000px;
+        margin: 0 auto;
+        color: var(--text-main, #f1f5f9);
+    }
+    .phone-hero {
+        margin-bottom: 22px;
+        padding: clamp(24px, 5vw, 42px);
+        border: 1px solid rgba(0, 210, 255, 0.22);
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(0, 210, 255, 0.08), rgba(10, 15, 25, 0.88) 65%);
+    }
+    .phone-kicker {
+        color: var(--accent-blue);
+        font: 0.75rem 'JetBrains Mono', monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+    .phone-hero h1 {
+        margin: 12px 0;
+        color: var(--text-main, #fff);
+        font: 800 clamp(2rem, 5vw, 3.2rem) 'JetBrains Mono', monospace;
+        line-height: 1.15;
+    }
+    .phone-hero p {
+        max-width: 760px;
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+    .api-status {
+        margin: 22px 0;
+        padding: 18px 20px;
+        border: 1px solid rgba(255, 115, 64, 0.55);
+        border-left: 5px solid #ff7340;
+        border-radius: 12px;
+        color: #ffe4d6;
+        background: rgba(110, 38, 17, 0.28);
+        line-height: 1.65;
+    }
+    .api-status strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #ff9a70;
+        font: 800 0.95rem 'JetBrains Mono', monospace;
+        text-transform: uppercase;
+    }
+    .phone-info {
+        margin: 22px 0;
+        padding: 16px 18px;
+        border: 1px solid rgba(0, 210, 255, 0.25);
+        border-radius: 10px;
+        color: var(--text-muted);
+        background: rgba(0, 210, 255, 0.05);
+        line-height: 1.7;
+    }
+    .phone-section-title {
+        margin: 30px 0 14px;
+        color: var(--text-main, #fff);
+        font: 700 1.35rem 'JetBrains Mono', monospace;
+    }
+    .phone-page hr {
+        margin: 30px 0;
+        border: 0;
+        border-top: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    }
+    .phone-features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+        padding: 0;
+        list-style: none;
+    }
+    .phone-features li {
+        padding: 16px;
+        border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+        border-radius: 10px;
+        color: var(--text-muted);
+        background: var(--card-bg, rgba(255, 255, 255, 0.03));
+        line-height: 1.6;
+    }
+    .phone-features strong { color: var(--text-main, #f1f5f9); }
+    .phone-page details {
+        padding: 16px 18px;
+        border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+        border-radius: 10px;
+        background: rgba(59, 130, 246, 0.04);
+    }
+    .phone-page summary {
+        color: var(--accent-blue);
+        font-weight: 700;
+        cursor: pointer;
+    }
     .version-card {
         display: flex;
         align-items: center;
@@ -13,7 +107,7 @@ permalink: /phone/
         gap: 16px;
         margin: 20px 0 10px;
         padding: 18px 22px;
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
         border-radius: 14px;
         background: rgba(255, 255, 255, 0.03);
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -62,23 +156,35 @@ permalink: /phone/
         color: #fff;
         box-shadow: 0 10px 24px rgba(71, 85, 105, 0.4);
     }
+    @media (max-width: 600px) {
+        .version-card { align-items: stretch; }
+        .version-card .dl-btn { justify-content: center; width: 100%; box-sizing: border-box; }
+    }
 </style>
 
-<h1>DevLab Network Toolkit</h1>
+<div class="phone-page">
+    <header class="phone-hero">
+        <span class="phone-kicker">DevLabStudy // Android App</span>
+        <h1>DevLab Network Toolkit</h1>
+        <p>Aplikacja na Androida z narzędziami diagnostycznymi dla administratorów i pasjonatów sieci. Skanuj sieć lokalną, sprawdzaj trasę pakietów i wykonuj obliczenia adresacji z poziomu telefonu.</p>
+    </header>
 
-<p>Witaj w sekcji poświęconej moim autorskim projektom mobilnym! <strong>DevLab Network Toolkit</strong> to aplikacja na system Android stworzona z myślą o administratorach, pasjonatach sieci oraz osobach, które chcą mieć szybkie narzędzia diagnostyczne pod ręką.</p>
+    <section class="api-status" role="alert" aria-live="assertive">
+        <strong>Ważne: problemy z API</strong>
+        Aktualnie występują problemy z API. Dodawanie i aktywacja kluczy Premium/VIP nie działają. Funkcje wymagające połączenia z API mogą być niedostępne do czasu usunięcia problemu.
+    </section>
 
-<div style="background: rgba(59, 130, 246, 0.05); border-left: 4px solid var(--accent-blue); padding: 15px; margin: 20px 0; border-radius: 4px;">
-    <strong>Ważna informacja:</strong> Aplikacja powstała w ramach projektu edukacyjnego we współpracy ze sztuczną inteligencją. Z racji nie bycia pełnoletnim nie mogę jeszcze oficjalnie udostępnić tej aplikacji w Google Play Store (wymagania formalne platformy). Oficjalna publikacja pojawi się tuż po dopełnieniu formalności deweloperskich. Do tego czasu wersję instalacyjną można pobierać bezpośrednio z poniższych linków.
-</div>
+    <div class="phone-info">
+        <strong>Informacja o dostępności:</strong> Aplikacja jest projektem edukacyjnym i nie jest obecnie dostępna w Google Play. Instalator APK można pobrać bezpośrednio z tej strony.
+    </div>
 
-<hr style="border: 0; border-top: 1px solid var(--border-color); margin: 30px 0;">
+<hr>
 
-<h2>🚀 Nowa wersja 1.1.1</h2>
-<p>Najnowsza wersja z przebudowanym Tracerouterem i dokładniejszym skanerem LAN.</p>
+<h2 class="phone-section-title">Najnowsza wersja: 1.1.1</h2>
+<p>Najnowsze wydanie zawiera przebudowany traceroute i dokładniejszy skaner LAN.</p>
 
-<details style="background: rgba(59, 130, 246, 0.05); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 16px; margin: 15px 0;">
-    <summary style="cursor: pointer; font-weight: 600; color: var(--accent-blue);">Co nowego w 1.1.1? (kliknij, aby rozwinąć)</summary>
+<details>
+    <summary>Co nowego w wersji 1.1.1?</summary>
 
     <div style="margin-top: 12px;">
         <h3 style="margin: 10px 0 6px;">🛰️ Traceroute – przepisany od zera</h3>
@@ -115,22 +221,22 @@ permalink: /phone/
 </div>
 
 
-<hr style="border: 0; border-top: 1px solid var(--border-color); margin: 30px 0;">
+<hr>
 
-<h2>Co potrafi aplikacja?</h2>
-<ul>
-    <li><strong>Wielowątkowy skaner LAN</strong> – szybkie wykrywanie urządzeń aktywnych w Twojej sieci lokalnej.</li>
-    <li><strong>Traceroute</strong> – śledzenie trasy pakietów do wybranego hosta, hop po hopie.</li>
-    <li><strong>Skaner portów UDP</strong> – sprawdzanie otwartych portów i usług.</li>
-    <li><strong>Kalkulator CIDR / VLSM</strong> – wygodne obliczenia podsieci dla administratorów sieci.</li>
-    <li><strong>Wbudowana chmura</strong> – proste zarządzanie i przechowywanie plików.</li>
-    <li><strong>System licencji PRO</strong> – zaawansowane funkcje odblokowywane za pomocą kluczy VIP.</li>
+<h2 class="phone-section-title">Funkcje aplikacji</h2>
+<ul class="phone-features">
+    <li><strong>Skaner LAN</strong><br>Szybkie wykrywanie urządzeń aktywnych w sieci lokalnej.</li>
+    <li><strong>Traceroute</strong><br>Śledzenie trasy pakietów do wybranego hosta, hop po hopie.</li>
+    <li><strong>Skaner portów UDP</strong><br>Sprawdzanie otwartych portów i usług.</li>
+    <li><strong>Kalkulator CIDR / VLSM</strong><br>Obliczenia podsieci dla administratorów sieci.</li>
+    <li><strong>Wbudowana chmura</strong><br>Proste zarządzanie i przechowywanie plików.</li>
+    <li><strong>Funkcje Premium</strong><br>Dodawanie kluczy Premium/VIP jest obecnie niedostępne z powodu problemów z API.</li>
 </ul>
 
-<hr style="border: 0; border-top: 1px solid var(--border-color); margin: 30px 0;">
+<hr>
 
-<details style="background: rgba(59, 130, 246, 0.05); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 16px; margin: 15px 0;">
-    <summary style="cursor: pointer; font-weight: 600; color: var(--accent-blue);">📦 Archiwum wersji (1.1.0 i 1.0.0)</summary>
+<details>
+    <summary>Archiwum starszych wersji (1.1.0 i 1.0.0)</summary>
     <p>Jeśli najnowsza wersja sprawia problemy na Twoim urządzeniu, możesz pobrać wcześniejsze wydania.</p>
 
 <div class="version-card">
@@ -158,11 +264,12 @@ permalink: /phone/
 <p style="font-size: 0.85rem; color: var(--text-muted);"><em>Jeśli zainstalowana jest nowsza wersja, przed instalacją starszej trzeba ją odinstalować.</em></p>
 </details>
 
-<hr style="border: 0; border-top: 1px solid var(--border-color); margin: 30px 0;">
+<hr>
 
-<h2>Zgłaszanie błędów i kontakt</h2>
+<h2 class="phone-section-title">Zgłaszanie błędów i kontakt</h2>
 <p>Napotkałeś błąd, masz pomysł na nową funkcję albo chcesz o coś zapytać? Śmiało napisz bezpośrednio na adres dedykowany zgłoszeniom:</p>
 <ul>
     <li><strong>Błędy i support:</strong> <a href="mailto:bledy@devlabstudy.ovh" style="color: var(--accent-blue); text-decoration: none;">bledy@devlabstudy.ovh</a></li>
     <li><strong>Kontakt ogólny:</strong> <a href="mailto:devlabstudy@devlabstudy.ovh" style="color: var(--accent-blue); text-decoration: none;">devlabstudy@devlabstudy.ovh</a></li>
 </ul>
+</div>
