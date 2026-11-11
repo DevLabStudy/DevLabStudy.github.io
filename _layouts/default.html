@@ -864,7 +864,7 @@
 
             <!-- DROPDOWN APPS -->
             <div class="dropdown" id="dropdownApps">
-                <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Apps ▾</a>
+                <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Apps ▾</a>
                 <div class="dropdown-content">
                     <div class="dropdown-links-wrapper">
                         <a href="/orbit">Orbit <span>↗</span></a>
@@ -875,6 +875,7 @@
                         </div>
                         <a href="/dinstall">dinstall CLI <span class="badge-new">DEB</span></a>
                         <a href="/pulse">Pulse Lang (DSL) <span class="badge-new">Rust</span></a>
+                        <a href="/disk">ScriptDisk <span>↗</span></a>
                         <div class="disabled-link">
                             <span class="link-text">Garmin</span>
                             <span class="beta-hover-text">[ Watch Face Tests ]</span>
@@ -920,14 +921,14 @@
                    target="_blank"
                    rel="noopener noreferrer"
                    class="wa-start-btn">
-                    <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" /></svg>
+                    <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" /><path d="M8.5 7.5c.3-.3.8-.4 1.1-.1l1.2 1.2c.3.3.3.7.1 1l-.7.9c.7 1.4 1.8 2.5 3.2 3.2l.9-.7c.3-.2.7-.2 1 .1l1.2 1.2c.3.3.2.8-.1 1.1l-.8.6c-.4.4-1 .6-1.5.4-3.1-1-5.7-3.6-6.7-6.7-.2-.5 0-1.1.4-1.5l.8-.8z" /></svg>
                     Napisz na WhatsApp
                 </a>
             </div>
         </div>
 
         <button class="wa-float-btn" id="waToggleBtn" aria-label="Otwórz czat WhatsApp">
-            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" /><path d="M8.5 7.5c.3-.3.8-.4 1.1-.1l1.2 1.2c.3.3.3.7.1 1l-.7.9c.7 1.4 1.8 2.5 3.2 3.2l.9-.7c.3-.2.7-.2 1 .1l1.2 1.2c.3.3.2.8-.1 1.1l-.8.6c-.4.4-1 .6-1.5.4-3.1-1-5.7-3.6-6.7-6.7-.2-.5 0-1.1.4-1.5l.8-.8z" /></svg>
         </button>
     </div>
 
