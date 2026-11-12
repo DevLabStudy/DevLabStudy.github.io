@@ -5,7 +5,7 @@ category: "MOBILE / DAILY DRIVER"
 role: "Main Daily Driver & Dual-SIM Mobile Node"
 model: "Motorola Moto G35 5G (8 GB RAM / 256 GB Storage)"
 connectivity: "Dual-SIM (T-Mobile Physical SIM + Play eSIM)"
-image: "/assets/images/g35.jpeg"
+image: "/assets/images/g35.webp"
 permalink: /hardware/motorola-g35-5g/
 ---
 

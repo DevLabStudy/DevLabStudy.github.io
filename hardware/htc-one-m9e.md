@@ -5,7 +5,7 @@ category: "MOBILE / VINTAGE & RETRO"
 role: "Vintage Smartphone & Hardware Archive"
 model: "HTC One M9e (MediaTek Helio X10)"
 ram: "2 GB RAM / 16 GB Storage"
-image: "/assets/images/m9e.jpeg"
+image: "/assets/images/m9e.webp"
 permalink: /hardware/htc-one-m9e/
 ---
 

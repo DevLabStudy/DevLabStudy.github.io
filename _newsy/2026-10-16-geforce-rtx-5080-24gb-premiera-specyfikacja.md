@@ -4,7 +4,7 @@ title: "NVIDIA GeForce RTX 5080 24 GB: premiera, specyfikacja, ceny i wpływ na 
 description: "Szczegółowa analiza przecieków o GeForce RTX 5080 24 GB: kiedy premiera, szacowane ceny w obliczu drożejących pamięci VRAM, specyfikacja techniczna z układem GB203 oraz plany NVIDII dotyczące wycofania RTX 5090."
 date: 2026-10-16
 category: HARDWARE
-image: /assets/images/rt.jpg
+image: /assets/images/rt.webp
 ---
 
 Rok 2026 nie rozpieszczał nas premierami kart graficznych, ale temat odświeżonego modelu **GeForce RTX 5080 z 24 GB pamięci** powraca jak bumerang. Zaskoczeniem jest jednak wydanie tej konstrukcji – nie ma to być powrót serii Super, lecz ten sam model z powiększonym VRAM-em, który może stać się nowym flagowcem w ofercie NVIDII.
@@ -15,7 +15,7 @@ Rok 2026 nie rozpieszczał nas premierami kart graficznych, ale temat odświeżo
 
 Plotki o karcie graficznej GeForce RTX 5080 24 GB raz nabierały rozpędu, by innym razem umierać śmiercią naturalną. W dobie ultradrogich pamięci VRAM nadzieje na jej wydanie malały z każdym miesiącem, podobnie jak całej serii GeForce RTX 5000 Super.
 
-![Karty graficzne RTX 5080](/assets/images/rtx.jpg)
+![Karty graficzne RTX 5080](/assets/images/rtx.webp)
 
 ### Ceny obecnych modeli RTX 5080 (16 GB GDDR7):
 
@@ -38,7 +38,7 @@ GeForce RTX 5080 24 GB ma zastąpić na rynku model 16 GB, który po wyprzedaniu
 
 GeForce RTX 5080 16 GB w dniu swojej premiery wyceniony był na co najmniej **999 dolarów** (w Polsce od 5 199 zł). Przez drożejące pamięci RAM/VRAM ceny rynkowe wzrosły do przedziału **7 699 – 8 999 zł**.
 
-![Pamięci VRAM 24GB](/assets/images/24.jpg)
+![Pamięci VRAM 24GB](/assets/images/24.webp)
 
 Jeśli sytuacja na rynku komponentów nie ulegnie poprawie, **GeForce RTX 5080 24 GB po premierze może kosztować ponad 10 000 zł**. Większa pojemność pamięci GDDR7 bezpośrednio przełoży się na wyższy koszt produkcji.
 

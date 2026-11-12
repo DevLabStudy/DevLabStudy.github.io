@@ -6,7 +6,7 @@ role: "Main Gaming & Content Creation Workstation"
 model: "Custom Desktop (Ryzen 5 3600 + RX 7600 8GB)"
 ram: "16 GB DDR4"
 gpu: "AMD Radeon RX 7600 8GB"
-image: "/assets/images/pc.jpeg"
+image: "/assets/images/pc.webp"
 permalink: /hardware/gamingowy-host/
 ---
 

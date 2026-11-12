@@ -5,7 +5,7 @@ category: "MOBILE / VINTAGE & ROMS"
 role: "Vintage Smartphone & Custom ROM Test Bench"
 model: "Samsung Galaxy S5 (Snapdragon 801 / Exynos)"
 ram: "2 GB RAM / 16 GB Storage"
-image: "/assets/images/s5.jpeg"
+image: "/assets/images/s5.webp"
 permalink: /hardware/samsung-galaxy-s5/
 ---
 

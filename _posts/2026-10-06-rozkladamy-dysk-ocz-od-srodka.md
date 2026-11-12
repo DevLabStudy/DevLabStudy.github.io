@@ -9,7 +9,7 @@ Kultowe dyski SSD marki OCZ to prawdziwe relikwii epoki pionierów szybkiej pami
 
 ---
 
-[![Widok z lewej strony - dysk OCZ](/assets/images/lewo.jpeg)](/assets/images/lewo.jpeg)
+[![Widok z lewej strony - dysk OCZ](/assets/images/lewo.webp)](/assets/images/lewo.webp)
 
 Kiedy w ręce wpada starszy dysk SSD marki OCZ, człowiek od razu zastanawia się, czy to jeszcze sprawny magazyn danych, czy już eksponat do muzealnej gabloty. Marka OCZ ma kultowy status w świecie entuzjastów hardware'u – to pionierzy, którzy eksperymentowali z wydajnością, zanim NVMe stało się standardem. 
 
@@ -24,7 +24,7 @@ Po rozkręceniu obudowy widzimy klasyczny układ PCB. Na powyższym zdjęciu z l
 
 ### Odsłona druga: Druga strona medalu
 
-[![Widok z prawej strony - PCB dysku OCZ](/assets/images/prawo.jpeg)](/assets/images/prawo.jpeg)
+[![Widok z prawej strony - PCB dysku OCZ](/assets/images/prawo.webp)](/assets/images/prawo.webp)
 
 Spoglądając na płytkę drukowaną z drugiej strony (widoczną na zdjęciu powyżej), dostrzegamy pozostałe pakiety pamięci oraz lutowane punkty technologiczne. 
 

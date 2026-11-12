@@ -9,7 +9,7 @@ category: homelab
 
 Budowa domowego laboratorium to proces, który nigdy nie kończy się na jednej konfiguracji. Dzisiaj przyszedł czas na aktualizację inwentarza mojego systemu. Odchodzę od doraźnych rozwiązań na rzecz spójnej, warstwowej architektury, która pozwoli mi na bezproblemowe testowanie usług w kontenerach oraz zaawansowane routowanie ruchu.
 
-[![Setup DevLab](/assets/images/dell.jpeg)](/assets/images/dell.jpeg)
+[![Setup DevLab](/assets/images/dell.webp)](/assets/images/dell.webp)
 
 ### Dlaczego ta zmiana?
 
@@ -20,13 +20,13 @@ Moim priorytetem jest separacja warstw:
 
 Wszystkie urządzenia fizyczne, od głównych serwerów obliczeniowych po "Cloud Infrastructure" w postaci VPS-a, zostały zaktualizowane w dokumentacji. Dążę do standardu, w którym każde urządzenie ma jasno określoną rolę – od eksperymentalnego OpenWrt po stabilny węzeł na Ubuntu 24.04.
 
-[![Network Overview](/assets/images/main.jpeg)](/assets/images/main.jpeg)
+[![Network Overview](/assets/images/main.webp)](/assets/images/main.webp)
 
 ### Plany na najbliższą przyszłość
 
 Kluczowym elementem nadchodzącej rozbudowy będzie połączenie mojej wieży (RB5009 + CRS326) światłowodami 10GbE. To wyeliminuje wąskie gardła w komunikacji między „Xeon Bestią” a resztą sieci. Estetyka całego stosu będzie spójna – czarne skrętki Cat6a i przemyślane zarządzanie kablami to dla mnie równie ważne kwestie, co sama konfiguracja RouterOS.
 
-[![Storage and Nodes](/assets/images/router.jpeg)](/assets/images/router.jpeg)
+[![Storage and Nodes](/assets/images/router.webp)](/assets/images/router.webp)
 
 *Stay tuned* – kolejne wpisy będą dotyczyły konfiguracji VLANów i automatyzacji monitoringu przy użyciu SNMP oraz Grafany.
 

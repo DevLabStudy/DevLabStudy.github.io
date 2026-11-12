@@ -4,7 +4,7 @@ title: "WireGuard vs. Twingate: Wybieram czystą moc i pełną kontrolę nad sie
 category: networking
 ---
 
-[![Konfiguracja WireGuard](/assets/images/1772235812520290-0.jpg)](/assets/images/1772235812520290-0.jpg)
+[![Konfiguracja WireGuard](/assets/images/1772235812520290-0.webp)](/assets/images/1772235812520290-0.webp)
 
 Wybór między WireGuardem a Twingate to nie tylko kwestia techniczna – to wybór między wolnością a wygodą. W jednym narożniku mamy nowoczesne podejście Zero Trust (Twingate), które obiecuje dostęp do zasobów bez dotykania routera. W drugim – surowy, diabelnie szybki i otwarty protokół WireGuard, który właśnie wdrożyłem w swojej infrastrukturze.
 
@@ -21,7 +21,7 @@ Zapomnij o "czarnych skrzynkach" i abonamentach. Pokażę Ci, jak wykorzystując
 
 ### Porównanie w praktyce
 
-[![Interfejs Twingate](/assets/images/1772235808146351-1.jpg)](/assets/images/1772235808146351-1.jpg)
+[![Interfejs Twingate](/assets/images/1772235808146351-1.webp)](/assets/images/1772235808146351-1.webp)
 
 | Cecha | WireGuard (Mój wybór) | Twingate (Zero Trust) |
 |---|---|---|

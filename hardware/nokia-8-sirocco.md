@@ -5,7 +5,7 @@ category: "MOBILE / RETRO & TEST"
 role: "Mobile Testing Device & Collector's Smartphone"
 model: "Nokia 8 Sirocco (Snapdragon 835, pOLED)"
 ram: "6 GB RAM / 128 GB Storage"
-image: "/assets/images/nokia.jpeg"
+image: "/assets/images/nokia.webp"
 permalink: /hardware/nokia-8-sirocco/
 ---
 

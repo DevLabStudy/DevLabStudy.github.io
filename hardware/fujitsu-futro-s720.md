@@ -5,7 +5,7 @@ category: "THIN CLIENT / DESK NODE"
 role: "Low-Power 24/7 Desk Node & Service Host"
 model: "Fujitsu Futro S720 (AMD GX-217GA)"
 cooling: "5V USB Fan Pad Assisted"
-image: "/assets/images/s720.jpeg"
+image: "/assets/images/s720.webp"
 permalink: /hardware/fujitsu-futro-s720/
 ---
 

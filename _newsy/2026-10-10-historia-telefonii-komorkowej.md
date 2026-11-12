@@ -4,7 +4,7 @@ title: "30 lat sieci Plus: Od prostej rozmowy do cyfrowej codzienności"
 description: "Szczegółowa historia 30 lat ewolucji telefonii komórkowej w Polsce na przykładzie sieci Plus – od cyfrowej rewolucji GSM, SMS-ów i kart prepaid, przez mobilny internet WAP i LTE, aż po gigabitowe sieci 5G Ultra."
 category: HARDWARE
 date: 2026-10-10
-image: /assets/images/tło.jpg
+image: /assets/images/tło.webp
 ---
 
 Telefon komórkowy powstał przede wszystkim po to, by umożliwiać nawiązywanie połączeń głosowych w nagłych sprawach i utrzymać kontakt bez względu na miejsce. Dzisiaj, przy ogromnym zalewie aplikacji mobilnych, powiadomień pushing i zaawansowanych funkcji multimedia, łatwo o tej pierwotnej roli zapomnieć. Smartfon służy nam obecnie częściej do kupowania biletów komunikacji, bezdotykowych płatności za zakupy, nawigacji GPS w czasie rzeczywistym, oglądania wideo w jakości 4K czy robienia profesjonalnych zdjęć. Sam telefon przeszedł więc ogromną metamorfozę sprzętową, ale jeszcze większa zmiana dokonała się wokół niego — w infrastrukturze i naszych codziennych nawykach. W ciągu trzech dekad przeszliśmy ze świata, w którym mobilność była kosztowną technologiczną ciekawostką, do rzeczywistości, w której nieustannie pozostajemy online.
@@ -17,7 +17,7 @@ Na tej drodze warto spojrzeć na 30 lat działalności sieci Plus — nie tylko 
 
 1 października 1996 roku Plus rozpoczął komercyjną działalność jako pierwsza cyfrowa sieć GSM w Polsce. Był to zupełnie inny świat technologiczny niż ten, do którego przywykliśmy. Telefon komórkowy był wówczas urządzeniem wysoce luksusowym, nierzadko ważącym kilkaset gramów i posiadającym zewnętrzną wyciąganą antenę. Jego podstawowym i niemal jedynym zadaniem było prowadzenie rozmów głosowych. W tamtych czasach sam fakt, że można było bezprzewodowo zadzwonić z samochodu, pociągu czy podczas wakacyjnego wyjazdu, wywoływał wielkie wrażenie. To właśnie wtedy rozpoczęła się fundamentalna zmiana: stały kontakt z drugim człowiekiem zaczął być w pełni niezależny od lokalizacji i linii stacjonarnej.
 
-![Stare telefony komórkowe](/assets/images/stare.jpg)
+![Stare telefony komórkowe](/assets/images/stare.webp)
 
 Niedługo później okazało się, że rozmowa głosowa nie musi być jedynym sposobem bezprzewodowej komunikacji. W 1997 roku w sieci Plus wysłano pierwszą wiadomość SMS w Polsce. Kilkadziesiąt znaków tekstu na niewielkim, jednokolorowym ekranie wystarczyło, żeby otworzyć zupełnie nowy rozdział w historii porozumiewania się. Początkowo połączenia były bardzo drogie, ekrany mieściły zaledwie kilka wierszy, a pisanie wiadomości wymagało wielokrotnego naciskania klawiszy numerycznych (słynny system T9 powstał nieco później). Mimo tych ograniczeń tekstowe komunikaty ekspresowo zyskały ogromną popularność, zastępując część tradycyjnych rozmów, zwłaszcza pośród młodszego pokolenia.
 
@@ -39,7 +39,7 @@ Przełom w komunikacji wizualnej nastąpił w 2002 roku wraz z debiutem wiadomo�
 
 W pierwszej dekadzie XXI wieku dynamika zmian technologicznych znacząco przyspieszyła. Telefony komórkowe zyskały kolorowe wyświetlacze, sloty na karty pamięci, wbudowane odtwarzacze MP3, radio FM oraz wsparcie dla gier Java. Z prostego narzędzia do dzwonienia telefon przeobraził się w uniwersalne urządzenie multimedialne. W 2004 roku Plus zaoferował nowatorski format Mix, łączący zalety kontrolowanych wydatków w prepaidzie z możliwością zakupu nowoczesnego telefonu w obniżonej cenie.
 
-![Nowoczesny telefon](/assets/images/telefon.jpg)
+![Nowoczesny telefon](/assets/images/telefon.webp)
 
 Na rynku trwała zacięta rywalizacja kultowych marek — Nokia, Sony Ericsson, Motorola, Siemens czy Samsung ścigały się na coraz ciekawsze formy obudów (klapki, slidery, obrotowe ekrany). Premiera przełomowych urządzeń z ekranami dotykowymi i sklepami z aplikacjami ukształtowała nowoczesny rynek smartfonów.
 

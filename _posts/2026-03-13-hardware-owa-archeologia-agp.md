@@ -4,7 +4,7 @@ title: "Hardware-owa archeologia: Czy w 2026 roku złącze AGP może nas jeszcze
 category: hardware
 ---
 
-[![Karta graficzna AGP](/assets/images/IMG_20260313_190450.jpg)](/assets/images/IMG_20260313_190450.jpg)
+[![Karta graficzna AGP](/assets/images/IMG_20260313_190450.webp)](/assets/images/IMG_20260313_190450.webp)
 
 W świecie zdominowanym przez standardy PCIe 5.0, pamięci DDR5 i karty graficzne pobierające więcej prądu niż mała lodówka, łatwo zapomnieć o korzeniach naszej pasji. Ostatnio, podczas reorganizacji zasobów w moim homelabie, w ręce wpadł mi przedmiot, który natychmiast wywołał falę nostalgii – karta graficzna na złącze **AGP**.
 

@@ -4,7 +4,7 @@ title: "Wspieraj Serwerownię na Drzewie!"
 category: homelab
 ---
 
-[![Serwerownia w domku na drzewie](/assets/images/IMG_20260304_153435_hdr.jpg)](/assets/images/IMG_20260304_153435_hdr.jpg)
+[![Serwerownia w domku na drzewie](/assets/images/IMG_20260304_153435_hdr.webp)](/assets/images/IMG_20260304_153435_hdr.webp)
 
 Hej! Buduję coś, co dla wielu brzmi jak żart, a dla mnie jest technologicznym wyzwaniem życia – w pełni funkcjonalną bazę IT w domku na drzewie.
 

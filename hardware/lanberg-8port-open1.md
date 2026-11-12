@@ -4,7 +4,7 @@ title: "Lanberg 8-Port Switch (Open #1)"
 category: "UNMANAGED SWITCH / RACK #1"
 role: "Auxiliary Switch (Open-Rack 10\" #1)"
 ports: "8x 1GbE"
-image: "/assets/images/rack2.jpeg"
+image: "/assets/images/rack2.webp"
 permalink: /hardware/lanberg-8port-open1/
 ---
 

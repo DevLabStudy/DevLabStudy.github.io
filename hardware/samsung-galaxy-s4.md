@@ -5,7 +5,7 @@ category: "MOBILE / VINTAGE & RETRO"
 role: "Vintage Smartphone & Legacy Test Bench"
 model: "Samsung Galaxy S4 (Snapdragon 600 / Exynos 5 Octa)"
 ram: "2 GB RAM / 16 GB Storage"
-image: "/assets/images/s4.jpeg"
+image: "/assets/images/s4.webp"
 permalink: /hardware/samsung-galaxy-s4/
 ---
 

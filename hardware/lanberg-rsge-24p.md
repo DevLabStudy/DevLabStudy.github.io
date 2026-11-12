@@ -5,7 +5,7 @@ category: "POE SWITCH / CORE"
 role: "24-Port Gigabit PoE+ Core Switch & Rack Backbone"
 model: "RSGE-24P-2GE-2S-250 (250W PoE Budget)"
 ports: "24x 1GbE PoE+, 2x 1GbE Combo, 2x SFP"
-image: "/assets/images/lanberg.jpeg"
+image: "/assets/images/lanberg.webp"
 permalink: /hardware/lanberg-rsge-24p/
 ---
 

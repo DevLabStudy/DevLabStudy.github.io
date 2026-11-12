@@ -5,7 +5,7 @@ category: "PERIPHERALS / PRINTING"
 role: "Lab & Documentation Printing Station"
 model: "Canon PIXMA TS705a (Single-Function Inkjet w/ Ethernet & Wi-Fi)"
 ports: "Ethernet, Wi-Fi, USB 2.0"
-image: "/assets/images/canon.jpeg"
+image: "/assets/images/canon.webp"
 permalink: /hardware/canon-ts705a/
 ---
 

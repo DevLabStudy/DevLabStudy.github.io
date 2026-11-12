@@ -6,7 +6,7 @@ role: "Proxmox VE Hypervisor Node #1"
 model: "Intel NUC5i5RYH (Core i5-5250U)"
 ram: "16 GB DDR3L"
 ports: "1x 1GbE, USB 3.0, Mini DisplayPort, Mini HDMI"
-image: "/assets/images/nuc.png"
+image: "/assets/images/nuc.webp"
 permalink: /hardware/intel-nuc/
 ---
 
