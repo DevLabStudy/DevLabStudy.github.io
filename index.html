@@ -484,6 +484,50 @@ title: Home
         font-weight: bold;
     }
 
+    /* Przycisk kopiowania kodu rabatowego w sidebarze */
+    .partner-promo-bar {
+        width: 100%;
+        margin-top: 4px;
+        background: rgba(0, 210, 255, 0.06);
+        border: 1px dashed rgba(0, 210, 255, 0.4);
+        border-radius: 5px;
+        padding: 5px 10px;
+        color: #fff;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.2s ease;
+    }
+
+        .partner-promo-bar:hover {
+            background: rgba(0, 210, 255, 0.14);
+            border-color: var(--accent-blue);
+        }
+
+        .partner-promo-bar .promo-hint {
+            color: var(--text-muted);
+            font-size: 0.68rem;
+        }
+
+        .partner-promo-bar .promo-code {
+            color: var(--accent-blue);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .partner-promo-bar.copied {
+            border-style: solid;
+            border-color: #27c93f;
+            background: rgba(39, 201, 63, 0.14);
+        }
+
+            .partner-promo-bar.copied .promo-code {
+                color: #4ade80;
+            }
+
     .side-note {
         font-size: .78rem;
         color: var(--text-muted);
@@ -888,6 +932,10 @@ title: Home
             <div class="partner-mini-card">
                 <div><div class="partner-name">FYGO OS</div><div class="partner-role">Systemy NAS & ZFS</div></div>
                 <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener" class="partner-link">fygonas.com ↗</a>
+                <button type="button" class="partner-promo-bar" onclick="copyHomePromo(this, '6Y4MFZ')" title="Kliknij, aby skopiować kod rabatowy -10%">
+                    <span class="promo-hint">KOD RABATOWY -10%:</span>
+                    <span class="promo-code">6Y4MFZ</span>
+                </button>
             </div>
         </div>
 
@@ -1014,4 +1062,29 @@ title: Home
             bar.appendChild(b);
         });
     })();
+
+    function copyHomePromo(btn, code) {
+        var codeEl = btn.querySelector('.promo-code');
+        var hintEl = btn.querySelector('.promo-hint');
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(code);
+        } else {
+            var tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+        }
+
+        btn.classList.add('copied');
+        hintEl.textContent = '✓ SKOPIOWANO';
+        codeEl.textContent = code;
+
+        setTimeout(function () {
+            btn.classList.remove('copied');
+            hintEl.textContent = 'KOD RABATOWY -10%:';
+        }, 2000);
+    }
 </script>
