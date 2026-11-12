@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Home
+title: "Homelab, Linux, Sieci VLAN, AI i Sprzęt Komputerowy"
 ---
 
 <style>
@@ -103,6 +103,17 @@ title: Home
         .hero-title span {
             color: var(--accent-contrast);
             -webkit-text-fill-color: var(--accent-contrast);
+        }
+
+        .hero-title small {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-blue);
+            -webkit-text-fill-color: var(--accent-blue);
         }
 
     .hero-desc {
@@ -325,6 +336,15 @@ title: Home
         margin: 0 0 10px;
         letter-spacing: -.5px;
     }
+
+        .featured-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+            .featured-title a:hover {
+                color: var(--accent-blue);
+            }
 
     .featured-excerpt {
         color: var(--text-muted);
@@ -844,13 +864,13 @@ title: Home
 <section class="hero">
     <div>
         <div class="section-tag">Infrastruktura & Kod</div>
-        <h1 class="hero-title">DEVLAB<br>STUDY<span>_</span></h1>
+        <h1 class="hero-title">DEVLAB<br>STUDY<span>_</span><small>// Homelab, Linux, Sieci &amp; AI</small></h1>
         <p class="hero-desc">
             Dokumentuję rozbudowę środowiska homelab (Cisco, MikroTik, Proxmox VE), konfigurację sieci LAN/VLAN oraz zarządzanie pamięcią masową (FygoOS, ZFS). Tworzę autorskie oprogramowanie oraz testuję rozwiązania partnerów.
         </p>
         <div class="hero-buttons">
             <a href="/homelab" class="btn btn-primary">Zobacz Homelab ➔</a>
-            <a href="/sponsors" class="btn btn-secondary">Nawiąż Współpracę</a>
+            <a href="/sponsors" class="btn btn-secondary">Oferta dla partnerów</a>
         </div>
     </div>
 
@@ -886,23 +906,23 @@ title: Home
         {% assign all_posts = site.posts | concat: site.newsy | sort: 'date' | reverse %}
         {% assign first = all_posts | first %}
         {% if first %}
-        <a href="{{ first.url | relative_url }}" class="featured card">
+        <div class="featured card">
             <div class="featured-meta">
                 <span class="timeline-cat">[{{ first.category | default: "LOG" | upcase }}]</span>
                 <span class="timeline-date">{{ first.date | date: "%Y.%m.%d" }}</span>
             </div>
-            <h2 class="featured-title">{{ first.title }}</h2>
+            <h2 class="featured-title"><a href="{{ first.url | relative_url }}" title="{{ first.title }}">{{ first.title | truncate: 60 }}</a></h2>
             <p class="featured-excerpt">{{ first.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
-        </a>
+        </div>
         {% endif %}
 
         <div class="filters" id="filters" role="group" aria-label="Filtr kategorii"></div>
         <div class="timeline-list">
             {% for post in all_posts limit:4 offset:1 %}
-            <a href="{{ post.url | relative_url }}" class="timeline-card card" data-cat="{{ post.category | default: 'LOG' | upcase }}">
+            <a href="{{ post.url | relative_url }}" class="timeline-card card" data-cat="{{ post.category | default: 'LOG' | upcase }}" title="{{ post.title }}">
                 <div class="timeline-left">
                     <span class="timeline-cat">[{{ post.category | default: "LOG" | upcase }}]</span>
-                    <span class="timeline-title">{{ post.title }}</span>
+                    <span class="timeline-title">{{ post.title | truncate: 55 }}</span>
                 </div>
                 <span class="timeline-date">{{ post.date | date: "%Y.%m.%d" }}</span>
             </a>
@@ -924,7 +944,7 @@ title: Home
         </div>
 
         <div class="sidebar-block card">
-            <div class="sidebar-title"><span>// PARTNERZY</span><a href="/sponsors" class="section-link" style="font-size:.7rem;">Więcej ➔</a></div>
+            <div class="sidebar-title"><span>// PARTNERZY</span><a href="/sponsors" class="section-link" style="font-size:.7rem;">Lista partnerów ➔</a></div>
             <div class="partner-mini-card">
                 <div><div class="partner-name">LANBERG</div><div class="partner-role">Sprzęt RACK & Sieci</div></div>
                 <a href="https://lanberg.eu" target="_blank" rel="noopener" class="partner-link">lanberg.eu ↗</a>
@@ -1031,7 +1051,7 @@ title: Home
         <p class="cta-text">Testuję rozwiązania sieciowe, serwerowe i storage'owe w realnym homelabie i dokumentuję wyniki. Napisz, co chcesz sprawdzić.</p>
     </div>
     <div class="hero-buttons">
-        <a href="/sponsors" class="btn btn-primary">Współpraca</a>
+        <a href="/sponsors" class="btn btn-primary">Zostań partnerem</a>
         <a href="/kontakt" class="btn btn-secondary">Kontakt</a>
     </div>
 </section>
