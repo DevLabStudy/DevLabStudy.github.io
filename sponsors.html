@@ -24,12 +24,12 @@ permalink: /sponsors
         gap: 10px;
     }
 
-    .sponsor-section-title::after {
-        content: '';
-        flex: 1;
-        height: 1px;
-        background: var(--border);
-    }
+        .sponsor-section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
 
     .sponsor-section-desc {
         color: var(--text-muted);
@@ -43,6 +43,14 @@ permalink: /sponsors
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
         gap: 14px;
+        align-items: start;
+    }
+
+    /* Grupa dla karty z dodatkowym kodem rabatowym pod spodem */
+    .sponsor-item-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
     }
 
     /* Karty głównych partnerów - zaokrąglenie 6px, wycięcie nadmiaru przy skalowaniu */
@@ -50,7 +58,7 @@ permalink: /sponsors
         background: rgba(15, 15, 15, 0.8);
         border: 1px solid var(--border);
         border-radius: 6px;
-        padding: 10px 12px;
+        padding: 10px 14px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -82,22 +90,66 @@ permalink: /sponsors
 
     /* Domyślne wymiary logo */
     .sponsor-logo-img {
-        max-width: 90%;
-        max-height: 52px;
+        max-width: 88%;
+        max-height: 50px;
         width: auto;
         height: auto;
         object-fit: contain;
     }
 
-    /* Wymuszenie powiększenia logo Tapelark (omijanie pustych marginesów pliku) */
+    /* Dopasowane powiększenie logo Tapelark z zachowaniem bezpiecznych marginesów */
     .sponsor-logo-tapelark {
-        width: 80% !important;
-        max-width: none !important;
-        max-height: none !important;
+        width: 74% !important;
+        max-width: 74% !important;
+        max-height: 50px !important;
         height: auto !important;
-        transform: scale(1.65);
+        transform: scale(1.15);
         object-fit: contain;
     }
+
+    /* Przycisk kopiowania kodu rabatowego pod kartą */
+    .promo-code-btn {
+        background: rgba(10, 18, 30, 0.9);
+        border: 1px dashed var(--accent-blue);
+        border-radius: 6px;
+        padding: 6px 10px;
+        color: #fff;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+        .promo-code-btn:hover {
+            background: rgba(0, 210, 255, 0.14);
+            box-shadow: 0 2px 10px rgba(0, 210, 255, 0.2);
+        }
+
+        .promo-code-btn .code-label {
+            color: var(--text-muted);
+            font-size: 0.68rem;
+        }
+
+        .promo-code-btn .code-value {
+            color: var(--accent-blue);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .promo-code-btn.copied {
+            border-style: solid;
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.15);
+        }
+
+            .promo-code-btn.copied .code-value {
+                color: #4ade80;
+            }
 
     /* Okienka zastępcze (placeholdery) */
     .sponsor-card-placeholder {
@@ -114,10 +166,10 @@ permalink: /sponsors
         backdrop-filter: blur(8px);
     }
 
-    .sponsor-card-placeholder:hover {
-        border-color: var(--accent-blue);
-        background: rgba(10, 15, 25, 0.6);
-    }
+        .sponsor-card-placeholder:hover {
+            border-color: var(--accent-blue);
+            background: rgba(10, 15, 25, 0.6);
+        }
 
     .placeholder-badge {
         font-family: 'JetBrains Mono', monospace;
@@ -137,20 +189,20 @@ permalink: /sponsors
         backdrop-filter: blur(8px);
     }
 
-    .become-sponsor-card h2 {
-        font-size: 1.15rem;
-        margin: 0 0 6px 0;
-        color: #fff;
-        font-family: 'JetBrains Mono', monospace;
-    }
+        .become-sponsor-card h2 {
+            font-size: 1.15rem;
+            margin: 0 0 6px 0;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+        }
 
-    .become-sponsor-card p {
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        max-width: 550px;
-        margin: 0 auto 14px auto;
-        line-height: 1.4;
-    }
+        .become-sponsor-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            max-width: 550px;
+            margin: 0 auto 14px auto;
+            line-height: 1.4;
+        }
 
     .contact-btn {
         display: inline-block;
@@ -167,11 +219,11 @@ permalink: /sponsors
         letter-spacing: 0.5px;
     }
 
-    .contact-btn:hover {
-        background: #ff7a2e;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 14px rgba(255, 94, 0, 0.35);
-    }
+        .contact-btn:hover {
+            background: #ff7a2e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(255, 94, 0, 0.35);
+        }
 </style>
 
 <div class="sponsors-container">
@@ -179,8 +231,8 @@ permalink: /sponsors
     <!-- SEKCJA 1: DOSTAWCY SPRZĘTU -->
     <div class="sponsor-category">
         <h2 class="sponsor-section-title">[ Dostawcy_Sprzętu ]</h2>
-        <p class="sponsor-section-desc">Partnerzy wspierający rozwój infrastruktury DevLab Study poprzez udostępnianie sprzętu sieciowego, serwerowego oraz podzespołów komputerowych.</p>
-        
+        <p class="sponsor-section-desc">Partnerzy wspierający rozwój infrastruktury DevLabStudy poprzez udostępnianie sprzętu sieciowego, serwerowego oraz podzespołów komputerowych.</p>
+
         <div class="sponsor-grid">
             <a href="https://lanberg.eu" target="_blank" rel="noopener noreferrer" class="sponsor-card sponsor-card-light" title="Lanberg - Sprzęt sieciowy i szafy RACK">
                 <img src="{{ '/assets/images/LOGO_LANBERG.jpg' | relative_url }}" alt="Lanberg Logo" class="sponsor-logo-img">
@@ -201,11 +253,18 @@ permalink: /sponsors
     <div class="sponsor-category">
         <h2 class="sponsor-section-title">[ Dostawcy_Oprogramowania ]</h2>
         <p class="sponsor-section-desc">Partnerzy udostępniający systemy operacyjne, rozwiązania pamięci masowej (NAS/ZFS) oraz narzędzia do wirtualizacji i infrastruktury.</p>
-        
+
         <div class="sponsor-grid">
-            <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener noreferrer" class="sponsor-card sponsor-card-light" title="FygoOS - System zarządzania pamięcią masową i NAS">
-                <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="FygoOS Logo" class="sponsor-logo-img">
-            </a>
+            <div class="sponsor-item-group">
+                <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener noreferrer" class="sponsor-card sponsor-card-light" title="FygoOS - System zarządzania pamięcią masową i NAS">
+                    <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="FygoOS Logo" class="sponsor-logo-img">
+                </a>
+                <button type="button" class="promo-code-btn" onclick="copySponsorCode(this, '6Y4MFZ')" title="Kliknij, aby skopiować kod rabatowy -10%">
+                    <span class="code-label">KOD -10%:</span>
+                    <span class="code-value">6Y4MFZ</span>
+                </button>
+            </div>
+
             <a href="https://tapelark.com/pl/" target="_blank" rel="noopener noreferrer" class="sponsor-card sponsor-card-cream" title="Tapelark - rejestrator dźwięku dla Linuksa i macOS">
                 <img src="{{ '/assets/images/tepelark.png' | relative_url }}" alt="Tapelark Logo" class="sponsor-logo-img sponsor-logo-tapelark">
             </a>
@@ -222,7 +281,7 @@ permalink: /sponsors
     <div class="sponsor-category">
         <h2 class="sponsor-section-title">[ Stali_Sponsorzy ]</h2>
         <p class="sponsor-section-desc">Firmy i organizacje wspierające stałe prowadzenie badań, testów technicznych oraz rozwój kanału.</p>
-        
+
         <div class="sponsor-grid">
             <div class="sponsor-card-placeholder">
                 <div class="placeholder-badge">[ MIEJSCE_NA_LOGO ]</div>
@@ -241,9 +300,36 @@ permalink: /sponsors
 
     <!-- WEZWANIE DO DZIAŁANIA (CTA) -->
     <div class="become-sponsor-card">
-        <h2>Chcesz zostać partnerem DevLab Study?</h2>
+        <h2>Chcesz zostać partnerem DevLabStudy?</h2>
         <p>Tworzymy przestrzeń dedykowaną sieciom, wirtualizacji (Proxmox VE), homelabom i projektom open-source. Zapraszamy do wspólnego budowania środowiska.</p>
         <a href="mailto:contact@devlabstudy.ovh" class="contact-btn">Nawiąż współpracę ➔</a>
     </div>
-
 </div>
+
+<script>
+    function copySponsorCode(btn, code) {
+        const valueEl = btn.querySelector('.code-value');
+        const labelEl = btn.querySelector('.code-label');
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(code);
+        } else {
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+        }
+
+        btn.classList.add('copied');
+        labelEl.textContent = '✓';
+        valueEl.textContent = 'SKOPIOWANO!';
+
+        setTimeout(() => {
+            btn.classList.remove('copied');
+            labelEl.textContent = 'KOD -10%:';
+            valueEl.textContent = code;
+        }, 2000);
+    }
+</script>
