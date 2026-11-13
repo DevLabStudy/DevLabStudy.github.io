@@ -5,7 +5,7 @@ category: "WIRELESS / ACCESS POINT"
 role: "Secondary AP & OpenWrt Network Node"
 model: "Archer C6 v2 (AC1200 Dual-Band)"
 ports: "1x 1GbE WAN, 4x 1GbE LAN"
-image: "/assets/images/archer1.jpeg"
+image: "/assets/images/archer1.webp"
 permalink: /hardware/tp-link-archer-c6/
 ---
 

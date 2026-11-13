@@ -5,7 +5,7 @@ category: "THIN CLIENT / SMALL"
 role: "10\" Wall Cabinet Node"
 model: "Fujitsu Futro S520 (AMD GX-212ZC)"
 ram: "4 GB DDR3L"
-image: "/assets/images/s520-1.jpeg"
+image: "/assets/images/s520-1.webp"
 permalink: /hardware/fujitsu-futro-s520-1/
 ---
 

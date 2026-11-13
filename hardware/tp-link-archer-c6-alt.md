@@ -5,7 +5,7 @@ category: "WIRELESS / ACCESS POINT"
 role: "Secondary Wi-Fi Extension & Coverage Node"
 model: "Archer C6 (AC1200 Dual-Band)"
 ports: "1x 1GbE WAN, 4x 1GbE LAN"
-image: "/assets/images/archer2.jpeg"
+image: "/assets/images/archer2.webp"
 permalink: /hardware/tp-link-archer-c6-alt/
 ---
 

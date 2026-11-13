@@ -4,7 +4,7 @@ title: "NVIDIA DLSS 5 – Wszystko o premierze, wymaganiach i transformacji AI w
 description: "Kompleksowa analiza technologii NVIDIA DLSS 5. Sprawdzamy działanie renderowania neuronowego, suwaki kontroli artystycznej deweloperów, wymagania dla architektury Blackwell oraz wpływ na wydajność w 4K."
 date: 2026-10-06
 category: HARDWARE
-image: /assets/images/babcia.jpg
+image: /assets/images/babcia.webp
 ---
 
 NVIDIA DLSS 5, technologia renderowania neuronowego oparta na sztucznej inteligencji, zadebiutowała 4 września 2026 roku wraz z grą *NBA 2K27*. W przeciwieństwie do poprzednich generacji, skoncentrowanych głównie na skalowaniu rozdzielczości i generowaniu klatek, DLSS 5 wykorzystuje generatywną AI do przebudowy i wzbogacania scen w grach. Jensen Huang, szef NVIDIA, określił ten moment jako „GPT-moment dla grafiki” — największy przełom od czasu wprowadzenia ray tracingu w czasie rzeczywistym w 2018 roku.
@@ -45,12 +45,12 @@ DLSS 5 wymaga głębokiej integracji z silnikiem gry. Pobiera z niego dwa kluczo
 
 Wczesne implementacje oraz materiały demonstracyjne ujawniają zarówno potężny potencjalny skok jakościowy, jak i wyzwania związane z utrzymaniem spójności artystycznej.
 
-![Analiza renderowania postaci](/assets/images/pani.png)
+![Analiza renderowania postaci](/assets/images/pani.webp)
 *Ryc. 1: Zastosowanie DLSS 5 w demach technologicznych (renderowanie twarzy i detali postaci). Algorytm drastycznie zwiększa realizm mikrokontrastu i tekstur, choć w dynamicznym ruchu może niekiedy nadawać skórze nadmierną gładkość charakterystyczną dla modeli generatywnych.*
 
 W przypadku mrocznych tytułów o wysokim kontraście, takich jak nadchodzące gry z nurtu survival horror, algorytmy rekonstrukcji oświetlenia radzą sobie ze zmiennym źródłem światła wolumetrycznego:
 
-![Resident Evil Requiem z DLSS 5](/assets/images/resident.jpg)
+![Resident Evil Requiem z DLSS 5](/assets/images/resident.webp)
 *Ryc. 2: Integracja DLSS 5 w Resident Evil Requiem. Cienie kontaktowe zyskują fizyczną miękkość, a rozpraszanie światła we mgle buduje niespotykany dotąd klimat grozy.*
 
 ---
@@ -59,7 +59,7 @@ W przypadku mrocznych tytułów o wysokim kontraście, takich jak nadchodzące g
 
 Rozwój technologii pędzi w zawrotnym tempie, wymagając ciągłego monitorowania trendów, optymalizacji sieci i modernizacji infrastruktury testowej. Czasami jednak warto na chwilę odetchnąć od monitora i spojrzeć na pasję komputerową z szerszej perspektywy codzienności:
 
-![Codzienność entuzjasty technologii](/assets/images/babcia.jpg)
+![Codzienność entuzjasty technologii](/assets/images/babcia.webp)
 *Ryc. 3: Chwila wytchnienia od testów benchmarkowych i konfiguracji krosownic w szafie rackowej. Nowe karty i algorytmy AI to jedno, ale kluczem do równowagi są solidne fundamenty poza cyfrowym światem.*
 
 ---

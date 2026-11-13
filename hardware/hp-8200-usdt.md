@@ -6,7 +6,7 @@ role: "Proxmox VE Node #3 (Compact Lab Host)"
 model: "HP Compaq Elite 8200 Ultra-Slim Desktop (Core i5-2400S)"
 ram: "8 GB DDR3"
 storage: "128GB SSD Goodram CX200"
-image: "/assets/images/8200.jpeg"
+image: "/assets/images/8200.webp"
 permalink: /hardware/hp-8200-usdt/
 ---
 

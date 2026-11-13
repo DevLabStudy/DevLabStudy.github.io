@@ -4,14 +4,14 @@ title: "NVIDIA RTX Spark na laptopach: architektura ARM Grace, grafika Blackwell
 description: "Pewna premiera superczipu NVIDIA RTX Spark łączącego procesor ARM Grace i układ graficzny Blackwell. Sprawdź pełną specyfikację N1 oraz N1X, ceny laptopów, wydajność i możliwości zunifikowanej pamięci."
 date: 2026-10-07
 category: HARDWARE
-image: /assets/images/rtx.jpeg
+image: /assets/images/rtx.webp
 ---
 
 Laptop to od zawsze sztuka kompromisu. Z jednej strony szukamy urządzeń smukłych, cichych i potrafiących pracować przez cały dzień na jednym ładowaniu baterii. Z drugiej – oczekujemy bezkompromisowej wydajności w najnowszych grach AAA, montażu wideo czy lokalnym uruchamianiu modeli sztucznej inteligencji. Przez lata próby połączenia tych dwóch światów kończyły się albo głośnym systemem chłodzenia i krótkim czasem pracy, albo znacznymi spadkami mocy po odłączeniu zasilacza.
 
 NVIDIA zamierza całkowicie zmienić zasady gry. Podczas targów Computex 2026 zapowiedziano, a 7 października o godzinie 20:00 oficjalnie zaprezentowano **NVIDIA RTX Spark** – przełomowy superczip SoC przeznaczony dla laptopów oraz kompaktowych komputerów typu mini-PC. Połączenie autorskiej architektury ARM Grace, układu graficznego Blackwell i unifikacji pamięci ma stanowić bezpośrednią odpowiedź na układy z serii Apple M oraz rzucić wyzwanie dotychczasowym architekturom x86 od Intela i AMD.
 
-![Laptop z układem NVIDIA RTX Spark](/assets/images/rtx.jpeg)
+![Laptop z układem NVIDIA RTX Spark](/assets/images/rtx.webp)
 
 ---
 
@@ -35,7 +35,7 @@ Warto zaznaczyć, że NVIDIA RTX Spark trafi nie tylko do laptopów segmentu pre
 
 NVIDIA RTX Spark to układ typu System on Chip (SoC), co oznacza zamontowanie procesora (CPU), układu graficznego (GPU) oraz pamięci w jednej, ściśle ze sobą zintegrowanej krzemowej strukturze produkowanej w procesie 3 nm w fabrykach TSMC.
 
-![Szybka struktura czipu NVIDIA RTX Spark](/assets/images/chip.jpeg)
+![Szybka struktura czipu NVIDIA RTX Spark](/assets/images/chip.webp)
 
 Kluczowe elementy architektury obejmują:
 

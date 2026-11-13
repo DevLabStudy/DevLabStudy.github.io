@@ -5,7 +5,7 @@ category: "LEGACY / IOT"
 role: "Secondary & Mobile Lab Wi-Fi / IoT Network"
 model: "TL-WR1043ND v2.1 (Atheros SoC)"
 os: "Factory / OpenWrt"
-image: "/assets/images/1043nd.jpeg"
+image: "/assets/images/1043nd.webp"
 permalink: /hardware/tp-link-wr1043nd/
 ---
 

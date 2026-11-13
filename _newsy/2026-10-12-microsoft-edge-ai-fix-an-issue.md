@@ -4,7 +4,7 @@ title: "Microsoft Edge z nową funkcją AI do naprawiania błędów – przydatn
 description: "Microsoft wprowadza do przeglądarki Edge asystenta AI 'Fix an issue', który ma automatycznie diagnozować i rozwiązywać problemy użytkowników. Sprawdzamy, jak działa nowe narzędzie, jakie dane zbiera oraz dlaczego wzbudza kontrowersje."
 date: 2026-10-12
 category: SOFTWARE
-image: /assets/images/edge.jpg
+image: /assets/images/edge.webp
 ---
 
 ### 1. Wstęp

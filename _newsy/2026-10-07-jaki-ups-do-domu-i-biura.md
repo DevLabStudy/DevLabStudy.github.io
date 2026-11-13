@@ -4,7 +4,7 @@ title: "Jaki UPS do domu i biura? Kompletny przewodnik i 10 rzeczy, które musis
 description: "Wybierasz zasilacz awaryjny i gubisz się w parametrach? Sprawdź kompleksowy poradnik: różnice między topologiami, realny pobór mocy, czas podtrzymania, mit VA vs W, znaczenie czystej sinusoidy oraz dbałość o akumulator."
 date: 2026-10-07
 category: HARDWARE
-image: /assets/images/upsy.jpg
+image: /assets/images/upsy.webp
 ---
 
 Zasilacz awaryjny (UPS) to jeden z tych zakupów, które robi się nerwowo i zwykle dzień po tym, jak prąd zniknął w najgorszym możliwym momencie. A im większy pośpiech, tym większa szansa, że wylądujesz z urządzeniem za słabym, za drogim albo takim, którego w ogóle nie potrzebujesz. Zebraliśmy więc kluczowe informacje oraz dziesięć najważniejszych kwestii, o których warto wiedzieć, zanim wydasz na UPS-a pieniądze. Część z nich brzmi jak „oczywista oczywistość”, ale… to właśnie na nich najczęściej się wykładamy.
@@ -25,7 +25,7 @@ To chyba najważniejsza rzecz do zrozumienia na starcie, bo od niej zależy, czy
 
 Typowy UPS do domu albo biura[cite: 3] nie jest magazynem energii, który pozwoli ci spokojnie pracować przez kilka godzin bez prądu. Jego zadanie jest znacznie skromniejsze: podtrzymać sprzęt na tyle długo, żeby użytkownik zdążył zapisać pracę i bezpiecznie go wyłączył.
 
-![UPS wolnostojący]({{ site.baseurl }}/assets/images/ups.jpg)
+![UPS wolnostojący]({{ site.baseurl }}/assets/images/ups.webp)
 
 W zależności od modelu, pojemności akumulatora i poboru energii będzie to kilka, kilkanaście albo kilkadziesiąt minut. Nie pół dnia.
 
@@ -81,7 +81,7 @@ Określenie wygląda groźnie, ale sens ma banalnie prosty i decyduje o bezpiecz
 
 UPS, pracując na baterii, musi sam wytworzyć napięcie przemienne. W tańszych modelach (zazwyczaj typu offline i prostszych line-interactive) jego przebieg ma postać tzw. aproksymowanej (schodkowej) sinusoidy. Droższe urządzenia potrafią wygenerować pełną, czystą sinusoidę[cite: 4], identyczną z tą w gniazdku ściennym.
 
-![UPS rackowy]({{ site.baseurl }}/assets/images/upsy.jpg)
+![UPS rackowy]({{ site.baseurl }}/assets/images/upsy.webp)
 
 Przy nowoczesnych komputerach wyposażonych w zasilacze z aktywnym układem korekcji współczynnika mocy (Active PFC) stosowanie tańszych UPS-ów ze schodkowym napięciem może prowadzić do buczenia transformatorów w zasilaczu, problemów ze startem komputera pod obciążeniem, a w skrajnych przypadkach do uszkodzenia sprzętu. Do wydajnych maszyn gamingowych i stacji roboczych czysta sinusoida to absolutny wymóg bezpieczeństwa.
 

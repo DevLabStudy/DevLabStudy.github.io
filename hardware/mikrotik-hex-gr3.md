@@ -7,7 +7,7 @@ model: "RB750Gr3 (Dual-Core 880MHz w/ Hardware Crypto)"
 ram: "256 MB RAM / MicroSD slot"
 storage: "32GB MicroSD Card"
 ports: "5x 1GbE, USB 2.0"
-image: "/assets/images/hex.jpeg"
+image: "/assets/images/hex.webp"
 permalink: /hardware/mikrotik-hex-gr3/
 ---
 
