@@ -1,10 +1,7 @@
 ---
-layout: news
+layout: post
 title: "Koniec pewnej ery: Jensen Huang odchodzi ze stanowiska CEO NVIDII po burzliwym tygodniu"
-description: "Szczegółowe podsumowanie jednego z najbardziej dramatycznych tygodni w historii branży technologicznej: chronologia wydarzeń wokół Jensena Huanga, kulisy odejścia ze stanowiska CEO NVIDII, rola Colette Kress oraz wpływ zmian na rynek GPU i AI."
-date: 2026-11-13
-category: HARDWARE
-image: /assets/images/bg.webp
+category: hardware
 ---
 
 Przez ponad trzy dekady marka NVIDIA była nierozerwalnie kojarzona z jedną twarzą i charakterystyczną skórzaną kurtką. W ciągu zaledwie kilku listopadowych dni sytuacja wokół największego producenta układów AI na świecie zmieniła się jednak diametralnie. Po serii publikacji prasowych, oficjalnym liście do pracowników i nagłym załamaniu wyceny giełdowej **Jensen Huang oficjalnie zrezygnował ze stanowiska CEO, prezesa oraz członka rady nadzorczej NVIDII ze skutkiem natychmiastowym**.

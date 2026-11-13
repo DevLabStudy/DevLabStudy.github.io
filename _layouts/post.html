@@ -3,11 +3,43 @@ layout: default
 ---
 
 <style>
-    /* Stylizacja nagłówka artykułu */
-    .article-header { 
-        border-bottom: 1px dashed var(--border, rgba(255, 255, 255, 0.12)); 
-        padding-bottom: 25px; 
-        margin-bottom: 35px; 
+    /* GŁÓWNY KONTENER POSTU I SPISU TREŚCI */
+    .post-container {
+        max-width: 1360px;
+        margin: 40px auto 60px auto;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 32px;
+        align-items: start;
+    }
+
+    .article-wrapper-card {
+        background: var(--card-bg, rgba(12, 16, 26, 0.85));
+        border: 1px solid var(--border, rgba(255, 94, 0, 0.15));
+        border-radius: 12px;
+        padding: 40px;
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+        min-width: 0;
+    }
+
+        .article-wrapper-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-contrast, #ff5e00);
+        }
+
+    /* NAGŁÓWEK ARTYKUŁU */
+    .article-header {
+        border-bottom: 1px dashed var(--border, rgba(255, 255, 255, 0.12));
+        padding-bottom: 25px;
+        margin-bottom: 35px;
     }
 
     .article-meta-bar {
@@ -17,6 +49,8 @@ layout: default
         margin-bottom: 15px;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.8rem;
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
     .article-category {
@@ -29,92 +63,263 @@ layout: default
         border: 1px solid rgba(255, 94, 0, 0.25);
     }
 
-    .article-date { color: var(--text-muted, #94a3b8); }
+    .article-date {
+        color: var(--text-muted, #94a3b8);
+    }
 
-    .article-title { 
-        font-size: 2.3rem; 
-        margin: 0; 
-        font-weight: 900; 
+    .article-title {
+        font-size: 2.3rem;
+        margin: 0;
+        font-weight: 900;
         letter-spacing: -0.8px;
         line-height: 1.25;
         color: #ffffff;
+        overflow-wrap: break-word;
     }
 
-    /* Główna treść wpisu z Markdown */
-    .article-content { 
-        font-size: 1.05rem; 
-        color: #cbd5e1; 
-        overflow-wrap: break-word; 
+    /* TREŚĆ ARTYKUŁU Z MARKDOWN */
+    .article-content {
+        font-size: 1.05rem;
+        color: #cbd5e1;
+        line-height: 1.8;
+        overflow-wrap: break-word;
     }
 
-    .article-content p { margin-bottom: 1.6em; }
+        .article-content p {
+            margin-bottom: 1.6em;
+        }
 
-    .article-content h1, 
-    .article-content h2, 
-    .article-content h3, 
-    .article-content h4 { 
-        color: #ffffff; 
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.5px;
+            margin-top: 2.2em;
+            margin-bottom: 0.8em;
+            line-height: 1.3;
+            scroll-margin-top: 100px;
+        }
+
+        .article-content h2 {
+            font-size: 1.5rem;
+            border-left: 3px solid var(--accent-blue, #00d2ff);
+            padding-left: 14px;
+        }
+
+        .article-content h3 {
+            font-size: 1.25rem;
+            color: var(--accent-blue, #00d2ff);
+        }
+
+        .article-content a {
+            color: var(--accent-blue, #00d2ff);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed rgba(0, 210, 255, 0.4);
+            transition: 0.2s;
+        }
+
+            .article-content a:hover {
+                border-bottom-style: solid;
+                opacity: 0.9;
+            }
+
+        /* ESTETYCZNE I RESPONSYWNE ZDJĘCIA */
+        .article-content img {
+            max-width: 100% !important;
+            height: auto !important;
+            display: block;
+            margin: 30px auto;
+            border-radius: 8px;
+            border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .article-content pre {
+            max-width: 100%;
+            overflow-x: auto;
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .article-content code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88em;
+            color: var(--accent-blue, #00d2ff);
+        }
+
+        .article-content pre code {
+            background: none;
+            padding: 0;
+            color: #f8fafc;
+        }
+
+    /* ESTETYCZNE I RESPONSYWNE TABELE */
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        margin: 28px 0;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 210, 255, 0.22);
+        background: rgba(5, 9, 17, 0.85);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-content table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+        line-height: 1.55;
+        text-align: left;
+    }
+
+    .article-content thead {
+        background: rgba(0, 210, 255, 0.1);
+        border-bottom: 2px solid rgba(0, 210, 255, 0.3);
+    }
+
+    .article-content th, .article-content td {
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        border-right: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .article-content th {
         font-family: 'JetBrains Mono', monospace;
-        letter-spacing: -0.5px;
-        margin-top: 2.2em;
-        margin-bottom: 0.8em;
-        line-height: 1.3;
-    }
-
-    .article-content h2 { 
-        font-size: 1.5rem; 
-        border-left: 3px solid var(--accent-blue, #00d2ff); 
-        padding-left: 14px; 
-    }
-
-    .article-content h3 { 
-        font-size: 1.25rem; 
-        color: var(--accent-blue, #00d2ff); 
-    }
-
-    .article-content a { 
-        color: var(--accent-blue, #00d2ff); 
-        text-decoration: none; 
-        font-weight: 600; 
-        border-bottom: 1px dashed rgba(0, 210, 255, 0.4);
-        transition: 0.2s;
-    }
-    .article-content a:hover { border-bottom-style: solid; opacity: 0.9; }
-
-    /* GLOBALNE DOPASOWANIE ZDJĘĆ */
-    .article-content img { 
-        max-width: 100% !important; 
-        height: auto !important; 
-        display: block; 
-        margin: 30px auto; 
-        border-radius: 8px; 
-        border: 1px solid var(--border, rgba(255, 255, 255, 0.12)); 
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    }
-
-    .article-content pre { 
-        max-width: 100%; 
-        overflow-x: auto; 
-        background: rgba(0, 0, 0, 0.65); 
-        border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
-        padding: 20px; 
-        border-radius: 8px; 
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.9rem;
-    }
-
-    .article-content code {
-        background: rgba(255, 255, 255, 0.08);
-        padding: 3px 7px;
-        border-radius: 4px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.88em;
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
         color: var(--accent-blue, #00d2ff);
+        white-space: nowrap;
     }
 
-    .article-content pre code { background: none; padding: 0; color: #f8fafc; }
+    .article-content td {
+        color: #e2e8f0;
+    }
 
-    /* Sekcja interaktywna (Kudos i Komentarze) */
+    /* SPIS TREŚCI (TOC) W BOCZNYM PANELU */
+    .sidebar-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        position: sticky;
+        top: 90px;
+    }
+
+    .sidebar-toc {
+        background: var(--card-bg, rgba(12, 16, 26, 0.85));
+        border: 1px solid var(--border, rgba(255, 94, 0, 0.15));
+        border-radius: 12px;
+        padding: 22px;
+        backdrop-filter: blur(10px);
+    }
+
+    .toc-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem;
+        color: #fff;
+        margin: 0 0 15px 0;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+        padding-bottom: 10px;
+    }
+
+    .toc-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+    }
+
+    .toc-item a {
+        color: var(--text-muted, #94a3b8);
+        text-decoration: none;
+        display: block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+
+        .toc-item a:hover {
+            color: var(--accent-blue, #00d2ff);
+            transform: translateX(4px);
+        }
+
+    .toc-item.active a {
+        color: var(--accent-blue, #00d2ff);
+        background: rgba(0, 210, 255, 0.12);
+        font-weight: 700;
+        border-left: 2px solid var(--accent-blue, #00d2ff);
+        transform: translateX(4px);
+    }
+
+    /* WBUDOWANY PANEL WSPARCIA W SIDEBARZE */
+    .sidebar-support {
+        background: var(--card-bg, rgba(12, 16, 26, 0.85));
+        border: 1px solid var(--border, rgba(255, 94, 0, 0.15));
+        border-left: 3px solid var(--accent-contrast, #ff5e00);
+        border-radius: 12px;
+        padding: 20px;
+        backdrop-filter: blur(10px);
+    }
+
+    .support-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: #fff;
+        margin: 0 0 10px 0;
+        text-transform: uppercase;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .support-desc {
+        color: var(--text-muted, #94a3b8);
+        font-size: 0.78rem;
+        line-height: 1.5;
+        margin: 0 0 14px 0;
+    }
+
+    .support-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .support-btn {
+        padding: 9px 12px;
+        border-radius: 6px;
+        font-weight: 800;
+        font-size: 0.72rem;
+        text-decoration: none;
+        font-family: 'JetBrains Mono', monospace;
+        text-transform: uppercase;
+        text-align: center;
+        transition: transform 0.2s, filter 0.2s;
+        display: block;
+    }
+
+        .support-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+    /* SEKCJA INTERAKTYWNA (KUDOS & KOMENTARZE) */
     .post-interactions {
         margin-top: 50px;
         padding-top: 30px;
@@ -132,6 +337,8 @@ layout: default
         border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
         padding: 20px 25px;
         border-radius: 10px;
+        flex-wrap: wrap;
+        gap: 15px;
     }
 
     .kudos-info {
@@ -150,9 +357,20 @@ layout: default
         font-weight: 800;
         cursor: pointer;
         transition: 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
     }
-    .kudos-btn:hover { background: var(--accent-contrast, #ff5e00); transform: translateY(-2px); }
-    .kudos-btn.liked { background: rgba(255, 94, 0, 0.3); border-color: var(--accent-contrast, #ff5e00); }
+
+        .kudos-btn:hover {
+            background: var(--accent-contrast, #ff5e00);
+            transform: translateY(-2px);
+        }
+
+        .kudos-btn.liked {
+            background: rgba(255, 94, 0, 0.3);
+            border-color: var(--accent-contrast, #ff5e00);
+        }
 
     .comments-section {
         background: rgba(3, 3, 5, 0.6);
@@ -171,7 +389,11 @@ layout: default
         align-items: center;
         gap: 10px;
     }
-    .comments-title::before { content: '//'; color: var(--accent-blue, #00d2ff); }
+
+        .comments-title::before {
+            content: '//';
+            color: var(--accent-blue, #00d2ff);
+        }
 
     .comments-placeholder {
         color: var(--text-muted, #94a3b8);
@@ -180,9 +402,14 @@ layout: default
         margin: 0 0 15px 0;
     }
 
-    .comment-input-group { display: flex; gap: 10px; }
-    .comment-input {
-        flex: 1;
+    .comment-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .comment-input, .comment-textarea {
         background: rgba(0, 0, 0, 0.5);
         border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
         color: #fff;
@@ -191,23 +418,38 @@ layout: default
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.85rem;
         outline: none;
+        width: 100%;
+        box-sizing: border-box;
     }
-    .comment-input:focus { border-color: var(--accent-blue, #00d2ff); }
+
+        .comment-input:focus, .comment-textarea:focus {
+            border-color: var(--accent-blue, #00d2ff);
+        }
+
+    .comment-textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
 
     .comment-submit {
         background: rgba(0, 210, 255, 0.1);
         border: 1px solid rgba(0, 210, 255, 0.3);
         color: var(--accent-blue, #00d2ff);
-        padding: 0 20px;
+        padding: 10px 20px;
         border-radius: 6px;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 700;
         cursor: pointer;
         text-transform: uppercase;
         font-size: 0.8rem;
+        align-self: flex-start;
         transition: 0.2s;
     }
-    .comment-submit:hover { background: var(--accent-blue, #00d2ff); color: #030305; }
+
+        .comment-submit:hover {
+            background: var(--accent-blue, #00d2ff);
+            color: #030305;
+        }
 
     .submitted-comments {
         margin-top: 15px;
@@ -224,56 +466,173 @@ layout: default
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
+        gap: 10px;
+        overflow-wrap: break-word;
     }
 
-    @media (max-width: 768px) {
-        .comment-input-group { flex-direction: column; }
-        .kudos-box { flex-direction: column; gap: 15px; text-align: center; }
+    .comment-actions {
+        display: flex;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        flex-shrink: 0;
+    }
+
+    .comment-action-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text-muted, #94a3b8);
+        padding: 2px 6px;
+        border-radius: 4px;
+        transition: 0.2s;
+    }
+
+        .comment-action-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .comment-action-btn.delete:hover {
+            color: #ef4444;
+        }
+
+    /* RESPONSYWNOŚĆ */
+    @media (max-width: 1024px) {
+        .post-container {
+            grid-template-columns: 1fr;
+            padding: 0 14px;
+            margin: 20px auto 40px auto;
+        }
+
+        .sidebar-wrapper {
+            position: static;
+            order: -1;
+        }
+
+        .article-wrapper-card {
+            padding: 22px 16px;
+        }
+
+        .article-title {
+            font-size: 1.8rem;
+        }
     }
 </style>
 
-<main class="container">
-    <header class="article-header">
-        <div class="article-meta-bar">
-            <span class="article-category">[{{ page.category | default: "SYSTEM" | upcase }}]</span>
-            <span class="article-date">// {{ page.date | date: "%Y.%m.%d" }}</span>
-        </div>
-        <h1 class="article-title">{{ page.title }}</h1>
-    </header>
+<div class="post-container">
 
-    <article class="article-content">
-        {{ content }}
-    </article>
-
-    <!-- SEKCJA INTERAKTYWNA -->
-    <div class="post-interactions">
-        <div class="kudos-box">
-            <div class="kudos-info">
-                // DOCENIASZ MATERIAŁ? ZOSTAW SYGNAŁ KUDOS.
+    <!-- GŁÓWNA KOLUMNA ARTYKUŁU -->
+    <main class="article-wrapper-card">
+        <header class="article-header">
+            <div class="article-meta-bar">
+                <span class="article-category">[{{ page.category | default: "SYSTEM" | upcase }}]</span>
+                <span class="article-date">// {{ page.date | date: "%Y.%m.%d" }}</span>
             </div>
-            <button class="kudos-btn" id="kudosBtn">
-                ❤️ <span id="kudosCount">0</span> Kudos
-            </button>
-        </div>
+            <h1 class="article-title">{{ page.title }}</h1>
+        </header>
 
-        <div class="comments-section">
-            <h3 class="comments-title">Rejestr Komentarzy & Feedback</h3>
-            <p class="comments-placeholder">// Masz pytanie lub uwagi do konfiguracji? Zostaw wpis w lokalnym buforze:</p>
+        <!-- TREŚĆ WPISU -->
+        <article class="article-content" id="articleBody">
+            {{ content }}
+        </article>
 
-            <div class="comment-input-group">
-                <input type="text" id="commentInput" class="comment-input" placeholder="Wpisz swój komentarz...">
-                <button class="comment-submit" id="commentSubmit">Wyślij</button>
+        <!-- SEKCJA INTERAKTYWNA -->
+        <div class="post-interactions">
+            <div class="kudos-box">
+                <div class="kudos-info">
+                    // DOCENIASZ MATERIAŁ? ZOSTAW SYGNAŁ KUDOS.
+                </div>
+                <button class="kudos-btn" id="kudosBtn">
+                    [+] <span id="kudosCount">0</span> Kudos
+                </button>
             </div>
 
-            <div class="submitted-comments" id="commentsList"></div>
+            <div class="comments-section">
+                <h3 class="comments-title">Rejestr Komentarzy & Feedback</h3>
+                <p class="comments-placeholder">// Masz pytanie lub uwagi do konfiguracji? Zostaw wpis w lokalnym buforze:</p>
+
+                <div class="comment-form">
+                    <input type="text" id="commentAuthor" class="comment-input" placeholder="Twoje imię / nick...">
+                    <textarea id="commentText" class="comment-textarea" placeholder="Treść komentarza..."></textarea>
+                    <button class="comment-submit" id="commentSubmit">Dodaj komentarz</button>
+                </div>
+
+                <div class="submitted-comments" id="commentsList"></div>
+            </div>
         </div>
-    </div>
-</main>
+    </main>
+
+    <!-- BOCZny PANEL (SPIS TREŚCI + WSPARCIE) -->
+    <aside class="sidebar-wrapper">
+        <div class="sidebar-toc">
+            <h4 class="toc-title">// Spis Treści</h4>
+            <ul class="toc-list" id="tocList"></ul>
+        </div>
+
+        <div class="sidebar-support">
+            <div class="support-title">
+                <span>// Wsparcie</span>
+                <span style="color: var(--accent-contrast); font-size: .65rem;">BUFOR</span>
+            </div>
+            <p class="support-desc">Wspomóż rozwój projektu DevLabStudy:</p>
+            <div class="support-buttons">
+                <a href="https://www.patreon.com/DevStudyLab" target="_blank" rel="noopener noreferrer" class="support-btn" style="background:#ff424d;color:#fff;">Patreon // Wspomóż</a>
+                <a href="https://www.buymeacoffee.com/DevLabStudy" target="_blank" rel="noopener" class="support-btn" style="background:#FFDD00;color:#000;">Buy Me a Coffee // Postaw kawę</a>
+            </div>
+        </div>
+    </aside>
+
+</div>
 
 <script>
-    const postId = window.location.pathname;
+    // Automatyczne owijanie tabel w responsywny kontener przewijania
+    document.querySelectorAll('#articleBody table').forEach((table) => {
+        if (!table.parentElement.classList.contains('table-wrapper')) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'table-wrapper';
+            table.parentNode.insertBefore(wrapper, table);
+            wrapper.appendChild(table);
+        }
+    });
 
-    // Kudos logic
+    // Generowanie Spisu Treści (TOC) oraz obserwator przewijania
+    const headings = Array.from(document.querySelectorAll('#articleBody h2, #articleBody h3'));
+    const tocList = document.getElementById('tocList');
+
+    if (headings.length === 0) {
+        tocList.innerHTML = '<li style="color: var(--text-muted, #94a3b8)">// Brak nagłówków</li>';
+    } else {
+        headings.forEach((heading, index) => {
+            if (!heading.id) { heading.id = 'heading-' + index; }
+            const li = document.createElement('li');
+            li.className = 'toc-item';
+            li.setAttribute('data-target', heading.id);
+            li.style.paddingLeft = heading.tagName === 'H3' ? '12px' : '0';
+            li.innerHTML = `<a href="#${heading.id}">&rarr; ${heading.textContent}</a>`;
+            tocList.appendChild(li);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.toc-item').forEach((item) => {
+                        if (item.getAttribute('data-target') === id) {
+                            item.classList.add('active');
+                        } else {
+                            item.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        }, { root: null, rootMargin: '0px 0px -65% 0px', threshold: 0 });
+
+        headings.forEach((heading) => observer.observe(heading));
+    }
+
+    // Logika Kudosów
+    const postId = window.location.pathname;
     const kudosBtn = document.getElementById('kudosBtn');
     const kudosCountSpan = document.getElementById('kudosCount');
     let kudosKey = 'devlab_kudos_' + postId;
@@ -283,10 +642,10 @@ layout: default
     let hasLiked = localStorage.getItem(likedKey) === 'true';
 
     kudosCountSpan.textContent = currentKudos;
-    if(hasLiked) kudosBtn.classList.add('liked');
+    if (hasLiked) kudosBtn.classList.add('liked');
 
     kudosBtn.addEventListener('click', () => {
-        if(!hasLiked) {
+        if (!hasLiked) {
             currentKudos++;
             hasLiked = true;
             kudosBtn.classList.add('liked');
@@ -300,8 +659,9 @@ layout: default
         kudosCountSpan.textContent = currentKudos;
     });
 
-    // Comments logic
-    const commentInput = document.getElementById('commentInput');
+    // Logika Komentarzy (z edycją i usuwaniem)
+    const commentAuthor = document.getElementById('commentAuthor');
+    const commentText = document.getElementById('commentText');
     const commentSubmit = document.getElementById('commentSubmit');
     const commentsList = document.getElementById('commentsList');
 
@@ -309,9 +669,9 @@ layout: default
     let savedComments = JSON.parse(localStorage.getItem(commentsKey)) || [];
 
     function renderComments() {
-        if(!commentsList) return;
+        if (!commentsList) return;
         commentsList.innerHTML = '';
-        if(savedComments.length === 0) {
+        if (savedComments.length === 0) {
             commentsList.innerHTML = '<div style="color: var(--text-muted, #94a3b8); font-size: 0.85rem; font-family: \'JetBrains Mono\', monospace;">// Brak wpisów w buforze. Bądź pierwszy!</div>';
             return;
         }
@@ -321,27 +681,50 @@ layout: default
             div.className = 'user-comment';
             div.innerHTML = `
                 <div style="flex: 1;">
-                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-blue, #00d2ff); margin-bottom: 4px;">// ${c.author} — ${c.date}</div>
-                    <div>${escapeHtml(c.text)}</div>
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-blue, #00d2ff); margin-bottom: 4px;">// ${escapeHtml(c.author)} — ${c.date}</div>
+                    <div style="color: #cbd5e1; font-size: 0.95rem;">${escapeHtml(c.text)}</div>
+                </div>
+                <div class="comment-actions">
+                    <button class="comment-action-btn" onclick="editComment(${index})">Edytuj</button>
+                    <button class="comment-action-btn delete" onclick="deleteComment(${index})">Usuń</button>
                 </div>
             `;
             commentsList.appendChild(div);
         });
     }
 
-    if(commentSubmit) {
+    if (commentSubmit) {
         commentSubmit.addEventListener('click', () => {
-            const text = commentInput.value.trim();
-            if(text.length < 2) return;
+            const author = commentAuthor.value.trim() || "Operator";
+            const text = commentText.value.trim();
+            if (text.length < 2) return;
 
             const now = new Date();
-            const dateStr = now.getFullYear() + '.' + String(now.getMonth()+1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
+            const dateStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
 
-            savedComments.push({ author: "Operator", text: text, date: dateStr });
+            savedComments.push({ author, text, date: dateStr });
             localStorage.setItem(commentsKey, JSON.stringify(savedComments));
-            commentInput.value = '';
+
+            commentText.value = '';
+            commentAuthor.value = '';
             renderComments();
         });
+    }
+
+    window.deleteComment = function (index) {
+        savedComments.splice(index, 1);
+        localStorage.setItem(commentsKey, JSON.stringify(savedComments));
+        renderComments();
+    }
+
+    window.editComment = function (index) {
+        const current = savedComments[index];
+        const newText = prompt("Edytuj treść komentarza:", current.text);
+        if (newText !== null && newText.trim().length >= 2) {
+            savedComments[index].text = newText.trim();
+            localStorage.setItem(commentsKey, JSON.stringify(savedComments));
+            renderComments();
+        }
     }
 
     function escapeHtml(str) {
