@@ -19,6 +19,24 @@
     <meta name="twitter:description" content="Dokumentuję rozbudowę środowiska homelab (Cisco, MikroTik, Proxmox VE), konfigurację sieci LAN/VLAN oraz zarządzanie pamięcią masową." />
     <meta name="twitter:image" content="{{ site.url }}/assets/images/social-preview.webp" />
 
+    <!-- Microsoft Clarity (z ładowaniem warunkowym zależnym od zgody) -->
+    <script type="text/javascript">
+        function loadClarity() {
+            if (window.clarityLoaded) return;
+            window.clarityLoaded = true;
+            (function (c, l, a, r, i, t, y) {
+                c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+                t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+                y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+            })(window, document, "clarity", "script", "zd5jb9e8wq");
+        }
+
+        // Sprawdź zapisaną zgodę przy starcie
+        if (localStorage.getItem('devlab_cookie_consent') === 'all') {
+            loadClarity();
+        }
+    </script>
+
     <!-- Google tag (gtag.js) - Google Analytics z Consent Mode v2 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4MKVDPE216"></script>
     <script>
@@ -938,7 +956,7 @@
         <div style="flex: 1; min-width: 280px;">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 6px; font-weight: 700; letter-spacing: 0.5px;">// Prywatność &amp; Pliki Cookies</div>
             <p style="color: var(--text-muted); font-size: 0.82rem; line-height: 1.55; margin: 0; font-family: 'Inter', sans-serif;">
-                Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics. Poznaj szczegóły w naszej <a href="/polityka-prywatnosci" style="color: var(--accent-blue); text-decoration: underline;">Polityce Prywatności</a>.
+                Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics i Microsoft Clarity. Poznaj szczegóły w naszej <a href="/polityka-prywatnosci" style="color: var(--accent-blue); text-decoration: underline;">Polityce Prywatności</a>.
             </p>
         </div>
 
@@ -1030,7 +1048,6 @@
             <a href="/poradniki" style="color: var(--accent-blue); font-weight: 600;">// Instrukcje PDF</a>
             <a href="/newsy">Press &amp; News</a>
             <a href="/updates">Changelog</a>
-            <a href="/webcraft">Oferta WebCraft</a>
             <a href="/polityka-prywatnosci">Privacy Policy</a>
             <a href="/regulamin">Regulamin</a>
             <a href="/cookies.md" download="cookies.md" style="color: var(--accent-contrast);">Cookies Policy (.md)</a>
@@ -1195,6 +1212,9 @@
                     gtag('consent', 'update', {
                         'analytics_storage': analyticsGranted ? 'granted' : 'denied'
                     });
+                }
+                if (analyticsGranted) {
+                    loadClarity();
                 }
             }
 

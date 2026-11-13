@@ -14,31 +14,31 @@ Pliki cookie (tzw. „ciasteczka”) to niewielkie pliki tekstowe wysyłane prze
 
 ### 3. Rodzaje stosowanych plików cookie
 
-W naszych serwisach stosujemy dwa rodzaje ciasteczek oraz pamięci lokalnej:
+W naszych serwisach stosujemy następujące rodzaje ciasteczek oraz pamięci lokalnej:
 
 1. **Wymagane (Niezbędne / Techniczne):**
-   * **Nazwa:** `devlab_cookie_consent` (pamięć LocalStorage)
-   * **Cel:** Zapamiętanie Twojego wyboru dotyczącego akceptacji lub odrzucenia plików cookie.
-   * **Czas przechowywania:** Trwałe (do momentu wyczyszczenia pamięci przeglądarki).
-   * **Wymaganie zgody:** Nie (wymagane do prawidłowego działania wyboru prywatności).
+   - **Nazwa:** `devlab_cookie_consent` (pamięć LocalStorage)
+   - **Cel:** Zapamiętanie Twojego wyboru dotyczącego akceptacji lub odrzucenia plików cookie.
+   - **Czas przechowywania:** Trwałe (do momentu wyczyszczenia pamięci przeglądarki).
+   - **Wymaganie zgody:** Nie (wymagane do prawidłowego działania wyboru prywatności).
 
-2. **Analityczne (Opcjonalne / Strony trzecie):**
-   * **Dostawca:** Google Analytics 4 (Google Ireland Limited)
-   * **Identyfikatory:** `_ga`, `_ga_*`
-   * **Cel:** Zbieranie anonimowych statystyk ruchu, liczby odwiedzin oraz optymalizacja wydajności stron.
-   * **Czas przechowywania:** Do 2 lat.
-   * **Wymaganie zgody:** Tak (uruchamiane wyłącznie po kliknięciu „Akceptuj wszystkie”).
+2. **Analityczne i Badania UX (Opcjonalne / Strony trzecie):**
+   - **Dostawcy:** Google Analytics 4 (Google Ireland Limited) oraz Microsoft Clarity (Microsoft Corporation)
+   - **Identyfikatory:** `_ga`, `_ga_*`, `_clck`, `_clsk`
+   - **Cel:** Zbieranie anonimowych statystyk ruchu, liczby odwiedzin, tworzenie map cieplnych (heatmap) oraz analiza interakcji Użytkowników w celu optymalizacji interfejsu stron.
+   - **Czas przechowywania:** Od sesji do 2 lat.
+   - **Wymaganie zgody:** Tak (uruchamiane wyłącznie po kliknięciu „Akceptuj wszystkie”).
 
 ---
 
-### 4. Analityka ruchu i Google Consent Mode v2
-1. Domyślnie, przed podjęciem decyzji na banerze, analityczne pliki cookie Google Analytics 4 są **zablokowane** (tryb `analytics_storage: denied`).
-2. Wybierając opcję **„Wymagane tylko”** lub **„Odrzuć opcjonalne”**, analityczne pliki cookie nie zostaną zapisane na Twoim urządzeniu.
-3. Wybierając opcję **„Akceptuj wszystkie”**, wyrażasz zgodę na przetwarzanie analitycznych plików cookie przez Google Analytics.
+### 4. Analityka ruchu, Microsoft Clarity i Google Consent Mode v2
+1. Domyślnie, przed podjęciem decyzji na banerze, analityczne pliki cookie oraz narzędzia śledzące (Google Analytics 4 i Microsoft Clarity) są **całkowicie zablokowane** (tryb `analytics_storage: denied`).
+2. Wybierając opcję **„Wymagane tylko”** lub **„Odrzuć opcjonalne”**, analityczne i badawcze pliki cookie nie zostaną zapisane na Twoim urządzeniu.
+3. Wybierając opcję **„Akceptuj wszystkie”**, wyrażasz zgodę na przetwarzanie danych analitycznych przez Google Analytics oraz Microsoft Clarity.
 
 ---
 
 ### 5. Jak zmienić preferencje lub zablokować pliki cookie?
 1. **W ramach serwisu:** Klikając odnośnik `// Ustawienia Cookies` w stopce strony, możesz w dowolnym momencie wywołać baner ponownie i zmienić swoją decyzję.
 2. **W przeglądarce:** Każdy Użytkownik może samodzielnie zmienić ustawienia przeglądarki internetowej i całkowicie wyłączyć lub usunąć pliki cookie (np. w sekcji *Prywatność i bezpieczeństwo*).
-3. **Wtyczka blokująca GA:** Możesz skorzystać z oficjalnej wtyczki blokującej Google Analytics w całej przeglądarce: [Google Analytics Opt-out Add-on](https://tools.google.com/dlpage/gaoptout).
+3. **Wtyczki blokujące:** Możesz skorzystać z oficjalnych narzędzi blokujących skrypty analityczne, takich jak [Google Analytics Opt-out Add-on](https://tools.google.com/dlpage/gaoptout) lub wbudowanych mechanizmów blokowania śledzenia w nowoczesnych przeglądarkach.

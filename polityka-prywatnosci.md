@@ -21,8 +21,8 @@ permalink: /polityka-prywatnosci/
 
     <div class="legal-section">
         <h2>1. Informacje ogólne</h2>
-        <p>Niniejsza polityka określa zasady przetwarzania danych użytkowników stron w domenie <strong>devlabstudy.ovh</strong> i jej subdomenach, w tym serwisów projektów DevLabStudy.</p>
-        <p>Administratorem serwisów jest właściciel projektu DevLabStudy. Kontakt: <a href="/kontakt" style="color:var(--accent-blue)">formularz kontaktowy</a> lub <a href="mailto:kontakt@devlabstudy.ovh" style="color:var(--accent-blue)">kontakt@devlabstudy.ovh</a>.</p>
+        <p>Niniejsza polityka określa zasady przetwarzania danych użytkowników stron w domenie <strong>devlabstudy.ovh</strong> i jej subdomenach (w tym <strong>pc-hub.devlabstudy.ovh</strong> oraz <strong>webcraft.devlabstudy.ovh</strong>).</p>
+        <p>Administratorem serwisów jest właściciel projektu DevLabStudy. Kontakt z administratorem: <a href="/kontakt" style="color:var(--accent-blue)">formularz kontaktowy</a> lub <a href="mailto:kontakt@devlabstudy.ovh" style="color:var(--accent-blue)">kontakt@devlabstudy.ovh</a>.</p>
     </div>
 
     <div class="legal-section">
@@ -33,23 +33,23 @@ permalink: /polityka-prywatnosci/
 
     <div class="legal-section">
         <h2>3. Analityka i treści zewnętrzne</h2>
-        <p>Serwis może korzystać z Google Analytics 4 po uzyskaniu zgody użytkownika. Analityka służy do statystycznej oceny ruchu i poprawy serwisu.</p>
+        <p>Serwis korzysta z Google Analytics 4 oraz Microsoft Clarity po uprzednim uzyskaniu zgody użytkownika. Narzędzia te służą do statystycznej oceny ruchu, tworzenia map cieplnych (heatmap) oraz optymalizacji interfejsu i wydajności serwisu.</p>
         <p>Strony mogą zawierać treści zewnętrzne, np. YouTube, GitHub lub linki do pobierania. Zewnętrzni dostawcy mogą stosować własne pliki cookie i zasady prywatności.</p>
     </div>
 
     <div class="legal-section">
         <h2>4. Pliki cookie</h2>
-        <p>Używamy technicznych plików cookie niezbędnych do działania strony oraz, po zgodzie, plików analitycznych. Ustawieniami można zarządzać w banerze cookie lub w przeglądarce.</p>
-        <p>Preferencje cookie można zmienić przez link <strong>Ustawienia Cookies</strong> w stopce strony.</p>
+        <p>Używamy technicznych plików cookie oraz pamięci lokalnej (Local Storage) niezbędnych do działania strony oraz zapamiętywania preferencji prywatności, a także – po uzyskaniu zgody – opcjonalnych plików analitycznych i badawczych.</p>
+        <p>Preferencjami cookie można w każdej chwili zarządzać lub je zmienić za pomocą banera cookie lub klikając odnośnik <strong>// Ustawienia Cookies</strong> w stopce strony.</p>
     </div>
 
     <div class="legal-section">
         <h2>5. Prawa użytkownika</h2>
-        <p>Użytkownik może żądać dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania lub zgłosić sprzeciw. W tym celu skontaktuj się z administratorem.</p>
+        <p>Użytkownik ma prawo do żądania dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania lub wniesienia sprzeciwu wobec przetwarzania. W tym celu należy skontaktować się z administratorem za pośrednictwem poczty elektronicznej.</p>
     </div>
 
     <div class="legal-section">
         <h2>6. Zmiany polityki</h2>
-        <p>Polityka może być aktualizowana wraz ze zmianami serwisu lub przepisów. Aktualna wersja jest publikowana na tej stronie.</p>
+        <p>Polityka może być aktualizowana wraz ze zmianami serwisu lub przepisów prawnych. Aktualna wersja dokumentu jest zawsze publikowana na tej stronie.</p>
     </div>
 </div>
