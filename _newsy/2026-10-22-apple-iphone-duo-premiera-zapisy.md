@@ -4,12 +4,12 @@ title: "Apple iPhone Duo: Pierwszy składany smartfon Apple – specyfikacja, ce
 description: "Przegląd nowego, składanego iPhone'a Duo, jego specyfikacji, wariantów pamięci, cen oraz zasady zapisu na listę dostępności."
 date: 2026-10-22
 category: HARDWARE
-image: /assets/images/duo.jpg
+image: /assets/images/duo.webp
 ---
 
 iPhone Duo to wyjątkowy, pierwszy składany smartfon Apple: z zewnętrznym ekranem 5,4 cala do codziennych zadań i wewnętrznym 7,6 cala, który zamienia go w mały tablet. Zainteresowanie modelem jest bardzo duże, a dostawy mocno ograniczone i nie znamy jeszcze ich terminu. Dlatego uruchomiliśmy listę dostępności: wystarczy jeden zapis, a skontaktujemy się z Tobą, gdy tylko będzie można go kupić.
 
-![Apple iPhone Duo przód i ekran](/assets/images/duo.jpg)
+![Apple iPhone Duo przód i ekran](/assets/images/duo.webp)
 
 ## 1. Jak zapisać się na zakup iPhone'a Duo?
 
@@ -62,7 +62,7 @@ Każdą pojemność wybierzesz w dwóch kolorach: **gwiezdna biel** albo **nocne
 
 Po złożeniu iPhone Duo jest kompaktowy i wygodny do codziennych zadań, a po rozłożeniu daje największy ekran w historii iPhone’a. Możesz też częściowo go rozłożyć i postawić na stole, żeby prowadzić wideorozmowy albo oglądać filmy bez trzymania telefonu w dłoni i bez statywu.
 
-![Apple iPhone Duo widok z tyłu](/assets/images/back.jpg)
+![Apple iPhone Duo widok z tyłu](/assets/images/back.webp)
 
 Za płynne działanie odpowiada czip **A20 Pro** z chłodzeniem komorą parową, a podwójna bateria zapewnia do 31 godzin odtwarzania wideo na ekranie wewnętrznym. Z odpowiednim zasilaczem naładujesz iPhone'a Duo do 50% w około 20 minut.
 

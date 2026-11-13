@@ -6,7 +6,7 @@ role: "Proxmox VE Node #2 (24/7 Service Host)"
 model: "Dell Vostro SFF (Core i5-7400)"
 ram: "8 GB DDR4"
 storage: "ADATA SU900 SSD (MLC)"
-image: "/assets/images/vostro.jpeg"
+image: "/assets/images/vostro.webp"
 permalink: /hardware/dell-vostro-sff/
 ---
 

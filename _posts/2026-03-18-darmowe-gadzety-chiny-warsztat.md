@@ -4,7 +4,7 @@ title: "Lekcja pokory wobec chińskich opisów: Darmowe gadżety na warsztacie"
 category: hardware
 ---
 
-[![Zrzut ekranu z zamówienia](/assets/images/zamowienie-chiny.png)](/assets/images/zamowienie-chiny.png)
+[![Zrzut ekranu z zamówienia](/assets/images/zamowienie-chiny.webp)](/assets/images/zamowienie-chiny.webp)
 
 Siema! Dzisiaj na warsztat wjeżdża paczka, która miała być zestawem darmowych gadżetów, a okazała się lekcją pokory wobec chińskich opisów produktów. Jako fan dłubania w elektronice i posiadacz **Home Labu**, nie mogłem odpuścić sprawdzenia tych "cudów" techniki.
 
@@ -14,7 +14,7 @@ Zaczynamy od największego kłamczucha w zestawie. Kostka z dumnym napisem **120
 
 Wystarczy spojrzeć na tabliczkę znamionową: 5V przy 3.4A daje nam realne **17W**. To prawie 10 razy mniej niż obiecuje napis na obudowie! To idealny przykład na to, dlaczego do mojej Motoroli G35 czy Nokii 8 Sirocco używam tylko sprawdzonych zasilaczy. Ta kostka to raczej eksponat do mojej "Galerii Elektrośmieci".
 
-[![Testowana kostka](/assets/images/fake-ladowarka-ko71.jpg)](/assets/images/fake-ladowarka-ko71.jpg)
+[![Testowana kostka](/assets/images/fake-ladowarka-ko71.webp)](/assets/images/fake-ladowarka-ko71.webp)
 
 ### Mechaniczne Ramię – "Gęsia Szyja" vs Motorola
 
@@ -26,7 +26,7 @@ I tu największe zaskoczenie. To, co w opisie miało być "organizerem z przyssa
 
 Uchwyt ma specjalne wycięcia (max 7.3 mm), które stabilizują kable podczas lutowania. Koniec z "uciekającymi" przewodami i oparzonymi palcami. Mimo że nie ma obiecanej przyssawki, to jako podstawka warsztatowa sprawdza się świetnie. To ten typ narzędzia, który za 5-6 zł ratuje Ci życie, gdy musisz na szybko zlutować przerwany kabel USB.
 
-[![Uchwyt w akcji](/assets/images/uchwyt-do-lutowania.jpg)](/assets/images/uchwyt-do-lutowania.jpg)
+[![Uchwyt w akcji](/assets/images/uchwyt-do-lutowania.webp)](/assets/images/uchwyt-do-lutowania.webp)
 
 ### Werdykt Technika
 

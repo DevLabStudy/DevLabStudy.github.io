@@ -5,7 +5,7 @@ category: "MOBILE / VINTAGE & TEST"
 role: "Vintage Smartphone & Mobile Test Bench"
 model: "Samsung Galaxy S5 Neo (Exynos 7580 Octa)"
 ram: "2 GB RAM / 16 GB Storage"
-image: "/assets/images/neo.jpeg"
+image: "/assets/images/neo.webp"
 permalink: /hardware/samsung-galaxy-s5-neo/
 ---
 

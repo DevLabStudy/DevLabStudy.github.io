@@ -5,7 +5,7 @@ category: "MOBILE / LEGACY & TEST"
 role: "Test Bench & Legacy Lab Mobile Device"
 model: "HTC Desire 510 (Snapdragon 410)"
 ram: "1 GB RAM / 8 GB Storage"
-image: "/assets/images/desire.jpeg"
+image: "/assets/images/desire.webp"
 permalink: /hardware/htc-desire-510/
 ---
 

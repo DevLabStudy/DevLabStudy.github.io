@@ -34,4 +34,4 @@ Równocześnie zamknąłem etap migracji do **Oracle Cloud Instance (OCI)**. Sta
 
 Lab ciągle ewoluuje. Walka z Dellem pokazała, że redundancja i posiadanie małego, niezależnego węzła ARM (jak ta Nokia) to strzał w dziesiątkę. Kolejny krok? Postawienie na nogi systemu plików na Dellu i powrót do testów wyszukiwarki SearXNG. Stay tuned!
 
-[![Nokia instalująca openssh](/assets/images/nokia.jpg)](/assets/images/nokia.jpg)
+[![Nokia instalująca openssh](/assets/images/nokia.webp)](/assets/images/nokia.webp)

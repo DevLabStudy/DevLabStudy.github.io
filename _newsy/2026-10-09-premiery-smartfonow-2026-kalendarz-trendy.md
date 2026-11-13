@@ -4,7 +4,7 @@ title: "Premiery smartfonów 2026 – kalendarz premier, nowe modele i najważni
 description: "Kompleksowy przegląd rynku mobilnego 2026: kalendarz premier, szczegółowe opisy flagowców (Huawei, vivo, Apple, Samsung, Xiaomi), specyfikacje, opinie oraz analiza kluczowych trendów z AI i bateriami krzemowo-węglowymi."
 date: 2026-10-09
 category: HARDWARE
-image: /assets/images/pemiera.jpg
+image: /assets/images/pemiera.webp
 ---
 
 W 2026 roku smartfony wchodzą w kolejny etap głębokich zmian technologicznych. Lokalnie działająca sztuczna inteligencja (AI) zaczyna realnie zmieniać sposób, w jaki korzystamy z telefonu na co dzień, na horyzoncie pojawiają się innowacyjne konstrukcje typu tri-fold oraz składane flagowce, a skoki w pojemnościach baterii i podwyższonej odporności przestają być domeną niszowych modeli. W tym szczegółowym artykule znajdziesz kompleksowy, aktualizowany kalendarz premier, obszerny przegląd zaprezentowanych i nadchodzących urządzeń wraz z niezależną opinią ekspertów oraz dogłębną analizę kluczowych trendów kształtujących rynek mobile.
@@ -62,7 +62,7 @@ Poniższa tabela obejmuje smartfony już dostępne w oficjalnej sprzedaży, mode
 
 ## Najnowsze smartfony 2026, które już trafiły do sprzedaży
 
-![Najnowsze smartfony na rynku](/assets/images/telefony.jpg)
+![Najnowsze smartfony na rynku](/assets/images/telefony.webp)
 
 ### Huawei Pura 90s Pro i Pura 90s Pro Max
 * **Przekątna ekranu:** 6,6" (Pro) / 6,9" (Pro Max) LTPO OLED 1–120 Hz
@@ -181,7 +181,7 @@ Motorola razr fold to składany smartfon stworzony dla osób, które oczekują b
 
 ## Przegląd pozostałych flagowców i średniaków
 
-![Bogata oferta rynkowa smartfonów](/assets/images/telefoniki.jpg)
+![Bogata oferta rynkowa smartfonów](/assets/images/telefoniki.webp)
 
 * **Samsung Galaxy S26 FE:** Dostępny od 3 899 zł, oferuje pełny pakiet Galaxy AI, ekran Dynamic AMOLED 2X 120 Hz oraz 7 lat wsparcia systemowego.
 * **TCL NXTPAPER 70 Pro:** Wyjątkowy smartfon stworzony z myślą o ochronie wzroku, wyposażony w matowy ekran NXTPAPER 4.0 oraz fizyczny przycisk Max Ink zmieniający telefon w monochromatyczny czytnik.

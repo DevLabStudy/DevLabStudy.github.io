@@ -52,7 +52,7 @@ Potężny standard branżowy. CCNA wymaga głębokiego zrozumienia fundamentów 
 
 Cały proces przygotowań oraz zebrane materiały, schematy sieciowe i checklisty wrzucam do lokalnego katalogu projektu.
 
-[![Setup DevLab](/assets/images/kursy.jpeg)](/assets/images/kursy.jpeg)
+[![Setup DevLab](/assets/images/kursy.webp)](/assets/images/kursy.webp)
 
 > **Zrzut z bazy wiedzy:** Powyższa grafika przedstawia poglądową strukturę kursów i materiałów laboratoryjnych, z których aktualnie korzystam przy budowaniu topologii testowych.
 

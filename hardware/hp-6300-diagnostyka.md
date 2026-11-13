@@ -6,7 +6,7 @@ role: "Test Bench & Service Workstation"
 model: "HP Compaq Pro 6300 SFF (Core i5-3470)"
 ram: "16 GB DDR3"
 storage: "320 GB HDD"
-image: "/assets/images/diagnostyka.png"
+image: "/assets/images/diagnostyka.webp"
 permalink: /hardware/hp-6300-diagnostyka/
 ---
 

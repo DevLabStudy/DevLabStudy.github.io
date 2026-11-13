@@ -11,7 +11,7 @@ Za grosze wjechał nowy router od Xiaomi (w wersji Redmi), który przejął na s
 
 Oto dowód – stabilne, równe i pełne pasmo bez krztuszenia sieci ( test przeprowadzony telefonem Motorola g35 5g 8/256 ) :
 
-![Wynik Speedtest](/assets/images/Screenshot_20260529-164930.png)
+![Wynik Speedtest](/assets/images/Screenshot_20260529-164930.webp)
 
 ---
 
@@ -22,8 +22,8 @@ Oto dowód – stabilne, równe i pełne pasmo bez krztuszenia sieci ( test prze
 
 A tak prezentuje się całe aktualne stanowisko dowodzenia, które wylądowało na drukarce:
 
-![Stanowisko sieciowe cz 1](/assets/images/IMG_20260529_171607_hdr.jpg)
+![Stanowisko sieciowe cz 1](/assets/images/IMG_20260529_171607_hdr.webp)
 
-![Stanowisko sieciowe cz 2](/assets/images/IMG_20260529_171601_hdr.jpg)
+![Stanowisko sieciowe cz 2](/assets/images/IMG_20260529_171601_hdr.webp)
 
 Sprzęt kupiony za bezcen, a kultura pracy sieci wskoczyła na zupełnie inny poziom. Kolejny krok? Wjeżdża hEX refresh, a stary MikroTik idzie do odizolowanej strefy jako Sandbox i osobna sieć pod IoT! 🚀👨‍💻
