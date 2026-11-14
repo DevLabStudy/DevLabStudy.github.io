@@ -319,7 +319,7 @@ layout: default
             filter: brightness(1.1);
         }
 
-    /* SEKCJA INTERAKTYWNA (KUDOS & KOMENTARZE) */
+    /* SEKCJA KOMENTARZY */
     .post-interactions {
         margin-top: 50px;
         padding-top: 30px;
@@ -328,49 +328,6 @@ layout: default
         flex-direction: column;
         gap: 25px;
     }
-
-    .kudos-box {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background: rgba(0, 210, 255, 0.03);
-        border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
-        padding: 20px 25px;
-        border-radius: 10px;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .kudos-info {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.85rem;
-        color: var(--text-muted, #94a3b8);
-    }
-
-    .kudos-btn {
-        background: rgba(255, 94, 0, 0.1);
-        border: 1px solid rgba(255, 94, 0, 0.3);
-        color: #fff;
-        padding: 10px 20px;
-        border-radius: 6px;
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 800;
-        cursor: pointer;
-        transition: 0.2s;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-        .kudos-btn:hover {
-            background: var(--accent-contrast, #ff5e00);
-            transform: translateY(-2px);
-        }
-
-        .kudos-btn.liked {
-            background: rgba(255, 94, 0, 0.3);
-            border-color: var(--accent-contrast, #ff5e00);
-        }
 
     .comments-section {
         background: rgba(3, 3, 5, 0.6);
@@ -537,17 +494,8 @@ layout: default
             {{ content }}
         </article>
 
-        <!-- SEKCJA INTERAKTYWNA -->
+        <!-- SEKCJA KOMENTARZY -->
         <div class="post-interactions">
-            <div class="kudos-box">
-                <div class="kudos-info">
-                    // DOCENIASZ MATERIAŁ? ZOSTAW SYGNAŁ KUDOS.
-                </div>
-                <button class="kudos-btn" id="kudosBtn">
-                    [+] <span id="kudosCount">0</span> Kudos
-                </button>
-            </div>
-
             <div class="comments-section">
                 <h3 class="comments-title">Rejestr Komentarzy & Feedback</h3>
                 <p class="comments-placeholder">// Masz pytanie lub uwagi do konfiguracji? Zostaw wpis w lokalnym buforze:</p>
@@ -563,7 +511,7 @@ layout: default
         </div>
     </main>
 
-    <!-- BOCZny PANEL (SPIS TREŚCI + WSPARCIE) -->
+    <!-- BOCZNY PANEL (SPIS TREŚCI + WSPARCIE) -->
     <aside class="sidebar-wrapper">
         <div class="sidebar-toc">
             <h4 class="toc-title">// Spis Treści</h4>
@@ -631,35 +579,8 @@ layout: default
         headings.forEach((heading) => observer.observe(heading));
     }
 
-    // Logika Kudosów
-    const postId = window.location.pathname;
-    const kudosBtn = document.getElementById('kudosBtn');
-    const kudosCountSpan = document.getElementById('kudosCount');
-    let kudosKey = 'devlab_kudos_' + postId;
-    let likedKey = 'devlab_liked_' + postId;
-
-    let currentKudos = parseInt(localStorage.getItem(kudosKey)) || 0;
-    let hasLiked = localStorage.getItem(likedKey) === 'true';
-
-    kudosCountSpan.textContent = currentKudos;
-    if (hasLiked) kudosBtn.classList.add('liked');
-
-    kudosBtn.addEventListener('click', () => {
-        if (!hasLiked) {
-            currentKudos++;
-            hasLiked = true;
-            kudosBtn.classList.add('liked');
-        } else {
-            currentKudos = Math.max(0, currentKudos - 1);
-            hasLiked = false;
-            kudosBtn.classList.remove('liked');
-        }
-        localStorage.setItem(kudosKey, currentKudos);
-        localStorage.setItem(likedKey, hasLiked);
-        kudosCountSpan.textContent = currentKudos;
-    });
-
     // Logika Komentarzy (z edycją i usuwaniem)
+    const postId = window.location.pathname;
     const commentAuthor = document.getElementById('commentAuthor');
     const commentText = document.getElementById('commentText');
     const commentSubmit = document.getElementById('commentSubmit');
