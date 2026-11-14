@@ -32,14 +32,15 @@ permalink: /polityka-prywatnosci/
     </div>
 
     <div class="legal-section">
-        <h2>3. Analityka i treści zewnętrzne</h2>
-        <p>Serwis korzysta z Google Analytics 4 oraz Microsoft Clarity po uprzednim uzyskaniu zgody użytkownika. Narzędzia te służą do statystycznej oceny ruchu, tworzenia map cieplnych (heatmap) oraz optymalizacji interfejsu i wydajności serwisu.</p>
+        <h2>3. Analityka, Google Tag Manager i treści zewnętrzne</h2>
+        <p>Serwis wykorzystuje platformę <strong>Google Tag Manager</strong> do zarządzania skryptami analitycznymi i śledzącymi. Za jej pośrednictwem – po uprzednim uzyskaniu świadomej zgody użytkownika (zgodnie z Google Consent Mode v2) – uruchamiane są narzędzia takie jak <strong>Google Analytics 4</strong> oraz <strong>Microsoft Clarity</strong>.</p>
+        <p>Narzędzia te służą do statystycznej oceny ruchu, tworzenia map cieplnych (heatmap) oraz optymalizacji interfejsu i wydajności serwisu.</p>
         <p>Strony mogą zawierać treści zewnętrzne, np. YouTube, GitHub lub linki do pobierania. Zewnętrzni dostawcy mogą stosować własne pliki cookie i zasady prywatności.</p>
     </div>
 
     <div class="legal-section">
-        <h2>4. Pliki cookie</h2>
-        <p>Używamy technicznych plików cookie oraz pamięci lokalnej (Local Storage) niezbędnych do działania strony oraz zapamiętywania preferencji prywatności, a także – po uzyskaniu zgody – opcjonalnych plików analitycznych i badawczych.</p>
+        <h2>4. Pliki cookie i mechanizm zgody</h2>
+        <p>Używamy technicznych plików cookie oraz pamięci lokalnej (Local Storage) niezbędnych do działania strony oraz zapamiętywania preferencji prywatności (w tym wyboru w banerze cookie). Pliki analityczne i badawcze uruchamiają się wyłącznie po wyrażeniu zgody („Akceptuj wszystkie”).</p>
         <p>Preferencjami cookie można w każdej chwili zarządzać lub je zmienić za pomocą banera cookie lub klikając odnośnik <strong>// Ustawienia Cookies</strong> w stopce strony.</p>
     </div>
 

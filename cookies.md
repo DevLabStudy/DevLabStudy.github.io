@@ -22,19 +22,20 @@ W naszych serwisach stosujemy następujące rodzaje ciasteczek oraz pamięci lok
    - **Czas przechowywania:** Trwałe (do momentu wyczyszczenia pamięci przeglądarki).
    - **Wymaganie zgody:** Nie (wymagane do prawidłowego działania wyboru prywatności).
 
-2. **Analityczne i Badania UX (Opcjonalne / Strony trzecie):**
-   - **Dostawcy:** Google Analytics 4 (Google Ireland Limited) oraz Microsoft Clarity (Microsoft Corporation)
-   - **Identyfikatory:** `_ga`, `_ga_*`, `_clck`, `_clsk`
-   - **Cel:** Zbieranie anonimowych statystyk ruchu, liczby odwiedzin, tworzenie map cieplnych (heatmap) oraz analiza interakcji Użytkowników w celu optymalizacji interfejsu stron.
+2. **Analityczne, Marketingowe i Badania UX (Opcjonalne / Strony trzecie):**
+   - **Zarządzanie skryptami:** Google Tag Manager (Google Ireland Limited)
+   - **Dostawcy narzędzi:** Google Analytics 4 oraz Microsoft Clarity (Microsoft Corporation)
+   - **Identyfikatory:** `_ga`, `_ga_*`, `_clck`, `_clsk`, a także znaczniki zarządzane przez GTM.
+   - **Cel:** Zbieranie anonimowych statystyk ruchu, liczby odwiedzin, tworzenie map cieplnych (heatmap) oraz analiza interakcji Użytkowników za pośrednictwem systemu Google Tag Manager w celu optymalizacji interfejsu stron.
    - **Czas przechowywania:** Od sesji do 2 lat.
    - **Wymaganie zgody:** Tak (uruchamiane wyłącznie po kliknięciu „Akceptuj wszystkie”).
 
 ---
 
-### 4. Analityka ruchu, Microsoft Clarity i Google Consent Mode v2
-1. Domyślnie, przed podjęciem decyzji na banerze, analityczne pliki cookie oraz narzędzia śledzące (Google Analytics 4 i Microsoft Clarity) są **całkowicie zablokowane** (tryb `analytics_storage: denied`).
+### 4. Google Tag Manager, Microsoft Clarity i Google Consent Mode v2
+1. Domyślnie, przed podjęciem decyzji na banerze, analityczne pliki cookie oraz narzędzia śledzące i tagi ładowane przez **Google Tag Manager** są **całkowicie zablokowane** (tryb `analytics_storage: denied`).
 2. Wybierając opcję **„Wymagane tylko”** lub **„Odrzuć opcjonalne”**, analityczne i badawcze pliki cookie nie zostaną zapisane na Twoim urządzeniu.
-3. Wybierając opcję **„Akceptuj wszystkie”**, wyrażasz zgodę na przetwarzanie danych analitycznych przez Google Analytics oraz Microsoft Clarity.
+3. Wybierając opcję **„Akceptuj wszystkie”**, wyrażasz zgodę na aktywację tagów analitycznych i badawczych za pośrednictwem Google Tag Managera.
 
 ---
 
