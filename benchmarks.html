@@ -18,7 +18,7 @@ url: /benchmarks
     .category-title {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.9rem;
-        color: #ff9900;
+        color: var(--accent-primary);
         text-transform: uppercase;
         margin-bottom: 20px;
         font-weight: 800;
@@ -27,9 +27,13 @@ url: /benchmarks
         align-items: center;
         gap: 12px;
     }
-    .category-title::after {
-        content: ''; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08);
-    }
+
+        .category-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
 
     .devices-grid {
         display: grid;
@@ -38,8 +42,8 @@ url: /benchmarks
     }
 
     .device-card {
-        background: rgba(15, 23, 42, 0.75);
-        border: 1px solid rgba(255, 153, 0, 0.25);
+        background: var(--card-bg);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, var(--border));
         border-radius: 14px;
         padding: 25px;
         backdrop-filter: blur(10px);
@@ -48,16 +52,17 @@ url: /benchmarks
         justify-content: space-between;
         transition: all 0.3s ease;
     }
-    .device-card:hover {
-        border-color: #ff9900;
-        transform: translateY(-3px);
-        box-shadow: 0 10px 30px rgba(255, 153, 0, 0.15);
-    }
+
+        .device-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-3px);
+            box-shadow: var(--card-shadow);
+        }
 
     .btn-open-test {
         display: inline-block;
-        background: #ff9900;
-        color: #030305;
+        background: var(--accent-primary);
+        color: #ffffff;
         padding: 10px 18px;
         border-radius: 8px;
         font-family: 'JetBrains Mono', monospace;
@@ -67,14 +72,19 @@ url: /benchmarks
         text-decoration: none;
         margin-top: 15px;
         text-align: center;
+        transition: opacity 0.2s;
     }
+
+        .btn-open-test:hover {
+            opacity: 0.9;
+        }
 </style>
 
 <div class="hub-header">
-    <h1 style="font-family: 'JetBrains Mono', monospace; font-size: 3rem; color: #fff; margin: 0 0 10px 0;">
+    <h1 style="font-family: 'JetBrains Mono', monospace; font-size: 3rem; color: var(--text-main); margin: 0 0 10px 0;">
         BENCHMARKS
     </h1>
-    <p style="color: #94a3b8; font-size: 1rem;">
+    <p style="color: var(--text-muted); font-size: 1rem;">
         Wybierz kategorię urządzeń, aby przejść do szczegółowych raportów z testów.
     </p>
 </div>
@@ -83,40 +93,40 @@ url: /benchmarks
 <div class="category-section">
     <div class="category-title">// 1. KOMPUTERY PC & ZESTAWY CUSTOM</div>
     <div class="devices-grid">
-        
+
         {% if site.data.komputery %}
-            {% for pc in site.data.komputery %}
-            <div class="device-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: #fff; font-size: 1.2rem;">{{ pc.title }}</span>
-                        <span style="color: #10b981; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[ZAKOŃCZONY]</span>
-                    </div>
-                    <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;">
-                        Koszt całkowity: {{ pc.totalCost }} PLN
-                    </p>
+        {% for pc in site.data.komputery %}
+        <div class="device-card">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: var(--text-main); font-size: 1.2rem;">{{ pc.title }}</span>
+                    <span style="color: #10b981; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[ZAKOŃCZONY]</span>
                 </div>
-                <a href="{{ pc.url }}" class="btn-open-test">
-                    Otwórz Raport Z Testów PC →
-                </a>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">
+                    Koszt całkowity: {{ pc.totalCost }} PLN
+                </p>
             </div>
-            {% endfor %}
+            <a href="{{ pc.url }}" class="btn-open-test">
+                Otwórz Raport Z Testów PC →
+            </a>
+        </div>
+        {% endfor %}
         {% else %}
-            <!-- FALLBACK HARDCODED -->
-            <div class="device-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: #fff; font-size: 1.2rem;">PC #1: BUDGET 1080P</span>
-                        <span style="color: #10b981; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[ZAKOŃCZONY]</span>
-                    </div>
-                    <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;">
-                        Ryzen 5 1600AF | RX 570 4GB | 16GB DDR4
-                    </p>
+        <!-- FALLBACK HARDCODED -->
+        <div class="device-card">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: var(--text-main); font-size: 1.2rem;">PC #1: BUDGET 1080P</span>
+                    <span style="color: #10b981; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[ZAKOŃCZONY]</span>
                 </div>
-                <a href="/testy/komputery/pc-1-ryzen-rx570/" class="btn-open-test">
-                    Otwórz Raport Z Testów PC #1 →
-                </a>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">
+                    Ryzen 5 1600AF | RX 570 4GB | 16GB DDR4
+                </p>
             </div>
+            <a href="/testy/komputery/pc-1-ryzen-rx570/" class="btn-open-test">
+                Otwórz Raport Z Testów PC #1 →
+            </a>
+        </div>
         {% endif %}
 
     </div>
@@ -126,40 +136,40 @@ url: /benchmarks
 <div class="category-section">
     <div class="category-title">// 2. TELEFONY & URZĄDZENIA MOBILNE</div>
     <div class="devices-grid">
-        
+
         {% if site.data.telefony %}
-            {% for phone in site.data.telefony %}
-            <div class="device-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: #fff; font-size: 1.2rem;">{{ phone.title }}</span>
-                        <span style="color: #a855f7; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[PRZETESTOWANY]</span>
-                    </div>
-                    <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;">
-                        {{ phone.cpu }} | {{ phone.ram }} RAM | {{ phone.os }}
-                    </p>
+        {% for phone in site.data.telefony %}
+        <div class="device-card">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: var(--text-main); font-size: 1.2rem;">{{ phone.title }}</span>
+                    <span style="color: #a855f7; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[PRZETESTOWANY]</span>
                 </div>
-                <a href="/testy/telefony/{{ phone.id }}/" class="btn-open-test">
-                    Otwórz Raport Z Testów Telefonu →
-                </a>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">
+                    {{ phone.cpu }} | {{ phone.ram }} RAM | {{ phone.os }}
+                </p>
             </div>
-            {% endfor %}
+            <a href="/testy/telefony/{{ phone.id }}/" class="btn-open-test">
+                Otwórz Raport Z Testów Telefonu →
+            </a>
+        </div>
+        {% endfor %}
         {% else %}
-            <!-- KARTA DLA MOTOROLA MOTO G35 5G SERWOWANA Z /testy/telefony/ -->
-            <div class="device-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: #fff; font-size: 1.2rem;">MOTO G35 5G</span>
-                        <span style="color: #a855f7; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[PRZETESTOWANY]</span>
-                    </div>
-                    <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px;">
-                        Unisoc T760 | Mali-G57 | 8 GB RAM | Android 16
-                    </p>
+        <!-- KARTA DLA MOTOROLA MOTO G35 5G -->
+        <div class="device-card">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: var(--text-main); font-size: 1.2rem;">MOTO G35 5G</span>
+                    <span style="color: #a855f7; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[PRZETESTOWANY]</span>
                 </div>
-                <a href="/testy/telefony/moto-g35-5g/" class="btn-open-test">
-                    Otwórz Raport Z Testów Telefonu →
-                </a>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">
+                    Unisoc T760 | Mali-G57 | 8 GB RAM | Android 16
+                </p>
             </div>
+            <a href="/testy/telefony/moto-g35-5g/" class="btn-open-test">
+                Otwórz Raport Z Testów Telefonu →
+            </a>
+        </div>
         {% endif %}
 
     </div>

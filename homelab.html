@@ -4,125 +4,147 @@ title: HomeLab Inventory
 ---
 
 <style>
-    .hero-homelab { 
-        margin-bottom: 50px; 
+    .hero-homelab {
+        margin-bottom: 50px;
     }
-    .hero-text { text-align: left; }
-    
-    .hero-homelab h2 { 
-        font-size: 2.8rem; 
-        margin: 0 0 12px 0; 
-        background: linear-gradient(135deg, var(--text-main) 30%, var(--accent-blue) 100%); 
-        -webkit-background-clip: text; 
-        -webkit-text-fill-color: transparent; 
-        font-weight: 900; 
-        letter-spacing: -1.5px; 
+
+    .hero-text {
+        text-align: left;
     }
-    
-    .hero-homelab p { 
-        color: var(--accent-contrast); 
-        font-size: 0.95rem; 
-        font-family: 'JetBrains Mono', monospace; 
-        margin: 0; 
+
+    .hero-homelab h2 {
+        font-size: 2.8rem;
+        margin: 0 0 12px 0;
+        background: linear-gradient(135deg, var(--text-main) 30%, var(--accent-primary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-homelab p {
+        color: var(--accent-secondary);
+        font-size: 0.95rem;
+        font-family: 'JetBrains Mono', monospace;
+        margin: 0;
         font-weight: 700;
         letter-spacing: 1px;
     }
 
-    .section-title { 
-        font-family: 'JetBrains Mono', monospace; 
-        color: #fff; 
-        border-left: 4px solid var(--accent-contrast); 
-        padding-left: 15px; 
-        margin: 50px 0 25px 0; 
-        font-size: 1.3rem; 
-        text-transform: uppercase; 
+    .section-title {
+        font-family: 'JetBrains Mono', monospace;
+        color: var(--text-main);
+        border-left: 4px solid var(--accent-secondary);
+        padding-left: 15px;
+        margin: 50px 0 25px 0;
+        font-size: 1.3rem;
+        text-transform: uppercase;
         letter-spacing: 1px;
     }
 
-    .nodes-grid { 
-        display: grid; 
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
-        gap: 25px; 
-        margin-bottom: 30px; 
+    .nodes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
     }
-    
-    .node-card { 
-        background: var(--card-bg); 
-        border: 1px solid var(--border); 
-        padding: 30px; 
-        border-radius: 12px; 
-        position: relative; 
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
-        backdrop-filter: blur(10px); 
+
+    .node-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 30px;
+        border-radius: 12px;
+        position: relative;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(10px);
         display: flex;
         flex-direction: column;
     }
-    
-    .node-card:hover { 
-        border-color: var(--accent-blue); 
-        transform: translateY(-4px); 
-        box-shadow: 0 10px 30px rgba(0, 210, 255, 0.1); 
-        background: rgba(10, 15, 25, 0.8);
-    }
-    
+
+        .node-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow);
+        }
+
     /* Status Badge */
-    .status-badge { 
-        position: absolute; 
-        top: 25px; 
-        right: 25px; 
-        background: rgba(0, 210, 255, 0.08); 
-        color: var(--accent-blue); 
-        padding: 5px 12px; 
-        border-radius: 20px; 
-        font-weight: 800; 
-        font-size: 0.7rem; 
-        border: 1px solid rgba(0, 210, 255, 0.25); 
-        text-transform: uppercase; 
-        font-family: 'JetBrains Mono', monospace; 
+    .status-badge {
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+        color: var(--accent-primary);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-weight: 800;
+        font-size: 0.7rem;
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
+        text-transform: uppercase;
+        font-family: 'JetBrains Mono', monospace;
     }
-    .status-badge.inactive { background: rgba(255, 94, 0, 0.08); color: var(--accent-contrast); border-color: rgba(255, 94, 0, 0.25); }
-    .status-badge.migration { background: rgba(245, 158, 11, 0.08); color: #f59e0b; border-color: rgba(245, 158, 11, 0.25); }
-    .status-badge.mobile { background: rgba(0, 210, 255, 0.08); color: var(--accent-blue); border-color: rgba(0, 210, 255, 0.25); }
-    .status-badge.phone { background: rgba(168, 85, 247, 0.08); color: #c084fc; border-color: rgba(168, 85, 247, 0.25); }
-    
-    .node-name { 
-        font-size: 1.15rem; 
-        font-weight: 800; 
-        margin-bottom: 20px; 
-        display: block; 
-        padding-right: 70px; 
-        color: var(--text-main); 
-        font-family: 'JetBrains Mono', monospace; 
+
+        .status-badge.inactive {
+            background: color-mix(in srgb, var(--accent-contrast) 10%, transparent);
+            color: var(--accent-contrast);
+            border-color: color-mix(in srgb, var(--accent-contrast) 25%, transparent);
+        }
+
+        .status-badge.migration {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border-color: rgba(245, 158, 11, 0.25);
+        }
+
+        .status-badge.mobile {
+            background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+            color: var(--accent-primary);
+            border-color: color-mix(in srgb, var(--accent-primary) 25%, transparent);
+        }
+
+        .status-badge.phone {
+            background: rgba(168, 85, 247, 0.1);
+            color: #c084fc;
+            border-color: rgba(168, 85, 247, 0.25);
+        }
+
+    .node-name {
+        font-size: 1.15rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        display: block;
+        padding-right: 70px;
+        color: var(--text-main);
+        font-family: 'JetBrains Mono', monospace;
         letter-spacing: -0.5px;
     }
-    
-    .spec-line { 
-        display: flex; 
-        align-items: center; 
-        margin-bottom: 10px; 
-        padding-bottom: 10px; 
-        border-bottom: 1px dashed rgba(255, 255, 255, 0.06); 
-        font-size: 0.88rem; 
-        font-family: 'JetBrains Mono', monospace; 
-        color: var(--text-main); 
+
+    .spec-line {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed var(--border);
+        font-size: 0.88rem;
+        font-family: 'JetBrains Mono', monospace;
+        color: var(--text-main);
     }
-    
-    .spec-label { 
-        color: var(--text-muted); 
-        width: 105px; 
-        font-weight: 600; 
-        font-family: 'JetBrains Mono', monospace; 
-        font-size: 0.78rem; 
-        flex-shrink: 0; 
+
+    .spec-label {
+        color: var(--text-muted);
+        width: 105px;
+        font-weight: 600;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        flex-shrink: 0;
     }
 
     .card-btn {
         display: inline-block;
         margin-top: 20px;
         padding: 8px 16px;
-        background: rgba(0, 210, 255, 0.08);
-        color: var(--accent-blue);
-        border: 1px solid rgba(0, 210, 255, 0.3);
+        background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+        color: var(--accent-primary);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
         border-radius: 6px;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.8rem;
@@ -133,11 +155,11 @@ title: HomeLab Inventory
         align-self: flex-start;
     }
 
-    .card-btn:hover {
-        background: var(--accent-blue);
-        color: #0a0f19;
-        box-shadow: 0 4px 12px rgba(0, 210, 255, 0.2);
-    }
+        .card-btn:hover {
+            background: var(--accent-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        }
 </style>
 
 <section class="hero-homelab">
