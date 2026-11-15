@@ -92,6 +92,38 @@ title: "Linux Sandbox Terminal"
         display: block;
         background: #05070c;
     }
+
+    .package-suggestion-box {
+        margin-top: 20px;
+        padding: 16px 22px;
+        background: var(--card-bg);
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+    }
+
+    .package-suggestion-link {
+        color: var(--accent-primary);
+        font-weight: 700;
+        text-decoration: none;
+        padding: 6px 14px;
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
+        transition: all 0.2s ease;
+    }
+
+    .package-suggestion-link:hover {
+        background: var(--accent-primary);
+        color: #ffffff;
+    }
 </style>
 
 <div class="terminal-page-container">
@@ -110,8 +142,11 @@ title: "Linux Sandbox Terminal"
             <div class="terminal-title-text">visitor@oracle-vps: ~ (bash)</div>
             <a href="https://terminal.devlabstudy.ovh" target="_blank" style="font-size: 0.75rem; color: var(--accent-primary); text-decoration: none; font-weight: 700;">PEŁNY EKRAN ↗</a>
         </div>
-        
         <!-- Osadzenie prawdziwego terminala przez bezpieczny tunel Cloudflare -->
         <iframe src="https://terminal.devlabstudy.ovh" class="terminal-iframe" title="Linux Terminal Sandbox"></iframe>
+    </div>
+    <div class="package-suggestion-box">
+        <span>// Brakuje Ci jakiegoś narzędzia CLI lub masz pomysł na zainstalowanie nowego pakietu?</span>
+        <a href="/kontakt" class="package-suggestion-link">Zaproponuj pakiet --&gt;</a>
     </div>
 </div>

@@ -117,9 +117,10 @@
             background: var(--bg-nav);
             border-bottom: 1px solid var(--border);
             padding: 14px 32px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            gap: 20px;
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -175,44 +176,31 @@
             }
         }
 
-        .nav-bottom-row {
+        .nav-center {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-            gap: 10px;
-            border-top: 1px solid var(--border);
-            padding-top: 10px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-            .nav-bottom-row::-webkit-scrollbar {
-                display: none;
-            }
-
-        .nav-links-container {
-            display: flex;
+            justify-content: flex-end;
             align-items: center;
             gap: 6px;
-            flex-wrap: nowrap;
             position: relative;
-            padding-bottom: 6px;
         }
 
-        .nav-hover-line {
+        .nav-indicator {
             position: absolute;
-            bottom: 0;
+            bottom: -10px;
             left: 0;
             height: 2px;
             background-color: var(--accent-primary);
             border-radius: 2px;
-            pointer-events: none;
-            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
-            opacity: 0;
-            box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary) 60%, transparent);
             z-index: 5;
+            box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary) 60%, transparent);
+            pointer-events: none;
+            opacity: 0;
+            transition: none;
         }
+
+            .nav-indicator.animated {
+                transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            }
 
         .mobile-menu-toggle {
             display: none;
@@ -248,6 +236,8 @@
             align-items: center;
             gap: 6px;
             white-space: nowrap;
+            position: relative;
+            z-index: 2;
         }
 
             .nav-link-btn:hover,
@@ -712,30 +702,31 @@
 
         @media (max-width: 1024px) {
             .navbar {
+                grid-template-columns: 1fr;
                 padding: 12px 18px;
+                gap: 12px;
             }
 
             .mobile-menu-toggle {
                 display: flex;
             }
 
-            .nav-bottom-row {
+            .nav-center {
                 display: none;
                 flex-direction: column;
                 align-items: stretch;
+                width: 100%;
                 gap: 6px;
-                padding-bottom: 10px;
+                padding-top: 10px;
+                border-top: 1px solid var(--border);
             }
 
-                .nav-bottom-row.mobile-active {
+                .nav-center.mobile-active {
                     display: flex;
                 }
 
-            .nav-links-container {
-                flex-direction: column;
-                align-items: stretch;
-                width: 100%;
-                padding-bottom: 0;
+            .nav-indicator {
+                display: none !important;
             }
 
             .nav-link-btn {
@@ -840,57 +831,55 @@
             </div>
         </div>
 
-        <div class="nav-bottom-row" id="navBottomRow">
-            <div class="nav-links-container" id="navLinksContainer">
-                <!-- Ruchoma linia podążająca za kursorem -->
-                <div class="nav-hover-line" id="navHoverLine"></div>
+        <div class="nav-center" id="navCenter">
+            <!-- Linia podążająca za kursorem -->
+            <div class="nav-indicator" id="navIndicator"></div>
 
-                <a href="/" class="nav-link-btn {% if page.url == '/' %}active-page{% endif %}">Hub</a>
-                <a href="/newsy" class="nav-link-btn {% if page.url contains 'newsy' %}active-page{% endif %}">Newsy</a>
-                <a href="/blog" class="nav-link-btn {% if page.url contains 'blog' %}active-page{% endif %}">Blog</a>
-                <a href="/poradniki" class="nav-link-btn {% if page.url contains 'poradniki' %}active-page{% endif %}">Poradniki</a>
-                <a href="/linux" class="nav-link-btn {% if page.url contains 'linux' %}active-page{% endif %}">Linux</a>
-                <a href="/narzedzia" class="nav-link-btn {% if page.url contains 'narzedzia' %}active-page{% endif %}">Narzędzia</a>
-                <a href="/homelab" class="nav-link-btn {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}active-page{% endif %}">HomeLab</a>
+            <a href="/" class="nav-link-btn {% if page.url == '/' %}active-page{% endif %}">Hub</a>
+            <a href="/newsy" class="nav-link-btn {% if page.url contains 'newsy' %}active-page{% endif %}">Newsy</a>
+            <a href="/blog" class="nav-link-btn {% if page.url contains 'blog' %}active-page{% endif %}">Blog</a>
+            <a href="/poradniki" class="nav-link-btn {% if page.url contains 'poradniki' %}active-page{% endif %}">Poradniki</a>
+            <a href="/linux" class="nav-link-btn {% if page.url contains 'linux' or page.url contains 'terminal' %}active-page{% endif %}">Linux</a>
+            <a href="/narzedzia" class="nav-link-btn {% if page.url contains 'narzedzia' %}active-page{% endif %}">Narzędzia</a>
+            <a href="/homelab" class="nav-link-btn {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}active-page{% endif %}">HomeLab</a>
 
-                <div class="dropdown">
-                    <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}">Usługi ▾</a>
-                    <div class="dropdown-content">
-                        <div class="dropdown-links-wrapper">
-                            <a href="/webcraft">WebCraft Studio <span>↗</span></a>
-                            <a href="/script">ScriptCraft CLI <span>↗</span></a>
-                        </div>
+            <div class="dropdown" id="dropdownServices">
+                <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}">Usługi ▾</a>
+                <div class="dropdown-content">
+                    <div class="dropdown-links-wrapper">
+                        <a href="/webcraft">WebCraft Studio <span>↗</span></a>
+                        <a href="/script">ScriptCraft CLI <span>↗</span></a>
                     </div>
                 </div>
-
-                <a href="/sponsors" class="nav-link-btn {% if page.url contains 'sponsors' %}active-page{% endif %}">Sponsors</a>
-
-                <div class="dropdown">
-                    <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Apps ▾</a>
-                    <div class="dropdown-content">
-                        <div class="dropdown-links-wrapper">
-                            <a href="/orbit">Orbit Dashboard <span>↗</span></a>
-                            <div class="disabled-link">
-                                <span class="link-text">Homelab Control Center</span>
-                                <span class="beta-hover-text">[ Awaiting Certificate ]</span>
-                                <span class="badge-work">In Work</span>
-                            </div>
-                            <a href="/dinstall">dinstall CLI <span>↗</span></a>
-                            <a href="/pulse">Pulse Lang (DSL) <span>↗</span></a>
-                            <a href="/disk">ScriptDisk <span>↗</span></a>
-                            <div class="disabled-link">
-                                <span class="link-text">Garmin Watch Face</span>
-                                <span class="beta-hover-text">[ Watch Face Tests ]</span>
-                                <span class="badge-work">In Work</span>
-                            </div>
-                            <a href="/phone">Mobile App <span>↗</span></a>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Benchmarks</a>
-                <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
             </div>
+
+            <a href="/sponsors" class="nav-link-btn {% if page.url contains 'sponsors' %}active-page{% endif %}">Sponsors</a>
+
+            <div class="dropdown" id="dropdownApps">
+                <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Apps ▾</a>
+                <div class="dropdown-content">
+                    <div class="dropdown-links-wrapper">
+                        <a href="/orbit">Orbit Dashboard <span>↗</span></a>
+                        <div class="disabled-link">
+                            <span class="link-text">Homelab Control Center</span>
+                            <span class="beta-hover-text">[ Awaiting Certificate ]</span>
+                            <span class="badge-work">In Work</span>
+                        </div>
+                        <a href="/dinstall">dinstall CLI <span>↗</span></a>
+                        <a href="/pulse">Pulse Lang (DSL) <span>↗</span></a>
+                        <a href="/disk">ScriptDisk <span>↗</span></a>
+                        <div class="disabled-link">
+                            <span class="link-text">Garmin Watch Face</span>
+                            <span class="beta-hover-text">[ Watch Face Tests ]</span>
+                            <span class="badge-work">In Work</span>
+                        </div>
+                        <a href="/phone">Mobile App <span>↗</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Benchmarks</a>
+            <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
         </div>
     </nav>
 
@@ -1073,11 +1062,11 @@
             observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
 
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            const navBottomRow = document.getElementById('navBottomRow');
+            const navCenter = document.getElementById('navCenter');
 
-            if (mobileMenuBtn && navBottomRow) {
+            if (mobileMenuBtn && navCenter) {
                 mobileMenuBtn.addEventListener('click', () => {
-                    navBottomRow.classList.toggle('mobile-active');
+                    navCenter.classList.toggle('mobile-active');
                 });
             }
 
@@ -1092,55 +1081,82 @@
                 });
             });
 
-            // STABILNY EFEKT PODĄŻAJĄCEJ LINII W GÓROWYM MENU
-            const navContainer = document.getElementById('navLinksContainer');
-            const hoverLine = document.getElementById('navHoverLine');
-            const navButtons = navContainer ? navContainer.querySelectorAll('.nav-link-btn') : [];
+            // ── PŁYNNY WSKAŹNIK Z PAMIĘCIĄ POPRZEDNIEJ POZYCJI (SPA-LIKE) ──
+            const indicator = document.getElementById('navIndicator');
+            const activeLink = navCenter.querySelector('.nav-link-btn.active-page') || navCenter.querySelector('.nav-link-btn');
 
-            if (navContainer && hoverLine && navButtons.length > 0) {
-                const activeBtn = navContainer.querySelector('.nav-link-btn.active-page');
-                let currentActiveTarget = activeBtn;
+            function positionIndicator(targetEl, enableAnimation = true) {
+                if (!targetEl || window.innerWidth <= 1024) return;
 
-                function positionLine(targetElement) {
-                    const containerRect = navContainer.getBoundingClientRect();
-                    const targetRect = targetElement.getBoundingClientRect();
-                    hoverLine.style.width = `${targetRect.width}px`;
-                    hoverLine.style.transform = `translateX(${targetRect.left - containerRect.left}px)`;
-                    hoverLine.style.opacity = '1';
+                const parentRect = navCenter.getBoundingClientRect();
+                const targetRect = targetEl.getBoundingClientRect();
+                const leftOffset = targetRect.left - parentRect.left;
+                const targetWidth = targetRect.width;
+
+                if (enableAnimation) {
+                    indicator.classList.add('animated');
+                } else {
+                    indicator.classList.remove('animated');
                 }
 
-                // Inicjalizacja pozycji na aktywnej stronie po załadowaniu
-                if (currentActiveTarget) {
-                    positionLine(currentActiveTarget);
-                }
-
-                navButtons.forEach(btn => {
-                    btn.addEventListener('mouseenter', () => {
-                        positionLine(btn);
-                    });
-
-                    // Po kliknięciu przypisujemy nowy element jako stały punkt odniesienia (zero skakania i bugów)
-                    btn.addEventListener('click', () => {
-                        currentActiveTarget = btn;
-                        positionLine(btn);
-                    });
-                });
-
-                navContainer.addEventListener('mouseleave', () => {
-                    if (currentActiveTarget) {
-                        positionLine(currentActiveTarget);
-                    } else {
-                        hoverLine.style.opacity = '0';
-                    }
-                });
-
-                // Aktualizacja pozycji linii przy zmianie rozmiaru okna
-                window.addEventListener('resize', () => {
-                    if (currentActiveTarget) {
-                        positionLine(currentActiveTarget);
-                    }
-                });
+                indicator.style.width = `${targetWidth}px`;
+                indicator.style.transform = `translateX(${leftOffset}px)`;
+                indicator.style.opacity = '1';
             }
+
+            const allNavLinks = navCenter.querySelectorAll('a');
+            allNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth > 1024 && indicator.style.opacity === '1') {
+                        sessionStorage.setItem('devlab_nav_prev_width', indicator.style.width);
+                        sessionStorage.setItem('devlab_nav_prev_transform', indicator.style.transform);
+                    }
+                });
+            });
+
+            document.fonts.ready.then(() => {
+                const prevWidth = sessionStorage.getItem('devlab_nav_prev_width');
+                const prevTransform = sessionStorage.getItem('devlab_nav_prev_transform');
+
+                if (prevWidth && prevTransform && window.innerWidth > 1024) {
+                    indicator.classList.remove('animated');
+                    indicator.style.width = prevWidth;
+                    indicator.style.transform = prevTransform;
+                    indicator.style.opacity = '1';
+
+                    sessionStorage.removeItem('devlab_nav_prev_width');
+                    sessionStorage.removeItem('devlab_nav_prev_transform');
+
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            positionIndicator(activeLink, true);
+                        });
+                    });
+                } else {
+                    positionIndicator(activeLink, false);
+                }
+            });
+
+            const mainNavBtns = navCenter.querySelectorAll(':scope > .nav-link-btn, :scope > .dropdown');
+            mainNavBtns.forEach(item => {
+                const buttonToHighlight = item.classList.contains('dropdown') ? item.querySelector('.dropbtn') : item;
+
+                item.addEventListener('mouseenter', () => {
+                    if (window.innerWidth > 1024) positionIndicator(buttonToHighlight, true);
+                });
+            });
+
+            navCenter.addEventListener('mouseleave', () => {
+                if (window.innerWidth > 1024) positionIndicator(activeLink, true);
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 1024) {
+                    positionIndicator(activeLink, false);
+                } else {
+                    indicator.style.opacity = '0';
+                }
+            });
 
             const cookieBanner = document.getElementById('cookieBanner');
             const btnAcceptAll = document.getElementById('btnAcceptAll');
@@ -1154,11 +1170,21 @@
                         'analytics_storage': analyticsGranted ? 'granted' : 'denied'
                     });
                 }
+                if (analyticsGranted) {
+                    loadClarity();
+                }
             }
 
             const currentConsent = localStorage.getItem('devlab_cookie_consent');
+
             if (!currentConsent) {
-                setTimeout(() => { if (cookieBanner) cookieBanner.style.display = 'flex'; }, 200);
+                setTimeout(() => {
+                    if (cookieBanner) cookieBanner.style.display = 'flex';
+                }, 200);
+            } else if (currentConsent === 'all') {
+                updateGtagConsent(true);
+            } else {
+                updateGtagConsent(false);
             }
 
             if (btnAcceptAll) {
