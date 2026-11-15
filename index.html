@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Homelab, Linux, Sieci VLAN i AI"
+title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
 ---
 
 <style>
@@ -893,17 +893,17 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     }
 </style>
 
-<!-- NOWY HERO -->
+<!-- NOWY HERO - PRZEBUDOWANY -->
 <div class="hero-modern">
     <div class="hero-inner">
-        <span class="badge-tag">// Infrastruktura &amp; Inżynieria</span>
+        <span class="badge-tag">// Code, Systems &amp; Hardware Lab</span>
         <h1><span class="notranslate">DEVLAB STUDY</span></h1>
         <p>
-            Autorski hub technologiczny dokumentujący zaawansowaną infrastrukturę serwerową (Proxmox VE, klastry HA), konfigurację sieci enterprise (VLAN, MikroTik) oraz własne projekty open-source.
+            Niezależny hub technologiczny skupiony wokół projektowania oprogramowania (Rust, narzędzia CLI), zaawansowanej wirtualizacji (Proxmox VE, klastry), sieci korporacyjnych (VLAN, MikroTik) oraz inżynierii sprzętowej.
         </p>
         <div class="hero-actions">
-            <a href="/homelab" class="btn-main primary">Eksploruj Homelab →</a>
-            <a href="/sponsors" class="btn-main secondary">Strefa Partnerów</a>
+            <a href="/narzedzia" class="btn-main primary">Narzędzia Sieciowe →</a>
+            <a href="/linux" class="btn-main secondary">Linux Sandbox Terminal</a>
         </div>
     </div>
 </div>
@@ -932,8 +932,8 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 <div class="projects-carousel-container">
     <div class="section-header">
         <div class="section-title-group">
-            <h2>// Kluczowe Projekty i Narzędzia</h2>
-            <span>Autorskie repozytoria, aplikacje i stacje robocze</span>
+            <h2>// Autorskie Projekty i Oprogramowanie</h2>
+            <span>Repozytoria Open-Source, aplikacje oraz projekty systemowe</span>
         </div>
         <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ Zapętlone auto-scroll ]</span>
     </div>
@@ -964,7 +964,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
                 <div>
                     <div class="carousel-top">
                         <span class="carousel-title notranslate">Multi-GPU Workstation</span>
-                        <span class="badge-tag">Budowa</span>
+                        <span class="badge-tag">Sprzęt</span>
                     </div>
                     <p class="carousel-text">Wydajna stacja robocza oparta na procesorze Intel Xeon E5-2680 oraz kartach Radeon Pro WX do renderowania 3D i wirtualizacji.</p>
                 </div>
@@ -1105,7 +1105,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     </aside>
 </div>
 
-<!-- ROZBUDOWANA INFRASTRUKTURA KLASTRA (ZWIĘKSZONA ILOŚĆ DANYCH) -->
+<!-- ROZBUDOWANA INFRASTRUKTURA KLASTRA -->
 <section style="margin-bottom: 50px;">
     <div class="section-header">
         <div class="section-title-group">
@@ -1171,7 +1171,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     </div>
 </section>
 
-<!-- DODATKOWY UROZAJNY PANEL: OSTATNIE AKTUALNOŚCI I KANALY RSS / WBUDOWANY FEED -->
+<!-- DODATKOWY PANEL: OSTATNIE AKTUALNOŚCI -->
 <div class="home-bento-news-grid">
     <div class="bento-feed-box card">
         <div class="section-title-group" style="margin-bottom: 0;">
@@ -1209,14 +1209,14 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     <div class="section-header">
         <div class="section-title-group">
             <h2>// Planowane Cele (Roadmap)</h2>
-            <span>Najbliższe etapy rozwoju infrastruktury</span>
+            <span>Najbliższe etapy rozwoju projektu i infrastruktury</span>
         </div>
     </div>
     <div class="roadmap-grid">
         <div class="roadmap-card card">
             <div>
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 800; color: var(--accent-primary); margin-bottom: 4px;">KLASTER</div>
-                <div style="color: var(--text-main); font-size: 0.92rem; line-height: 1.5;">Rozbudowa węzłów Proxmox i optymalizacja współdzielonej pamięci masowej w szafie RACK.</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 800; color: var(--accent-primary); margin-bottom: 4px;">OPROGRAMOWANIE</div>
+                <div style="color: var(--text-main); font-size: 0.92rem; line-height: 1.5;">Dalszy rozwój projektu DiskScript w Rust oraz parsera Pulse Lang.</div>
             </div>
         </div>
         <div class="roadmap-card card">
@@ -1267,7 +1267,6 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 </section>
 
 <script>
-    /* W PEŁNI ZAPĘTLONA KARUZELA (SEAMLESS INFINITE LOOP) + PRZYCISKI I PAUZA */
     document.addEventListener('DOMContentLoaded', function () {
         const scroller = document.getElementById('autoCarousel');
         const btnPrev = document.getElementById('carouselPrev');
@@ -1315,7 +1314,6 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             }
         }
 
-        /* DYNAMICZNA AKTUALIZACJA FAVICONA Z MOTYWU */
         function updateDynamicFavicon() {
             const computedColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim();
             const accentColor = computedColor || '#ff2a2a';
@@ -1339,7 +1337,6 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
     });
 
-    /* FILTRY KATEGORII W DZIENNIKU */
     (function () {
         var bar = document.getElementById('filterChips');
         var rows = [].slice.call(document.querySelectorAll('.timeline-row'));
@@ -1368,7 +1365,6 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         });
     })();
 
-    /* KOPIOWANIE KODU RABATOWEGO */
     function copySidebarPromo(btn, code) {
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(code);

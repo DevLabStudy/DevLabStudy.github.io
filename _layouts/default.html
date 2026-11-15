@@ -196,11 +196,10 @@
             align-items: center;
             gap: 6px;
             flex-wrap: nowrap;
-            position: relative; /* Pozwala na pozycjonowanie linii względnie kontenera przycisków */
-            padding-bottom: 6px; /* Miejsce na linię pod spodem przycisków */
+            position: relative;
+            padding-bottom: 6px;
         }
 
-        /* DYNAMICZNA LINIA PODĄŻAJĄCA ZA KURSOREM */
         .nav-hover-line {
             position: absolute;
             bottom: 0;
@@ -850,6 +849,8 @@
                 <a href="/newsy" class="nav-link-btn {% if page.url contains 'newsy' %}active-page{% endif %}">Newsy</a>
                 <a href="/blog" class="nav-link-btn {% if page.url contains 'blog' %}active-page{% endif %}">Blog</a>
                 <a href="/poradniki" class="nav-link-btn {% if page.url contains 'poradniki' %}active-page{% endif %}">Poradniki</a>
+                <a href="/linux" class="nav-link-btn {% if page.url contains 'linux' %}active-page{% endif %}">Linux</a>
+                <a href="/narzedzia" class="nav-link-btn {% if page.url contains 'narzedzia' %}active-page{% endif %}">Narzędzia</a>
                 <a href="/homelab" class="nav-link-btn {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}active-page{% endif %}">HomeLab</a>
 
                 <div class="dropdown">
