@@ -3,17 +3,83 @@ layout: default
 title: WebCraft // Studio Web Development
 ---
 
+<style>
+    /* Kolory strony pochodzą ze zmiennych aktywnego motywu (assets/themes/*.css),
+       więc strona wygląda dobrze w każdym motywie. */
+    .wc-title {
+        color: var(--text-main);
+    }
+
+    .wc-text {
+        color: var(--text-muted);
+    }
+
+    .wc-accent {
+        color: var(--accent-primary);
+    }
+
+    .wc-badge {
+        color: var(--accent-primary);
+        background: rgba(37, 99, 235, 0.10);
+        background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+        border: 1px solid rgba(37, 99, 235, 0.30);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
+    }
+
+    .wc-tag-orange {
+        color: var(--accent-contrast);
+        background: rgba(225, 29, 72, 0.10);
+        background: color-mix(in srgb, var(--accent-contrast) 12%, transparent);
+        border: 1px solid rgba(225, 29, 72, 0.30);
+        border: 1px solid color-mix(in srgb, var(--accent-contrast) 35%, transparent);
+    }
+
+    .wc-tag-accent {
+        color: var(--accent-primary);
+        background: rgba(37, 99, 235, 0.10);
+        background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+        border: 1px solid rgba(37, 99, 235, 0.30);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
+    }
+
+    .wc-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: var(--card-shadow);
+        backdrop-filter: blur(12px);
+    }
+
+        .wc-card:hover {
+            border-color: var(--accent-primary);
+        }
+
+    .wc-glow {
+        background: var(--accent-primary);
+        opacity: 0.10;
+    }
+
+    .wc-btn {
+        background: var(--accent-primary);
+        color: var(--bg-body);
+        box-shadow: 0 10px 24px -8px var(--accent-primary);
+    }
+
+        .wc-btn:hover {
+            filter: brightness(1.12);
+        }
+</style>
+
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
 
     <!-- MAIN HERO HEADER -->
     <div class="mb-14 text-left">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs uppercase tracking-wider mb-4">
+        <div class="wc-badge inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-xs uppercase tracking-wider mb-4">
             <span>// Komercyjne Usługi Deweloperskie</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-mono">
-            WebCraft <span class="text-cyan-400">//</span> Studio Web Development
+        <h1 class="wc-title text-3xl sm:text-5xl font-extrabold tracking-tight font-mono">
+            WebCraft <span class="wc-accent">//</span> Studio Web Development
         </h1>
-        <p class="text-slate-400 text-sm sm:text-base mt-4 max-w-3xl leading-relaxed">
+        <p class="wc-text text-sm sm:text-base mt-4 max-w-3xl leading-relaxed">
             WebCraft to autorska platforma oraz zaawansowane środowisko tworzenia wydajnych, nowoczesnych stron i aplikacji internetowych. Skupiamy się na czystym kodzie, optymalizacji pod kątem SEO i unikalnym designie.
         </p>
     </div>
@@ -22,32 +88,32 @@ title: WebCraft // Studio Web Development
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
 
         <!-- BOKS 1: Strony Wizytówkowe i Portfolio -->
-        <div style="background: rgba(10, 15, 25, 0.6); border: 1px solid rgba(0, 210, 255, 0.15); backdrop-filter: blur(12px);" class="rounded-xl p-8 flex flex-col justify-between transition-all duration-300 hover:border-cyan-500/40">
+        <div class="wc-card rounded-xl p-8 flex flex-col justify-between transition-all duration-300">
             <div>
                 <div class="flex items-center justify-between mb-4">
-                    <span class="text-xs font-mono px-2.5 py-1 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20 uppercase">PRO Wdrożenia</span>
-                    <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <span class="wc-tag-orange text-xs font-mono px-2.5 py-1 rounded uppercase">PRO Wdrożenia</span>
+                    <svg class="wc-accent w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 </div>
-                <h2 class="text-xl font-bold text-white mb-3 font-mono">
+                <h2 class="wc-title text-xl font-bold mb-3 font-mono">
                     Strony Wizytówkowe i Portfolio
                 </h2>
-                <p class="text-slate-400 text-sm leading-relaxed">
+                <p class="wc-text text-sm leading-relaxed">
                     Szybkie, responsywne i zoptymalizowane strony dla profesjonalistów, twórców oraz małych firm. Pełna kontrola nad wyglądem i najwyższe wyniki wydajności.
                 </p>
             </div>
         </div>
 
         <!-- BOKS 2: Aplikacje Webowe -->
-        <div style="background: rgba(10, 15, 25, 0.6); border: 1px solid rgba(0, 210, 255, 0.15); backdrop-filter: blur(12px);" class="rounded-xl p-8 flex flex-col justify-between transition-all duration-300 hover:border-cyan-500/40">
+        <div class="wc-card rounded-xl p-8 flex flex-col justify-between transition-all duration-300">
             <div>
                 <div class="flex items-center justify-between mb-4">
-                    <span class="text-xs font-mono px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 uppercase">SSR / SPA</span>
-                    <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <span class="wc-tag-accent text-xs font-mono px-2.5 py-1 rounded uppercase">SSR / SPA</span>
+                    <svg class="wc-accent w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
                 </div>
-                <h2 class="text-xl font-bold text-white mb-3 font-mono">
+                <h2 class="wc-title text-xl font-bold mb-3 font-mono">
                     Aplikacje Webowe (SPA / SSR)
                 </h2>
-                <p class="text-slate-400 text-sm leading-relaxed">
+                <p class="wc-text text-sm leading-relaxed">
                     Dedykowane rozwiązania internetowe oparte o nowoczesne stosy technologiczne, systemy zarządzania treścią i panele administracyjne.
                 </p>
             </div>
@@ -56,15 +122,15 @@ title: WebCraft // Studio Web Development
     </div>
 
     <!-- BANER DOLNY: Jesteś zainteresowany? -->
-    <div style="background: rgba(10, 15, 25, 0.6); border: 1px solid rgba(0, 210, 255, 0.15); backdrop-filter: blur(12px);" class="rounded-xl p-10 text-center flex flex-col items-center justify-center relative overflow-hidden">
-        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none"></div>
-        <h3 class="text-2xl font-bold text-white mb-3 tracking-tight font-mono">
+    <div class="wc-card rounded-xl p-10 text-center flex flex-col items-center justify-center relative overflow-hidden">
+        <div class="wc-glow absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-2xl pointer-events-none"></div>
+        <h3 class="wc-title text-2xl font-bold mb-3 tracking-tight font-mono">
             Jesteś zainteresowany współpracą?
         </h3>
-        <p class="text-slate-400 text-sm sm:text-base max-w-xl mb-6 leading-relaxed">
+        <p class="wc-text text-sm sm:text-base max-w-xl mb-6 leading-relaxed">
             Przejrzyj pełną ofertę, pakiety abonamentowe oraz szczegóły techniczne przygotowane w cenniku platformy WebCraft.
         </p>
-        <a href="https://webcraft.devlabstudy.ovh/index.html#pricing" target="_blank" class="px-8 py-3.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono font-bold text-xs rounded uppercase tracking-wider transition-all shadow-lg shadow-cyan-500/20 hover:scale-[1.02]">
+        <a href="https://webcraft.devlabstudy.ovh/index.html#pricing" target="_blank" class="wc-btn px-8 py-3.5 font-mono font-bold text-xs rounded uppercase tracking-wider transition-all hover:scale-[1.02]">
             PRZEJRZYJ OFERTĘ // CENNIK
         </a>
     </div>
