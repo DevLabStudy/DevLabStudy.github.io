@@ -196,6 +196,23 @@
             align-items: center;
             gap: 6px;
             flex-wrap: nowrap;
+            position: relative; /* Pozwala na pozycjonowanie linii względnie kontenera przycisków */
+            padding-bottom: 6px; /* Miejsce na linię pod spodem przycisków */
+        }
+
+        /* DYNAMICZNA LINIA PODĄŻAJĄCA ZA KURSOREM */
+        .nav-hover-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background-color: var(--accent-primary);
+            border-radius: 2px;
+            pointer-events: none;
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+            opacity: 0;
+            box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary) 60%, transparent);
+            z-index: 5;
         }
 
         .mobile-menu-toggle {
@@ -719,6 +736,7 @@
                 flex-direction: column;
                 align-items: stretch;
                 width: 100%;
+                padding-bottom: 0;
             }
 
             .nav-link-btn {
@@ -824,7 +842,10 @@
         </div>
 
         <div class="nav-bottom-row" id="navBottomRow">
-            <div class="nav-links-container">
+            <div class="nav-links-container" id="navLinksContainer">
+                <!-- Ruchoma linia podążająca za kursorem -->
+                <div class="nav-hover-line" id="navHoverLine"></div>
+
                 <a href="/" class="nav-link-btn {% if page.url == '/' %}active-page{% endif %}">Hub</a>
                 <a href="/newsy" class="nav-link-btn {% if page.url contains 'newsy' %}active-page{% endif %}">Newsy</a>
                 <a href="/blog" class="nav-link-btn {% if page.url contains 'blog' %}active-page{% endif %}">Blog</a>
@@ -1002,7 +1023,6 @@
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
             const themeVersion = '{{ site.time | date: "%s" }}';
 
-            // Funkcja dynamicznie aktualizująca favicon w formacie SVG (zaokrąglony kwadracik z literą D) na bazie zmiennej motywu
             function updateDynamicFavicon() {
                 const computedColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim();
                 const accentColor = computedColor || '#2563eb';
@@ -1041,16 +1061,13 @@
                     }
                     localStorage.setItem('devlab_theme', newTheme);
 
-                    // Odświeżenie faviconu po wczytaniu stylów nowego motywu
                     setTimeout(updateDynamicFavicon, 150);
                 });
             }
 
-            // Inicjalizacja faviconu
             updateDynamicFavicon();
             setTimeout(updateDynamicFavicon, 200);
 
-            // Obserwator zmian motywu/stylu na korzeniu dokumentu
             const observer = new MutationObserver(updateDynamicFavicon);
             observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
 
@@ -1073,6 +1090,42 @@
                     }
                 });
             });
+
+            // POPRAWIONY EFEKT PODĄŻAJĄCEJ LINII ZA KURSOREM
+            const navContainer = document.getElementById('navLinksContainer');
+            const hoverLine = document.getElementById('navHoverLine');
+            const navButtons = navContainer ? navContainer.querySelectorAll('.nav-link-btn') : [];
+
+            if (navContainer && hoverLine && navButtons.length > 0) {
+                const activeBtn = navContainer.querySelector('.nav-link-btn.active-page');
+
+                function positionLine(targetElement) {
+                    const containerRect = navContainer.getBoundingClientRect();
+                    const targetRect = targetElement.getBoundingClientRect();
+                    hoverLine.style.width = `${targetRect.width}px`;
+                    hoverLine.style.transform = `translateX(${targetRect.left - containerRect.left}px)`;
+                    hoverLine.style.opacity = '1';
+                }
+
+                // Inicjalizacja pozycji na aktywnej stronie po załadowaniu DOM
+                if (activeBtn) {
+                    positionLine(activeBtn);
+                }
+
+                navButtons.forEach(btn => {
+                    btn.addEventListener('mouseenter', () => {
+                        positionLine(btn);
+                    });
+                });
+
+                navContainer.addEventListener('mouseleave', () => {
+                    if (activeBtn) {
+                        positionLine(activeBtn);
+                    } else {
+                        hoverLine.style.opacity = '0';
+                    }
+                });
+            }
 
             const cookieBanner = document.getElementById('cookieBanner');
             const btnAcceptAll = document.getElementById('btnAcceptAll');
