@@ -67,30 +67,59 @@ title: Kontakt
         color: var(--text-muted);
         font-size: 0.88rem;
         line-height: 1.6;
-        margin-bottom: 25px;
+        margin-bottom: 20px;
     }
 
-    .email-box {
-        background: rgba(0, 0, 0, 0.4);
-        border: 1px dashed var(--border);
-        padding: 12px 16px;
-        border-radius: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.85rem;
-        color: var(--accent-blue);
+    .contact-form {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        word-break: break-all;
+        flex-direction: column;
+        gap: 12px;
     }
 
-        .email-box a {
-            color: var(--accent-blue);
-            text-decoration: none;
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            background: rgba(3, 3, 5, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: #f1f5f9;
+            font-size: 0.88rem;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
         }
 
-            .email-box a:hover {
-                text-decoration: underline;
+            .contact-form input:focus,
+            .contact-form textarea:focus {
+                outline: none;
+                border-color: var(--accent-blue);
+                box-shadow: 0 0 8px rgba(0, 210, 255, 0.2);
+            }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .contact-form button {
+            background: var(--accent-orange, #ff5e00);
+            color: #030305;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 0 10px rgba(255, 94, 0, 0.2);
+            width: 100%;
+        }
+
+            .contact-form button:hover {
+                background: #ff7324;
+                box-shadow: 0 0 15px rgba(255, 94, 0, 0.4);
             }
 
     @media (max-width: 768px) {
@@ -108,58 +137,82 @@ title: Kontakt
     <span class="section-tag">CENTRUM KOMUNIKACJI</span>
     <h1>Kanały Kontaktowe</h1>
     <p>
-        Skontaktuj się ze mną bezpośrednio poprzez jeden z poniższych adresów e-mail lub dedykowany kanał prawny. Wybierz odpowiednią kategorię w zależności od celu wiadomości.
+        Wybierz odpowiednią kategorię poniżej i wyślij wiadomość bezpośrednio do wybranego działu za pomocą formularza.
     </p>
 </div>
 
 <div class="contact-grid">
 
-    <!-- DevLabStudy Główny / Biznes -->
+    <!-- 1. Współpraca & Biznes -> contact@devlabstudy.ovh -->
     <div class="contact-card">
         <div>
             <div class="contact-category">// OGÓLNE & BIZNES</div>
             <h3 class="contact-title">Współpraca & Kontakt</h3>
-            <p class="contact-desc">Oficjalny adres do korespondencji biznesowej, propozycji współpracy, testów sprzętu od producentów oraz zapytań komercyjnych.</p>
+            <p class="contact-desc">Oficjalna korespondencja biznesowa, testy sprzętu i zapytania komercyjne.</p>
         </div>
-        <div class="email-box">
-            <a href="mailto:contact@devlabstudy.ovh">contact@devlabstudy.ovh</a>
-        </div>
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+            <input type="hidden" name="access_key" value="df7bd377-380f-4c44-b323-35672c45dd0f">
+            <input type="hidden" name="subject" value="[Biznes] Nowa wiadomość z formularza DevLabStudy">
+            <input type="hidden" name="to_email" value="contact@devlabstudy.ovh">
+            <input type="text" name="name" required placeholder="Twoje Imię / Firma">
+            <input type="email" name="email" required placeholder="Adres E-mail">
+            <textarea name="message" required placeholder="Treść wiadomości..."></textarea>
+            <button type="submit">Wyślij do Współpracy</button>
+        </form>
     </div>
 
-    <!-- DevLabStudy System / Portal -->
+    <!-- 2. Portal & Technikalia -> devlabstudy@devlabstudy.ovh -->
     <div class="contact-card">
         <div>
             <div class="contact-category">// PORTAL & TECHNIKALIA</div>
             <h3 class="contact-title">DevLabStudy Portal</h3>
-            <p class="contact-desc">Kontakt w sprawach technicznych związanych z portalem, infrastrukturą, projektami Open Source oraz zgłaszaniem błędów.</p>
+            <p class="contact-desc">Sprawy techniczne, infrastruktura, Open Source i zgłaszanie błędów.</p>
         </div>
-        <div class="email-box">
-            <a href="mailto:devlabstudy@devlabstudy.ovh">devlabstudy@devlabstudy.ovh</a>
-        </div>
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+            <input type="hidden" name="access_key" value="df7bd377-380f-4c44-b323-35672c45dd0f">
+            <input type="hidden" name="subject" value="[Portal/Tech] Zgłoszenie techniczne DevLabStudy">
+            <input type="hidden" name="to_email" value="devlabstudy@devlabstudy.ovh">
+            <input type="text" name="name" required placeholder="Twoje Imię / Pseudonim">
+            <input type="email" name="email" required placeholder="Adres E-mail">
+            <textarea name="message" required placeholder="Opisz problem techniczny..."></textarea>
+            <button type="submit">Wyślij do Technikaliów</button>
+        </form>
     </div>
 
-    <!-- Prawny / RODO / Prywatność -->
+    <!-- 3. Prywatność & RODO -> privacy@devlabstudy.ovh -->
     <div class="contact-card">
         <div>
             <div class="contact-category">// PRAWNY & PRYWATNOŚĆ</div>
             <h3 class="contact-title">Prywatność & RODO</h3>
-            <p class="contact-desc">Dedykowany kanał do spraw związanych z polityką prywatności, plikami cookie, żądaniami RODO oraz kwestiami prawnymi.</p>
+            <p class="contact-desc">Polityka prywatności, pliki cookie, zgody oraz żądania z zakresu RODO.</p>
         </div>
-        <div class="email-box">
-            <a href="mailto:privacy@devlabstudy.ovh">privacy@devlabstudy.ovh</a>
-        </div>
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+            <input type="hidden" name="access_key" value="df7bd377-380f-4c44-b323-35672c45dd0f">
+            <input type="hidden" name="subject" value="[RODO/Prywatność] Zapytanie prawno-prywatnościowe">
+            <input type="hidden" name="to_email" value="privacy@devlabstudy.ovh">
+            <input type="text" name="name" required placeholder="Twoje Imię / Pseudonim">
+            <input type="email" name="email" required placeholder="Adres E-mail">
+            <textarea name="message" required placeholder="Opisz sprawę dotyczącą RODO..."></textarea>
+            <button type="submit">Wyślij ws. Prywatności</button>
+        </form>
     </div>
 
-    <!-- Społeczność / Widzowie -->
+    <!-- 4. Społeczność & Widzowie -> widzowie@devlabstudy.ovh -->
     <div class="contact-card">
         <div>
             <div class="contact-category">// SPOŁECZNOŚĆ</div>
             <h3 class="contact-title">Widzowie & Społeczność</h3>
-            <p class="contact-desc">Wiadomości od widzów, pytania dotyczące sprzętu, pomysły na odcinki oraz luźniejsze inicjatywy społecznościowe.</p>
+            <p class="contact-desc">Pytania o sprzęt, pomysły na odcinki i luźniejsze inicjatywy społecznościowe.</p>
         </div>
-        <div class="email-box">
-            <a href="mailto:widzowie@devlabstudy.ovh">widzowie@devlabstudy.ovh</a>
-        </div>
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+            <input type="hidden" name="access_key" value="df7bd377-380f-4c44-b323-35672c45dd0f">
+            <input type="hidden" name="subject" value="[Społeczność] Wiadomość od widzów DevLabStudy">
+            <input type="hidden" name="to_email" value="widzowie@devlabstudy.ovh">
+            <input type="text" name="name" required placeholder="Twój Pseudonim / Imię">
+            <input type="email" name="email" required placeholder="Adres E-mail">
+            <textarea name="message" required placeholder="Napisz do społeczności..."></textarea>
+            <button type="submit">Wyślij do Społeczności</button>
+        </form>
     </div>
 
 </div>
