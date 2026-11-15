@@ -64,22 +64,39 @@
 
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 
-    <!-- Osobne pliki stylów: Aktywny motyw + System tłumaczeń -->
+    <!-- Tailwind CSS (wymagany dla podstron takich jak /webcraft) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Dynamiczne arkusze stylów (muszą być POD Tailwindem) -->
     <link id="theme-stylesheet" rel="stylesheet" href="{{ '/assets/themes/light-tech.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}">
 
-    <!-- Natychmiastowe załadowanie zapisanego motywu przed renderowaniem (bez migotania) -->
+    <!-- Natychmiastowe załadowanie zapisanego motywu przed renderowaniem -->
     <script>
         (function() {
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
             const link = document.getElementById('theme-stylesheet');
-            if (link && savedTheme !== 'light-tech') {
-                link.href = `/assets/themes/${savedTheme}.css`;
+            if (link) {
+                link.href = `{{ '/assets/themes/' | relative_url }}${savedTheme}.css`;
             }
         })();
     </script>
 
     <style>
+        /* Bezpieczne wartości domyślne gdyby plik motywu nie zdążył się wczytać */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-nav: rgba(255, 255, 255, 0.9);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: rgba(100, 116, 139, 0.2);
+            --accent-primary: #2563eb;
+            --accent-secondary: #0d9488;
+            --accent-contrast: #e11d48;
+            --card-bg: #ffffff;
+            --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-body);
@@ -97,14 +114,15 @@
             text-decoration: none;
         }
 
+        /* Elastyczny pasek nawigacji - nie ucina logo przy dłuższych językach */
         .navbar {
             background: var(--bg-nav);
             border-bottom: 1px solid var(--border);
-            padding: 16px 40px;
-            display: grid;
-            grid-template-columns: auto 1fr;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 20px;
+            gap: 14px;
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -116,12 +134,11 @@
         .nav-left {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            width: 100%;
+            flex-shrink: 0;
         }
 
         .nav-brand {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 900;
             text-decoration: none;
             color: var(--text-main);
@@ -163,7 +180,8 @@
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            gap: 4px;
+            flex-wrap: wrap;
+            gap: 2px;
             position: relative;
         }
 
@@ -189,9 +207,9 @@
             text-decoration: none;
             color: var(--text-muted);
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             transition: color 0.2s;
-            padding: 7px 12px;
+            padding: 6px 9px;
             border-radius: 6px;
             z-index: 2;
             background: transparent;
@@ -200,7 +218,7 @@
             font-family: 'Inter', sans-serif;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             position: relative;
             white-space: nowrap;
         }
@@ -228,12 +246,11 @@
                 transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
-        /* Selektory motywu i języka w nawigacji */
         .nav-controls {
             display: flex;
             align-items: center;
             gap: 6px;
-            margin-left: 8px;
+            margin-left: 6px;
         }
 
         .ui-select {
@@ -268,7 +285,7 @@
             visibility: hidden;
             transform: translateY(-6px);
             transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
-            z-index: 1001;
+            z-index: 1050;
         }
 
         .dropdown:hover .dropdown-content,
@@ -278,11 +295,12 @@
             transform: translateY(0);
         }
 
+        /* Nieprzezroczyste tło dla menu rozwijanego */
         .dropdown-links-wrapper {
-            background: var(--card-bg);
+            background-color: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 8px;
-            box-shadow: var(--card-shadow);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
             overflow: hidden;
         }
 
@@ -291,6 +309,7 @@
             justify-content: space-between;
             align-items: center;
             color: var(--text-main);
+            background-color: var(--card-bg);
             padding: 11px 16px;
             text-decoration: none;
             font-size: 0.82rem;
@@ -300,16 +319,16 @@
 
             .dropdown-content a:hover {
                 color: var(--accent-primary);
-                background: rgba(37, 99, 235, 0.06);
+                filter: brightness(0.95);
             }
 
         .badge-work {
             font-size: 0.6rem;
-            background: rgba(13, 148, 136, 0.1);
+            background: rgba(13, 148, 136, 0.12);
             color: var(--accent-secondary);
             padding: 2px 6px;
             border-radius: 4px;
-            border: 1px solid rgba(13, 148, 136, 0.2);
+            border: 1px solid rgba(13, 148, 136, 0.25);
             font-family: 'JetBrains Mono', monospace;
             text-transform: uppercase;
         }
@@ -318,7 +337,6 @@
             color: var(--text-muted);
             cursor: default;
             position: relative;
-            background: transparent;
         }
 
             .disabled-link .link-text {
@@ -694,9 +712,15 @@
 
         @media (max-width: 1024px) {
             .navbar {
-                grid-template-columns: 1fr;
+                flex-direction: column;
+                align-items: stretch;
                 gap: 15px;
                 padding: 15px 20px;
+            }
+
+            .nav-left {
+                width: 100%;
+                justify-content: space-between;
             }
 
             .mobile-menu-toggle {
@@ -856,23 +880,29 @@
             <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Benchmarks</a>
             <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
 
-            <!-- Selektory Motywu i Języka -->
+            <!-- Dynamiczne selektory wczytywane automatycznie z folderów assets/themes/ oraz assets/i18n/ -->
             <div class="nav-controls notranslate">
                 <select id="themeSelector" class="ui-select" aria-label="Wybierz motyw">
-                    <option value="light-tech">☀ Light Tech</option>
-                    <option value="dark-cyber">☾ Dark Cyber</option>
-                    <option value="nord">❄ Nord</option>
-                    <option value="dracula">🦇 Dracula</option>
-                    <option value="matrix">📟 Matrix</option>
-                    <option value="retro-paper">▤ Retro</option>
+                    {% for file in site.static_files %}
+                    {% if file.path contains '/assets/themes/' and file.extname == '.css' %}
+                    {% assign theme_slug = file.basename %}
+                    <option value="{{ theme_slug }}">{{ theme_slug | replace: '-', ' ' | capitalize }}</option>
+                    {% endif %}
+                    {% endfor %}
                 </select>
 
                 <select id="langSelector" class="ui-select" aria-label="Wybierz język">
-                    <option value="pl">🇵🇱 PL</option>
-                    <option value="en">🇬🇧 EN</option>
-                    <option value="de">🇩🇪 DE</option>
-                    <option value="cs">🇨🇿 CS</option>
-                    <option value="uk">🇺🇦 UK</option>
+                    {% assign has_langs = false %}
+                    {% for file in site.static_files %}
+                    {% if file.path contains '/assets/i18n/' and file.extname == '.json' %}
+                    {% assign has_langs = true %}
+                    {% assign lang_code = file.basename %}
+                    <option value="{{ lang_code }}">{{ lang_code | upcase }}</option>
+                    {% endif %}
+                    {% endfor %}
+                    {% unless has_langs %}
+                    <option value="pl">PL</option>
+                    {% endunless %}
                 </select>
             </div>
         </div>
@@ -1020,22 +1050,25 @@
     <!-- Ukryty kontener silnika Google Translate -->
     <div id="google_translate_element" style="display:none;"></div>
 
-    <!-- Zewnętrzny skrypt tłumaczeń -->
+    <!-- Zewnętrzne skrypty tłumaczeń i inteligentnych linków -->
     <script src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/smart-links.js' | relative_url }}"></script>
     <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     <script>
         window.addEventListener('DOMContentLoaded', () => {
-            // Obsługa przełącznika motywów
+            // Obsługa dynamicznego przełącznika motywów
             const themeSelector = document.getElementById('themeSelector');
             const themeLink = document.getElementById('theme-stylesheet');
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
 
             if (themeSelector) {
-                themeSelector.value = savedTheme;
+                if (Array.from(themeSelector.options).some(o => o.value === savedTheme)) {
+                    themeSelector.value = savedTheme;
+                }
                 themeSelector.addEventListener('change', (e) => {
                     const newTheme = e.target.value;
-                    if (themeLink) themeLink.href = `/assets/themes/${newTheme}.css`;
+                    if (themeLink) themeLink.href = `{{ '/assets/themes/' | relative_url }}${newTheme}.css`;
                     localStorage.setItem('devlab_theme', newTheme);
                 });
             }
@@ -1073,6 +1106,14 @@
             document.fonts.ready.then(() => {
                 positionIndicator(activeLink, false);
             });
+
+            // Przelicza pozycję podkreślnika po przetłumaczeniu napisów w nawigacji
+            const navObserver = new MutationObserver(() => {
+                if (window.innerWidth > 1024) {
+                    positionIndicator(activeLink, false);
+                }
+            });
+            navObserver.observe(navCenter, { childList: true, subtree: true, characterData: true });
 
             const mainNavBtns = navCenter.querySelectorAll(':scope > .nav-link-btn, :scope > .dropdown');
             mainNavBtns.forEach(item => {

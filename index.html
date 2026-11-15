@@ -5,30 +5,29 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
 <style>
     .dashboard {
-        max-width: 100% !important;
+        max-width: 1500px !important;
         padding-left: 40px !important;
         padding-right: 40px !important;
     }
 
     :root {
-        --card: rgba(12, 16, 26, 0.85);
-        --radius: 10px;
+        --radius: 12px;
         --gap: 24px;
     }
 
-    /* ---------- wspólne elementy ---------- */
+    /* ---------- WSPÓLNE ELEMENTY ---------- */
     .section-tag {
         display: inline-flex;
         align-items: center;
         gap: 8px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         font-weight: 800;
-        color: var(--accent-blue);
-        background: rgba(0, 210, 255, 0.08);
-        border: 1px solid rgba(0, 210, 255, 0.2);
+        color: var(--accent-primary);
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
         padding: 5px 12px;
-        border-radius: 5px;
+        border-radius: 6px;
         text-transform: uppercase;
         letter-spacing: 1px;
         margin-bottom: 16px;
@@ -40,15 +39,15 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         }
 
     .section {
-        margin-bottom: 56px;
+        margin-bottom: 60px;
     }
 
     .section-head {
         display: flex;
-        align-items: flex-end;
+        align-items: center;
         justify-content: space-between;
         gap: 16px;
-        margin-bottom: 18px;
+        margin-bottom: 20px;
         flex-wrap: wrap;
     }
 
@@ -60,67 +59,88 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.78rem;
         font-weight: 800;
-        color: var(--accent-blue);
+        color: var(--accent-primary);
         text-decoration: none;
+        transition: color 0.2s ease, transform 0.2s ease;
     }
 
         .section-link:hover {
             color: var(--accent-contrast);
+            transform: translateX(2px);
         }
 
     .card {
-        background: var(--card);
+        background: var(--card-bg);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        backdrop-filter: blur(8px);
+        box-shadow: var(--card-shadow);
+        transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    a:focus-visible, .btn:focus-visible {
-        outline: 2px solid var(--accent-blue);
+    a:focus-visible, .btn:focus-visible, .chip:focus-visible {
+        outline: 2px solid var(--accent-primary);
         outline-offset: 3px;
     }
 
     /* ---------- HERO ---------- */
     .hero {
-        margin: 16px 0 28px;
+        margin: 12px 0 36px;
+        padding: 36px;
+        border-radius: 16px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: var(--card-shadow);
         display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
         gap: 40px;
         align-items: center;
+        position: relative;
+        overflow: hidden;
     }
 
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
     .hero-title {
-        font-size: clamp(3rem, 7vw, 5.2rem);
+        font-size: clamp(2.8rem, 6vw, 4.6rem);
         font-weight: 900;
         margin: 0 0 14px;
-        line-height: 1;
-        letter-spacing: -3px;
-        background: linear-gradient(135deg, var(--text-main) 30%, var(--accent-blue) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        line-height: 0.98;
+        letter-spacing: -2.5px;
+        color: var(--text-main);
     }
 
         .hero-title span {
             color: var(--accent-contrast);
-            -webkit-text-fill-color: var(--accent-contrast);
         }
 
         .hero-title small {
             display: block;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 700;
             letter-spacing: 0.5px;
-            margin-top: 10px;
+            margin-top: 12px;
             font-family: 'JetBrains Mono', monospace;
-            color: var(--accent-blue);
-            -webkit-text-fill-color: var(--accent-blue);
+            color: var(--accent-primary);
         }
 
     .hero-desc {
         color: var(--text-muted);
-        font-size: 1.02rem;
+        font-size: 1rem;
         line-height: 1.7;
-        max-width: 70ch;
+        max-width: 64ch;
         margin-bottom: 26px;
     }
 
@@ -131,65 +151,70 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     }
 
     .btn {
-        padding: 12px 26px;
+        padding: 12px 24px;
         font-weight: 800;
-        font-size: 0.8rem;
-        border-radius: 6px;
-        transition: transform .2s ease, background .2s ease;
+        font-size: 0.78rem;
+        border-radius: 8px;
+        transition: transform 0.2s ease, filter 0.2s ease, border-color 0.2s ease;
         cursor: pointer;
         font-family: 'JetBrains Mono', monospace;
         text-transform: uppercase;
-        letter-spacing: .5px;
+        letter-spacing: 0.5px;
         text-decoration: none;
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
     }
 
     .btn-primary {
-        background: var(--accent-contrast);
-        color: #000;
-        border: none;
-        box-shadow: 0 4px 18px rgba(255, 94, 0, 0.3);
+        background: var(--accent-primary);
+        color: #ffffff;
+        border: 1px solid var(--accent-primary);
+        box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-primary) 30%, transparent);
     }
 
         .btn-primary:hover {
-            background: #ff7a2e;
+            filter: brightness(1.1);
             transform: translateY(-2px);
         }
 
     .btn-secondary {
-        background: rgba(0, 210, 255, 0.08);
-        color: var(--accent-blue);
-        border: 1px solid rgba(0, 210, 255, 0.25);
+        background: var(--bg-body);
+        color: var(--text-main);
+        border: 1px solid var(--border);
     }
 
         .btn-secondary:hover {
-            background: rgba(0, 210, 255, 0.15);
-            border-color: var(--accent-blue);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
             transform: translateY(-2px);
         }
 
+    /* Terminal statusu (zawsze spójny ze stylem konsoli) */
     .hero-terminal {
-        background: rgba(10, 15, 25, 0.9);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 18px 20px;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 12px;
+        padding: 20px 22px;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.78rem;
-        box-shadow: 0 10px 30px rgba(0,0,0,.5);
-        backdrop-filter: blur(10px);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+        color: #e2e8f0;
     }
 
     .terminal-head {
         display: flex;
-        gap: 6px;
-        margin-bottom: 14px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid rgba(255,255,255,.08);
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .term-dot {
-        width: 9px;
-        height: 9px;
+        width: 10px;
+        height: 10px;
         border-radius: 50%;
     }
 
@@ -206,8 +231,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     }
 
     .term-line {
-        margin-bottom: 9px;
-        color: var(--text-muted);
+        margin-bottom: 10px;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
@@ -219,17 +243,19 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         }
 
     .term-key {
-        color: var(--accent-blue);
+        color: #38bdf8;
+        font-weight: 700;
     }
 
     .term-val {
-        color: #fff;
+        color: #f8fafc;
         font-weight: 700;
         text-align: right;
     }
 
     .status-online {
-        color: #27c93f;
+        color: #4ade80;
+        font-weight: 800;
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -239,9 +265,9 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             content: '';
             width: 7px;
             height: 7px;
-            background: #27c93f;
+            background: #4ade80;
             border-radius: 50%;
-            box-shadow: 0 0 6px #27c93f;
+            box-shadow: 0 0 8px #4ade80;
         }
 
     /* ---------- PASEK METRYK ---------- */
@@ -253,7 +279,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     }
 
     .metric {
-        padding: 18px 22px;
+        padding: 20px 24px;
         border-right: 1px solid var(--border);
     }
 
@@ -263,7 +289,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
     .metric-val {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1.7rem;
+        font-size: 1.75rem;
         font-weight: 900;
         color: var(--text-main);
         line-height: 1.1;
@@ -271,54 +297,52 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
         .metric-val em {
             font-style: normal;
-            color: var(--accent-contrast);
+            color: var(--accent-primary);
         }
 
     .metric-label {
-        font-size: 0.78rem;
+        font-size: 0.8rem;
         color: var(--text-muted);
-        margin-top: 4px;
+        margin-top: 6px;
         display: flex;
         flex-wrap: wrap;
-        gap: 4px 8px;
+        gap: 6px 8px;
         align-items: center;
     }
 
         .metric-label .tag {
-            font-size: .62rem;
-            padding: 2px 6px;
+            font-size: 0.64rem;
+            padding: 2px 7px;
         }
 
-    /* ---------- UKŁAD GŁÓWNY ---------- */
+    /* ---------- UKŁAD GŁÓWNY + DZIENNIK ---------- */
     .main-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 380px;
+        grid-template-columns: minmax(0, 1fr) 370px;
         gap: var(--gap);
         align-items: start;
-        margin-bottom: 56px;
+        margin-bottom: 60px;
     }
 
     .sidebar {
         position: sticky;
-        top: 20px;
+        top: 84px;
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 20px;
     }
 
     .featured {
         display: block;
-        padding: 26px 28px;
+        padding: 28px 30px;
         text-decoration: none;
-        margin-bottom: 14px;
-        border-left: 3px solid var(--accent-contrast);
-        transition: border-color .2s ease, background .2s ease;
+        margin-bottom: 16px;
+        border-left: 4px solid var(--accent-primary);
     }
 
         .featured:hover {
-            border-color: var(--accent-blue);
-            border-left-color: var(--accent-contrast);
-            background: rgba(0, 210, 255, 0.04);
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
         }
 
     .featured-meta {
@@ -329,12 +353,12 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     }
 
     .featured-title {
-        font-size: 1.6rem;
+        font-size: 1.55rem;
         font-weight: 900;
-        color: #fff;
-        line-height: 1.2;
+        color: var(--text-main);
+        line-height: 1.25;
         margin: 0 0 10px;
-        letter-spacing: -.5px;
+        letter-spacing: -0.4px;
     }
 
         .featured-title a {
@@ -343,7 +367,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         }
 
             .featured-title a:hover {
-                color: var(--accent-blue);
+                color: var(--accent-primary);
             }
 
     .featured-excerpt {
@@ -351,7 +375,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         font-size: 0.92rem;
         line-height: 1.65;
         margin: 0;
-        max-width: 70ch;
+        max-width: 72ch;
     }
 
     .timeline-list {
@@ -361,18 +385,16 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     }
 
     .timeline-card {
-        padding: 14px 18px;
+        padding: 15px 20px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 15px;
         text-decoration: none;
-        transition: border-color .2s ease, background .2s ease, transform .2s ease;
     }
 
         .timeline-card:hover {
-            border-color: var(--accent-blue);
-            background: rgba(0, 210, 255, 0.04);
+            border-color: var(--accent-primary);
             transform: translateX(4px);
         }
 
@@ -387,11 +409,11 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.7rem;
         font-weight: 800;
-        color: var(--accent-blue);
-        background: rgba(0, 210, 255, 0.08);
+        color: var(--accent-primary);
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
         padding: 4px 8px;
-        border-radius: 4px;
-        border: 1px solid rgba(0, 210, 255, 0.15);
+        border-radius: 5px;
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, transparent);
         white-space: nowrap;
     }
 
@@ -399,8 +421,8 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         overflow-wrap: anywhere;
         font-weight: 700;
         font-size: 0.92rem;
-        color: #fff;
-        line-height: 1.3;
+        color: var(--text-main);
+        line-height: 1.35;
     }
 
     .timeline-date {
@@ -412,16 +434,16 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
     /* ---------- SIDEBAR ---------- */
     .sidebar-block {
-        padding: 18px;
+        padding: 20px;
     }
 
     .sidebar-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 800;
-        color: #fff;
-        margin-bottom: 12px;
-        padding-bottom: 8px;
+        color: var(--text-main);
+        margin-bottom: 14px;
+        padding-bottom: 10px;
         border-bottom: 1px solid var(--border);
         display: flex;
         align-items: center;
@@ -433,21 +455,26 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 8px 0;
+        padding: 10px 0;
+        transition: opacity 0.2s;
     }
 
+        .yt-row:hover {
+            opacity: 0.85;
+        }
+
         .yt-row + .yt-row {
-            border-top: 1px dashed rgba(255,255,255,.06);
+            border-top: 1px dashed var(--border);
         }
 
     .yt-name {
         font-weight: 800;
-        color: #fff;
-        font-size: .9rem;
+        color: var(--text-main);
+        font-size: 0.9rem;
     }
 
     .yt-sub {
-        font-size: .72rem;
+        font-size: 0.72rem;
         color: var(--text-muted);
         font-family: 'JetBrains Mono', monospace;
     }
@@ -459,13 +486,14 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
         .yt-count b {
             display: block;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 900;
             color: var(--text-main);
         }
 
         .yt-count small {
-            font-size: .6rem;
+            font-size: 0.62rem;
+            font-weight: 800;
             color: var(--accent-contrast);
         }
 
@@ -476,7 +504,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         align-items: center;
         justify-content: space-between;
         padding: 10px 0;
-        border-bottom: 1px dashed rgba(255,255,255,.06);
+        border-bottom: 1px dashed var(--border);
     }
 
         .partner-mini-card:last-child {
@@ -486,33 +514,36 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
     .partner-name {
         font-weight: 800;
-        font-size: .88rem;
-        color: #fff;
+        font-size: 0.88rem;
+        color: var(--text-main);
         font-family: 'JetBrains Mono', monospace;
     }
 
     .partner-role {
-        font-size: .72rem;
+        font-size: 0.74rem;
         color: var(--text-muted);
     }
 
     .partner-link {
-        color: var(--accent-blue);
+        color: var(--accent-primary);
         text-decoration: none;
-        font-size: .75rem;
+        font-size: 0.75rem;
         font-family: 'JetBrains Mono', monospace;
-        font-weight: bold;
+        font-weight: 800;
     }
 
-    /* Przycisk kopiowania kodu rabatowego w sidebarze */
+        .partner-link:hover {
+            text-decoration: underline;
+        }
+
     .partner-promo-bar {
         width: 100%;
-        margin-top: 4px;
-        background: rgba(0, 210, 255, 0.06);
-        border: 1px dashed rgba(0, 210, 255, 0.4);
-        border-radius: 5px;
-        padding: 5px 10px;
-        color: #fff;
+        margin-top: 6px;
+        background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+        border: 1px dashed color-mix(in srgb, var(--accent-primary) 40%, transparent);
+        border-radius: 6px;
+        padding: 6px 10px;
+        color: var(--text-main);
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         cursor: pointer;
@@ -523,35 +554,36 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     }
 
         .partner-promo-bar:hover {
-            background: rgba(0, 210, 255, 0.14);
-            border-color: var(--accent-blue);
+            background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+            border-color: var(--accent-primary);
         }
 
         .partner-promo-bar .promo-hint {
             color: var(--text-muted);
             font-size: 0.68rem;
+            font-weight: 700;
         }
 
         .partner-promo-bar .promo-code {
-            color: var(--accent-blue);
+            color: var(--accent-primary);
             font-weight: 800;
             letter-spacing: 0.5px;
         }
 
         .partner-promo-bar.copied {
             border-style: solid;
-            border-color: #27c93f;
-            background: rgba(39, 201, 63, 0.14);
+            border-color: #16a34a;
+            background: rgba(22, 163, 74, 0.12);
         }
 
             .partner-promo-bar.copied .promo-code {
-                color: #4ade80;
+                color: #16a34a;
             }
 
     .side-note {
-        font-size: .78rem;
+        font-size: 0.8rem;
         color: var(--text-muted);
-        margin: 0 0 10px;
+        margin: 0 0 12px;
         line-height: 1.5;
     }
 
@@ -563,31 +595,35 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
     .mini-btn {
         padding: 7px 12px;
-        border-radius: 5px;
+        border-radius: 6px;
         font-weight: 800;
-        font-size: .7rem;
+        font-size: 0.7rem;
         text-decoration: none;
         font-family: 'JetBrains Mono', monospace;
         text-transform: uppercase;
-        transition: transform .2s;
+        transition: transform 0.2s, filter 0.2s;
         display: inline-block;
     }
 
         .mini-btn:hover {
             transform: translateY(-2px);
-            filter: brightness(1.1);
+            filter: brightness(1.08);
         }
 
     /* ---------- KLASTER ---------- */
     .node-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-        gap: 16px;
+        gap: 18px;
     }
 
     .node {
-        padding: 20px;
+        padding: 22px;
     }
+
+        .node:hover {
+            border-color: var(--accent-primary);
+        }
 
     .node-top {
         display: flex;
@@ -599,22 +635,40 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     .node-id {
         font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
-        color: var(--accent-blue);
-        font-size: .8rem;
+        color: var(--accent-primary);
+        font-size: 0.8rem;
     }
+
+    .node-status-badge {
+        color: #16a34a;
+        font-size: 0.7rem;
+        font-weight: 800;
+        font-family: 'JetBrains Mono', monospace;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .node-status-badge::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: #16a34a;
+            border-radius: 50%;
+        }
 
     .node-hw {
         font-weight: 800;
-        color: #fff;
-        font-size: 1.05rem;
-        margin-bottom: 4px;
+        color: var(--text-main);
+        font-size: 1.08rem;
+        margin-bottom: 6px;
     }
 
     .node-role {
         color: var(--text-muted);
-        font-size: .84rem;
-        line-height: 1.5;
-        margin-bottom: 14px;
+        font-size: 0.85rem;
+        line-height: 1.55;
+        margin-bottom: 16px;
     }
 
     .tags {
@@ -625,38 +679,42 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
     .tag {
         font-family: 'JetBrains Mono', monospace;
-        font-size: .7rem;
+        font-size: 0.7rem;
         font-weight: 700;
         color: var(--text-main);
-        background: rgba(255,255,255,.05);
-        border: 1px solid rgba(255,255,255,.08);
-        padding: 3px 8px;
-        border-radius: 4px;
+        background: var(--bg-body);
+        border: 1px solid var(--border);
+        padding: 3px 9px;
+        border-radius: 5px;
     }
 
         .tag.hot {
             color: var(--accent-contrast);
-            border-color: rgba(255, 94, 0, .3);
-            background: rgba(255, 94, 0, .08);
+            border-color: color-mix(in srgb, var(--accent-contrast) 35%, transparent);
+            background: color-mix(in srgb, var(--accent-contrast) 10%, transparent);
         }
 
     /* ---------- STACK ---------- */
     .stack-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-        gap: 16px;
+        gap: 18px;
     }
 
     .stack-box {
-        padding: 20px;
+        padding: 22px;
     }
+
+        .stack-box:hover {
+            border-color: var(--accent-primary);
+        }
 
         .stack-box h3 {
             font-family: 'JetBrains Mono', monospace;
-            font-size: .82rem;
+            font-size: 0.82rem;
             font-weight: 800;
-            color: #fff;
-            margin: 0 0 12px;
+            color: var(--text-main);
+            margin: 0 0 14px;
         }
 
     /* ---------- FILTR DZIENNIKA ---------- */
@@ -669,31 +727,26 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
     .chip {
         font-family: 'JetBrains Mono', monospace;
-        font-size: .72rem;
+        font-size: 0.72rem;
         font-weight: 800;
         cursor: pointer;
         color: var(--text-muted);
-        background: transparent;
+        background: var(--card-bg);
         border: 1px solid var(--border);
         padding: 6px 12px;
-        border-radius: 5px;
-        transition: color .2s, border-color .2s, background .2s;
+        border-radius: 6px;
+        transition: color 0.2s, border-color 0.2s, background 0.2s;
     }
 
         .chip:hover {
-            color: #fff;
-            border-color: var(--accent-blue);
+            color: var(--text-main);
+            border-color: var(--accent-primary);
         }
 
         .chip.active {
-            color: var(--accent-blue);
-            background: rgba(0, 210, 255, 0.08);
-            border-color: rgba(0, 210, 255, 0.3);
-        }
-
-        .chip:focus-visible {
-            outline: 2px solid var(--accent-blue);
-            outline-offset: 2px;
+            color: var(--accent-primary);
+            background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+            border-color: var(--accent-primary);
         }
 
     .timeline-card[hidden] {
@@ -704,11 +757,11 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     .roadmap {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-        gap: 14px;
+        gap: 16px;
     }
 
     .road-item {
-        padding: 16px 20px;
+        padding: 18px 20px;
         display: flex;
         gap: 14px;
         align-items: flex-start;
@@ -720,60 +773,50 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             width: 12px;
             height: 12px;
             margin-top: 4px;
-            border: 2px solid var(--accent-contrast);
+            border: 2px solid var(--accent-primary);
             border-radius: 3px;
         }
 
     .road-tag {
         font-family: 'JetBrains Mono', monospace;
-        font-size: .7rem;
+        font-size: 0.7rem;
         font-weight: 800;
-        color: var(--accent-blue);
+        color: var(--accent-primary);
         margin-bottom: 4px;
     }
 
     .road-text {
         color: var(--text-main);
-        font-size: .9rem;
+        font-size: 0.9rem;
         line-height: 1.55;
     }
 
     /* ---------- PASEK WSPÓŁPRACY ---------- */
     .cta-band {
-        padding: 28px 32px;
+        padding: 32px 36px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 24px;
         flex-wrap: wrap;
-        border-left: 3px solid var(--accent-contrast);
-        margin-bottom: 40px;
+        border-left: 4px solid var(--accent-contrast);
+        margin-bottom: 20px;
     }
 
     .cta-title {
-        font-size: 1.35rem;
+        font-size: 1.4rem;
         font-weight: 900;
-        color: #fff;
+        color: var(--text-main);
         margin: 0 0 6px;
-        letter-spacing: -.3px;
+        letter-spacing: -0.3px;
     }
 
     .cta-text {
         color: var(--text-muted);
-        font-size: .92rem;
+        font-size: 0.92rem;
         line-height: 1.6;
         margin: 0;
         max-width: 60ch;
-    }
-
-    @media (max-width: 860px) {
-        .cta-band {
-            padding: 22px;
-        }
-
-            .cta-band .hero-buttons {
-                width: 100%;
-            }
     }
 
     /* ---------- RESPONSYWNOŚĆ ---------- */
@@ -798,11 +841,12 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         .hero {
             grid-template-columns: minmax(0, 1fr);
             gap: 28px;
+            padding: 24px 20px;
         }
 
         .hero-title {
-            font-size: clamp(2.6rem, 13vw, 4rem);
-            letter-spacing: -2px;
+            font-size: clamp(2.4rem, 11vw, 3.6rem);
+            letter-spacing: -1.5px;
         }
 
         .featured {
@@ -814,20 +858,15 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         }
 
         .metric {
-            padding: 14px 16px;
+            padding: 16px 18px;
         }
 
         .metric-val {
-            font-size: 1.4rem;
-        }
-
-        .btn {
-            padding: 12px 18px;
+            font-size: 1.45rem;
         }
 
         .hero-buttons .btn {
             flex: 1 1 auto;
-            text-align: center;
         }
 
         .metrics {
@@ -851,6 +890,14 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         .timeline-date {
             align-self: flex-end;
         }
+
+        .cta-band {
+            padding: 24px 20px;
+        }
+
+            .cta-band .hero-buttons {
+                width: 100%;
+            }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -863,8 +910,8 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 <!-- HERO -->
 <section class="hero">
     <div>
-        <div class="section-tag">Infrastruktura & Kod</div>
-        <h1 class="hero-title">DEVLAB<br>STUDY<span>_</span><small>// Homelab, Linux, Sieci &amp; AI</small></h1>
+        <div class="section-tag">Infrastruktura &amp; Kod</div>
+        <h1 class="hero-title"><span class="notranslate">DEVLAB<br>STUDY<span>_</span></span><small>// Homelab, Linux, Sieci &amp; AI</small></h1>
         <p class="hero-desc">
             Dokumentuję rozbudowę środowiska homelab (Cisco, MikroTik, Proxmox VE), konfigurację sieci LAN/VLAN oraz zarządzanie pamięcią masową (FygoOS, ZFS). Tworzę autorskie oprogramowanie oraz testuję rozwiązania partnerów.
         </p>
@@ -874,10 +921,10 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         </div>
     </div>
 
-    <div class="hero-terminal" aria-label="Status węzła">
+    <div class="hero-terminal notranslate" aria-label="Status węzła">
         <div class="terminal-head">
             <span class="term-dot dot-red"></span><span class="term-dot dot-yellow"></span><span class="term-dot dot-green"></span>
-            <span style="color: var(--text-muted); font-size: .68rem; margin-left: auto;">node01@devlabstudy</span>
+            <span style="color: #94a3b8; font-size: 0.68rem; margin-left: auto;">node01@devlabstudy</span>
         </div>
         <div class="term-line"><span class="term-key">STATUS:</span><span class="status-online">ONLINE / OPERATIONAL</span></div>
         <div class="term-line"><span class="term-key">HYPERVISOR:</span><span class="term-val">Proxmox VE (PVE Node)</span></div>
@@ -889,10 +936,10 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
 <!-- METRYKI -->
 <section class="metrics card" aria-label="Skrót infrastruktury">
-    <div class="metric"><div class="metric-val">3<em>x</em></div><div class="metric-label">węzły Proxmox VE</div></div>
-    <div class="metric"><div class="metric-val">1<em>G</em>bps</div><div class="metric-label">łącze światłowodowe</div></div>
-    <div class="metric"><div class="metric-val">2.5<em>G</em>bE</div><div class="metric-label">przełączanie <span class="tag hot">w trakcie wprowadzania do labu</span></div></div>
-    <div class="metric"><div class="metric-val">VLAN</div><div class="metric-label">segmentacja sieci</div></div>
+    <div class="metric"><div class="metric-val notranslate">3<em>x</em></div><div class="metric-label">węzły Proxmox VE</div></div>
+    <div class="metric"><div class="metric-val notranslate">1<em>G</em>bps</div><div class="metric-label">łącze światłowodowe</div></div>
+    <div class="metric"><div class="metric-val notranslate">2.5<em>G</em>bE</div><div class="metric-label">przełączanie <span class="tag hot">w trakcie wprowadzania do labu</span></div></div>
+    <div class="metric"><div class="metric-val notranslate">VLAN</div><div class="metric-label">segmentacja sieci</div></div>
 </section>
 
 <!-- DZIENNIK + SIDEBAR -->
@@ -911,7 +958,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
                 <span class="timeline-cat">[{{ first.category | default: "LOG" | upcase }}]</span>
                 <span class="timeline-date">{{ first.date | date: "%Y.%m.%d" }}</span>
             </div>
-            <h2 class="featured-title"><a href="{{ first.url | relative_url }}" title="{{ first.title }}">{{ first.title | truncate: 60 }}</a></h2>
+            <h2 class="featured-title"><a href="{{ first.url | relative_url }}" title="{{ first.title }}">{{ first.title | truncate: 65 }}</a></h2>
             <p class="featured-excerpt">{{ first.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
         </div>
         {% endif %}
@@ -922,7 +969,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             <a href="{{ post.url | relative_url }}" class="timeline-card card" data-cat="{{ post.category | default: 'LOG' | upcase }}" title="{{ post.title }}">
                 <div class="timeline-left">
                     <span class="timeline-cat">[{{ post.category | default: "LOG" | upcase }}]</span>
-                    <span class="timeline-title">{{ post.title | truncate: 55 }}</span>
+                    <span class="timeline-title">{{ post.title | truncate: 58 }}</span>
                 </div>
                 <span class="timeline-date">{{ post.date | date: "%Y.%m.%d" }}</span>
             </a>
@@ -932,42 +979,42 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
     <aside class="sidebar">
         <div class="sidebar-block card">
-            <div class="sidebar-title"><span>// WĘZŁY SPOŁECZNOŚCI</span><span style="color: var(--accent-contrast); font-size: .7rem;">LIVE</span></div>
+            <div class="sidebar-title"><span>// WĘZŁY SPOŁECZNOŚCI</span><span style="color: var(--accent-contrast); font-size: 0.7rem;">LIVE</span></div>
             <a class="yt-row" href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener">
-                <div><div class="yt-name">DevLabStudy</div><div class="yt-sub">@YouTube Main Channel</div></div>
+                <div><div class="yt-name notranslate">DevLabStudy</div><div class="yt-sub">@YouTube Main Channel</div></div>
                 <div class="yt-count"><b>43</b><small>SUBÓW</small></div>
             </a>
             <a class="yt-row" href="https://www.youtube.com/channel/UCaTfVaE8Pb95CZvblqjNheA" target="_blank" rel="noopener">
-                <div><div class="yt-name">PC Hub</div><div class="yt-sub">@YouTube Hardware</div></div>
+                <div><div class="yt-name notranslate">PC Hub</div><div class="yt-sub">@YouTube Hardware</div></div>
                 <div class="yt-count"><b>0</b><small style="color: var(--text-muted);">SUBÓW</small></div>
             </a>
         </div>
 
         <div class="sidebar-block card">
-            <div class="sidebar-title"><span>// PARTNERZY</span><a href="/sponsors" class="section-link" style="font-size:.7rem;">Lista partnerów ➔</a></div>
+            <div class="sidebar-title"><span>// PARTNERZY</span><a href="/sponsors" class="section-link" style="font-size: 0.7rem;">Lista partnerów ➔</a></div>
             <div class="partner-mini-card">
-                <div><div class="partner-name">LANBERG</div><div class="partner-role">Sprzęt RACK & Sieci</div></div>
-                <a href="https://lanberg.eu" target="_blank" rel="noopener" class="partner-link">lanberg.eu ↗</a>
+                <div><div class="partner-name notranslate">LANBERG</div><div class="partner-role">Sprzęt RACK &amp; Sieci</div></div>
+                <a href="https://lanberg.eu" target="_blank" rel="noopener" class="partner-link notranslate">lanberg.eu ↗</a>
             </div>
             <div class="partner-mini-card">
-                <div><div class="partner-name">FYGO OS</div><div class="partner-role">Systemy NAS & ZFS</div></div>
-                <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener" class="partner-link">fygonas.com ↗</a>
+                <div><div class="partner-name notranslate">FYGO OS</div><div class="partner-role">Systemy NAS &amp; ZFS</div></div>
+                <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener" class="partner-link notranslate">fygonas.com ↗</a>
                 <button type="button" class="partner-promo-bar" onclick="copyHomePromo(this, '6Y4MFZ')" title="Kliknij, aby skopiować kod rabatowy -10%">
                     <span class="promo-hint">KOD RABATOWY -10%:</span>
-                    <span class="promo-code">6Y4MFZ</span>
+                    <span class="promo-code notranslate">6Y4MFZ</span>
                 </button>
             </div>
         </div>
 
         <div class="sidebar-block card">
-            <div class="sidebar-title"><span>// GIEŁDA & WSPARCIE</span></div>
+            <div class="sidebar-title"><span>// GIEŁDA &amp; WSPARCIE</span></div>
             <p class="side-note">Wyprzedaż sprzętu z testów oraz możliwość wsparcia rozwoju projektu:</p>
-            <div class="mini-btn-group">
-                <a href="https://www.vinted.pl/member/306118036" target="_blank" rel="noopener" class="mini-btn" style="background:#00bfb2;color:#fff;">Vinted</a>
-                <a href="https://allegrolokalnie.pl/uzytkownik/Client:137881965" target="_blank" rel="noopener" class="mini-btn" style="background:#ff5a00;color:#fff;">Allegro</a>
+            <div class="mini-btn-group notranslate">
+                <a href="https://www.vinted.pl/member/306118036" data-no-geo="true" target="_blank" rel="noopener" class="mini-btn" style="background:#00bfb2;color:#fff;">Vinted</a>
+                <a href="https://allegrolokalnie.pl/uzytkownik/Client:137881965" data-no-geo="true" target="_blank" rel="noopener" class="mini-btn" style="background:#ff5a00;color:#fff;">Allegro</a>
                 <a href="https://www.buymeacoffee.com/DevLabStudy" target="_blank" rel="noopener" class="mini-btn" style="background:#FFDD00;color:#000;">Coffee</a>
                 <a href="https://www.patreon.com/DevStudyLab" target="_blank" rel="noopener noreferrer" class="mini-btn" style="background:#ff424d;color:#fff;">Patreon</a>
-                <a href="https://www.olx.pl/oferty/uzytkownik/2MCZlk/" target="_blank" rel="noopener noreferrer" class="mini-btn" style="background:#002f34;color:#fff;">OLX</a>
+                <a href="https://www.olx.pl/oferty/uzytkownik/2MCZlk/" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="mini-btn" style="background:#002f34;color:#fff;">OLX</a>
             </div>
         </div>
     </aside>
@@ -981,22 +1028,22 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     </div>
     <div class="node-grid">
         <div class="node card">
-            <div class="node-top"><span class="node-id">NODE 1</span><span class="status-online" style="font-size:.7rem;font-family:'JetBrains Mono',monospace;">ONLINE</span></div>
-            <div class="node-hw">Intel NUC</div>
+            <div class="node-top"><span class="node-id notranslate">NODE 1</span><span class="node-status-badge notranslate">ONLINE</span></div>
+            <div class="node-hw notranslate">Intel NUC</div>
             <div class="node-role">Główny węzeł wirtualizacji i usług krytycznych.</div>
-            <div class="tags"><span class="tag hot">Proxmox VE</span><span class="tag">LXC</span><span class="tag">Kontenery</span></div>
+            <div class="tags"><span class="tag hot notranslate">Proxmox VE</span><span class="tag notranslate">LXC</span><span class="tag">Kontenery</span></div>
         </div>
         <div class="node card">
-            <div class="node-top"><span class="node-id">NODE 2</span><span class="status-online" style="font-size:.7rem;font-family:'JetBrains Mono',monospace;">ONLINE</span></div>
-            <div class="node-hw">Fujitsu Futro S520</div>
+            <div class="node-top"><span class="node-id notranslate">NODE 2</span><span class="node-status-badge notranslate">ONLINE</span></div>
+            <div class="node-hw notranslate">Fujitsu Futro S520</div>
             <div class="node-role">Węzeł brzegowy w szafie RACK 10": lekkie usługi sieciowe i testy.</div>
-            <div class="tags"><span class="tag hot">Proxmox VE</span><span class="tag">RACK 10"</span><span class="tag">Edge</span></div>
+            <div class="tags"><span class="tag hot notranslate">Proxmox VE</span><span class="tag notranslate">RACK 10"</span><span class="tag notranslate">Edge</span></div>
         </div>
         <div class="node card">
-            <div class="node-top"><span class="node-id">NODE 3</span><span class="status-online" style="font-size:.7rem;font-family:'JetBrains Mono',monospace;">ONLINE</span></div>
-            <div class="node-hw">HP Compaq Elite 8200</div>
+            <div class="node-top"><span class="node-id notranslate">NODE 3</span><span class="node-status-badge notranslate">ONLINE</span></div>
+            <div class="node-hw notranslate">HP Compaq Elite 8200</div>
             <div class="node-role">Węzeł roboczy i backupowy, środowiska testowe.</div>
-            <div class="tags"><span class="tag hot">Proxmox VE</span><span class="tag">Backup</span><span class="tag">Test</span></div>
+            <div class="tags"><span class="tag hot notranslate">Proxmox VE</span><span class="tag notranslate">Backup</span><span class="tag notranslate">Test</span></div>
         </div>
     </div>
 </section>
@@ -1007,27 +1054,27 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     <div class="stack-grid">
         <div class="stack-box card">
             <h3>// SYSTEMY</h3>
-            <div class="tags"><span class="tag">Debian</span><span class="tag">Arch Linux</span><span class="tag">Fedora</span><span class="tag">Zorin OS</span><span class="tag hot">Proxmox VE</span><span class="tag hot">FygoOS</span></div>
+            <div class="tags notranslate"><span class="tag">Debian</span><span class="tag">Arch Linux</span><span class="tag">Fedora</span><span class="tag">Zorin OS</span><span class="tag hot">Proxmox VE</span><span class="tag hot">FygoOS</span></div>
         </div>
         <div class="stack-box card">
             <h3>// WIRTUALIZACJA</h3>
-            <div class="tags"><span class="tag hot">KVM</span><span class="tag hot">LXC</span><span class="tag">Docker</span><span class="tag">Docker Compose</span></div>
+            <div class="tags notranslate"><span class="tag hot">KVM</span><span class="tag hot">LXC</span><span class="tag">Docker</span><span class="tag">Docker Compose</span></div>
         </div>
         <div class="stack-box card">
-            <h3>// SIECI & BEZPIECZEŃSTWO</h3>
-            <div class="tags"><span class="tag">VLAN</span><span class="tag">Fast Roaming</span><span class="tag">Pi-hole</span><span class="tag">Twingate</span><span class="tag hot">WireGuard</span></div>
+            <h3>// SIECI &amp; BEZPIECZEŃSTWO</h3>
+            <div class="tags notranslate"><span class="tag">VLAN</span><span class="tag">Fast Roaming</span><span class="tag">Pi-hole</span><span class="tag">Twingate</span><span class="tag hot">WireGuard</span></div>
         </div>
         <div class="stack-box card">
-            <h3>// CHMURA & DANE</h3>
-            <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Cloudflare</span><span class="tag">Supabase</span><span class="tag">Google Cloud</span></div>
+            <h3>// CHMURA &amp; DANE</h3>
+            <div class="tags notranslate"><span class="tag">GitHub Pages</span><span class="tag">Cloudflare</span><span class="tag">Supabase</span><span class="tag">Google Cloud</span></div>
         </div>
         <div class="stack-box card">
             <h3>// AUTOMATYZACJA</h3>
-            <div class="tags"><span class="tag hot">Bash</span><span class="tag">Linux Admin</span><span class="tag">Git</span><span class="tag">GitHub Actions</span></div>
+            <div class="tags notranslate"><span class="tag hot">Bash</span><span class="tag">Linux Admin</span><span class="tag">Git</span><span class="tag">GitHub Actions</span></div>
         </div>
         <div class="stack-box card">
-            <h3>// MEDIA & DEV</h3>
-            <div class="tags"><span class="tag">OBS Studio</span><span class="tag">DaVinci Resolve</span><span class="tag">Connect IQ</span><span class="tag">JetBrains</span></div>
+            <h3>// MEDIA &amp; DEV</h3>
+            <div class="tags notranslate"><span class="tag">OBS Studio</span><span class="tag">DaVinci Resolve</span><span class="tag">Connect IQ</span><span class="tag">JetBrains</span></div>
         </div>
     </div>
 </section>
