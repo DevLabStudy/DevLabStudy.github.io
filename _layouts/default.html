@@ -83,15 +83,12 @@
     </script>
 
     <style>
-        /* Bezpieczne wartości domyślne gdyby plik motywu nie zdążył się wczytać.
-           :where() daje zerową specyficzność, więc KAŻDY motyw z pliku CSS
-           zawsze nadpisze te wartości, niezależnie od kolejności w <head>. */
         :where(:root) {
             --bg-body: #f8fafc;
-            --bg-nav: rgba(255, 255, 255, 0.9);
+            --bg-nav: rgba(255, 255, 255, 0.88);
             --text-main: #0f172a;
             --text-muted: #64748b;
-            --border: rgba(100, 116, 139, 0.2);
+            --border: rgba(100, 116, 139, 0.18);
             --accent-primary: #2563eb;
             --accent-secondary: #0d9488;
             --accent-contrast: #e11d48;
@@ -116,21 +113,24 @@
             text-decoration: none;
         }
 
-        /* Elastyczny pasek nawigacji - nie ucina logo przy dłuższych językach */
+        /* ----------------------------------------------------
+           NOWY, PRZEBUDOWANY NAGŁÓWEK (HEADER / NAVBAR)
+           ---------------------------------------------------- */
         .navbar {
             background: var(--bg-nav);
             border-bottom: 1px solid var(--border);
-            padding: 14px 28px;
+            padding: 12px 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
+            gap: 20px;
             position: sticky;
             top: 0;
             z-index: 1000;
             width: 100%;
             box-sizing: border-box;
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
 
         .nav-left {
@@ -153,8 +153,8 @@
         }
 
             .nav-brand svg {
-                width: 22px;
-                height: 22px;
+                width: 24px;
+                height: 24px;
                 stroke: var(--accent-primary);
             }
 
@@ -178,20 +178,43 @@
             }
         }
 
+        /* Sekcja centralna podzielona na grupy z czytelnymi separatorami */
         .nav-center {
             display: flex;
-            justify-content: flex-end;
             align-items: center;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            gap: 4px;
+            position: relative;
+            overflow-x: auto;
+            scrollbar-width: none; /* Ukrycie scrollbara w Firefox */
+        }
+
+            .nav-center::-webkit-scrollbar {
+                display: none; /* Ukrycie scrollbara w Chrome/Safari */
+            }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
             gap: 2px;
             position: relative;
         }
+
+            /* Subtelny pionowy separator między sekcjami w nagłówku dla lepszej czytelności */
+            .nav-group + .nav-group::before {
+                content: '';
+                display: block;
+                width: 1px;
+                height: 18px;
+                background: var(--border);
+                margin: 0 6px;
+            }
 
         .mobile-menu-toggle {
             display: none;
             background: transparent;
             border: 1px solid var(--border);
-            border-radius: 6px;
+            border-radius: 8px;
             color: var(--text-main);
             padding: 8px 10px;
             cursor: pointer;
@@ -209,10 +232,10 @@
             text-decoration: none;
             color: var(--text-muted);
             font-weight: 600;
-            font-size: 0.82rem;
-            transition: color 0.2s;
-            padding: 6px 9px;
-            border-radius: 6px;
+            font-size: 0.81rem;
+            transition: color 0.2s ease, background-color 0.2s ease;
+            padding: 7px 10px;
+            border-radius: 7px;
             z-index: 2;
             background: transparent;
             border: none;
@@ -220,7 +243,7 @@
             font-family: 'Inter', sans-serif;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
             position: relative;
             white-space: nowrap;
         }
@@ -229,16 +252,18 @@
             .nav-link-btn.active-page,
             .dropdown:hover > .nav-link-btn {
                 color: var(--accent-primary);
+                background: color-mix(in srgb, var(--accent-primary) 6%, transparent);
             }
 
+        /* Pływający wskaźnik aktywnej pozycji */
         .nav-indicator {
             position: absolute;
-            bottom: 0;
+            bottom: -12px;
             left: 0;
             height: 2px;
             background: var(--accent-primary);
             border-radius: 2px;
-            z-index: 1;
+            z-index: 10;
             pointer-events: none;
             opacity: 0;
             transition: none;
@@ -251,27 +276,29 @@
         .nav-controls {
             display: flex;
             align-items: center;
-            gap: 6px;
-            margin-left: 6px;
+            gap: 8px;
+            margin-left: 8px;
+            flex-shrink: 0;
         }
 
         .ui-select {
             background: var(--card-bg);
             color: var(--text-main);
             border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 5px 8px;
+            border-radius: 7px;
+            padding: 6px 10px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
             font-weight: 700;
             cursor: pointer;
-            transition: border-color 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
             .ui-select:hover {
                 border-color: var(--accent-primary);
             }
 
+        /* Rozbudowane Menu Rozwijane (Dropdown) */
         .dropdown {
             position: relative;
             display: inline-block;
@@ -281,11 +308,11 @@
             position: absolute;
             right: 0;
             top: 100%;
-            padding-top: 10px;
-            min-width: 240px;
+            padding-top: 12px;
+            min-width: 260px;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-6px);
+            transform: translateY(-8px);
             transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
             z-index: 1050;
         }
@@ -297,13 +324,14 @@
             transform: translateY(0);
         }
 
-        /* Nieprzezroczyste tło dla menu rozwijanego */
         .dropdown-links-wrapper {
             background-color: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
         .dropdown-content a, .dropdown-content .disabled-link {
@@ -311,17 +339,22 @@
             justify-content: space-between;
             align-items: center;
             color: var(--text-main);
-            background-color: var(--card-bg);
-            padding: 11px 16px;
+            background-color: transparent;
+            padding: 12px 16px;
             text-decoration: none;
             font-size: 0.82rem;
             font-weight: 600;
             border-bottom: 1px solid var(--border);
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
+
+            .dropdown-content a:last-child, .dropdown-content .disabled-link:last-child {
+                border-bottom: none;
+            }
 
             .dropdown-content a:hover {
                 color: var(--accent-primary);
-                filter: brightness(0.95);
+                background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
             }
 
         .badge-work {
@@ -372,6 +405,9 @@
             flex: 1;
         }
 
+        /* ----------------------------------------------------
+           POZOSTAŁE SEKCJE (Footer, Widgets, Toast) - Bez zmian
+           ---------------------------------------------------- */
         .dashboard-footer {
             background: var(--card-bg);
             border-top: 1px solid var(--border);
@@ -712,12 +748,13 @@
             font-family: 'Inter', sans-serif;
         }
 
-        @media (max-width: 1024px) {
+        /* Responsywność nagłówka i strony (Mobile View) */
+        @media (max-width: 1100px) {
             .navbar {
                 flex-direction: column;
                 align-items: stretch;
-                gap: 15px;
-                padding: 15px 20px;
+                gap: 12px;
+                padding: 14px 20px;
             }
 
             .nav-left {
@@ -735,12 +772,22 @@
                 width: 100%;
                 align-items: stretch;
                 gap: 6px;
-                padding-top: 15px;
+                padding-top: 12px;
                 border-top: 1px solid var(--border);
             }
 
                 .nav-center.mobile-active {
                     display: flex;
+                }
+
+            .nav-group {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+            }
+
+                .nav-group + .nav-group::before {
+                    display: none; /* Ukrycie pionowych linii w widoku mobilnym */
                 }
 
             .nav-indicator {
@@ -756,7 +803,13 @@
             .nav-controls {
                 margin-left: 0;
                 padding: 10px 14px 4px;
-                justify-content: flex-start;
+                justify-content: space-between;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .ui-select {
+                flex: 1;
             }
 
             .dropdown-content {
@@ -764,8 +817,8 @@
                 opacity: 1;
                 visibility: visible;
                 transform: none;
-                padding-top: 5px;
-                padding-left: 15px;
+                padding-top: 4px;
+                padding-left: 14px;
                 min-width: 100%;
                 box-shadow: none;
             }
@@ -823,6 +876,7 @@
         <div id="apiAlertMsg" style="color: var(--text-muted); line-height: 1.4;">Prace nad API w toku – dodawanie kluczy produktu jest chwilowo niedostępne, ale sama apka działa poprawnie. Kliknij ponownie, aby wejść!</div>
     </div>
 
+    <!-- PRZEBUDOWANY NAGŁÓWEK -->
     <nav class="navbar">
         <div class="nav-left">
             <a href="/" class="nav-brand notranslate">
@@ -836,52 +890,61 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
         </div>
+
         <div class="nav-center" id="navCenter">
             <div class="nav-indicator" id="navIndicator"></div>
-            <a href="/" class="nav-link-btn {% if page.url == '/' %}active-page{% endif %}">Hub</a>
-            <a href="/newsy" class="nav-link-btn {% if page.url contains 'newsy' %}active-page{% endif %}">Newsy</a>
-            <a href="/blog" class="nav-link-btn {% if page.url contains 'blog' %}active-page{% endif %}">Blog</a>
-            <a href="/poradniki" class="nav-link-btn {% if page.url contains 'poradniki' %}active-page{% endif %}">Poradniki</a>
-            <a href="/homelab" class="nav-link-btn {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}active-page{% endif %}">HomeLab</a>
 
-            <div class="dropdown" id="dropdownServices">
-                <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}">Usługi ▾</a>
-                <div class="dropdown-content">
-                    <div class="dropdown-links-wrapper">
-                        <a href="/webcraft">WebCraft Studio <span>↗</span></a>
-                        <a href="/script">ScriptCraft CLI <span>↗</span></a>
-                    </div>
-                </div>
+            <!-- Grupa 1: Główna nawigacja i treści -->
+            <div class="nav-group">
+                <a href="/" class="nav-link-btn {% if page.url == '/' %}active-page{% endif %}">Hub</a>
+                <a href="/newsy" class="nav-link-btn {% if page.url contains 'newsy' %}active-page{% endif %}">Newsy</a>
+                <a href="/blog" class="nav-link-btn {% if page.url contains 'blog' %}active-page{% endif %}">Blog</a>
+                <a href="/poradniki" class="nav-link-btn {% if page.url contains 'poradniki' %}active-page{% endif %}">Poradniki</a>
+                <a href="/homelab" class="nav-link-btn {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}active-page{% endif %}">HomeLab</a>
             </div>
 
-            <a href="/sponsors" class="nav-link-btn {% if page.url contains 'sponsors' %}active-page{% endif %}">Sponsors</a>
-
-            <div class="dropdown" id="dropdownApps">
-                <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Apps ▾</a>
-                <div class="dropdown-content">
-                    <div class="dropdown-links-wrapper">
-                        <a href="/orbit">Orbit <span>↗</span></a>
-                        <div class="disabled-link">
-                            <span class="link-text">Homelab Control Center</span>
-                            <span class="beta-hover-text">[ Awaiting Certificate ]</span>
-                            <span class="badge-work">In Work</span>
+            <!-- Grupa 2: Usługi i Narzędzia komercyjne / projekty -->
+            <div class="nav-group">
+                <div class="dropdown" id="dropdownServices">
+                    <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}">Usługi ▾</a>
+                    <div class="dropdown-content">
+                        <div class="dropdown-links-wrapper">
+                            <a href="/webcraft">WebCraft Studio <span>↗</span></a>
+                            <a href="/script">ScriptCraft CLI <span>↗</span></a>
                         </div>
-                        <a href="/dinstall">dinstall CLI <span>↗</span></a>
-                        <a href="/pulse">Pulse Lang (DSL) <span>↗</span></a>
-                        <a href="/disk">ScriptDisk <span>↗</span></a>
-                        <div class="disabled-link">
-                            <span class="link-text">Garmin</span>
-                            <span class="beta-hover-text">[ Watch Face Tests ]</span>
-                            <span class="badge-work">In Work</span>
-                        </div>
-                        <a href="/phone" id="mobileAppColorsLink">Mobile App <span>↗</span></a>
                     </div>
                 </div>
+
+                <a href="/sponsors" class="nav-link-btn {% if page.url contains 'sponsors' %}active-page{% endif %}">Sponsors</a>
+
+                <div class="dropdown" id="dropdownApps">
+                    <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Apps ▾</a>
+                    <div class="dropdown-content">
+                        <div class="dropdown-links-wrapper">
+                            <a href="/orbit">Orbit <span>↗</span></a>
+                            <div class="disabled-link">
+                                <span class="link-text">Homelab Control Center</span>
+                                <span class="beta-hover-text">[ Awaiting Certificate ]</span>
+                                <span class="badge-work">In Work</span>
+                            </div>
+                            <a href="/dinstall">dinstall CLI <span>↗</span></a>
+                            <a href="/pulse">Pulse Lang (DSL) <span>↗</span></a>
+                            <a href="/disk">ScriptDisk <span>↗</span></a>
+                            <div class="disabled-link">
+                                <span class="link-text">Garmin</span>
+                                <span class="beta-hover-text">[ Watch Face Tests ]</span>
+                                <span class="badge-work">In Work</span>
+                            </div>
+                            <a href="/phone" id="mobileAppColorsLink">Mobile App <span>↗</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Benchmarks</a>
+                <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
             </div>
 
-            <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Benchmarks</a>
-            <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
-
+            <!-- Grupa 3: Przełączniki systemowe (Motyw / Język) -->
             <div class="nav-controls notranslate">
                 <select id="themeSelector" class="ui-select" aria-label="Wybierz motyw">
                     <option value="light-tech">Light Tech</option>
@@ -1090,7 +1153,7 @@
             }
 
             function positionIndicator(targetEl, enableAnimation = true) {
-                if (!targetEl || window.innerWidth <= 1024) return;
+                if (!targetEl || window.innerWidth <= 1100) return;
 
                 const parentRect = navCenter.getBoundingClientRect();
                 const targetRect = targetEl.getBoundingClientRect();
@@ -1113,27 +1176,27 @@
             });
 
             const navObserver = new MutationObserver(() => {
-                if (window.innerWidth > 1024) {
+                if (window.innerWidth > 1100) {
                     positionIndicator(activeLink, false);
                 }
             });
             navObserver.observe(navCenter, { childList: true, subtree: true, characterData: true });
 
-            const mainNavBtns = navCenter.querySelectorAll(':scope > .nav-link-btn, :scope > .dropdown');
+            const mainNavBtns = navCenter.querySelectorAll('.nav-group > .nav-link-btn, .nav-group > .dropdown');
             mainNavBtns.forEach(item => {
                 const buttonToHighlight = item.classList.contains('dropdown') ? item.querySelector('.dropbtn') : item;
 
                 item.addEventListener('mouseenter', () => {
-                    if (window.innerWidth > 1024) positionIndicator(buttonToHighlight, true);
+                    if (window.innerWidth > 1100) positionIndicator(buttonToHighlight, true);
                 });
             });
 
             navCenter.addEventListener('mouseleave', () => {
-                if (window.innerWidth > 1024) positionIndicator(activeLink, true);
+                if (window.innerWidth > 1100) positionIndicator(activeLink, true);
             });
 
             window.addEventListener('resize', () => {
-                if (window.innerWidth > 1024) {
+                if (window.innerWidth > 1100) {
                     positionIndicator(activeLink, false);
                 } else {
                     indicator.style.opacity = '0';
