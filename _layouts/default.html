@@ -1092,13 +1092,14 @@
                 });
             });
 
-            // POPRAWIONY EFEKT PODĄŻAJĄCEJ LINII ZA KURSOREM
+            // STABILNY EFEKT PODĄŻAJĄCEJ LINII W GÓROWYM MENU
             const navContainer = document.getElementById('navLinksContainer');
             const hoverLine = document.getElementById('navHoverLine');
             const navButtons = navContainer ? navContainer.querySelectorAll('.nav-link-btn') : [];
 
             if (navContainer && hoverLine && navButtons.length > 0) {
                 const activeBtn = navContainer.querySelector('.nav-link-btn.active-page');
+                let currentActiveTarget = activeBtn;
 
                 function positionLine(targetElement) {
                     const containerRect = navContainer.getBoundingClientRect();
@@ -1108,22 +1109,35 @@
                     hoverLine.style.opacity = '1';
                 }
 
-                // Inicjalizacja pozycji na aktywnej stronie po załadowaniu DOM
-                if (activeBtn) {
-                    positionLine(activeBtn);
+                // Inicjalizacja pozycji na aktywnej stronie po załadowaniu
+                if (currentActiveTarget) {
+                    positionLine(currentActiveTarget);
                 }
 
                 navButtons.forEach(btn => {
                     btn.addEventListener('mouseenter', () => {
                         positionLine(btn);
                     });
+
+                    // Po kliknięciu przypisujemy nowy element jako stały punkt odniesienia (zero skakania i bugów)
+                    btn.addEventListener('click', () => {
+                        currentActiveTarget = btn;
+                        positionLine(btn);
+                    });
                 });
 
                 navContainer.addEventListener('mouseleave', () => {
-                    if (activeBtn) {
-                        positionLine(activeBtn);
+                    if (currentActiveTarget) {
+                        positionLine(currentActiveTarget);
                     } else {
                         hoverLine.style.opacity = '0';
+                    }
+                });
+
+                // Aktualizacja pozycji linii przy zmianie rozmiaru okna
+                window.addEventListener('resize', () => {
+                    if (currentActiveTarget) {
+                        positionLine(currentActiveTarget);
                     }
                 });
             }

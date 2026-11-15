@@ -1267,6 +1267,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
 </section>
 
 <script>
+    /* BEZPIECZNA KARUZELA (BEZ PRZYSPIESZANIA) */
     document.addEventListener('DOMContentLoaded', function () {
         const scroller = document.getElementById('autoCarousel');
         const btnPrev = document.getElementById('carouselPrev');
@@ -1279,64 +1280,93 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
             let scrollInterval;
             const scrollSpeed = 0.8;
             const scrollDelay = 20;
+            let isUserInteracting = false;
 
             function startAutoScroll() {
+                if (scrollInterval) clearInterval(scrollInterval);
                 scrollInterval = setInterval(() => {
-                    scroller.scrollLeft += scrollSpeed;
-                    if (scroller.scrollLeft >= scroller.scrollWidth / 3) {
-                        scroller.scrollLeft -= (scroller.scrollWidth / 3);
+                    if (!isUserInteracting) {
+                        scroller.scrollLeft += scrollSpeed;
+                        if (scroller.scrollLeft >= scroller.scrollWidth / 3) {
+                            scroller.scrollLeft -= (scroller.scrollWidth / 3);
+                        }
                     }
                 }, scrollDelay);
             }
 
             function stopAutoScroll() {
-                clearInterval(scrollInterval);
+                isUserInteracting = true;
+            }
+
+            function resumeAutoScroll() {
+                isUserInteracting = false;
             }
 
             scroller.scrollLeft = scroller.scrollWidth / 3;
-
             startAutoScroll();
+
             scroller.addEventListener('mouseenter', stopAutoScroll);
-            scroller.addEventListener('mouseleave', startAutoScroll);
+            scroller.addEventListener('mouseleave', resumeAutoScroll);
             scroller.addEventListener('touchstart', stopAutoScroll, { passive: true });
+            scroller.addEventListener('touchend', resumeAutoScroll, { passive: true });
 
             if (btnPrev && btnNext) {
                 btnPrev.addEventListener('click', () => {
                     stopAutoScroll();
                     scroller.scrollBy({ left: -360, behavior: 'smooth' });
-                    setTimeout(startAutoScroll, 3000);
+                    setTimeout(resumeAutoScroll, 2500);
                 });
                 btnNext.addEventListener('click', () => {
                     stopAutoScroll();
                     scroller.scrollBy({ left: 360, behavior: 'smooth' });
-                    setTimeout(startAutoScroll, 3000);
+                    setTimeout(resumeAutoScroll, 2500);
                 });
             }
         }
 
-        function updateDynamicFavicon() {
-            const computedColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim();
-            const accentColor = computedColor || '#ff2a2a';
+        /* POPRAWIONA LINIA NAWIGACJI (BEZ POWROTU NA POCZĄTEK PO KLIKNIĘCIU) */
+        const navContainer = document.getElementById('navLinksContainer');
+        const hoverLine = document.getElementById('navHoverLine');
+        const navButtons = navContainer ? navContainer.querySelectorAll('.nav-link-btn') : [];
 
-            let link = document.querySelector("link[rel*='icon']");
-            if (!link) {
-                link = document.createElement('link');
-                link.rel = 'icon';
-                document.head.appendChild(link);
+        if (navContainer && hoverLine && navButtons.length > 0) {
+            const activeBtn = navContainer.querySelector('.nav-link-btn.active-page');
+
+            function positionLine(targetElement) {
+                const containerRect = navContainer.getBoundingClientRect();
+                const targetRect = targetElement.getBoundingClientRect();
+                hoverLine.style.width = `${targetRect.width}px`;
+                hoverLine.style.transform = `translateX(${targetRect.left - containerRect.left}px)`;
+                hoverLine.style.opacity = '1';
             }
 
-            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${accentColor}"/><text x="16" y="22" font-family="monospace" font-weight="bold" font-size="16" fill="#fff" text-anchor="middle">D</text></svg>`;
-            link.type = 'image/svg+xml';
-            link.href = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+            if (activeBtn) {
+                positionLine(activeBtn);
+            }
+
+            navButtons.forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    positionLine(btn);
+                });
+
+                // Po kliknięciu przypisujemy nową pozycję jako stały punkt odniesienia, zapobiegając cofaniu
+                btn.addEventListener('click', () => {
+                    positionLine(btn);
+                });
+            });
+
+            navContainer.addEventListener('mouseleave', () => {
+                const currentActive = navContainer.querySelector('.nav-link-btn.active-page') || activeBtn;
+                if (currentActive) {
+                    positionLine(currentActive);
+                } else {
+                    hoverLine.style.opacity = '0';
+                }
+            });
         }
-
-        updateDynamicFavicon();
-        setTimeout(updateDynamicFavicon, 150);
-
-        const observer = new MutationObserver(updateDynamicFavicon);
-        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
     });
 
+    /* FILTRY KATEGORII W DZIENNIKU */
     (function () {
         var bar = document.getElementById('filterChips');
         var rows = [].slice.call(document.querySelectorAll('.timeline-row'));
@@ -1365,6 +1395,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         });
     })();
 
+    /* KOPIOWANIE KODU RABATOWEGO */
     function copySidebarPromo(btn, code) {
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(code);
