@@ -3,19 +3,166 @@ layout: default
 title: Kontakt
 ---
 
+<style>
+    .contact-intro {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 40px auto;
+    }
+
+    .section-tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--accent-primary);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 800;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .contact-intro h1 {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 2.5rem;
+        color: var(--text-main);
+        margin: 0 0 14px 0;
+        font-weight: 900;
+        letter-spacing: -1px;
+    }
+
+    .contact-intro p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        max-width: 720px;
+        margin: 0 auto 60px auto;
+    }
+
+    .contact-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: var(--card-shadow);
+        backdrop-filter: blur(12px);
+    }
+
+    .contact-category {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--accent-primary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .contact-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.5rem;
+        color: var(--text-main);
+        margin: 0 0 8px 0;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+
+    .contact-desc {
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        line-height: 1.5;
+        margin: 0 0 25px 0;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .contact-form input[type="text"],
+    .contact-form input[type="email"],
+    .contact-form textarea,
+    .contact-form select {
+        width: 100%;
+        background: var(--bg-body);
+        color: var(--text-main);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.88rem;
+        box-sizing: border-box;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .contact-form input[type="text"]:focus,
+        .contact-form input[type="email"]:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+        }
+
+    .contact-form textarea {
+        resize: vertical;
+        min-height: 140px;
+    }
+
+    .btn-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        background: var(--accent-primary);
+        color: #ffffff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 800;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: opacity 0.2s ease, transform 0.1s ease;
+        box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+    }
+
+        .btn-submit:hover {
+            opacity: 0.92;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+    @media (max-width: 768px) {
+        .contact-card {
+            padding: 24px;
+        }
+
+        .contact-form .row-inputs {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
+
 <div class="contact-intro">
-    <span class="section-tag">CENTRUM KOMUNIKACJI</span>
+    <span class="section-tag">// CENTRUM KOMUNIKACJI</span>
     <h1>Kanały Kontaktowe</h1>
     <p>
         Wybierz odpowiedni temat zgłoszenia z listy i wyślij wiadomość bezpośrednio do właściwego działu za pomocą poniższego formularza.
     </p>
 </div>
 
-<div class="contact-grid" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto 60px auto;">
-    <div class="contact-card" style="padding: 40px;">
+<div class="contact-grid">
+    <div class="contact-card">
         <div>
-            <div class="contact-category">// FORMULARZ ZGŁOSZENIOWY</div>
-            <h3 class="contact-title" style="font-size: 1.5rem; margin-bottom: 8px;">Napisz do DevLabStudy</h3>
+            <div class="contact-category">&gt;_ Formularz Zgłoszeniowy</div>
+            <h3 class="contact-title">Napisz do DevLabStudy</h3>
             <p class="contact-desc">Wszystkie zapytania biznesowe, techniczne, prawne i społecznościowe obsługiwane są przez ten jeden panel.</p>
         </div>
 
@@ -25,9 +172,9 @@ title: Kontakt
             <input type="hidden" name="subject" id="formSubject" value="[Biznes] Nowa wiadomość z formularza DevLabStudy">
             <input type="hidden" name="to_email" id="formToEmail" value="contact@devlabstudy.ovh">
 
-            <div style="margin-bottom: 12px;">
-                <label for="contactTopic" style="display: block; font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; margin-bottom: 6px; color: var(--text-main);">Wybierz temat zgłoszenia:</label>
-                <select id="contactTopic" class="ui-select" style="width: 100%; padding: 10px 14px; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.88rem;" required>
+            <div style="margin-bottom: 16px;">
+                <label for="contactTopic" style="display: block; font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; margin-bottom: 6px; color: var(--text-main);">Wybierz temat zgłoszenia:</label>
+                <select id="contactTopic" class="ui-select" required>
                     <option value="business" data-email="contact@devlabstudy.ovh" data-subject="[Biznes] Nowa wiadomość z formularza DevLabStudy">Współpraca &amp; Biznes (contact@devlabstudy.ovh)</option>
                     <option value="tech" data-email="devlabstudy@devlabstudy.ovh" data-subject="[Portal/Tech] Zgłoszenie techniczne DevLabStudy">Portal &amp; Technikalia (devlabstudy@devlabstudy.ovh)</option>
                     <option value="privacy" data-email="privacy@devlabstudy.ovh" data-subject="[RODO/Prywatność] Zapytanie prawno-prywatnościowe">Prywatność &amp; RODO (privacy@devlabstudy.ovh)</option>
@@ -35,14 +182,16 @@ title: Kontakt
                 </select>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div class="row-inputs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
                 <input type="text" name="name" required placeholder="Twoje Imię / Pseudonim">
                 <input type="email" name="email" required placeholder="Adres E-mail">
             </div>
 
-            <textarea name="message" required placeholder="Treść wiadomości..." style="min-height: 140px; margin-bottom: 12px;"></textarea>
+            <div style="margin-bottom: 16px;">
+                <textarea name="message" required placeholder="Treść wiadomości..."></textarea>
+            </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Wyślij wiadomość ➔</button>
+            <button type="submit" class="btn-submit">Wyślij wiadomość →</button>
         </form>
     </div>
 </div>

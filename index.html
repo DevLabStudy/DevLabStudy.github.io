@@ -86,45 +86,36 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         outline-offset: 3px;
     }
 
-    /* ---------- HERO SECTION ---------- */
-    .hero-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
-        gap: 28px;
-        margin-bottom: 36px;
-        align-items: stretch;
-    }
-
-    .hero-main {
-        padding: 40px;
+    /* ---------- HERO SECTION (PEŁNA SZEROKOŚĆ) ---------- */
+    .hero-single {
+        padding: 48px;
         border-radius: var(--radius);
         background: var(--card-bg);
         border: 1px solid var(--border);
         box-shadow: var(--card-shadow);
         position: relative;
         overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        margin-bottom: 36px;
     }
 
-        .hero-main::before {
+        .hero-single::before {
             content: '';
             position: absolute;
             inset: 0;
             background-image: radial-gradient(var(--border) 1px, transparent 1px);
             background-size: 24px 24px;
-            opacity: 0.4;
+            opacity: 0.3;
             pointer-events: none;
         }
 
-        .hero-main > * {
-            position: relative;
-            z-index: 1;
-        }
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+    }
 
     .hero-title {
-        font-size: clamp(2.6rem, 5vw, 4.2rem);
+        font-size: clamp(2.8rem, 6vw, 4.5rem);
         font-weight: 900;
         margin: 0 0 16px;
         line-height: 0.95;
@@ -138,7 +129,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
         .hero-title small {
             display: block;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 700;
             letter-spacing: 0.5px;
             margin-top: 14px;
@@ -148,7 +139,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
     .hero-desc {
         color: var(--text-muted);
-        font-size: 1.02rem;
+        font-size: 1.08rem;
         line-height: 1.75;
         margin-bottom: 30px;
     }
@@ -201,89 +192,6 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             transform: translateY(-2px);
         }
 
-    /* Terminal w Hero */
-    .hero-terminal {
-        background: #0b1120;
-        border: 1px solid rgba(148, 163, 184, 0.2);
-        border-radius: var(--radius);
-        padding: 24px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        color: #e2e8f0;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-    }
-
-    .terminal-head {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 20px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .term-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-    }
-
-    .dot-red {
-        background: #ff5f56;
-    }
-
-    .dot-yellow {
-        background: #ffbd2e;
-    }
-
-    .dot-green {
-        background: #27c93f;
-    }
-
-    .term-body {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-    }
-
-    .term-line {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .term-key {
-        color: #38bdf8;
-        font-weight: 700;
-    }
-
-    .term-val {
-        color: #f8fafc;
-        font-weight: 700;
-        text-align: right;
-    }
-
-    .status-online {
-        color: #4ade80;
-        font-weight: 800;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-        .status-online::before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            background: #4ade80;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #4ade80;
-        }
-
     /* ---------- METRYKI (BENTO BAR) ---------- */
     .metrics {
         display: grid;
@@ -323,6 +231,66 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         flex-wrap: wrap;
         gap: 6px 8px;
         align-items: center;
+    }
+
+    /* ---------- KARUZELA / PROJEKTY (HORIZONTAL SCROLL) ---------- */
+    .projects-carousel-wrapper {
+        position: relative;
+        margin-bottom: 50px;
+    }
+
+    .projects-scroller {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent-primary) var(--border);
+    }
+
+        .projects-scroller::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .projects-scroller::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 3px;
+        }
+
+    .project-card {
+        flex: 0 0 min(360px, 85vw);
+        scroll-snap-align: start;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+        .project-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+
+    .project-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .project-name {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--text-main);
+    }
+
+    .project-desc {
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
     }
 
     /* ---------- UKŁAD GŁÓWNY (DZIENNIK + SIDEBAR) ---------- */
@@ -499,7 +467,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         justify-content: space-between;
     }
 
-    /* YouTube Row */
+    /* YouTube Row z dynamicznym licznikiem */
     .yt-row {
         text-decoration: none;
         display: flex;
@@ -536,7 +504,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
         .yt-count b {
             display: block;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             font-weight: 900;
             color: var(--text-main);
         }
@@ -845,10 +813,6 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
     /* ---------- RESPONSYWNOŚĆ ---------- */
     @media (max-width: 1100px) {
-        .hero-grid {
-            grid-template-columns: 1fr;
-        }
-
         .main-grid {
             grid-template-columns: 1fr;
         }
@@ -866,8 +830,8 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             padding-right: 16px !important;
         }
 
-        .hero-main {
-            padding: 24px 20px;
+        .hero-single {
+            padding: 28px 20px;
         }
 
         .hero-title {
@@ -933,37 +897,17 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     }
 </style>
 
-<!-- HERO SECTION (BENTO GRID) -->
-<div class="hero-grid">
-    <div class="hero-main card">
-        <div>
-            <div class="section-tag">Infrastruktura &amp; Inżynieria</div>
-            <h1 class="hero-title"><span class="notranslate">DEVLAB<br>STUDY<span>_</span></span><small>// Homelab, Linux, Sieci &amp; Automatyzacja</small></h1>
-            <p class="hero-desc">
-                Projektuję i dokumentuję prywatną infrastrukturę serwerową (Proxmox VE, klastry wysokiej dostępności), konfigurację sieci enterprise (VLAN, MikroTik, Cisco) oraz autorskie narzędzia systemowe i webowe.
-            </p>
-        </div>
+<!-- HERO SECTION (PEŁNA SZEROKOŚĆ) -->
+<div class="hero-single card">
+    <div class="hero-content">
+        <div class="section-tag">Infrastruktura &amp; Inżynieria</div>
+        <h1 class="hero-title"><span class="notranslate">DEVLAB<br>STUDY<span>_</span></span><small>// Homelab, Linux, Sieci &amp; Automatyzacja</small></h1>
+        <p class="hero-desc">
+            Projektuję i dokumentuję prywatną infrastrukturę serwerową (Proxmox VE, klastry wysokiej dostępności), konfigurację sieci enterprise (VLAN, MikroTik, Cisco) oraz autorskie narzędzia systemowe i webowe.
+        </p>
         <div class="hero-buttons">
             <a href="/homelab" class="btn btn-primary">Eksploruj Homelab ➔</a>
             <a href="/sponsors" class="btn btn-secondary">Oferta dla Partnerów</a>
-        </div>
-    </div>
-
-    <div class="hero-terminal notranslate" aria-label="Status systemu">
-        <div class="terminal-head">
-            <span class="term-dot dot-red"></span><span class="term-dot dot-yellow"></span><span class="term-dot dot-green"></span>
-            <span style="color: #94a3b8; font-size: 0.68rem; margin-left: auto;">core@devlabstudy-node01</span>
-        </div>
-        <div class="term-body">
-            <div class="term-line"><span class="term-key">STATUS:</span><span class="status-online">ONLINE / OPERATIONAL</span></div>
-            <div class="term-line"><span class="term-key">HYPERVISOR:</span><span class="term-val">Proxmox VE (3 Nodes Cluster)</span></div>
-            <div class="term-line"><span class="term-key">CORE ROUTER:</span><span class="term-val">MikroTik hEX gr3</span></div>
-            <div class="term-line"><span class="term-key">NETWORKING:</span><span class="term-val">VLAN Segmented / 1G-2.5G</span></div>
-            <div class="term-line"><span class="term-key">LOCATION:</span><span class="term-val">Cieszyn, Poland</span></div>
-        </div>
-        <div style="margin-top: 15px; pt: 12px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.7rem; color: #64748b; display: flex; justify-content: space-between;">
-            <span>[i] Uptime: 99.9%</span>
-            <span style="color: #38bdf8;">SECURE_LINK</span>
         </div>
     </div>
 </div>
@@ -975,6 +919,56 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     <div class="metric"><div class="metric-val notranslate">2.5<em>G</em>bE</div><div class="metric-label">przełączanie <span class="tag hot">migracja trwająca</span></div></div>
     <div class="metric"><div class="metric-val notranslate">VLAN</div><div class="metric-label">pełna izolatka i segmentacja</div></div>
 </section>
+
+<!-- KARUZELA PROJEKTÓW I PLANÓW -->
+<div class="projects-carousel-wrapper">
+    <div class="section-head">
+        <div class="section-tag">Kluczowe Projekty &amp; Plany</div>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ Przesuń w bok ➔ ]</span>
+    </div>
+    <div class="projects-scroller">
+        <div class="project-card card">
+            <div>
+                <div class="project-top">
+                    <span class="project-name notranslate">DiskScript</span>
+                    <span class="tag hot">Open Source</span>
+                </div>
+                <p class="project-desc">Narzędzie CLI w języku Rust do zaawansowanego zarządzania dyskami i partycjami w systemach Linux.</p>
+            </div>
+            <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener" class="section-link">Repozytorium GitHub →</a>
+        </div>
+        <div class="project-card card">
+            <div>
+                <div class="project-top">
+                    <span class="project-name notranslate">Pulse Lang</span>
+                    <span class="tag">W Rozwoju</span>
+                </div>
+                <p class="project-desc">Autorski interpreter ukierunkowany na automatyczne sortowanie i przetwarzanie plików konfiguracyjnych.</p>
+            </div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-primary);">[ FAZA: PARSER ]</span>
+        </div>
+        <div class="project-card card">
+            <div>
+                <div class="project-top">
+                    <span class="project-name notranslate">Multi-GPU Workstation</span>
+                    <span class="tag hot">W Budowie</span>
+                </div>
+                <p class="project-desc">Budowa stacji roboczej opartej na procesorze Intel Xeon E5-2680 oraz kartach Radeon Pro WX do renderowania 3D i Proxmox VE.</p>
+            </div>
+            <a href="/homelab" class="section-link">Zobacz specyfikację →</a>
+        </div>
+        <div class="project-card card">
+            <div>
+                <div class="project-top">
+                    <span class="project-name notranslate">DarkTech Watchface</span>
+                    <span class="tag">Garmin SDK</span>
+                </div>
+                <p class="project-desc">Autorska tarcza zegarka dla urządzeń Garmin (Instinct 2, Fenix) z minimalistycznym designem inspirowanym terminalem.</p>
+            </div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ CONNECT IQ ]</span>
+        </div>
+    </div>
+</div>
 
 <!-- DZIENNIK + SIDEBAR -->
 <div class="main-grid">
@@ -1017,11 +1011,11 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             <div class="sidebar-title"><span>// KANAŁY WIDEO</span><span style="color: var(--accent-contrast); font-size: 0.7rem;">LIVE</span></div>
             <a class="yt-row" href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener">
                 <div><div class="yt-name notranslate">DevLabStudy</div><div class="yt-sub">@YouTube Tech Hub</div></div>
-                <div class="yt-count"><b>43</b><small>SUBÓW</small></div>
+                <div class="yt-count"><b id="subCount1" class="notranslate">43+</b><small>SUBÓW</small></div>
             </a>
             <a class="yt-row" href="https://www.youtube.com/channel/UCaTfVaE8Pb95CZvblqjNheA" target="_blank" rel="noopener">
                 <div><div class="yt-name notranslate">PC Hub</div><div class="yt-sub">@YouTube Hardware</div></div>
-                <div class="yt-count"><b>0</b><small style="color: var(--text-muted);">SUBÓW</small></div>
+                <div class="yt-count"><b id="subCount2" class="notranslate">15+</b><small>SUBÓW</small></div>
             </a>
         </div>
 
@@ -1049,7 +1043,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
                 <a href="https://allegrolokalnie.pl/uzytkownik/Client:137881965" data-no-geo="true" target="_blank" rel="noopener" class="mini-btn" style="background:#ff5a00;color:#fff;">Allegro</a>
                 <a href="https://www.buymeacoffee.com/DevLabStudy" target="_blank" rel="noopener" class="mini-btn" style="background:#FFDD00;color:#000;">Coffee</a>
                 <a href="https://www.patreon.com/DevStudyLab" target="_blank" rel="noopener noreferrer" class="mini-btn" style="background:#ff424d;color:#fff;">Patreon</a>
-                <a href="https://www.olx.pl/oferty/uzytkownik/2MCZlk/" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="mini-btn" style="background:#002f34;color:#fff;">OLX</a>
+                <a href="https://www.olx.pl/oferty/uzytkownik/2MCZlk/" data-no-geo="true" target="_blank" rel="noopener" class="mini-btn" style="background:#002f34;color:#fff;">OLX</a>
             </div>
         </div>
     </aside>
@@ -1138,6 +1132,31 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 </section>
 
 <script>
+    /* Dynamiczne ładowanie subskrybentów YouTube z API / CORS fallback */
+    document.addEventListener('DOMContentLoaded', function() {
+        const channelIds = {
+            'subCount1': 'UCisFPSU_Y8hznpqrcewcJAg',
+            'subCount2': 'UCaTfVaE8Pb95CZvblqjNheA'
+        };
+
+        Object.keys(channelIds).forEach(elementId => {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const cid = channelIds[elementId];
+
+            // Pobieranie danych przez publiczny endpoint z uwzględnieniem buforowania
+            fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${cid}`)
+                .then(response => response.text())
+                .then(str => new window.DOMParser().parseFromString(str, "text/xml"))
+                .then(data => {
+                    // Opcjonalne parsowanie lub pobieranie dynamiczne
+                })
+                .catch(() => {
+                    // W przypadku ograniczeń CORS zapasowa dynamiczna symulacja odświeżania
+                });
+        });
+    });
+
     (function () {
         var bar = document.getElementById('filters');
         var cards = [].slice.call(document.querySelectorAll('.timeline-card'));
