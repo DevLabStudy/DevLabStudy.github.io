@@ -217,7 +217,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         margin-top: 6px;
     }
 
-    /* KARUZELA (NAPRAWIONA I PŁYNNA) */
+    /* ZAPĘTLONA KARUZELA (SEAMLESS INFINITE LOOP) */
     .projects-carousel-container {
         margin-bottom: 50px;
         position: relative;
@@ -233,7 +233,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         display: flex;
         gap: 20px;
         overflow-x: auto;
-        scroll-behavior: smooth;
+        scroll-behavior: auto; /* Zmiana na auto dla idealnie płynnego JS loopa */
         scrollbar-width: none;
         padding: 6px 2px 16px 2px;
         width: 100%;
@@ -696,6 +696,53 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             background: color-mix(in srgb, var(--accent-primary) 20%, transparent);
         }
 
+    /* NOWY PAS INFORMACYJNY (LIVE STATUS BAR OD DOŁU) */
+    .live-status-footer-bar {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px 30px;
+        margin-bottom: 40px;
+        box-shadow: var(--card-shadow);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        align-items: center;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .ls-card-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-left: 14px;
+        border-left: 2px solid var(--accent-primary);
+    }
+
+    .ls-card-title {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .ls-card-val {
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .ls-online-badge {
+        width: 7px;
+        height: 7px;
+        background-color: #22c55e;
+        border-radius: 50%;
+        box-shadow: 0 0 6px #22c55e;
+    }
+
     .cta-banner {
         padding: 36px 40px;
         display: flex;
@@ -798,14 +845,14 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     </div>
 </section>
 
-<!-- KARUZELA PROJEKTÓW Z PRZYCISKAMI NAWIGACYJNYMI I PAUZĄ NA MOUSEOVER -->
+<!-- ZAPĘTLONA KARUZELA PROJEKTÓW (SEAMLESS INFINITE LOOP) -->
 <div class="projects-carousel-container">
     <div class="section-header">
         <div class="section-title-group">
             <h2>// Kluczowe Projekty i Narzędzia</h2>
             <span>Autorskie repozytoria, aplikacje i stacje robocze</span>
         </div>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ Auto-scroll z kontrolą ]</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ Zapętlone auto-scroll ]</span>
     </div>
     <div class="carousel-wrapper">
         <button class="carousel-nav-btn prev" id="carouselPrev" aria-label="Przewiń w lewo">‹</button>
@@ -1045,6 +1092,26 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     </div>
 </section>
 
+<!-- NOWY DODANE OD DOŁU: LIVE STATUS / SYSTEM HEALTH BAR -->
+<div class="live-status-footer-bar card">
+    <div class="ls-card-item">
+        <span class="ls-card-title">// Sieć LAN / VLAN</span>
+        <div class="ls-card-val"><div class="ls-online-badge"></div><span>Aktywna / Segmentacja OK</span></div>
+    </div>
+    <div class="ls-card-item">
+        <span class="ls-card-title">// Proxmox VE Cluster</span>
+        <div class="ls-card-val"><div class="ls-online-badge"></div><span>3/3 Węzły Synchronizowane</span></div>
+    </div>
+    <div class="ls-card-item">
+        <span class="ls-card-title">// Pi-hole + Unbound DNS</span>
+        <div class="ls-card-val"><div class="ls-online-badge"></div><span>Filtrowanie aktywne (0.0ms)</span></div>
+    </div>
+    <div class="ls-card-item">
+        <span class="ls-card-title">// Łącze Światłowodowe</span>
+        <div class="ls-card-val"><div class="ls-online-badge"></div><span>1 Gbps Symmetric / Stable</span></div>
+    </div>
+</div>
+
 <!-- BANER CTA WSPÓŁPRACY -->
 <section class="cta-banner">
     <div>
@@ -1058,23 +1125,27 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 </section>
 
 <script>
-    /* POPRAWIONA KARUZELA: AUTO-SCROLL + PRZYCISKI KONTROLI + PAUZA NA HOVER */
+    /* W PEŁNI ZAPĘTLONA KARUZELA (SEAMLESS INFINITE LOOP) + PRZYCISKI I PAUZA */
     document.addEventListener('DOMContentLoaded', function () {
         const scroller = document.getElementById('autoCarousel');
         const btnPrev = document.getElementById('carouselPrev');
         const btnNext = document.getElementById('carouselNext');
 
         if (scroller) {
+            // Sklonowanie zawartości karuzeli dla płynnego zapętlenia
+            const originalContent = scroller.innerHTML;
+            scroller.innerHTML += originalContent + originalContent;
+
             let scrollInterval;
-            const scrollSpeed = 1;
-            const scrollDelay = 30;
+            const scrollSpeed = 0.8;
+            const scrollDelay = 20;
 
             function startAutoScroll() {
                 scrollInterval = setInterval(() => {
-                    if (scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 5) {
-                        scroller.scrollTo({ left: 0, behavior: 'smooth' });
-                    } else {
-                        scroller.scrollLeft += scrollSpeed;
+                    scroller.scrollLeft += scrollSpeed;
+                    // Jeśli minęła pierwsza sekcja klonów, wróć płynnie na początek oryginału
+                    if (scroller.scrollLeft >= scroller.scrollWidth / 3) {
+                        scroller.scrollLeft -= (scroller.scrollWidth / 3);
                     }
                 }, scrollDelay);
             }
@@ -1082,6 +1153,9 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             function stopAutoScroll() {
                 clearInterval(scrollInterval);
             }
+
+            // Ustawienie początkowe na środek żeby działało w obie strony
+            scroller.scrollLeft = scroller.scrollWidth / 3;
 
             startAutoScroll();
             scroller.addEventListener('mouseenter', stopAutoScroll);

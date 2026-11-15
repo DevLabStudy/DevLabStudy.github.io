@@ -58,8 +58,8 @@
         gtag('config', 'G-4MKVDPE216');
     </script>
 
-    <!-- Favicon (Dynamiczny) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff2a2a'/><text x='16' y='22' font-family='monospace' font-weight='bold' font-size='16' fill='#fff' text-anchor='middle'>D</text></svg>">
+    <!-- Favicon (Dynamiczny SVG generowany w locie) -->
+    <link rel="icon" type="image/svg+xml" id="dynamicFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><text x='16' y='22' font-family='monospace' font-weight='bold' font-size='16' fill='#fff' text-anchor='middle'>D</text></svg>">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -799,13 +799,11 @@
 
             <div style="display: flex; align-items: center; gap: 10px;">
                 <div class="nav-controls notranslate">
-                    <!-- Dodano crimson-red do listy motywów -->
                     <select id="themeSelector" class="ui-select" aria-label="Wybierz motyw">
                         <option value="light-tech">Light Tech</option>
                         <option value="dark-cyber">Dark Cyber</option>
                         <option value="amber-gold">Amber Gold</option>
                         <option value="crimson-oled">Crimson OLED</option>
-                        <option value="crimson-red">Crimson Red</option>
                         <option value="matrix">Matrix</option>
                         <option value="retro-paper">Retro Paper</option>
                     </select>
@@ -1004,15 +1002,19 @@
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
             const themeVersion = '{{ site.time | date: "%s" }}';
 
-            // Funkcja do dynamicznego generowania/aktualizowania faviconu na podstawie zmiennej akcentowej motywu
+            // Funkcja dynamicznie aktualizująca favicon w formacie SVG (zaokrąglony kwadracik z literą D) na bazie zmiennej motywu
             function updateDynamicFavicon() {
                 const computedColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim();
-                const accentColor = computedColor || '#ff2a2a';
+                const accentColor = computedColor || '#2563eb';
 
-                let link = document.querySelector("link[rel*='icon']");
+                let link = document.getElementById('dynamicFavicon');
+                if (!link) {
+                    link = document.querySelector("link[rel*='icon']");
+                }
                 if (!link) {
                     link = document.createElement('link');
                     link.rel = 'icon';
+                    link.id = 'dynamicFavicon';
                     document.head.appendChild(link);
                 }
 
@@ -1039,7 +1041,7 @@
                     }
                     localStorage.setItem('devlab_theme', newTheme);
 
-                    // Odświeżenie faviconu po załadowaniu nowego pliku stylów
+                    // Odświeżenie faviconu po wczytaniu stylów nowego motywu
                     setTimeout(updateDynamicFavicon, 150);
                 });
             }
@@ -1047,6 +1049,10 @@
             // Inicjalizacja faviconu
             updateDynamicFavicon();
             setTimeout(updateDynamicFavicon, 200);
+
+            // Obserwator zmian motywu/stylu na korzeniu dokumentu
+            const observer = new MutationObserver(updateDynamicFavicon);
+            observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
 
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
             const navBottomRow = document.getElementById('navBottomRow');
