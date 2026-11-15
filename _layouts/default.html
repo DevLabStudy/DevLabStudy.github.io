@@ -77,10 +77,7 @@
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
             const link = document.getElementById('theme-stylesheet');
             if (link) {
-                const currentHref = link.getAttribute('href');
-                const lastSlash = currentHref.lastIndexOf('/');
-                const basePath = lastSlash !== -1 ? currentHref.substring(0, lastSlash + 1) : '{{ "/assets/themes/" | relative_url }}';
-                link.href = basePath + savedTheme + '.css';
+                link.href = `{{ "/assets/themes/" | relative_url }}${savedTheme}.css`;
             }
         })();
     </script>
@@ -1062,13 +1059,17 @@
                 if (Array.from(themeSelector.options).some(o => o.value === savedTheme)) {
                     themeSelector.value = savedTheme;
                 }
+
+                const initialCssPath = `{{ "/assets/themes/" | relative_url }}${savedTheme}.css`;
+                if (themeLink) {
+                    themeLink.href = initialCssPath;
+                }
+
                 themeSelector.addEventListener('change', (e) => {
                     const newTheme = e.target.value;
+                    const newCssPath = `{{ "/assets/themes/" | relative_url }}${newTheme}.css`;
                     if (themeLink) {
-                        const currentHref = themeLink.getAttribute('href');
-                        const lastSlash = currentHref.lastIndexOf('/');
-                        const basePath = lastSlash !== -1 ? currentHref.substring(0, lastSlash + 1) : '{{ "/assets/themes/" | relative_url }}';
-                        themeLink.href = basePath + newTheme + '.css';
+                        themeLink.href = newCssPath;
                     }
                     localStorage.setItem('devlab_theme', newTheme);
                 });
