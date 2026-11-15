@@ -123,7 +123,7 @@ title: "Linux Sandbox Terminal"
 </div>
 
 <div class="terminal-desc">
-    Interaktywna piaskownica systemowa DevLabStudy. Obsługuje historię komend (strzałki ▲/▼), autouzupełnianie (TAB) oraz ukryte polecenia (np. <code>sl</code> dla pociągu czy <code>matrix</code>). 
+    Interaktywna piaskownica systemowa DevLabStudy. Obsługuje historię komend (strzałki ▲/▼), autouzupełnianie (TAB) oraz ukryte polecenia (np. <code>sl</code> dla jadącego pociągu czy <code>matrix</code>). 
     Wszystkie operacje niszczące są automatycznie blokowane. Wpisz <code>help</code>, aby zobaczyć listę komend.
 </div>
 
@@ -140,7 +140,7 @@ title: "Linux Sandbox Terminal"
     
     <div class="terminal-body" id="terminalBody" onclick="document.getElementById('terminalInput').focus();">
         <div class="terminal-output-line system">DevLabStudy Secure Linux Sandbox v2.8 (x86_64-pc-linux-gnu)</div>
-        <div class="terminal-output-line">Type 'help' for commands, 'sl' for a steam locomotive, or 'specs' for hardware info.</div>
+        <div class="terminal-output-line">Type 'help' for commands, 'sl' for an animated steam locomotive, or 'specs' for hardware info.</div>
         <br>
         <div id="terminalHistory"></div>
         
@@ -159,6 +159,7 @@ title: "Linux Sandbox Terminal"
     let currentDir = '/home/devlab';
     let commandHistory = [];
     let historyIndex = -1;
+    let isAnimating = false;
 
     const availableCommands = ['help', 'ls', 'pwd', 'cd', 'cat', 'uname', 'homelab', 'specs', 'sponsors', 'matrix', 'sl', 'clear', 'whoami', 'ping', 'date'];
 
@@ -180,14 +181,13 @@ title: "Linux Sandbox Terminal"
     }
 
     function executeCommand(cmdStr) {
+        if (isAnimating) return;
         const trimmed = cmdStr.trim();
         if (!trimmed) return;
 
-        // Dodaj do historii
         commandHistory.push(trimmed);
         historyIndex = commandHistory.length;
 
-        // Wyświetl wpisaną komendę w historii
         const echoLine = document.createElement('div');
         echoLine.className = 'terminal-output-line';
         echoLine.innerHTML = `<span class="terminal-prompt">devlab@homelab:${currentDir}$</span> ${escapeHtml(trimmed)}`;
@@ -197,7 +197,6 @@ title: "Linux Sandbox Terminal"
         const cmd = parts[0].toLowerCase();
         const args = parts.slice(1);
 
-        // Sprawdzenie blokady bezpieczeństwa
         if (blockedCommands.includes(cmd)) {
             printOutput(`bash: ${cmd}: Command blocked by DevLabStudy Sandbox Security Policy [Permission Denied]`, 'error');
             return;
@@ -214,7 +213,7 @@ title: "Linux Sandbox Terminal"
                 printOutput('  specs        - specyfikacja sprzętowa stacji roboczej');
                 printOutput('  homelab      - status infrastruktury Proxmox/VLAN');
                 printOutput('  sponsors     - lista partnerów i sprzętu w szafach RACK');
-                printOutput('  sl           - Steam Locomotive (pociąg ASCII)');
+                printOutput('  sl           - Steam Locomotive (animowany pociąg ASCII)');
                 printOutput('  matrix       - efekt deszczu cyfr Matrix');
                 printOutput('  clear        - czyści ekran terminala');
                 printOutput('  whoami       - wyświetla aktualnego użytkownika');
@@ -246,7 +245,7 @@ title: "Linux Sandbox Terminal"
                 else if (currentDir === '/home/devlab/projects') filesToShow = ['diskscript.py', 'pulse-lang/', 'orbit-dashboard/'];
                 else if (currentDir === '/etc') filesToShow = ['proxmox.conf', 'network-vlan.conf', 'resolv.conf'];
                 
-                printOutput(filesToShow.join('   '));
+                printOutput(filesToShow.join('    '));
                 break;
 
             case 'cd':
@@ -302,12 +301,7 @@ title: "Linux Sandbox Terminal"
                 break;
 
             case 'sl':
-                printOutput("      o O o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o");
-                printOutput("      ____________________________________________________________________");
-                printOutput("     _|__[o]_________________________________________________________[o]__|");
-                printOutput("    /  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \\");
-                printOutput("   ===oo==oo==oo====================================================oo==oo====");
-                printOutput("    \\_\\___/___/______________________________________________________\\___/___/_/");
+                runSteamLocomotive();
                 break;
 
             case 'clear':
@@ -326,12 +320,54 @@ title: "Linux Sandbox Terminal"
         }
     }
 
+    function runSteamLocomotive() {
+        isAnimating = true;
+        terminalInput.disabled = true;
+
+        const trainArt = [
+            "      o O o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o o",
+            "      ____________________________________________________________________",
+            "      _|__[o]_________________________________________________________[o]__|",
+            "     /  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | \\",
+            "    ===oo==oo==oo====================================================oo==oo====",
+            "    \\_\\___/___/______________________________________________________\\___/___/_/"
+        ];
+
+        const container = document.createElement('div');
+        container.className = 'terminal-output-line';
+        container.style.whiteSpace = 'pre';
+        terminalHistory.appendChild(container);
+
+        let position = 50; // Zaczyna z prawej strony i jedzie w lewo
+        const interval = setInterval(() => {
+            position -= 2;
+            let renderedFrame = "";
+            
+            trainArt.forEach(line => {
+                let padding = position > 0 ? " ".repeat(position) : "";
+                let visiblePart = position < 0 ? line.slice(-position) : line;
+                renderedFrame += padding + visiblePart + "\n";
+            });
+
+            container.textContent = renderedFrame;
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+
+            if (position < -75) {
+                clearInterval(interval);
+                container.remove();
+                isAnimating = false;
+                terminalInput.disabled = false;
+                terminalInput.focus();
+            }
+        }, 50);
+    }
+
     function escapeHtml(text) {
         return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    // Obsługa klawiszy (Enter, Strzałki góra/dół, Tab autouzupełnianie)
     terminalInput.addEventListener('keydown', (e) => {
+        if (isAnimating) return;
         if (e.key === 'Enter') {
             executeCommand(terminalInput.value);
             terminalInput.value = '';
@@ -363,6 +399,6 @@ title: "Linux Sandbox Terminal"
     });
 
     document.addEventListener('click', () => {
-        terminalInput.focus();
+        if (!isAnimating) terminalInput.focus();
     });
 </script>
