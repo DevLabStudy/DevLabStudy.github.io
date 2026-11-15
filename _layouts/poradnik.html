@@ -21,6 +21,7 @@ layout: default
             grid-template-columns: 1fr;
             padding: 1.5rem 1rem 3rem 1rem;
         }
+
         .guide-sidebar {
             position: static !important;
             order: 2;
@@ -29,18 +30,19 @@ layout: default
 
     /* Lewa kolumna: Treść poradnika */
     .guide-content-area {
-        background: rgba(8, 12, 20, 0.95);
-        border: 1px solid rgba(255, 94, 0, 0.15);
+        background: var(--card-bg);
+        border: 1px solid var(--border);
         border-radius: 14px;
         padding: 2.5rem;
         backdrop-filter: blur(12px);
         box-sizing: border-box;
+        box-shadow: var(--card-shadow);
     }
 
     .guide-header-tag {
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-family: 'JetBrains Mono', monospace;
         font-size: 0.75rem;
-        color: var(--accent-orange, #ff5e00);
+        color: var(--accent-primary);
         text-transform: uppercase;
         letter-spacing: 2px;
         margin-bottom: 0.8rem;
@@ -50,18 +52,18 @@ layout: default
     .guide-title {
         font-size: clamp(1.8rem, 3vw, 2.6rem);
         font-weight: 900;
-        color: #fff;
+        color: var(--text-main);
         margin-bottom: 1.2rem;
         line-height: 1.25;
-        font-family: var(--font-sans, 'Inter', sans-serif);
+        font-family: 'Inter', sans-serif;
     }
 
     .guide-intro-box {
-        background: rgba(0, 210, 255, 0.04);
-        border-left: 3px solid var(--accent-blue, #00d2ff);
+        background: color-mix(in srgb, var(--accent-primary) 6%, transparent);
+        border-left: 3px solid var(--accent-primary);
         padding: 1.2rem 1.5rem;
         border-radius: 0 8px 8px 0;
-        color: var(--text-muted, #8b9bb4);
+        color: var(--text-muted);
         font-size: 0.92rem;
         line-height: 1.6;
         margin-bottom: 2rem;
@@ -69,8 +71,8 @@ layout: default
 
     /* Przycisk pobierania PDF */
     .pdf-download-banner {
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(8, 12, 20, 0.95) 100%);
-        border: 1px solid rgba(16, 185, 129, 0.3);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--accent-secondary) 10%, transparent) 0%, var(--card-bg) 100%);
+        border: 1px solid color-mix(in srgb, var(--accent-secondary) 30%, transparent);
         border-radius: 12px;
         padding: 1.5rem 1.8rem;
         display: flex;
@@ -83,24 +85,24 @@ layout: default
     }
 
     .pdf-info h4 {
-        color: #fff;
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        color: var(--text-main);
+        font-family: 'JetBrains Mono', monospace;
         font-size: 1rem;
         margin-bottom: 0.3rem;
     }
 
     .pdf-info p {
-        color: var(--text-muted, #8b9bb4);
+        color: var(--text-muted);
         font-size: 0.82rem;
         margin: 0;
     }
 
     .btn-download-pdf {
-        background: var(--accent-green, #10b981);
-        color: #030305;
+        background: var(--accent-secondary);
+        color: var(--card-bg);
         padding: 0.8rem 1.5rem;
         border-radius: 6px;
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
         font-size: 0.78rem;
         text-decoration: none;
@@ -109,89 +111,88 @@ layout: default
         align-items: center;
         gap: 8px;
         transition: 0.2s;
-        box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+        box-shadow: 0 4px 20px color-mix(in srgb, var(--accent-secondary) 30%, transparent);
         white-space: nowrap;
         box-sizing: border-box;
     }
 
-    .btn-download-pdf:hover {
-        background: #34d399;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5);
-    }
+        .btn-download-pdf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px color-mix(in srgb, var(--accent-secondary) 50%, transparent);
+        }
 
-    .btn-download-pdf svg {
-        width: 16px;
-        height: 16px;
-        stroke: currentColor;
-    }
+        .btn-download-pdf svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+        }
 
     /* Styl treści artykułu wewnątrz poradnika */
     .guide-markdown-body {
-        color: var(--text-main, #f1f5f9);
+        color: var(--text-main);
         font-size: 0.95rem;
         line-height: 1.7;
     }
 
-    .guide-markdown-body h2 {
-        font-size: 1.4rem;
-        color: #fff;
-        margin: 2rem 0 1rem 0;
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        padding-bottom: 0.4rem;
-    }
+        .guide-markdown-body h2 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin: 2rem 0 1rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.4rem;
+        }
 
-    .guide-markdown-body p {
-        margin-bottom: 1.2rem;
-    }
+        .guide-markdown-body p {
+            margin-bottom: 1.2rem;
+        }
 
     /* Prawa kolumna: Panel boczny wsparcia (Sidebar) */
     .guide-sidebar {
         position: sticky;
-        top: 5rem; /* Zachowuje odstęp od górnego paska nawigacji */
+        top: 5rem;
         display: flex;
         flex-direction: column;
         gap: 1.5rem;
     }
 
     .support-widget-card {
-        background: rgba(8, 12, 20, 0.95);
-        border: 1px solid rgba(0, 210, 255, 0.2);
+        background: var(--card-bg);
+        border: 1px solid var(--border);
         border-radius: 14px;
         padding: 1.8rem;
         backdrop-filter: blur(12px);
         text-align: center;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        box-shadow: var(--card-shadow);
         box-sizing: border-box;
     }
 
-    .support-widget-card h3 {
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
-        font-size: 0.95rem;
-        color: #fff;
-        margin-bottom: 0.5rem;
-    }
+        .support-widget-card h3 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
 
-    .support-widget-card p {
-        color: var(--text-muted, #8b9bb4);
-        font-size: 0.8rem;
-        line-height: 1.5;
-        margin-bottom: 1.2rem;
-    }
+        .support-widget-card p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+        }
 
-    /* Poprawione przyciski wsparcia – wyśrodkowane i zablokowane przed wystawaniem */
     .btn-patreon {
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
         width: 100%;
-        background: #ff424d;
-        color: #fff;
+        background: color-mix(in srgb, var(--accent-primary) 15%, var(--card-bg));
+        border: 1px solid var(--accent-primary);
+        color: var(--text-main);
         padding: 0.75rem;
         border-radius: 6px;
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-family: 'JetBrains Mono', monospace;
         font-weight: 700;
         font-size: 0.78rem;
         text-decoration: none;
@@ -200,7 +201,12 @@ layout: default
         transition: 0.2s;
         box-sizing: border-box;
     }
-    .btn-patreon:hover { background: #ff5c65; box-shadow: 0 0 15px rgba(255, 66, 77, 0.4); }
+
+        .btn-patreon:hover {
+            background: var(--accent-primary);
+            color: var(--card-bg);
+            box-shadow: 0 0 15px color-mix(in srgb, var(--accent-primary) 40%, transparent);
+        }
 
     .btn-buymeacoffee {
         display: flex;
@@ -208,11 +214,12 @@ layout: default
         justify-content: center;
         gap: 8px;
         width: 100%;
-        background: #ffdd00;
-        color: #030305;
+        background: color-mix(in srgb, var(--accent-secondary) 15%, var(--card-bg));
+        border: 1px solid var(--accent-secondary);
+        color: var(--text-main);
         padding: 0.75rem;
         border-radius: 6px;
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
         font-size: 0.78rem;
         text-decoration: none;
@@ -220,16 +227,21 @@ layout: default
         transition: 0.2s;
         box-sizing: border-box;
     }
-    .btn-buymeacoffee:hover { background: #ffea3b; box-shadow: 0 0 15px rgba(255, 221, 0, 0.4); }
+
+        .btn-buymeacoffee:hover {
+            background: var(--accent-secondary);
+            color: var(--card-bg);
+            box-shadow: 0 0 15px color-mix(in srgb, var(--accent-secondary) 40%, transparent);
+        }
 </style>
 
 <div class="guide-page-wrapper">
-    
+
     <!-- LEWA KOLUMNA: TREŚĆ I POBIERANIE PDF -->
     <div class="guide-content-area">
         <div class="guide-header-tag">// Baza Wiedzy DevLabStudy</div>
         <h1 class="guide-title">{{ page.title }}</h1>
-        
+
         <div class="guide-intro-box">
             {{ page.description }}
         </div>
@@ -252,18 +264,18 @@ layout: default
         </div>
     </div>
 
-    <!-- PRAWA KOLUMNA: PANEL WSPARCIA BAZOWANY NA FUNDING.yml -->
+    <!-- PRAWA KOLUMNA: PANEL WSPARCIA -->
     <aside class="guide-sidebar">
         <div class="support-widget-card">
             <h3>// Wspomóż Projekt</h3>
             <p>Tworzę darmowe poradniki i narzędzia Open Source. Jeśli materiał Ci pomógł, możesz postawić kawę lub wesprzeć rozwój homelaba!</p>
-            
+
             <a href="https://www.patreon.com/DevStudyLab" target="_blank" rel="noopener noreferrer" class="btn-patreon">
                 Support on Patreon
             </a>
-            
+
             <a href="https://www.buymeacoffee.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="btn-buymeacoffee">
-                ☕ Buy Me a Coffee
+                Buy Me a Coffee
             </a>
         </div>
     </aside>
