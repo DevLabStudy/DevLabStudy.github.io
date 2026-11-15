@@ -77,7 +77,10 @@
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
             const link = document.getElementById('theme-stylesheet');
             if (link) {
-                link.href = `{{ '/assets/themes/' | relative_url }}${savedTheme}.css`;
+                const currentHref = link.getAttribute('href');
+                const lastSlash = currentHref.lastIndexOf('/');
+                const basePath = lastSlash !== -1 ? currentHref.substring(0, lastSlash + 1) : '{{ "/assets/themes/" | relative_url }}';
+                link.href = basePath + savedTheme + '.css';
             }
         })();
     </script>
@@ -880,7 +883,6 @@
             <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Benchmarks</a>
             <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
 
-            <!-- Jawne, poprawne selektory motywów i języków bez emotek -->
             <div class="nav-controls notranslate">
                 <select id="themeSelector" class="ui-select" aria-label="Wybierz motyw">
                     <option value="light-tech">Light Tech</option>
@@ -1062,7 +1064,12 @@
                 }
                 themeSelector.addEventListener('change', (e) => {
                     const newTheme = e.target.value;
-                    if (themeLink) themeLink.href = `{{ '/assets/themes/' | relative_url }}${newTheme}.css`;
+                    if (themeLink) {
+                        const currentHref = themeLink.getAttribute('href');
+                        const lastSlash = currentHref.lastIndexOf('/');
+                        const basePath = lastSlash !== -1 ? currentHref.substring(0, lastSlash + 1) : '{{ "/assets/themes/" | relative_url }}';
+                        themeLink.href = basePath + newTheme + '.css';
+                    }
                     localStorage.setItem('devlab_theme', newTheme);
                 });
             }
@@ -1101,7 +1108,6 @@
                 positionIndicator(activeLink, false);
             });
 
-            // Przelicza pozycję podkreślnika po przetłumaczeniu napisów w nawigacji
             const navObserver = new MutationObserver(() => {
                 if (window.innerWidth > 1024) {
                     positionIndicator(activeLink, false);
