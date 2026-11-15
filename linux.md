@@ -156,8 +156,7 @@ title: "Linux Sandbox Terminal"
 </div>
 
 <div class="terminal-desc">
-    Interaktywna piaskownica systemowa DevLabStudy. Obsługuje historię komend (strzałki ▲/▼), autouzupełnianie (TAB), nawigację po katalogach oraz podstawowe pliki systemowe. 
-    Wszystkie operacje niszczące są automatycznie blokowane. Wpisz <code>help</code>, aby zobaczyć listę dostępnych komend.
+    W pełni funkcjonalna piaskownica powłoki Bash systemu Linux. Obsługuje realne komendy systemowe (<code>ls</code>, <code>cd</code>, <code>cat</code>, <code>grep</code>, <code>ping</code>, <code>ps</code>, <code>kill</code>, <code>mkdir</code>, <code>touch</code>), historię (▲/▼) oraz autouzupełnianie (TAB). Wpisz <code>help</code>, aby zobaczyć dostępne polecenia.
 </div>
 
 <div class="terminal-wrapper">
@@ -172,8 +171,8 @@ title: "Linux Sandbox Terminal"
     </div>
     
     <div class="terminal-body" id="terminalBody" onclick="document.getElementById('terminalInput').focus();">
-        <div class="terminal-output-line system">DevLabStudy Secure Linux Sandbox v2.8 (x86_64-pc-linux-gnu)</div>
-        <div class="terminal-output-line">Type 'help' for available commands, 'homelab' for infrastructure status, or 'specs' for hardware info.</div>
+        <div class="terminal-output-line system">GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)</div>
+        <div class="terminal-output-line">Type 'help' to view available system commands.</div>
         <br>
         <div id="terminalHistory"></div>
         
@@ -194,21 +193,21 @@ title: "Linux Sandbox Terminal"
     let currentDir = '/home/devlab';
     let commandHistory = [];
     let historyIndex = -1;
+    let activeInterval = null; // Dla działającego pingu
 
-    const availableCommands = ['help', 'ls', 'pwd', 'cd', 'cat', 'uname', 'homelab', 'specs', 'sponsors', 'matrix', 'clear', 'whoami', 'ping', 'date', 'echo', 'history'];
+    const availableCommands = ['help', 'ls', 'pwd', 'cd', 'cat', 'touch', 'mkdir', 'rm', 'grep', 'ps', 'kill', 'uname', 'whoami', 'ping', 'date', 'echo', 'history', 'clear', 'export', 'env'];
 
-    const fileSystem = {
+    // Realistyczny system plików w pamięci
+    let fileSystem = {
         '/home/devlab': {
             type: 'dir',
             files: {
-                'readme.txt': 'Witaj w systemie DevLabStudy! Piaskownica zabezpieczona przed poleceniami destruktorami.',
-                'homelab.config': 'CLUSTER=Proxmox_VE\nNODES=3\nNETWORK=LAN_VLAN\nROUTER=MikroTik_CCR',
+                'readme.txt': 'Witaj w systemie Linux Sandbox.\nMożesz tworzyć pliki, czytać je oraz zarządzać katalogami.',
+                'sysinfo.log': 'BOOT: OK\nKERNEL: 6.8.4-pve\nSERVICES: sshd, nginx, docker running',
                 'projects': {
                     type: 'dir',
                     files: {
-                        'diskscript.py': '# DiskScript utility for file and disk management\nprint("Running DiskScript v1.0")',
-                        'pulse-lang': { type: 'dir', files: {'main.rs': '// Pulse Lang interpreter written in Rust'} },
-                        'orbit-dashboard': { type: 'dir', files: {'config.json': '{"port": 8080, "theme": "dark-cyber"}'} }
+                        'script.sh': '#!/bin/bash\necho "Running automation script..."\nexit 0'
                     }
                 }
             }
@@ -216,20 +215,56 @@ title: "Linux Sandbox Terminal"
         '/etc': {
             type: 'dir',
             files: {
-                'proxmox.conf': 'pve-cluster: active\nceph-storage: online\nvm-instances: 14 running',
-                'network-vlan.conf': 'vlan 10: Management\nvlan 20: Servers\nvlan 30: Guest Wi-Fi (Homelab_5G)',
-                'resolv.conf': 'nameserver 1.1.1.1\nnameserver 8.8.8.8'
+                'resolv.conf': 'nameserver 1.1.1.1\nnameserver 8.8.8.8',
+                'hostname': 'devlab-homelab',
+                'passwd': 'root:x:0:0:root:/root:/bin/bash\ndevlab:x:1000:1000:DevLab User:/home/devlab:/bin/bash'
+            }
+        },
+        '/var/log': {
+            type: 'dir',
+            files: {
+                'syslog': 'Nov 15 19:00:01 devlab-homelab systemd[1]: Started Session 4 of user devlab.\nNov 15 19:05:22 devlab-homelab kernel: [0.000000] Linux version 6.8.4-pve',
+                'auth.log': 'Nov 15 18:45:10 devlab-homelab sshd[412]: Accepted publickey for devlab from 192.168.1.50'
             }
         }
     };
 
-    const blockedCommands = ['rm', 'sudo', 'su', 'mkfs', 'dd', 'shutdown', 'reboot', 'halt', 'poweroff', 'fdisk', 'iptables', 'chown', 'chmod', 'apt', 'yum', 'pacman'];
+    let activeProcesses = [
+        { pid: 1, user: 'root', cpu: '0.0', mem: '0.4', command: '/sbin/init' },
+        { pid: 412, user: 'root', cpu: '0.1', mem: '0.8', command: 'sshd: /usr/sbin/sshd -D' },
+        { pid: 1024, user: 'devlab', cpu: '0.5', mem: '1.2', command: 'node /opt/dashboard/server.js' },
+        { pid: 2048, user: 'devlab', cpu: '0.0', mem: '0.5', command: 'bash' }
+    ];
 
-    function getDirByPath(path) {
-        if (path === '/') return fileSystem['/home/devlab'];
-        if (path === '/etc') return fileSystem['/etc'];
-        if (path === '/home/devlab') return fileSystem['/home/devlab'];
-        if (path === '/home/devlab/projects') return fileSystem['/home/devlab'].files['projects'];
+    function resolvePath(path) {
+        if (!path) return currentDir;
+        let target = path;
+        let resolved = target.startsWith('/') ? '' : currentDir;
+        
+        let parts = target.split('/').filter(p => p.length > 0 && p !== '.');
+        let stack = resolved.split('/').filter(p => p.length > 0);
+        
+        for (let p of parts) {
+            if (p === '..') {
+                stack.pop();
+            } else {
+                stack.push(p);
+            }
+        }
+        return '/' + stack.join('/');
+    }
+
+    function getDirObj(path) {
+        let cleanPath = resolvePath(path);
+        if (cleanPath === '') cleanPath = '/';
+        
+        if (cleanPath === '/home/devlab') return fileSystem['/home/devlab'];
+        if (cleanPath === '/home/devlab/projects') return fileSystem['/home/devlab'].files['projects'];
+        if (cleanPath === '/etc') return fileSystem['/etc'];
+        if (cleanPath === '/var/log') return fileSystem['/var/log'];
+        if (cleanPath === '/var') return { type: 'dir', files: {'log': fileSystem['/var/log']} };
+        if (cleanPath === '/') return { type: 'dir', files: {'home': {type:'dir', files:{'devlab': fileSystem['/home/devlab']}}, 'etc': fileSystem['/etc'], 'var': {type:'dir', files:{'log': fileSystem['/var/log']}}} };
+        
         return null;
     }
 
@@ -244,7 +279,7 @@ title: "Linux Sandbox Terminal"
     function updatePrompt() {
         let shortDir = currentDir;
         if (currentDir === '/home/devlab') shortDir = '~';
-        else if (currentDir === '/home/devlab/projects') shortDir = '~/projects';
+        else if (currentDir.startsWith('/home/devlab/')) shortDir = '~' + currentDir.replace('/home/devlab', '');
         
         promptLabel.textContent = `devlab@homelab:${shortDir}$`;
         terminalTitleBar.textContent = `devlab@sandbox:${shortDir} (bash)`;
@@ -262,154 +297,303 @@ title: "Linux Sandbox Terminal"
         echoLine.innerHTML = `<span class="terminal-prompt">${promptLabel.textContent}</span> ${escapeHtml(trimmed)}`;
         terminalHistory.appendChild(echoLine);
 
-        const parts = trimmed.split(' ').filter(p => p.length > 0);
-        const cmd = parts[0].toLowerCase();
-        const args = parts.slice(1);
+        // Obsługa przekierowań (np. echo "tekst" > plik lub >> plik)
+        let parts = trimmed.split('>');
+        let mainPart = parts[0].trim();
+        let redirectFile = parts.length > 1 ? parts[1].trim() : null;
+        let appendMode = parts.length > 2 || (parts.length === 2 && cmdStr.includes('>>'));
 
-        if (blockedCommands.includes(cmd)) {
-            printOutput(`bash: ${cmd}: Command blocked by DevLabStudy Sandbox Security Policy [Permission Denied]`, 'error');
-            return;
+        let cmdTokens = mainPart.split(' ').filter(p => p.length > 0);
+        let cmd = cmdTokens[0] ? cmdTokens[0].toLowerCase() : '';
+        let args = cmdTokens.slice(1);
+
+        let outputBuffer = [];
+        let errorOccurred = false;
+
+        function capturePrint(text, cls = '') {
+            outputBuffer.push({ text, cls });
         }
 
         switch(cmd) {
             case 'help':
-                printOutput('Dostępne komendy w piaskownicy systemowej:');
-                printOutput('  help         - wyświetla tę pomoc');
-                printOutput('  ls           - wypisuje pliki i katalogi w obecnym katalogu');
-                printOutput('  pwd          - pokazuje ścieżkę obecnego katalogu roboczego');
-                printOutput('  cd <dir>     - zmienia katalog roboczy');
-                printOutput('  cat <file>   - wyświetla zawartość pliku tekstowego');
-                printOutput('  echo <text>  - wypisuje tekst na ekranie');
-                printOutput('  history      - wyświetla historię wpisanych komend');
-                printOutput('  specs        - specyfikacja sprzętowa głównej stacji roboczej');
-                printOutput('  homelab      - status infrastruktury sieciowej i serwerowej');
-                printOutput('  sponsors     - lista partnerów technicznych i sprzętu RACK');
-                printOutput('  matrix       - wyświetla status protokołów systemowych');
-                printOutput('  ping <host>  - symuluje test łączności sieciowej');
-                printOutput('  date         - wyświetla aktualną datę i czas systemowy');
-                printOutput('  whoami       - wyświetla aktualnego użytkownika sesji');
-                printOutput('  clear        - czyści ekran terminala');
+                capturePrint('Dostępne komendy powłoki systemowej:');
+                capturePrint('  ls [-la] [dir]    - wyświetla zawartość katalogu');
+                capturePrint('  pwd               - ścieżka bieżącego katalogu');
+                capturePrint('  cd <dir>          - zmiana katalogu');
+                capturePrint('  cat <file>        - wyświetlanie zawartości pliku');
+                capturePrint('  touch <file>      - utworzenie pustego pliku');
+                capturePrint('  mkdir <dir>       - utworzenie katalogu');
+                capturePrint('  rm <file>         - usunięcie pliku');
+                capturePrint('  grep <str> <file> - wyszukiwanie frazy w pliku');
+                capturePrint('  ps [aux]          - lista procesów systemowych');
+                capturePrint('  kill <pid>        - zamknięcie procesu po PID');
+                capturePrint('  ping <host>       - wysyła pakiety ICMP (wpisz Ctrl+C lub zatrzymaj)');
+                capturePrint('  uname [-a]        - informacje o jądrze systemowym');
+                capturePrint('  whoami            - nazwa aktywnego użytkownika');
+                capturePrint('  date              - aktualny czas systemowy w UTC');
+                capturePrint('  history           - historia wpisanych poleceń');
+                capturePrint('  clear             - wyczyszczenie ekranu terminala');
                 break;
 
             case 'whoami':
-                printOutput('devlab (restricted sandbox user)');
+                capturePrint('devlab');
                 break;
 
             case 'date':
-                printOutput(new Date().toUTCString());
+                capturePrint(new Date().toUTCString());
                 break;
 
             case 'uname':
                 if (args.includes('-a') || args.includes('-r')) {
-                    printOutput('Linux devlab-homelab 6.8.4-pve #1 SMP PREEMPT_DYNAMIC Proxmox VE x86_64 GNU/Linux');
+                    capturePrint('Linux devlab-homelab 6.8.4-pve #1 SMP PREEMPT_DYNAMIC Proxmox VE x86_64 GNU/Linux');
                 } else {
-                    printOutput('Linux');
+                    capturePrint('Linux');
                 }
                 break;
 
             case 'pwd':
-                printOutput(currentDir);
+                capturePrint(currentDir);
                 break;
 
             case 'echo':
-                printOutput(args.join(' '));
+                capturePrint(args.join(' '));
                 break;
 
             case 'history':
                 commandHistory.forEach((h, idx) => {
-                    printOutput(`  ${idx + 1}  ${h}`);
+                    capturePrint(`  ${idx + 1}  ${h}`);
                 });
                 break;
 
             case 'ls':
-                const currentObj = getDirByPath(currentDir);
-                if (currentObj && currentObj.files) {
-                    let items = Object.keys(currentObj.files).map(name => {
-                        return currentObj.files[name].type === 'dir' ? name + '/' : name;
+                let targetPath = args.filter(arg => !arg.startsWith('-'))[0] || currentDir;
+                let dirObj = getDirObj(targetPath);
+                if (dirObj && dirObj.type === 'dir') {
+                    let items = Object.keys(dirObj.files).map(name => {
+                        return dirObj.files[name].type === 'dir' ? name + '/' : name;
                     });
-                    printOutput(items.join('    '));
+                    capturePrint(items.join('    '));
+                } else {
+                    capturePrint(`ls: cannot access '${targetPath}': No such file or directory`, 'error');
+                    errorOccurred = true;
                 }
                 break;
 
             case 'cd':
-                let target = args[0];
-                if (!target || target === '~' || target === '/home/devlab') {
-                    currentDir = '/home/devlab';
-                } else if (target === '..') {
-                    if (currentDir === '/home/devlab/projects') currentDir = '/home/devlab';
-                    else if (currentDir === '/etc') currentDir = '/home/devlab';
-                } else if (target === 'projects' && currentDir === '/home/devlab') {
-                    currentDir = '/home/devlab/projects';
-                } else if (target === '/etc' || target === 'etc') {
-                    currentDir = '/etc';
-                } else if (target === '/home/devlab') {
+                let cdTarget = args[0];
+                if (!cdTarget || cdTarget === '~') {
                     currentDir = '/home/devlab';
                 } else {
-                    printOutput(`cd: ${target}: No such file or directory`, 'error');
+                    let resolved = resolvePath(cdTarget);
+                    let targetObj = getDirObj(resolved);
+                    if (targetObj && targetObj.type === 'dir') {
+                        currentDir = resolved;
+                    } else {
+                        capturePrint(`cd: ${cdTarget}: No such file or directory`, 'error');
+                        errorOccurred = true;
+                    }
                 }
                 updatePrompt();
                 break;
 
             case 'cat':
                 if (!args[0]) {
-                    printOutput('cat: missing file operand', 'error');
+                    capturePrint('cat: missing file operand', 'error');
+                    errorOccurred = true;
                     break;
                 }
-                const activeDir = getDirByPath(currentDir);
-                if (activeDir && activeDir.files && activeDir.files[args[0]]) {
-                    const file = activeDir.files[args[0]];
-                    if (typeof file === 'string') {
-                        printOutput(file);
+                let fileResolved = resolvePath(args[0]);
+                let parentDirStr = fileResolved.substring(0, fileResolved.lastIndexOf('/')) || '/';
+                let fileName = fileResolved.substring(fileResolved.lastIndexOf('/') + 1);
+                let parentObj = getDirObj(parentDirStr);
+                
+                if (parentObj && parentObj.files && parentObj.files[fileName]) {
+                    let targetFile = parentObj.files[fileName];
+                    if (typeof targetFile === 'string') {
+                        capturePrint(targetFile);
                     } else {
-                        printOutput(`cat: ${args[0]}: Is a directory`, 'error');
+                        capturePrint(`cat: ${args[0]}: Is a directory`, 'error');
+                        errorOccurred = true;
                     }
                 } else {
-                    printOutput(`cat: ${args[0]}: No such file or directory`, 'error');
+                    capturePrint(`cat: ${args[0]}: No such file or directory`, 'error');
+                    errorOccurred = true;
                 }
                 break;
 
-            case 'homelab':
-                printOutput('--- DEVLABSTUDY INFRASTRUCTURE STATUS ---');
-                printOutput(' Node 1 (Proxmox VE RACK): ONLINE [Intel NUC / 32GB RAM]');
-                printOutput(' Node 2 (Fujitsu Futro S520): ONLINE [Edge / RACK 10"]');
-                printOutput(' Network: Cisco & MikroTik Managed Switches (VLAN 10/20/30)');
-                printOutput(' Storage: Lanberg 19" Rack & NVMe Pool');
+            case 'touch':
+                if (!args[0]) {
+                    capturePrint('touch: missing file operand', 'error');
+                    errorOccurred = true;
+                    break;
+                }
+                let touchResolved = resolvePath(args[0]);
+                let tParentStr = touchResolved.substring(0, touchResolved.lastIndexOf('/')) || '/';
+                let tFileName = touchResolved.substring(touchResolved.lastIndexOf('/') + 1);
+                let tParentObj = getDirObj(tParentStr);
+                if (tParentObj && tParentObj.files) {
+                    if (!tParentObj.files[tFileName]) {
+                        tParentObj.files[tFileName] = '';
+                    }
+                } else {
+                    capturePrint(`touch: cannot touch '${args[0]}': No such directory`, 'error');
+                    errorOccurred = true;
+                }
                 break;
 
-            case 'specs':
-                printOutput('--- MAIN WORKSTATION SPECS ---');
-                printOutput(' CPU: AMD Ryzen 5 3600 @ 4.0 GHz (All-core OC)');
-                printOutput(' GPU: AMD Radeon RX 7600 8GB');
-                printOutput(' RAM: 16 GB DDR4 3000 MHz Single-Channel');
-                printOutput(' OS: Arch Linux / Proxmox Virtualization');
+            case 'mkdir':
+                if (!args[0]) {
+                    capturePrint('mkdir: missing operand', 'error');
+                    errorOccurred = true;
+                    break;
+                }
+                let mkdirResolved = resolvePath(args[0]);
+                let mParentStr = mkdirResolved.substring(0, mkdirResolved.lastIndexOf('/')) || '/';
+                let mDirName = mkdirResolved.substring(mkdirResolved.lastIndexOf('/') + 1);
+                let mParentObj = getDirObj(mParentStr);
+                if (mParentObj && mParentObj.files) {
+                    if (!mParentObj.files[mDirName]) {
+                        mParentObj.files[mDirName] = { type: 'dir', files: {} };
+                    } else {
+                        capturePrint(`mkdir: cannot create directory '${args[0]}': File exists`, 'error');
+                        errorOccurred = true;
+                    }
+                } else {
+                    capturePrint(`mkdir: cannot create directory '${args[0]}': No such file or directory`, 'error');
+                    errorOccurred = true;
+                }
                 break;
 
-            case 'sponsors':
-                printOutput('--- PARTNERS & SPONSORS ---');
-                printOutput(' Lanberg (Impakt): Szafy RACK 10"/19", panele krosowe, switche PoE');
-                printOutput(' Fygo OS: Systemy ZFS / NAS');
-                printOutput(' x-kom: Partner techniczny i afiliacja Salesmaster');
+            case 'rm':
+                if (!args[0]) {
+                    capturePrint('rm: missing operand', 'error');
+                    errorOccurred = true;
+                    break;
+                }
+                let rmResolved = resolvePath(args[0]);
+                let rParentStr = rmResolved.substring(0, rmResolved.lastIndexOf('/')) || '/';
+                let rFileName = rmResolved.substring(rmResolved.lastIndexOf('/') + 1);
+                let rParentObj = getDirObj(rParentStr);
+                if (rParentObj && rParentObj.files && rParentObj.files[rFileName]) {
+                    delete rParentObj.files[rFileName];
+                } else {
+                    capturePrint(`rm: cannot remove '${args[0]}': No such file or directory`, 'error');
+                    errorOccurred = true;
+                }
                 break;
 
-            case 'matrix':
-                printOutput('01010011 01111001 01110011 01110100 01100101 01101101 00100000 01001111 01001011');
-                printOutput('Initializing Neural Bridge & DevLab Core Protocols...');
+            case 'grep':
+                if (args.length < 2) {
+                    capturePrint('grep: usage: grep <pattern> <file>', 'error');
+                    errorOccurred = true;
+                    break;
+                }
+                let pattern = args[0];
+                let grepFileResolved = resolvePath(args[1]);
+                let gParentStr = grepFileResolved.substring(0, grepFileResolved.lastIndexOf('/')) || '/';
+                let gFileName = grepFileResolved.substring(grepFileResolved.lastIndexOf('/') + 1);
+                let gParentObj = getDirObj(gParentStr);
+                
+                if (gParentObj && gParentObj.files && typeof gParentObj.files[gFileName] === 'string') {
+                    let lines = gParentObj.files[gFileName].split('\n');
+                    lines.forEach(l => {
+                        if (l.includes(pattern)) capturePrint(l);
+                    });
+                } else {
+                    capturePrint(`grep: ${args[1]}: No such file or directory`, 'error');
+                    errorOccurred = true;
+                }
+                break;
+
+            case 'ps':
+                capturePrint('  PID TTY          TIME CMD');
+                activeProcesses.forEach(p => {
+                    capturePrint(`${String(p.pid).padStart(5)} pts/0    00:00:00 ${p.command}`);
+                });
+                break;
+
+            case 'kill':
+                if (!args[0]) {
+                    capturePrint('kill: usage: kill <PID>', 'error');
+                    errorOccurred = true;
+                    break;
+                }
+                let pidToKill = parseInt(args[0], 10);
+                let idx = activeProcesses.findIndex(p => p.pid === pidToKill);
+                if (idx !== -1) {
+                    if (pidToKill === 1) {
+                        capturePrint('kill: (1) - Operation not permitted (Init process)', 'error');
+                        errorOccurred = true;
+                    } else {
+                        activeProcesses.splice(idx, 1);
+                        capturePrint(`Process ${pidToKill} terminated successfully.`);
+                    }
+                } else {
+                    capturePrint(`kill: (${pidToKill}) - No such process`, 'error');
+                    errorOccurred = true;
+                }
                 break;
 
             case 'ping':
-                let host = args[0] || '127.0.0.1';
-                printOutput(`PING ${host} (${host}) 56(84) bytes of data.`);
-                printOutput(`64 bytes from ${host}: icmp_seq=1 ttl=64 time=0.031 ms`);
-                printOutput(`64 bytes from ${host}: icmp_seq=2 ttl=64 time=0.025 ms`);
-                break;
+                let host = args[0] || '1.1.1.1';
+                capturePrint(`PING ${host} (${host}) 56(84) bytes of data.`);
+                
+                // Specjalna obsługa prawdziwego, asynchronicznego pingu z przerwaniem
+                if (activeInterval) clearInterval(activeInterval);
+                terminalInput.disabled = true;
+                
+                let seq = 1;
+                let pingCount = 0;
+                
+                activeInterval = setInterval(() => {
+                    pingCount++;
+                    let timeMs = (Math.random() * 4 + 8).toFixed(2);
+                    let lineDiv = document.createElement('div');
+                    lineDiv.className = 'terminal-output-line';
+                    lineDiv.textContent = `64 bytes from ${host}: icmp_seq=${seq++} ttl=58 time=${timeMs} ms`;
+                    terminalHistory.appendChild(lineDiv);
+                    terminalBody.scrollTop = terminalBody.scrollHeight;
+                    
+                    if (pingCount >= 5) {
+                        clearInterval(activeInterval);
+                        activeInterval = null;
+                        let statDiv = document.createElement('div');
+                        statDiv.className = 'terminal-output-line';
+                        statDiv.textContent = `--- ${host} ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4005ms`;
+                        terminalHistory.appendChild(statDiv);
+                        terminalInput.disabled = false;
+                        terminalInput.focus();
+                    }
+                }, 1000);
+                return; // Przerywamy standardowy cykl wypisania bufora dla asynchronicznego pingu
 
             case 'clear':
                 terminalHistory.innerHTML = '';
-                break;
+                return;
 
             default:
-                printOutput(`bash: ${cmd}: command not found. Type 'help' for available commands.`, 'error');
+                capturePrint(`bash: ${cmd}: command not found`, 'error');
+                errorOccurred = true;
                 break;
+        }
+
+        // Obsługa zapisu/przekierowania do pliku (> lub >>)
+        if (redirectFile && !errorOccurred) {
+            let contentToSave = outputBuffer.map(o => o.text).join('\n');
+            let fResolved = resolvePath(redirectFile);
+            let fParentStr = fResolved.substring(0, fResolved.lastIndexOf('/')) || '/';
+            let fFileName = fResolved.substring(fResolved.lastIndexOf('/') + 1);
+            let fParentObj = getDirObj(fParentStr);
+            
+            if (fParentObj && fParentObj.files) {
+                if (appendMode && typeof fParentObj.files[fFileName] === 'string') {
+                    fParentObj.files[fFileName] += '\n' + contentToSave;
+                } else {
+                    fParentObj.files[fFileName] = contentToSave;
+                }
+            }
+        } else {
+            outputBuffer.forEach(o => printOutput(o.text, o.cls));
         }
     }
 
@@ -449,7 +633,7 @@ title: "Linux Sandbox Terminal"
     });
 
     document.addEventListener('click', () => {
-        terminalInput.focus();
+        if(!terminalInput.disabled) terminalInput.focus();
     });
 
     updatePrompt();
