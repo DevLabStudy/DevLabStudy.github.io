@@ -217,10 +217,16 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         margin-top: 6px;
     }
 
-    /* KARUZELA */
+    /* KARUZELA (NAPRAWIONA I PŁYNNA) */
     .projects-carousel-container {
         margin-bottom: 50px;
         position: relative;
+    }
+
+    .carousel-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
     }
 
     .auto-carousel {
@@ -229,7 +235,8 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         overflow-x: auto;
         scroll-behavior: smooth;
         scrollbar-width: none;
-        padding: 4px 2px 16px 2px;
+        padding: 6px 2px 16px 2px;
+        width: 100%;
     }
 
         .auto-carousel::-webkit-scrollbar {
@@ -237,7 +244,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         }
 
     .carousel-card {
-        flex: 0 0 350px;
+        flex: 0 0 340px;
         padding: 28px;
         display: flex;
         flex-direction: column;
@@ -263,14 +270,14 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
     .carousel-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         font-weight: 800;
         color: var(--text-main);
     }
 
     .carousel-text {
         color: var(--text-muted);
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         line-height: 1.6;
         margin-bottom: 24px;
     }
@@ -288,6 +295,39 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 
         .carousel-link:hover {
             text-decoration: underline;
+        }
+
+    .carousel-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 42px;
+        height: 42px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-main);
+        cursor: pointer;
+        z-index: 10;
+        box-shadow: var(--card-shadow);
+        transition: all 0.2s ease;
+    }
+
+        .carousel-nav-btn:hover {
+            background: var(--accent-primary);
+            color: #ffffff;
+            border-color: var(--accent-primary);
+        }
+
+        .carousel-nav-btn.prev {
+            left: -21px;
+        }
+
+        .carousel-nav-btn.next {
+            right: -21px;
         }
 
     /* GŁÓWNY UKŁAD */
@@ -421,7 +461,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         display: none;
     }
 
-    /* SIDEBAR */
+    /* SIDEBAR ELEMENTY */
     .side-box {
         padding: 24px;
     }
@@ -577,6 +617,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             filter: brightness(1.1);
         }
 
+    /* SEKCJE DOLNE / OKNA */
     .grid-3 {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -715,6 +756,10 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         .cta-banner {
             padding: 28px 20px;
         }
+
+        .carousel-nav-btn {
+            display: none;
+        }
     }
 </style>
 
@@ -753,56 +798,80 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     </div>
 </section>
 
-<!-- AUTOMATYCZNIE PRZESUWANA KARUZELA PROJEKTÓW -->
+<!-- KARUZELA PROJEKTÓW Z PRZYCISKAMI NAWIGACYJNYMI I PAUZĄ NA MOUSEOVER -->
 <div class="projects-carousel-container">
     <div class="section-header">
         <div class="section-title-group">
             <h2>// Kluczowe Projekty i Narzędzia</h2>
             <span>Autorskie repozytoria, aplikacje i stacje robocze</span>
         </div>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ Auto-scroll w toku ]</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ Auto-scroll z kontrolą ]</span>
     </div>
-    <div class="auto-carousel" id="autoCarousel">
-        <div class="carousel-card">
-            <div>
-                <div class="carousel-top">
-                    <span class="carousel-title notranslate">DiskScript</span>
-                    <span class="badge-tag">Open Source</span>
+    <div class="carousel-wrapper">
+        <button class="carousel-nav-btn prev" id="carouselPrev" aria-label="Przewiń w lewo">‹</button>
+        <div class="auto-carousel" id="autoCarousel">
+            <div class="carousel-card">
+                <div>
+                    <div class="carousel-top">
+                        <span class="carousel-title notranslate">DiskScript</span>
+                        <span class="badge-tag">Open Source</span>
+                    </div>
+                    <p class="carousel-text">Narzędzie CLI napisane w języku Rust przeznaczone do zaawansowanego i bezpiecznego zarządzania dyskami oraz partycjami w Linuksie.</p>
                 </div>
-                <p class="carousel-text">Narzędzie CLI napisane w języku Rust przeznaczone do zaawansowanego i bezpiecznego zarządzania dyskami oraz partycjami w Linuksie.</p>
+                <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener" class="carousel-link">Repozytorium GitHub →</a>
             </div>
-            <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener" class="carousel-link">Repozytorium GitHub →</a>
-        </div>
-        <div class="carousel-card">
-            <div>
-                <div class="carousel-top">
-                    <span class="carousel-title notranslate">Pulse Lang</span>
-                    <span class="badge-tag">W Rozwoju</span>
+            <div class="carousel-card">
+                <div>
+                    <div class="carousel-top">
+                        <span class="carousel-title notranslate">Pulse Lang</span>
+                        <span class="badge-tag">W Rozwoju</span>
+                    </div>
+                    <p class="carousel-text">Dedykowany interpreter języka dziedzinowego stworzony z myślą o automatycznym sortowaniu i parsowaniu plików konfiguracyjnych.</p>
                 </div>
-                <p class="carousel-text">Dedykowany interpreter języka dziedzinowego stworzony z myślą o automatycznym sortowaniu i parsowaniu plików konfiguracyjnych.</p>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-primary);">[ FAZA: PARSER ]</span>
             </div>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-primary);">[ FAZA: PARSER ]</span>
-        </div>
-        <div class="carousel-card">
-            <div>
-                <div class="carousel-top">
-                    <span class="carousel-title notranslate">Multi-GPU Workstation</span>
-                    <span class="badge-tag">Budowa</span>
+            <div class="carousel-card">
+                <div>
+                    <div class="carousel-top">
+                        <span class="carousel-title notranslate">Multi-GPU Workstation</span>
+                        <span class="badge-tag">Budowa</span>
+                    </div>
+                    <p class="carousel-text">Wydajna stacja robocza oparta na procesorze Intel Xeon E5-2680 oraz kartach Radeon Pro WX do renderowania 3D i wirtualizacji.</p>
                 </div>
-                <p class="carousel-text">Wydajna stacja robocza oparta na procesorze Intel Xeon E5-2680 oraz kartach Radeon Pro WX do renderowania 3D i wirtualizacji.</p>
+                <a href="/homelab" class="carousel-link">Zobacz architekturę →</a>
             </div>
-            <a href="/homelab" class="carousel-link">Zobacz architekturę →</a>
-        </div>
-        <div class="carousel-card">
-            <div>
-                <div class="carousel-top">
-                    <span class="carousel-title notranslate">DarkTech Watchface</span>
-                    <span class="badge-tag">Garmin SDK</span>
+            <div class="carousel-card">
+                <div>
+                    <div class="carousel-top">
+                        <span class="carousel-title notranslate">DarkTech Watchface</span>
+                        <span class="badge-tag">Garmin SDK</span>
+                    </div>
+                    <p class="carousel-text">Minimalistyczna, autorska tarcza zegarka dla urządzeń Garmin (Instinct 2, Fenix) zaprojektowana w klimacie terminalowym.</p>
                 </div>
-                <p class="carousel-text">Minimalistyczna, autorska tarcza zegarka dla urządzeń Garmin (Instinct 2, Fenix) zaprojektowana w klimacie terminalowym.</p>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ CONNECT IQ ]</span>
             </div>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ CONNECT IQ ]</span>
+            <div class="carousel-card">
+                <div>
+                    <div class="carousel-top">
+                        <span class="carousel-title notranslate">Homelab Core</span>
+                        <span class="badge-tag">Infrastruktura</span>
+                    </div>
+                    <p class="carousel-text">Centralny klaster wysokiej dostępności zarządzany przez Proxmox VE, zintegrowany z przełącznikami MikroTik oraz Cisco.</p>
+                </div>
+                <a href="/homelab" class="carousel-link">Dokumentacja klastra →</a>
+            </div>
+            <div class="carousel-card">
+                <div>
+                    <div class="carousel-top">
+                        <span class="carousel-title notranslate">Automatyzacja CLI</span>
+                        <span class="badge-tag">Skrypty</span>
+                    </div>
+                    <p class="carousel-text">Zestaw dedykowanych skryptów w Bashu usprawniających procesy backupów, wdrażania kontenerów LXC oraz monitoringu.</p>
+                </div>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-primary);">[ BASH / LINUX ]</span>
+            </div>
         </div>
+        <button class="carousel-nav-btn next" id="carouselNext" aria-label="Przewiń w prawo">›</button>
     </div>
 </div>
 
@@ -989,9 +1058,12 @@ title: "Homelab, Linux, Sieci VLAN i AI"
 </section>
 
 <script>
-    /* AUTOMATYCZNE PRZEWIJANIE KARUZELI + DYNAMICZNY FAVICON I KOLOR */
-    document.addEventListener('DOMContentLoaded', function() {
+    /* POPRAWIONA KARUZELA: AUTO-SCROLL + PRZYCISKI KONTROLI + PAUZA NA HOVER */
+    document.addEventListener('DOMContentLoaded', function () {
         const scroller = document.getElementById('autoCarousel');
+        const btnPrev = document.getElementById('carouselPrev');
+        const btnNext = document.getElementById('carouselNext');
+
         if (scroller) {
             let scrollInterval;
             const scrollSpeed = 1;
@@ -1014,12 +1086,26 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             startAutoScroll();
             scroller.addEventListener('mouseenter', stopAutoScroll);
             scroller.addEventListener('mouseleave', startAutoScroll);
-            scroller.addEventListener('touchstart', stopAutoScroll, {passive: true});
+            scroller.addEventListener('touchstart', stopAutoScroll, { passive: true });
+
+            if (btnPrev && btnNext) {
+                btnPrev.addEventListener('click', () => {
+                    stopAutoScroll();
+                    scroller.scrollBy({ left: -360, behavior: 'smooth' });
+                    setTimeout(startAutoScroll, 3000);
+                });
+                btnNext.addEventListener('click', () => {
+                    stopAutoScroll();
+                    scroller.scrollBy({ left: 360, behavior: 'smooth' });
+                    setTimeout(startAutoScroll, 3000);
+                });
+            }
         }
 
-        /* DYNAMICZNA AKTUALIZACJA FAVICONA ZGODNIE Z KOLOREM AKCENTOWYM */
+        /* DYNAMICZNA AKTUALIZACJA FAVICONA Z MOTYWU */
         function updateDynamicFavicon() {
-            const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#ff2a2a';
+            const computedColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim();
+            const accentColor = computedColor || '#ff2a2a';
 
             let link = document.querySelector("link[rel*='icon']");
             if (!link) {
@@ -1034,6 +1120,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         }
 
         updateDynamicFavicon();
+        setTimeout(updateDynamicFavicon, 150);
 
         const observer = new MutationObserver(updateDynamicFavicon);
         observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
