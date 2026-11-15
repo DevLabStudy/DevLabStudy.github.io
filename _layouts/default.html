@@ -880,29 +880,23 @@
             <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Benchmarks</a>
             <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
 
-            <!-- Dynamiczne selektory wczytywane automatycznie z folderów assets/themes/ oraz assets/i18n/ -->
+            <!-- Jawne, poprawne selektory motywów i języków bez emotek -->
             <div class="nav-controls notranslate">
                 <select id="themeSelector" class="ui-select" aria-label="Wybierz motyw">
-                    {% for file in site.static_files %}
-                    {% if file.path contains '/assets/themes/' and file.extname == '.css' %}
-                    {% assign theme_slug = file.basename %}
-                    <option value="{{ theme_slug }}">{{ theme_slug | replace: '-', ' ' | capitalize }}</option>
-                    {% endif %}
-                    {% endfor %}
+                    <option value="light-tech">Light Tech</option>
+                    <option value="dark-cyber">Dark Cyber</option>
+                    <option value="amber-gold">Amber Gold</option>
+                    <option value="crimson-oled">Crimson OLED</option>
+                    <option value="matrix">Matrix</option>
+                    <option value="retro-paper">Retro Paper</option>
                 </select>
 
                 <select id="langSelector" class="ui-select" aria-label="Wybierz język">
-                    {% assign has_langs = false %}
-                    {% for file in site.static_files %}
-                    {% if file.path contains '/assets/i18n/' and file.extname == '.json' %}
-                    {% assign has_langs = true %}
-                    {% assign lang_code = file.basename %}
-                    <option value="{{ lang_code }}">{{ lang_code | upcase }}</option>
-                    {% endif %}
-                    {% endfor %}
-                    {% unless has_langs %}
                     <option value="pl">PL</option>
-                    {% endunless %}
+                    <option value="en">EN</option>
+                    <option value="de">DE</option>
+                    <option value="cs">CS</option>
+                    <option value="uk">UK</option>
                 </select>
             </div>
         </div>
@@ -931,7 +925,7 @@
             </div>
             <div class="wa-chat-body">
                 <div class="wa-msg-bubble">
-                    Cześć! Masz pytanie odnośnie homelabu, kodu lub projektów? Napisz śmiało! 🚀
+                    Cześć! Masz pytanie odnośnie homelabu, kodu lub projektów? Napisz śmiało!
                 </div>
                 <a href="https://wa.me/48334454122?text=Cze%C5%9B%C4%87!%20Pisze%20z%20g%C5%82%C3%B3wnej%20strony%20DevLabStudy%20-%20mam%20pytanie%20techniczne."
                    target="_blank"
