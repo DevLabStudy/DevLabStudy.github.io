@@ -10,26 +10,29 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         margin: 3rem auto 2rem auto;
         padding: 0 1.5rem;
     }
+
     .guides-category-tag {
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-family: 'JetBrains Mono', monospace;
         font-size: 0.75rem;
-        color: var(--accent-orange, #ff5e00);
+        color: var(--accent-primary);
         text-transform: uppercase;
         letter-spacing: 2px;
         margin-bottom: 0.5rem;
         font-weight: 700;
     }
+
     .guides-main-title {
         font-size: clamp(2rem, 3.5vw, 3rem);
         font-weight: 900;
-        color: #fff;
+        color: var(--text-main);
         margin-bottom: 0.8rem;
-        font-family: var(--font-sans, 'Inter', sans-serif);
+        font-family: 'Inter', sans-serif;
     }
+
     .guides-subtitle {
-        color: var(--text-muted, #8b9bb4);
+        color: var(--text-muted);
         font-size: 0.85rem;
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-family: 'JetBrains Mono', monospace;
         letter-spacing: 0.5px;
     }
 
@@ -41,36 +44,40 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         display: flex;
         justify-content: flex-end;
     }
+
     .guides-search-wrapper {
         position: relative;
         width: 100%;
         max-width: 380px;
     }
-    .guides-search-wrapper input {
-        width: 100%;
-        background: rgba(8, 12, 20, 0.95);
-        border: 1px solid rgba(255, 94, 0, 0.2);
-        border-radius: 8px;
-        padding: 0.75rem 1rem 0.75rem 2.5rem;
-        color: #fff;
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
-        font-size: 0.82rem;
-        transition: all 0.25s ease;
-    }
-    .guides-search-wrapper input:focus {
-        outline: none;
-        border-color: var(--accent-orange, #ff5e00);
-        box-shadow: 0 0 15px rgba(255, 94, 0, 0.15);
-    }
-    .guides-search-wrapper svg {
-        position: absolute;
-        left: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 16px;
-        height: 16px;
-        stroke: var(--text-muted, #8b9bb4);
-    }
+
+        .guides-search-wrapper input {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            transition: all 0.25s ease;
+        }
+
+            .guides-search-wrapper input:focus {
+                outline: none;
+                border-color: var(--accent-primary);
+                box-shadow: 0 0 15px color-mix(in srgb, var(--accent-primary) 20%, transparent);
+            }
+
+        .guides-search-wrapper svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-muted);
+        }
 
     /* Siatka kafelków */
     .guides-grid {
@@ -81,9 +88,10 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         flex-direction: column;
         gap: 1.2rem;
     }
+
     .guide-item-card {
-        background: rgba(8, 12, 20, 0.95);
-        border: 1px solid rgba(255, 94, 0, 0.15);
+        background: var(--card-bg);
+        border: 1px solid var(--border);
         border-radius: 12px;
         padding: 1.8rem;
         display: flex;
@@ -95,43 +103,50 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         position: relative;
         overflow: hidden;
         backdrop-filter: blur(12px);
+        box-shadow: var(--card-shadow);
     }
-    .guide-item-card:hover {
-        transform: translateY(-4px);
-        border-color: rgba(255, 94, 0, 0.6);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 94, 0, 0.1);
-    }
+
+        .guide-item-card:hover {
+            transform: translateY(-4px);
+            border-color: color-mix(in srgb, var(--accent-primary) 60%, transparent);
+            box-shadow: 0 10px 30px color-mix(in srgb, var(--text-main) 10%, transparent), 0 0 20px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+        }
+
     .guide-item-meta {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
-        color: var(--accent-orange, #ff5e00);
+        color: var(--accent-primary);
     }
+
     .guide-item-title {
         font-size: 1.25rem;
         font-weight: 800;
-        color: #fff;
-        font-family: var(--font-sans, 'Inter', sans-serif);
+        color: var(--text-main);
+        font-family: 'Inter', sans-serif;
     }
+
     .guide-item-desc {
-        color: var(--text-muted, #8b9bb4);
+        color: var(--text-muted);
         font-size: 0.85rem;
         line-height: 1.5;
     }
+
     .guide-item-footer {
         display: flex;
         justify-content: space-between;
         align-items: center;
         margin-top: 0.5rem;
-        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        font-family: 'JetBrains Mono', monospace;
         font-size: 0.75rem;
-        color: var(--accent-blue, #00d2ff);
+        color: var(--accent-secondary);
     }
-    .guide-item-footer span {
-        color: var(--text-muted, #8b9bb4);
-    }
+
+        .guide-item-footer span {
+            color: var(--text-muted);
+        }
 </style>
 
 <div class="guides-hero">

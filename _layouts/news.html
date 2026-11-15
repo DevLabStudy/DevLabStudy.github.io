@@ -15,14 +15,15 @@ layout: default
     }
 
     .news-article {
-        background: var(--card-bg, rgba(8, 12, 20, 0.95));
-        border: 1px solid var(--border, rgba(255, 94, 0, 0.15));
+        background: var(--card-bg);
+        border: 1px solid var(--border);
         border-radius: 12px;
         padding: 40px;
         backdrop-filter: blur(10px);
         position: relative;
         overflow: hidden;
         min-width: 0;
+        box-shadow: var(--card-shadow);
     }
 
         .news-article::before {
@@ -32,11 +33,11 @@ layout: default
             left: 0;
             width: 4px;
             height: 100%;
-            background: var(--accent-contrast, #ff5e00);
+            background: var(--accent-contrast);
         }
 
     .news-header {
-        border-bottom: 1px dashed var(--border, rgba(255, 255, 255, 0.12));
+        border-bottom: 1px dashed var(--border);
         padding-bottom: 25px;
         margin-bottom: 30px;
     }
@@ -44,11 +45,11 @@ layout: default
     .news-category-tag {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.75rem;
-        color: var(--accent-contrast, #ff5e00);
-        background: rgba(255, 94, 0, 0.1);
+        color: var(--accent-contrast);
+        background: color-mix(in srgb, var(--accent-contrast) 12%, transparent);
         padding: 4px 10px;
         border-radius: 4px;
-        border: 1px solid rgba(255, 94, 0, 0.2);
+        border: 1px solid color-mix(in srgb, var(--accent-contrast) 25%, transparent);
         text-transform: uppercase;
         font-weight: 800;
     }
@@ -59,7 +60,7 @@ layout: default
         margin: 15px 0 20px 0;
         letter-spacing: -1px;
         line-height: 1.2;
-        color: #fff;
+        color: var(--text-main);
         overflow-wrap: break-word;
     }
 
@@ -69,7 +70,7 @@ layout: default
         align-items: center;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.8rem;
-        color: var(--text-muted, #94a3b8);
+        color: var(--text-muted);
         flex-wrap: wrap;
         gap: 15px;
     }
@@ -80,9 +81,9 @@ layout: default
     }
 
     .share-btn {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
-        color: var(--text-main, #f1f5f9);
+        background: color-mix(in srgb, var(--text-muted) 6%, transparent);
+        border: 1px solid var(--border);
+        color: var(--text-main);
         padding: 6px 12px;
         border-radius: 4px;
         font-size: 0.75rem;
@@ -95,21 +96,21 @@ layout: default
     }
 
         .share-btn:hover {
-            background: rgba(0, 210, 255, 0.15);
-            border-color: var(--accent-blue, #00d2ff);
-            color: var(--accent-blue, #00d2ff);
+            background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
         }
 
     .news-body {
         font-size: 1.05rem;
-        color: #cbd5e1;
+        color: var(--text-muted);
         line-height: 1.8;
         word-break: normal;
         overflow-wrap: break-word;
     }
 
         .news-body h2, .news-body h3 {
-            color: #fff;
+            color: var(--text-main);
             font-family: 'JetBrains Mono', monospace;
             margin-top: 40px;
             margin-bottom: 15px;
@@ -118,7 +119,7 @@ layout: default
 
         .news-body h2 {
             font-size: 1.4rem;
-            border-left: 3px solid var(--accent-blue, #00d2ff);
+            border-left: 3px solid var(--accent-primary);
             padding-left: 10px;
         }
 
@@ -127,7 +128,7 @@ layout: default
         }
 
         .news-body a {
-            color: var(--accent-blue, #00d2ff);
+            color: var(--accent-primary);
             text-decoration: none;
             font-weight: 600;
         }
@@ -140,10 +141,10 @@ layout: default
             max-width: 100%;
             height: auto;
             border-radius: 8px;
-            border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+            border: 1px solid var(--border);
             margin: 25px 0;
             display: block;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px color-mix(in srgb, var(--text-main) 10%, transparent);
         }
 
     /* ESTETYCZNE I RESPONSYWNE TABELE W TREŚCI */
@@ -152,9 +153,9 @@ layout: default
         overflow-x: auto;
         margin: 28px 0;
         border-radius: 10px;
-        border: 1px solid rgba(0, 210, 255, 0.22);
-        background: rgba(5, 9, 17, 0.85);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
+        background: var(--card-bg);
+        box-shadow: var(--card-shadow);
         -webkit-overflow-scrolling: touch;
     }
 
@@ -169,8 +170,8 @@ layout: default
     }
 
     .news-body thead {
-        background: rgba(0, 210, 255, 0.1);
-        border-bottom: 2px solid rgba(0, 210, 255, 0.3);
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+        border-bottom: 2px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
     }
 
     .news-body th {
@@ -179,17 +180,17 @@ layout: default
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.6px;
-        color: var(--accent-blue, #00d2ff);
+        color: var(--accent-primary);
         padding: 14px 16px;
         white-space: nowrap;
-        border-right: 1px solid rgba(255, 255, 255, 0.06);
+        border-right: 1px solid var(--border);
     }
 
     .news-body td {
         padding: 14px 16px;
-        color: #e2e8f0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        border-right: 1px solid rgba(255, 255, 255, 0.04);
+        color: var(--text-main);
+        border-bottom: 1px solid var(--border);
+        border-right: 1px solid var(--border);
         vertical-align: top;
     }
 
@@ -203,32 +204,29 @@ layout: default
     }
 
     .news-body tbody tr:nth-child(even) {
-        background: rgba(255, 255, 255, 0.02);
+        background: color-mix(in srgb, var(--text-muted) 3%, transparent);
     }
 
     .news-body tbody tr:hover {
-        background: rgba(0, 210, 255, 0.05);
+        background: color-mix(in srgb, var(--accent-primary) 5%, transparent);
     }
 
-    /* Pierwsza kolumna (np. daty / parametry) nie łamie się brzydko w pionie */
     .news-body td:first-child {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.82rem;
         font-weight: 700;
-        color: #fff;
+        color: var(--text-main);
         white-space: nowrap;
         min-width: 120px;
     }
 
-    /* Środkowa kolumna (np. status / kategoria) ma lekki odstęp i czytelne łamanie tylko między słowami */
     .news-body td:nth-child(2) {
         min-width: 145px;
-        color: var(--accent-contrast, #ff5e00);
+        color: var(--accent-contrast);
         font-weight: 600;
         font-size: 0.86rem;
     }
 
-    /* Trzecia kolumna (opis) dostaje większość szerokości */
     .news-body td:nth-child(3) {
         min-width: 260px;
     }
@@ -237,20 +235,21 @@ layout: default
     .sidebar-toc {
         position: sticky;
         top: 90px;
-        background: var(--card-bg, rgba(8, 12, 20, 0.95));
-        border: 1px solid var(--border, rgba(255, 94, 0, 0.15));
+        background: var(--card-bg);
+        border: 1px solid var(--border);
         border-radius: 12px;
         padding: 22px;
         backdrop-filter: blur(10px);
+        box-shadow: var(--card-shadow);
     }
 
     .toc-title {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.85rem;
-        color: #fff;
+        color: var(--text-main);
         margin: 0 0 15px 0;
         text-transform: uppercase;
-        border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+        border-bottom: 1px solid var(--border);
         padding-bottom: 10px;
     }
 
@@ -266,7 +265,7 @@ layout: default
     }
 
     .toc-item a {
-        color: var(--text-muted, #94a3b8);
+        color: var(--text-muted);
         text-decoration: none;
         display: block;
         padding: 4px 8px;
@@ -275,29 +274,29 @@ layout: default
     }
 
         .toc-item a:hover {
-            color: var(--accent-blue, #00d2ff);
+            color: var(--accent-primary);
             transform: translateX(4px);
         }
 
     .toc-item.active a {
-        color: var(--accent-blue, #00d2ff);
-        background: rgba(0, 210, 255, 0.12);
+        color: var(--accent-primary);
+        background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
         font-weight: 700;
-        border-left: 2px solid var(--accent-blue, #00d2ff);
+        border-left: 2px solid var(--accent-primary);
         transform: translateX(4px);
     }
 
     /* SEKCJA KOMENTARZY */
     .comments-section {
         margin-top: 50px;
-        border-top: 1px dashed var(--border, rgba(255, 255, 255, 0.12));
+        border-top: 1px dashed var(--border);
         padding-top: 35px;
     }
 
     .comments-title {
         font-family: 'JetBrains Mono', monospace;
         font-size: 1rem;
-        color: #fff;
+        color: var(--text-main);
         margin: 0 0 20px 0;
         text-transform: uppercase;
     }
@@ -310,9 +309,9 @@ layout: default
     }
 
     .comment-input, .comment-textarea {
-        background: rgba(0, 0, 0, 0.4);
-        border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
-        color: #fff;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--text-main);
         padding: 12px 15px;
         border-radius: 6px;
         font-family: 'JetBrains Mono', monospace;
@@ -323,7 +322,7 @@ layout: default
     }
 
         .comment-input:focus, .comment-textarea:focus {
-            border-color: var(--accent-blue, #00d2ff);
+            border-color: var(--accent-primary);
         }
 
     .comment-textarea {
@@ -332,9 +331,9 @@ layout: default
     }
 
     .comment-submit {
-        background: rgba(0, 210, 255, 0.1);
-        border: 1px solid rgba(0, 210, 255, 0.3);
-        color: var(--accent-blue, #00d2ff);
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        color: var(--accent-primary);
         padding: 10px 20px;
         border-radius: 6px;
         font-family: 'JetBrains Mono', monospace;
@@ -347,13 +346,13 @@ layout: default
     }
 
         .comment-submit:hover {
-            background: var(--accent-blue, #00d2ff);
-            color: #000;
+            background: var(--accent-primary);
+            color: #ffffff;
         }
 
     .user-comment {
-        background: rgba(255, 255, 255, 0.02);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: color-mix(in srgb, var(--text-muted) 3%, transparent);
+        border: 1px solid var(--border);
         padding: 15px;
         border-radius: 6px;
         margin-bottom: 12px;
@@ -367,7 +366,7 @@ layout: default
     .user-comment-meta {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.75rem;
-        color: var(--accent-blue, #00d2ff);
+        color: var(--accent-primary);
         margin-bottom: 4px;
     }
 
@@ -383,19 +382,19 @@ layout: default
         background: none;
         border: none;
         cursor: pointer;
-        color: var(--text-muted, #94a3b8);
+        color: var(--text-muted);
         padding: 2px 6px;
         border-radius: 4px;
         transition: 0.2s;
     }
 
         .comment-action-btn:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #fff;
+            background: color-mix(in srgb, var(--text-muted) 10%, transparent);
+            color: var(--text-main);
         }
 
         .comment-action-btn.delete:hover {
-            color: #ef4444;
+            color: var(--accent-contrast);
         }
 
     /* RESPONSYWNOŚĆ DLA TELEFONÓW */
@@ -489,7 +488,7 @@ layout: default
     const tocList = document.getElementById('tocList');
 
     if (headings.length === 0) {
-        tocList.innerHTML = '<li style="color: var(--text-muted, #94a3b8)">// Brak nagłówków</li>';
+        tocList.innerHTML = '<li style="color: var(--text-muted)">// Brak nagłówków</li>';
     } else {
         headings.forEach((heading, index) => {
             if (!heading.id) { heading.id = 'heading-' + index; }
@@ -545,7 +544,7 @@ layout: default
         if (!commentsList) return;
         commentsList.innerHTML = '';
         if (savedComments.length === 0) {
-            commentsList.innerHTML = '<div style="color: var(--text-muted, #94a3b8); font-size: 0.85rem; font-family: \'JetBrains Mono\', monospace;">// Brak komentarzy. Bądź pierwszy!</div>';
+            commentsList.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem; font-family: \'JetBrains Mono\', monospace;">// Brak komentarzy. Bądź pierwszy!</div>';
             return;
         }
 
@@ -555,7 +554,7 @@ layout: default
             div.innerHTML = `
                 <div>
                     <div class="user-comment-meta">// ${escapeHtml(c.author)} — ${c.date}</div>
-                    <div style="color: #cbd5e1; font-size: 0.95rem; overflow-wrap: break-word;">${escapeHtml(c.text)}</div>
+                    <div style="color: var(--text-main); font-size: 0.95rem; overflow-wrap: break-word;">${escapeHtml(c.text)}</div>
                 </div>
                 <div class="comment-actions">
                     <button class="comment-action-btn" onclick="editComment(${index})">Edytuj</button>

@@ -27,7 +27,7 @@ title: "Tech Briefs & News"
         font-weight: 900;
         margin: 10px 0 0 0;
         letter-spacing: -1px;
-        color: #fff;
+        color: var(--text-main);
     }
 
     .newsy-filters {
@@ -39,11 +39,11 @@ title: "Tech Briefs & News"
     }
 
     .filter-btn {
-        background: rgba(255, 255, 255, 0.03);
+        background: color-mix(in srgb, var(--text-muted) 6%, transparent);
         border: 1px solid var(--border);
         color: var(--text-muted);
         padding: 8px 16px;
-        border-radius: 6px;
+        border-radius: 8px;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.8rem;
         font-weight: 700;
@@ -52,17 +52,17 @@ title: "Tech Briefs & News"
         text-transform: uppercase;
     }
 
-    .filter-btn:hover {
-        border-color: var(--accent-blue);
-        color: #fff;
-        background: rgba(0, 210, 255, 0.05);
-    }
+        .filter-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-main);
+            background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+        }
 
-    .filter-btn.active {
-        background: var(--accent-blue);
-        border-color: var(--accent-blue);
-        color: #0f172a;
-    }
+        .filter-btn.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: #ffffff;
+        }
 
     .search-container {
         position: relative;
@@ -74,9 +74,9 @@ title: "Tech Briefs & News"
 
     .search-input {
         width: 100%;
-        background: rgba(0, 0, 0, 0.5);
+        background: var(--card-bg);
         border: 1px solid var(--border);
-        color: #fff;
+        color: var(--text-main);
         padding: 12px 16px 12px 42px;
         border-radius: 8px;
         font-family: 'JetBrains Mono', monospace;
@@ -86,10 +86,10 @@ title: "Tech Briefs & News"
         box-sizing: border-box;
     }
 
-    .search-input:focus {
-        border-color: var(--accent-blue);
-        box-shadow: 0 0 15px rgba(0, 210, 255, 0.15);
-    }
+        .search-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px color-mix(in srgb, var(--accent-primary) 20%, transparent);
+        }
 
     .search-icon {
         position: absolute;
@@ -103,7 +103,7 @@ title: "Tech Briefs & News"
     }
 
     .sort-btn {
-        background: rgba(255, 255, 255, 0.03);
+        background: color-mix(in srgb, var(--text-muted) 6%, transparent);
         border: 1px solid var(--border);
         color: var(--text-muted);
         padding: 0 16px;
@@ -116,11 +116,11 @@ title: "Tech Briefs & News"
         white-space: nowrap;
     }
 
-    .sort-btn:hover {
-        border-color: var(--accent-blue);
-        color: #fff;
-        background: rgba(0, 210, 255, 0.05);
-    }
+        .sort-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-main);
+            background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+        }
 
     .newsy-grid {
         max-width: 1200px;
@@ -143,26 +143,30 @@ title: "Tech Briefs & News"
         position: relative;
         overflow: hidden;
         text-decoration: none;
+        box-shadow: var(--card-shadow);
     }
 
-    .news-card::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; width: 4px; height: 100%;
-        background: var(--accent-contrast);
-        transition: 0.3s;
-        z-index: 2;
-    }
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-contrast);
+            transition: 0.3s;
+            z-index: 2;
+        }
 
-    .news-card:hover {
-        border-color: rgba(0, 210, 255, 0.4);
-        transform: translateY(-4px);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    }
+        .news-card:hover {
+            border-color: color-mix(in srgb, var(--accent-primary) 40%, transparent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px color-mix(in srgb, var(--text-main) 10%, transparent);
+        }
 
-    .news-card:hover::before {
-        background: var(--accent-blue);
-    }
+            .news-card:hover::before {
+                background: var(--accent-primary);
+            }
 
     /* MINIATURKA / IKONA NEWSA */
     .news-thumb {
@@ -171,24 +175,36 @@ title: "Tech Briefs & News"
         display: flex;
         align-items: center;
         justify-content: center;
-        background: radial-gradient(circle at 30% 20%, rgba(0, 210, 255, 0.12), rgba(0, 0, 0, 0.55));
+        background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent-primary) 12%, transparent), color-mix(in srgb, var(--text-main) 5%, transparent));
         border-bottom: 1px solid var(--border);
         overflow: hidden;
     }
-    .news-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .news-thumb-img.is-icon {
-        width: 96px; height: 96px;
+
+    .news-thumb-img {
+        width: 100%;
+        height: 100%;
         object-fit: cover;
-        border-radius: 18px;
-        border: 1px solid rgba(0, 210, 255, 0.25);
-        background: rgba(0, 210, 255, 0.08);
+        display: block;
     }
+
+        .news-thumb-img.is-icon {
+            width: 96px;
+            height: 96px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
+            background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+        }
+
     .news-thumb-fallback {
         font-size: 3.2rem;
-        width: 96px; height: 96px;
-        display: flex; align-items: center; justify-content: center;
-        background: rgba(0, 210, 255, 0.08);
-        border: 1px solid rgba(0, 210, 255, 0.25);
+        width: 96px;
+        height: 96px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
         border-radius: 18px;
     }
 
@@ -212,10 +228,10 @@ title: "Tech Briefs & News"
 
     .news-card-tag {
         color: var(--accent-contrast);
-        background: rgba(255, 94, 0, 0.1);
+        background: color-mix(in srgb, var(--accent-contrast) 12%, transparent);
         padding: 3px 8px;
         border-radius: 4px;
-        border: 1px solid rgba(255, 94, 0, 0.2);
+        border: 1px solid color-mix(in srgb, var(--accent-contrast) 25%, transparent);
         text-transform: uppercase;
         font-weight: 800;
     }
@@ -223,7 +239,7 @@ title: "Tech Briefs & News"
     .news-card-title {
         font-size: 1.35rem;
         font-weight: 800;
-        color: #fff;
+        color: var(--text-main);
         margin: 0 0 12px 0;
         line-height: 1.3;
         letter-spacing: -0.5px;
@@ -241,11 +257,11 @@ title: "Tech Briefs & News"
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-top: 1px solid var(--border);
         padding-top: 15px;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.8rem;
-        color: var(--accent-blue);
+        color: var(--accent-primary);
         font-weight: 700;
     }
 
@@ -263,16 +279,25 @@ title: "Tech Briefs & News"
     }
 
     @media (max-width: 768px) {
-        .newsy-grid { grid-template-columns: 1fr; }
-        .newsy-top-bar { flex-direction: column; align-items: stretch; }
-        .search-container { max-width: 100%; }
+        .newsy-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .newsy-top-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-container {
+            max-width: 100%;
+        }
     }
 </style>
 
 <div class="newsy-hero">
     <div class="newsy-top-bar">
         <div class="newsy-title-area">
-            <span class="section-tag">SYSTEM / ARCHIVES</span>
+            <span class="section-tag" style="color: var(--accent-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700;">SYSTEM / ARCHIVES</span>
             <h1>Tech Briefs & News</h1>
         </div>
 
@@ -290,23 +315,23 @@ title: "Tech Briefs & News"
     <button class="filter-btn active" data-filter="all">Wszystkie</button>
     {% assign raw_cats = "" %}
     {% for post in site.newsy %}
-        {% if post.category %}
-            {% assign raw_cats = raw_cats | append: post.category | append: "," %}
-        {% endif %}
+    {% if post.category %}
+    {% assign raw_cats = raw_cats | append: post.category | append: "," %}
+    {% endif %}
     {% endfor %}
     {% assign unique_cats = raw_cats | split: "," | uniq | sort %}
 
     {% for cat in unique_cats %}
-        {% if cat != "" %}
-            <button class="filter-btn" data-filter="{{ cat | downcase }}">{{ cat | upcase }}</button>
-        {% endif %}
+    {% if cat != "" %}
+    <button class="filter-btn" data-filter="{{ cat | downcase }}">{{ cat | upcase }}</button>
+    {% endif %}
     {% endfor %}
 </div>
 
 <div class="newsy-grid" id="newsGrid">
     {% assign sorted_newsy = site.newsy | sort: 'date' | reverse %}
     {% for post in sorted_newsy %}
-        {% assign post_cat = post.category | default: "brief" | downcase %}
+    {% assign post_cat = post.category | default: "brief" | downcase %}
 
     <a href="{{ post.url | relative_url }}" class="news-card" data-title="{{ post.title | downcase }}" data-category="{{ post_cat }}" data-date="{{ post.date | date: '%s' }}">
         <div style="display: flex; flex-direction: column; height: 100%;">
@@ -316,22 +341,21 @@ title: "Tech Briefs & News"
             {% if t.icon %}{% assign is_icon = true %}{% endif %}
 
             {% if thumb == blank %}
-              {% if t.content contains '<img' %}
-                {% assign img_parts = t.content | split: '<img' %}{% assign src_parts = img_parts[1] | split: 'src="' %}{% assign thumb = src_parts[1] | split: '"' | first %}
-              {% elsif t.content contains '![' %}
-                {% assign md_parts = t.content | split: '![' %}{% assign md_parts2 = md_parts[1] | split: '](' %}{% assign thumb = md_parts2[1] | split: ')' | first %}
-              {% endif %}
-            {% endif %}
-
-            {% assign cat = t.category | default: "brief" | downcase %}
-            {% case cat %}
-              {% when "hardware" %}{% assign emoji = "💻" %}
-              {% when "homelab" %}{% assign emoji = "🗄️" %}
-              {% when "mikrotik", "sieć", "siec", "network" %}{% assign emoji = "🌐" %}
-              {% when "proxmox" %}{% assign emoji = "🖥️" %}
-              {% when "cisco" %}{% assign emoji = "🔌" %}
-              {% else %}{% assign emoji = "⚡" %}
-            {% endcase %}
+            {% if t.content contains '<img' %}
+                                            {% assign img_parts=t.content | split: '<img' %}{% assign src_parts=img_parts[1] | split: 'src="' %}{% assign thumb=src_parts[1] | split: '"' | first %}
+                                            {% elsif t.content contains '![' %}
+                                            {% assign md_parts=t.content | split: '![' %}{% assign md_parts2=md_parts[1] | split: '](' %}{% assign thumb=md_parts2[1] | split: ')' | first %}
+                                            {% endif %}
+                                            {% endif %}
+                                            {% assign cat=t.category | default: "brief" | downcase %}
+                                            {% case cat %}
+                                            {% when "hardware" %}{% assign emoji="💻" %}
+                                            {% when "homelab" %}{% assign emoji="🗄️" %}
+                                            {% when "mikrotik" , "sieć" , "siec" , "network" %}{% assign emoji="🌐" %}
+                                            {% when "proxmox" %}{% assign emoji="🖥️" %}
+                                            {% when "cisco" %}{% assign emoji="🔌" %}
+                                            {% else %}{% assign emoji="⚡" %}
+                                            {% endcase %}
 
             <div class="news-thumb">
               {% if thumb != blank %}
@@ -385,7 +409,7 @@ title: "Tech Briefs & News"
 
     let currentCategory = 'all';
     let currentQuery = '';
-    let isAscending = false; // false = najnowsze pierwsze, true = najstarsze pierwsze
+    let isAscending = false;
 
     function getActiveCards() {
         return Array.from(newsGrid.querySelectorAll('.news-card'));
@@ -395,16 +419,14 @@ title: "Tech Briefs & News"
         let cards = getActiveCards();
         let visibleCount = 0;
 
-        // Sortowanie
         cards.sort((a, b) => {
             const dateA = parseInt(a.getAttribute('data-date'));
             const dateB = parseInt(b.getAttribute('data-date'));
             return isAscending ? dateA - dateB : dateB - dateA;
         });
 
-        // Ponowne uporządkowanie DOM i filtrowanie
         cards.forEach(card => {
-            newsGrid.appendChild(card); // Przestawienie fizyczne w gridzie
+            newsGrid.appendChild(card);
 
             const title = card.getAttribute('data-title');
             const category = card.getAttribute('data-category');
