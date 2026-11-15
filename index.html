@@ -217,7 +217,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         margin-top: 6px;
     }
 
-    /* ZAPĘTLONA KARUZELA (SEAMLESS INFINITE LOOP) */
+    /* ZAPĘTLONA KARUZELA */
     .projects-carousel-container {
         margin-bottom: 50px;
         position: relative;
@@ -233,7 +233,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         display: flex;
         gap: 20px;
         overflow-x: auto;
-        scroll-behavior: auto; /* Zmiana na auto dla idealnie płynnego JS loopa */
+        scroll-behavior: auto;
         scrollbar-width: none;
         padding: 6px 2px 16px 2px;
         width: 100%;
@@ -617,15 +617,18 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             filter: brightness(1.1);
         }
 
-    /* SEKCJE DOLNE / OKNA */
+    /* SEKCJE KLASTRA I ROZBUDOWANE PANEL-DANE */
     .grid-3 {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
         gap: 20px;
     }
 
     .cluster-box {
         padding: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
     }
 
     .cluster-box-top {
@@ -639,15 +642,40 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         font-weight: 800;
         color: var(--text-main);
         font-size: 1.12rem;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
+        font-family: 'JetBrains Mono', monospace;
     }
 
     .cluster-box-desc {
         color: var(--text-muted);
-        font-size: 0.88rem;
-        line-height: 1.6;
-        margin-bottom: 18px;
+        font-size: 0.86rem;
+        line-height: 1.55;
+        margin-bottom: 16px;
     }
+
+    .cluster-metrics-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        background: var(--bg-body);
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+
+    .cluster-metric-row {
+        display: flex;
+        justify-content: space-between;
+        color: var(--text-muted);
+    }
+
+        .cluster-metric-row span:last-child {
+            color: var(--text-main);
+            font-weight: 700;
+        }
 
     .tech-tags {
         display: flex;
@@ -696,7 +724,54 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             background: color-mix(in srgb, var(--accent-primary) 20%, transparent);
         }
 
-    /* NOWY PAS INFORMACYJNY (LIVE STATUS BAR OD DOŁU) */
+    /* NOWY ROZBUDOWANY PANEL GŁÓWNY (BENTO FEED / NEWS TICKER POD KLASTREM) */
+    .home-bento-news-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+        margin-bottom: 50px;
+    }
+
+    .bento-feed-box {
+        padding: 30px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+    }
+
+    .bento-feed-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 16px;
+    }
+
+    .bento-feed-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: var(--bg-body);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        text-decoration: none;
+        transition: 0.2s;
+        gap: 12px;
+    }
+
+        .bento-feed-item:hover {
+            border-color: var(--accent-primary);
+            transform: translateX(4px);
+        }
+
+    .bento-feed-title {
+        font-weight: 700;
+        font-size: 0.88rem;
+        color: var(--text-main);
+    }
+
+    /* LIVE STATUS BAR OD DOŁU */
     .live-status-footer-bar {
         background: var(--card-bg);
         border: 1px solid var(--border);
@@ -743,6 +818,14 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         box-shadow: 0 0 6px #22c55e;
     }
 
+    .ls-offline-badge {
+        width: 7px;
+        height: 7px;
+        background-color: #ef4444;
+        border-radius: 50%;
+        box-shadow: 0 0 6px #ef4444;
+    }
+
     .cta-banner {
         padding: 36px 40px;
         display: flex;
@@ -758,7 +841,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     }
 
     @media (max-width: 1100px) {
-        .main-grid {
+        .main-grid, .home-bento-news-grid {
             grid-template-columns: 1fr;
         }
 
@@ -845,7 +928,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     </div>
 </section>
 
-<!-- ZAPĘTLONA KARUZELA PROJEKTÓW (SEAMLESS INFINITE LOOP) -->
+<!-- ZAPĘTLONA KARUZELA PROJEKTÓW -->
 <div class="projects-carousel-container">
     <div class="section-header">
         <div class="section-title-group">
@@ -1022,45 +1105,104 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     </aside>
 </div>
 
-<!-- KLASTER HOMELAB -->
+<!-- ROZBUDOWANA INFRASTRUKTURA KLASTRA (ZWIĘKSZONA ILOŚĆ DANYCH) -->
 <section style="margin-bottom: 50px;">
     <div class="section-header">
         <div class="section-title-group">
-            <h2>// Infrastruktura Klastra</h2>
-            <span>Aktualne węzły w środowisku produkcyjnym</span>
+            <h2>// Infrastruktura Klastra (Live Telemetria)</h2>
+            <span>Szczegółowe parametry węzłów produkcyjnych i zapasowych</span>
         </div>
         <a href="/homelab" class="carousel-link">Pełna dokumentacja →</a>
     </div>
     <div class="grid-3">
         <div class="cluster-box card">
-            <div class="cluster-box-top">
-                <span class="badge-tag notranslate">NODE 1</span>
-                <span style="color: #16a34a; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; font-weight: 800;">● ONLINE</span>
+            <div>
+                <div class="cluster-box-top">
+                    <span class="badge-tag notranslate">NODE 1</span>
+                    <span style="color: #16a34a; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; font-weight: 800;">● ONLINE (99.9%)</span>
+                </div>
+                <div class="cluster-box-hw notranslate">Intel NUC</div>
+                <div class="cluster-box-desc">Główny węzeł wirtualizacji dla usług krytycznych oraz systemów zarządzania.</div>
+                <div class="cluster-metrics-list">
+                    <div class="cluster-metric-row"><span>CPU LOAD:</span><span>4 rdzenie @ 14%</span></div>
+                    <div class="cluster-metric-row"><span>ALOKACJA RAM:</span><span>12.4 GB / 32 GB</span></div>
+                    <div class="cluster-metric-row"><span>PAMIĘĆ MASOWA:</span><span>NVMe 1TB ZFS (42%)</span></div>
+                    <div class="cluster-metric-row"><span>TEMP CPU:</span><span>38°C (Stabilna)</span></div>
+                </div>
             </div>
-            <div class="cluster-box-hw notranslate">Intel NUC</div>
-            <div class="cluster-box-desc">Główny węzeł wirtualizacji dla usług krytycznych oraz systemów zarządzania.</div>
             <div class="tech-tags"><span class="tech-tag accent notranslate">Proxmox VE</span><span class="tech-tag notranslate">LXC</span><span class="tech-tag">Production</span></div>
         </div>
+
         <div class="cluster-box card">
-            <div class="cluster-box-top">
-                <span class="badge-tag notranslate">NODE 2</span>
-                <span style="color: #16a34a; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; font-weight: 800;">● ONLINE</span>
+            <div>
+                <div class="cluster-box-top">
+                    <span class="badge-tag notranslate">NODE 2</span>
+                    <span style="color: #16a34a; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; font-weight: 800;">● ONLINE (Edge)</span>
+                </div>
+                <div class="cluster-box-hw notranslate">Fujitsu Futro S520</div>
+                <div class="cluster-box-desc">Lekki węzeł brzegowy zamontowany w szafie RACK 10", obsługujący usługi sieciowe.</div>
+                <div class="cluster-metrics-list">
+                    <div class="cluster-metric-row"><span>CPU LOAD:</span><span>GX-412TC @ 8%</span></div>
+                    <div class="cluster-metric-row"><span>ALOKACJA RAM:</span><span>3.1 GB / 8 GB</span></div>
+                    <div class="cluster-metric-row"><span>PAMIĘĆ MASOWA:</span><span>SSD 256GB (18%)</span></div>
+                    <div class="cluster-metric-row"><span>SIEĆ BRZEGOWA:</span><span>VLAN 10 / 20 / 30</span></div>
+                </div>
             </div>
-            <div class="cluster-box-hw notranslate">Fujitsu Futro S520</div>
-            <div class="cluster-box-desc">Lekki węzeł brzegowy zamontowany w szafie RACK 10", obsługujący usługi sieciowe.</div>
             <div class="tech-tags"><span class="tech-tag accent notranslate">Proxmox VE</span><span class="tech-tag notranslate">RACK 10"</span><span class="tech-tag notranslate">Edge</span></div>
         </div>
-        <div class="cluster-box card">
-            <div class="cluster-box-top">
-                <span class="badge-tag notranslate">NODE 3</span>
-                <span style="color: #16a34a; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; font-weight: 800;">● ONLINE</span>
+
+        <div class="cluster-box card" style="border-color: rgba(239, 68, 68, 0.3);">
+            <div>
+                <div class="cluster-box-top">
+                    <span class="badge-tag notranslate" style="color: #ef4444; background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.3);">NODE 3</span>
+                    <span style="color: #ef4444; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; font-weight: 800;">● OFFLINE (PRZERWA)</span>
+                </div>
+                <div class="cluster-box-hw notranslate">HP Compaq Elite 8200</div>
+                <div class="cluster-box-desc">Węzeł roboczy dedykowany pod środowiska testowe, migracje oraz backupy (Obecnie wyłączony / konserwacja).</div>
+                <div class="cluster-metrics-list" style="border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.03);">
+                    <div class="cluster-metric-row"><span>STATUS:</span><span style="color: #ef4444;">Brak zasilania / Testy</span></div>
+                    <div class="cluster-metric-row"><span>OSTATNI PING:</span><span>> 48h temu</span></div>
+                    <div class="cluster-metric-row"><span>ZAPASOWY POOL:</span><span>Wstrzymany</span></div>
+                    <div class="cluster-metric-row"><span>TRYB:</span><span>Offline Maintenance</span></div>
+                </div>
             </div>
-            <div class="cluster-box-hw notranslate">HP Compaq Elite 8200</div>
-            <div class="cluster-box-desc">Węzeł roboczy dedykowany pod środowiska testowe, migracje oraz backupy.</div>
-            <div class="tech-tags"><span class="tech-tag accent notranslate">Proxmox VE</span><span class="tech-tag notranslate">Backup</span><span class="tech-tag notranslate">Lab</span></div>
+            <div class="tech-tags"><span class="tech-tag notranslate" style="color:#ef4444; border-color:rgba(239,68,68,0.3); background:rgba(239,68,68,0.08);">Offline</span><span class="tech-tag notranslate">Backup</span><span class="tech-tag notranslate">Maintenance</span></div>
         </div>
     </div>
 </section>
+
+<!-- DODATKOWY UROZAJNY PANEL: OSTATNIE AKTUALNOŚCI I KANALY RSS / WBUDOWANY FEED -->
+<div class="home-bento-news-grid">
+    <div class="bento-feed-box card">
+        <div class="section-title-group" style="margin-bottom: 0;">
+            <h2>// Ostatnie Wpisy w Bazie Wiedzy i Newsach</h2>
+            <span>Szybki podgląd nowości publikowanych w repozytoriach i artykułach</span>
+        </div>
+        <div class="bento-feed-list">
+            {% for p in all_posts limit:3 %}
+            <a href="{{ p.url | relative_url }}" class="bento-feed-item">
+                <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                    <span class="badge-tag">[{{ p.category | default: "LOG" | upcase }}]</span>
+                    <span class="bento-feed-title" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ p.title }}</span>
+                </div>
+                <span class="featured-date" style="flex-shrink:0;">{{ p.date | date: "%Y.%m.%d" }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="side-box card" style="display: flex; flex-direction: column; justify-content: center;">
+        <div class="side-box-title" style="margin-bottom: 12px;"><span>// SZYBKI DIAGNOSTA</span></div>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0 0 14px 0; line-height: 1.5;">
+            Wszystkie usługi brzegowe działają prawidłowo. Firewall MikroTik blokuje nieautoryzowane próby skanowania portów WAN.
+        </p>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--accent-primary); background:color-mix(in srgb, var(--accent-primary) 8%, transparent); padding: 10px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--accent-primary) 30%, transparent);">
+            > uptime: 42d 18h 22m<br>
+            > packet loss: 0.0%<br>
+            > firewall rules: active
+        </div>
+    </div>
+</div>
 
 <!-- ROADMAPA -->
 <section style="margin-bottom: 50px;">
@@ -1092,7 +1234,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     </div>
 </section>
 
-<!-- NOWY DODANE OD DOŁU: LIVE STATUS / SYSTEM HEALTH BAR -->
+<!-- LIVE STATUS / SYSTEM HEALTH BAR OD DOŁU -->
 <div class="live-status-footer-bar card">
     <div class="ls-card-item">
         <span class="ls-card-title">// Sieć LAN / VLAN</span>
@@ -1100,7 +1242,7 @@ title: "Homelab, Linux, Sieci VLAN i AI"
     </div>
     <div class="ls-card-item">
         <span class="ls-card-title">// Proxmox VE Cluster</span>
-        <div class="ls-card-val"><div class="ls-online-badge"></div><span>3/3 Węzły Synchronizowane</span></div>
+        <div class="ls-card-val"><div class="ls-offline-badge"></div><span>2/3 Węzły (HP Offline)</span></div>
     </div>
     <div class="ls-card-item">
         <span class="ls-card-title">// Pi-hole + Unbound DNS</span>
@@ -1132,7 +1274,6 @@ title: "Homelab, Linux, Sieci VLAN i AI"
         const btnNext = document.getElementById('carouselNext');
 
         if (scroller) {
-            // Sklonowanie zawartości karuzeli dla płynnego zapętlenia
             const originalContent = scroller.innerHTML;
             scroller.innerHTML += originalContent + originalContent;
 
@@ -1143,7 +1284,6 @@ title: "Homelab, Linux, Sieci VLAN i AI"
             function startAutoScroll() {
                 scrollInterval = setInterval(() => {
                     scroller.scrollLeft += scrollSpeed;
-                    // Jeśli minęła pierwsza sekcja klonów, wróć płynnie na początek oryginału
                     if (scroller.scrollLeft >= scroller.scrollWidth / 3) {
                         scroller.scrollLeft -= (scroller.scrollWidth / 3);
                     }
@@ -1154,7 +1294,6 @@ title: "Homelab, Linux, Sieci VLAN i AI"
                 clearInterval(scrollInterval);
             }
 
-            // Ustawienie początkowe na środek żeby działało w obie strony
             scroller.scrollLeft = scroller.scrollWidth / 3;
 
             startAutoScroll();
