@@ -1,4 +1,4 @@
-[data-theme="dark-cyber"] {
+:root {
     --bg-body: #090d16;
     --bg-nav: rgba(9, 13, 22, 0.85);
     --text-main: #f8fafc;

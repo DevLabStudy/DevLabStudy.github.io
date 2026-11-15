@@ -1,4 +1,4 @@
-[data-theme="retro-paper"] {
+:root {
     --bg-body: #f4f1ea;
     --bg-nav: rgba(244, 241, 234, 0.9);
     --text-main: #1c1917;
