@@ -14,7 +14,7 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQCSS9DT"></script>
 
-    <!-- Open Graph / Social Preview (WhatsApp, Discord, Facebook) -->
+    <!-- Open Graph / Social Preview -->
     <meta property="og:title" content="{{ page.title | default: 'Home' }} | DevLabStudy" />
     <meta property="og:description" content="Dokumentuję rozbudowę środowiska homelab (Cisco, MikroTik, Proxmox VE), konfigurację sieci LAN/VLAN oraz zarządzanie pamięcią masową." />
     <meta property="og:image" content="{{ site.url }}/assets/images/social-preview.webp" />
@@ -27,7 +27,7 @@
     <meta name="twitter:description" content="Dokumentuję rozbudowę środowiska homelab (Cisco, MikroTik, Proxmox VE), konfigurację sieci LAN/VLAN oraz zarządzanie pamięcią masową." />
     <meta name="twitter:image" content="{{ site.url }}/assets/images/social-preview.webp" />
 
-    <!-- Microsoft Clarity (z ładowaniem warunkowym zależnym od zgody) -->
+    <!-- Microsoft Clarity -->
     <script type="text/javascript">
         function loadClarity() {
             if (window.clarityLoaded) return;
@@ -58,34 +58,38 @@
         gtag('config', 'G-4MKVDPE216');
     </script>
 
-    <!-- Favicon w SVG + Apple Touch Icon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5e00' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 17 10 11 4 5'></polyline><line x1='12' y1='19' x2='20' y2='19'></line></svg>">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 17 10 11 4 5'></polyline><line x1='12' y1='19' x2='20' y2='19'></line></svg>">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-body: #030305;
-            --bg-nav: #030305;
-            --text-main: #f1f5f9;
-            --text-muted: #8b9bb4;
-            --border: rgba(0, 210, 255, 0.15);
-            --accent-blue: #00d2ff;
-            --accent-contrast: #ff5e00;
-            --card-bg: rgba(10, 15, 25, 0.6);
-        }
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 
+    <!-- Osobne pliki stylów: Aktywny motyw + System tłumaczeń -->
+    <link id="theme-stylesheet" rel="stylesheet" href="{{ '/assets/themes/light-tech.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}">
+
+    <!-- Natychmiastowe załadowanie zapisanego motywu przed renderowaniem (bez migotania) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
+            const link = document.getElementById('theme-stylesheet');
+            if (link && savedTheme !== 'light-tech') {
+                link.href = `/assets/themes/${savedTheme}.css`;
+            }
+        })();
+    </script>
+
+    <style>
         body {
             font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at top right, #0b192c, var(--bg-body) 60%);
             background-color: var(--bg-body);
             color: var(--text-main);
             margin: 0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background-attachment: fixed;
             overflow-x: hidden;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         a {
@@ -96,7 +100,7 @@
         .navbar {
             background: var(--bg-nav);
             border-bottom: 1px solid var(--border);
-            padding: 18px 40px;
+            padding: 16px 40px;
             display: grid;
             grid-template-columns: auto 1fr;
             align-items: center;
@@ -106,6 +110,7 @@
             z-index: 1000;
             width: 100%;
             box-sizing: border-box;
+            backdrop-filter: blur(12px);
         }
 
         .nav-left {
@@ -116,11 +121,11 @@
         }
 
         .nav-brand {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 900;
             text-decoration: none;
-            color: #fff;
-            letter-spacing: 1px;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
             text-transform: uppercase;
             display: flex;
             align-items: center;
@@ -131,14 +136,14 @@
             .nav-brand svg {
                 width: 22px;
                 height: 22px;
-                stroke: var(--accent-contrast);
+                stroke: var(--accent-primary);
             }
 
         .terminal-cursor {
             display: inline-block;
-            width: 9px;
-            height: 18px;
-            background-color: var(--accent-contrast);
+            width: 8px;
+            height: 16px;
+            background-color: var(--accent-primary);
             margin-left: 2px;
             vertical-align: -2px;
             animation: terminalBlink 1s infinite steps(1);
@@ -167,7 +172,7 @@
             background: transparent;
             border: 1px solid var(--border);
             border-radius: 6px;
-            color: #fff;
+            color: var(--text-main);
             padding: 8px 10px;
             cursor: pointer;
             align-items: center;
@@ -177,7 +182,7 @@
             .mobile-menu-toggle svg {
                 width: 22px;
                 height: 22px;
-                stroke: var(--accent-blue);
+                stroke: var(--accent-primary);
             }
 
         .nav-link-btn {
@@ -185,7 +190,7 @@
             color: var(--text-muted);
             font-weight: 600;
             font-size: 0.85rem;
-            transition: color 0.3s;
+            transition: color 0.2s;
             padding: 7px 12px;
             border-radius: 6px;
             z-index: 2;
@@ -203,18 +208,17 @@
             .nav-link-btn:hover,
             .nav-link-btn.active-page,
             .dropdown:hover > .nav-link-btn {
-                color: var(--accent-blue);
+                color: var(--accent-primary);
             }
 
         .nav-indicator {
             position: absolute;
             bottom: 0;
             left: 0;
-            height: 3px;
-            background: var(--accent-blue);
-            border-radius: 3px;
+            height: 2px;
+            background: var(--accent-primary);
+            border-radius: 2px;
             z-index: 1;
-            box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
             pointer-events: none;
             opacity: 0;
             transition: none;
@@ -222,6 +226,31 @@
 
             .nav-indicator.animated {
                 transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+        /* Selektory motywu i języka w nawigacji */
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 8px;
+        }
+
+        .ui-select {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+            .ui-select:hover {
+                border-color: var(--accent-primary);
             }
 
         .dropdown {
@@ -234,11 +263,11 @@
             right: 0;
             top: 100%;
             padding-top: 10px;
-            min-width: 250px;
+            min-width: 240px;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(-8px);
-            transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+            transform: translateY(-6px);
+            transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
             z-index: 1001;
         }
 
@@ -250,12 +279,11 @@
         }
 
         .dropdown-links-wrapper {
-            background: rgba(10, 15, 25, 0.98);
+            background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            box-shadow: var(--card-shadow);
             overflow: hidden;
-            backdrop-filter: blur(10px);
         }
 
         .dropdown-content a, .dropdown-content .disabled-link {
@@ -267,21 +295,21 @@
             text-decoration: none;
             font-size: 0.82rem;
             font-weight: 600;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border);
         }
 
             .dropdown-content a:hover {
-                color: var(--accent-blue);
-                background: rgba(0, 210, 255, 0.05);
+                color: var(--accent-primary);
+                background: rgba(37, 99, 235, 0.06);
             }
 
         .badge-work {
-            font-size: 0.62rem;
-            background: rgba(255, 94, 0, 0.15);
-            color: var(--accent-contrast);
+            font-size: 0.6rem;
+            background: rgba(13, 148, 136, 0.1);
+            color: var(--accent-secondary);
             padding: 2px 6px;
             border-radius: 4px;
-            border: 1px solid rgba(255, 94, 0, 0.3);
+            border: 1px solid rgba(13, 148, 136, 0.2);
             font-family: 'JetBrains Mono', monospace;
             text-transform: uppercase;
         }
@@ -291,7 +319,6 @@
             cursor: default;
             position: relative;
             background: transparent;
-            transition: 0.25s;
         }
 
             .disabled-link .link-text {
@@ -303,36 +330,30 @@
                 position: absolute;
                 left: 16px;
                 opacity: 0;
-                color: var(--accent-contrast);
+                color: var(--accent-secondary);
                 font-family: 'JetBrains Mono', monospace;
-                font-size: 0.72rem;
-                letter-spacing: 0.5px;
-                transition: opacity 0.2s ease;
+                font-size: 0.7rem;
             }
 
-            .disabled-link:hover {
-                background: rgba(255, 94, 0, 0.04);
+            .disabled-link:hover .link-text {
+                opacity: 0;
             }
 
-                .disabled-link:hover .link-text {
-                    opacity: 0;
-                }
-
-                .disabled-link:hover .beta-hover-text {
-                    opacity: 1;
-                }
+            .disabled-link:hover .beta-hover-text {
+                opacity: 1;
+            }
 
         .dashboard {
             width: 100%;
             max-width: 1500px;
-            padding: 40px 40px;
+            padding: 40px;
             margin: 0 auto;
             box-sizing: border-box;
             flex: 1;
         }
 
         .dashboard-footer {
-            background: #010204;
+            background: var(--card-bg);
             border-top: 1px solid var(--border);
             padding: 60px 40px 30px 40px;
             margin-top: 80px;
@@ -352,11 +373,11 @@
         }
 
         .footer-col h4 {
-            color: #fff;
+            color: var(--text-main);
             font-size: 0.85rem;
             text-transform: uppercase;
             margin-bottom: 18px;
-            letter-spacing: 1.5px;
+            letter-spacing: 1px;
         }
 
         .footer-col p {
@@ -385,7 +406,7 @@
             }
 
                 .footer-col ul a:hover {
-                    color: var(--accent-blue);
+                    color: var(--accent-primary);
                 }
 
         .social-icons-grid {
@@ -399,15 +420,15 @@
         .social-icon-btn {
             width: 34px;
             height: 34px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--bg-body);
+            border: 1px solid var(--border);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
+            color: var(--text-main);
             text-decoration: none;
-            transition: 0.25s;
+            transition: 0.2s;
         }
 
             .social-icon-btn svg {
@@ -417,18 +438,17 @@
             }
 
             .social-icon-btn:hover {
-                background: var(--accent-blue);
-                color: #030305;
-                border-color: var(--accent-blue);
+                background: var(--accent-primary);
+                color: #ffffff;
+                border-color: var(--accent-primary);
                 transform: translateY(-2px);
-                box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
             }
 
         .footer-divider {
             width: 100%;
             max-width: 1500px;
             margin: 0 auto 25px auto;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid var(--border);
         }
 
         .footer-sublinks-bar {
@@ -449,7 +469,7 @@
             }
 
                 .footer-sublinks-bar a:hover {
-                    color: var(--accent-blue);
+                    color: var(--accent-primary);
                 }
 
         .footer-meta-bar {
@@ -467,7 +487,7 @@
         }
 
             .footer-meta-bar span {
-                color: #fff;
+                color: var(--text-main);
                 font-weight: 700;
             }
 
@@ -479,13 +499,13 @@
             right: 20px;
             max-width: 720px;
             margin: 0 auto;
-            background: rgba(8, 12, 20, 0.97);
+            background: var(--card-bg);
             border: 1px solid var(--border);
             backdrop-filter: blur(16px);
             padding: 22px 26px;
             border-radius: 12px;
             z-index: 9999;
-            box-shadow: 0 15px 45px rgba(0,0,0,0.85);
+            box-shadow: var(--card-shadow);
             align-items: center;
             gap: 20px;
             flex-wrap: wrap;
@@ -503,23 +523,22 @@
         }
 
         .wa-rotating-bubble {
-            background: rgba(10, 15, 25, 0.95);
-            border: 1px solid rgba(0, 210, 255, 0.35);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
             color: var(--text-main);
             padding: 10px 15px;
             border-radius: 12px;
             font-size: 0.8rem;
             font-family: 'JetBrains Mono', monospace;
-            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.7);
+            box-shadow: var(--card-shadow);
             max-width: 270px;
             text-align: right;
             cursor: pointer;
             transition: opacity 0.4s ease, transform 0.4s ease;
-            backdrop-filter: blur(10px);
         }
 
             .wa-rotating-bubble span {
-                color: var(--accent-blue);
+                color: var(--accent-primary);
                 display: block;
                 font-size: 0.65rem;
                 text-transform: uppercase;
@@ -531,12 +550,12 @@
             width: 56px;
             height: 56px;
             background-color: #25d366;
-            color: #000;
+            color: #fff;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45);
+            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             border: none;
@@ -545,7 +564,6 @@
 
             .wa-float-btn:hover {
                 transform: scale(1.08);
-                box-shadow: 0 6px 22px rgba(37, 211, 102, 0.65);
             }
 
             .wa-float-btn svg {
@@ -560,29 +578,16 @@
             bottom: 68px;
             right: 0;
             width: 310px;
-            background: #0a0f19;
+            background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 14px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            box-shadow: var(--card-shadow);
             overflow: hidden;
             flex-direction: column;
-            animation: waFadeIn 0.25s ease-out;
-        }
-
-        @keyframes waFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         .wa-chat-header {
-            background: #030305;
+            background: var(--bg-body);
             padding: 14px 16px;
             display: flex;
             align-items: center;
@@ -598,12 +603,12 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: var(--accent-blue);
+            background: var(--accent-primary);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            color: #030305;
+            color: #ffffff;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.85rem;
         }
@@ -616,11 +621,11 @@
             height: 10px;
             background: #22c55e;
             border-radius: 50%;
-            border: 2px solid #030305;
+            border: 2px solid var(--card-bg);
         }
 
         .wa-chat-header-info h4 {
-            color: #fff;
+            color: var(--text-main);
             font-size: 0.85rem;
             margin: 0;
             font-family: 'JetBrains Mono', monospace;
@@ -634,12 +639,12 @@
 
         .wa-chat-body {
             padding: 16px;
-            background: rgba(10, 15, 25, 0.95);
+            background: var(--card-bg);
         }
 
         .wa-msg-bubble {
-            background: rgba(0, 210, 255, 0.08);
-            border: 1px solid rgba(0, 210, 255, 0.2);
+            background: rgba(37, 99, 235, 0.06);
+            border: 1px solid rgba(37, 99, 235, 0.15);
             color: var(--text-main);
             padding: 10px 12px;
             border-radius: 8px;
@@ -654,7 +659,7 @@
             justify-content: center;
             gap: 8px;
             background: #25d366;
-            color: #030305;
+            color: #ffffff;
             text-decoration: none;
             font-weight: 800;
             font-family: 'JetBrains Mono', monospace;
@@ -667,7 +672,6 @@
 
             .wa-start-btn:hover {
                 background: #20bd5a;
-                box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
             }
 
         #apiAlertToast {
@@ -675,31 +679,17 @@
             position: fixed;
             top: 85px;
             right: 30px;
-            background: rgba(15, 23, 42, 0.95);
-            border: 1px solid rgba(255, 165, 0, 0.4);
-            border-left: 4px solid #ffa500;
-            color: #f1f5f9;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent-secondary);
+            color: var(--text-main);
             padding: 14px 18px;
             border-radius: 8px;
             z-index: 99999;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            box-shadow: var(--card-shadow);
             font-size: 0.82rem;
             max-width: 340px;
-            backdrop-filter: blur(10px);
             font-family: 'Inter', sans-serif;
-            animation: toastSlideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        @keyframes toastSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-15px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         @media (max-width: 1024px) {
@@ -737,6 +727,12 @@
                 width: 100%;
             }
 
+            .nav-controls {
+                margin-left: 0;
+                padding: 10px 14px 4px;
+                justify-content: flex-start;
+            }
+
             .dropdown-content {
                 position: static;
                 opacity: 1;
@@ -746,10 +742,6 @@
                 padding-left: 15px;
                 min-width: 100%;
                 box-shadow: none;
-            }
-
-            .dropdown-links-wrapper {
-                background: rgba(5, 10, 18, 0.95);
             }
 
             .dashboard {
@@ -800,16 +792,14 @@
 </head>
 <body>
 
-    <!-- Google Tag Manager (noscript) - opcjonalnie możesz wkleić zaraz pod body -->
-
     <div id="apiAlertToast">
-        <div style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #ffa500; margin-bottom: 4px; font-size: 0.78rem;">[!] API MAINTENANCE NOTICE</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--accent-secondary); margin-bottom: 4px; font-size: 0.78rem;">[!] API MAINTENANCE NOTICE</div>
         <div id="apiAlertMsg" style="color: var(--text-muted); line-height: 1.4;">Prace nad API w toku – dodawanie kluczy produktu jest chwilowo niedostępne, ale sama apka działa poprawnie. Kliknij ponownie, aby wejść!</div>
     </div>
 
     <nav class="navbar">
         <div class="nav-left">
-            <a href="/" class="nav-brand">
+            <a href="/" class="nav-brand notranslate">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="4 17 10 11 4 5"></polyline>
                     <line x1="12" y1="19" x2="20" y2="19"></line>
@@ -865,6 +855,26 @@
 
             <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Benchmarks</a>
             <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
+
+            <!-- Selektory Motywu i Języka -->
+            <div class="nav-controls notranslate">
+                <select id="themeSelector" class="ui-select" aria-label="Wybierz motyw">
+                    <option value="light-tech">☀ Light Tech</option>
+                    <option value="dark-cyber">☾ Dark Cyber</option>
+                    <option value="nord">❄ Nord</option>
+                    <option value="dracula">🦇 Dracula</option>
+                    <option value="matrix">📟 Matrix</option>
+                    <option value="retro-paper">▤ Retro</option>
+                </select>
+
+                <select id="langSelector" class="ui-select" aria-label="Wybierz język">
+                    <option value="pl">🇵🇱 PL</option>
+                    <option value="en">🇬🇧 EN</option>
+                    <option value="de">🇩🇪 DE</option>
+                    <option value="cs">🇨🇿 CS</option>
+                    <option value="uk">🇺🇦 UK</option>
+                </select>
+            </div>
         </div>
     </nav>
 
@@ -881,11 +891,11 @@
         <div class="wa-chat-box" id="waChatBox">
             <div class="wa-chat-header">
                 <div class="wa-avatar-status">
-                    <div class="wa-avatar">DL</div>
+                    <div class="wa-avatar notranslate">DL</div>
                     <div class="wa-online-dot"></div>
                 </div>
                 <div class="wa-chat-header-info">
-                    <h4>DevLabStudy</h4>
+                    <h4 class="notranslate">DevLabStudy</h4>
                     <p>Infrastruktura i projekty</p>
                 </div>
             </div>
@@ -910,23 +920,23 @@
 
     <div id="cookieBanner">
         <div style="flex: 1; min-width: 280px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 6px; font-weight: 700; letter-spacing: 0.5px;">// Prywatność &amp; Pliki Cookies</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 6px; font-weight: 700; letter-spacing: 0.5px;">// Prywatność &amp; Pliki Cookies</div>
             <p style="color: var(--text-muted); font-size: 0.82rem; line-height: 1.55; margin: 0; font-family: 'Inter', sans-serif;">
-                Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics i Microsoft Clarity. Poznaj szczegóły w naszej <a href="/polityka-prywatnosci" style="color: var(--accent-blue); text-decoration: underline;">Polityce Prywatności</a>.
+                Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics i Microsoft Clarity. Poznaj szczegóły w naszej <a href="/polityka-prywatnosci" style="color: var(--accent-primary); text-decoration: underline;">Polityce Prywatności</a>.
             </p>
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; width: 100%;">
-            <button id="btnAcceptNecessary" style="background: rgba(255,255,255,0.06); color: var(--text-main); border: 1px solid rgba(255,255,255,0.15); padding: 9px 14px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: 0.2s;">Wymagane tylko</button>
-            <button id="btnRejectAll" style="background: rgba(255, 94, 0, 0.1); color: var(--accent-contrast); border: 1px solid rgba(255, 94, 0, 0.3); padding: 9px 14px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: 0.2s;">Odrzuć opcjonalne</button>
-            <button id="btnAcceptAll" style="background: var(--accent-blue); color: #030305; border: none; padding: 10px 18px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.75rem; cursor: pointer; text-transform: uppercase; transition: 0.2s; box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);">Akceptuj wszystkie</button>
+            <button id="btnAcceptNecessary" style="background: rgba(100,116,139,0.06); color: var(--text-main); border: 1px solid var(--border); padding: 9px 14px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: 0.2s;">Wymagane tylko</button>
+            <button id="btnRejectAll" style="background: rgba(225, 29, 72, 0.05); color: var(--accent-contrast); border: 1px solid rgba(225, 29, 72, 0.2); padding: 9px 14px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: 0.2s;">Odrzuć opcjonalne</button>
+            <button id="btnAcceptAll" style="background: var(--accent-primary); color: #ffffff; border: none; padding: 10px 18px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.75rem; cursor: pointer; text-transform: uppercase; transition: 0.2s; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);">Akceptuj wszystkie</button>
         </div>
     </div>
 
     <footer class="dashboard-footer">
         <div class="footer-grid">
             <div class="footer-col">
-                <h4 style="color: var(--accent-contrast);">DevLabStudy_</h4>
+                <h4 style="color: var(--accent-primary);" class="notranslate">DevLabStudy_</h4>
                 <p style="margin-bottom: 12px;">
                     Prywatny ekosystem technologiczny i marka badawcza. Zajmujemy się dokumentacją infrastruktury homelab, klastrów Proxmox, konfiguracją sieci enterprise oraz tworzeniem dedykowanego oprogramowania.
                 </p>
@@ -990,25 +1000,46 @@
 
         <div class="footer-sublinks-bar">
             <a href="/sitemap.xml">Sitemap XML</a>
-            <a href="/poradniki" style="color: var(--accent-blue); font-weight: 600;">// Instrukcje PDF</a>
+            <a href="/poradniki" style="color: var(--accent-primary); font-weight: 600;">// Instrukcje PDF</a>
             <a href="/newsy">Press &amp; News</a>
             <a href="/updates">Changelog</a>
             <a href="/polityka-prywatnosci">Privacy Policy</a>
             <a href="/regulamin.html">Regulamin</a>
-            <a href="/cookies.md" download="cookies.md" style="color: var(--accent-contrast);">Cookies Policy (.md)</a>
-            <a href="#" id="openCookieSettings" style="color: var(--accent-blue);">Ustawienia Cookies</a>
+            <a href="/cookies.md" download="cookies.md" style="color: var(--accent-secondary);">Cookies Policy (.md)</a>
+            <a href="#" id="openCookieSettings" style="color: var(--accent-primary);">Ustawienia Cookies</a>
             <a href="/kontakt">Formularz kontaktowy</a>
         </div>
 
-        <div class="footer-meta-bar">
-            <div>Page Last Updated: <span>November 13, 2026</span></div>
+        <div class="footer-meta-bar notranslate">
+            <div>Page Last Updated: <span>November 15, 2026</span></div>
             <div>Page Editor: <span>Tobiasz Kajzer</span></div>
             <div>System Official: <span>DevLabStudy Administrator</span></div>
         </div>
     </footer>
 
+    <!-- Ukryty kontener silnika Google Translate -->
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <!-- Zewnętrzny skrypt tłumaczeń -->
+    <script src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
     <script>
         window.addEventListener('DOMContentLoaded', () => {
+            // Obsługa przełącznika motywów
+            const themeSelector = document.getElementById('themeSelector');
+            const themeLink = document.getElementById('theme-stylesheet');
+            const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
+
+            if (themeSelector) {
+                themeSelector.value = savedTheme;
+                themeSelector.addEventListener('change', (e) => {
+                    const newTheme = e.target.value;
+                    if (themeLink) themeLink.href = `/assets/themes/${newTheme}.css`;
+                    localStorage.setItem('devlab_theme', newTheme);
+                });
+            }
+
             const navCenter = document.getElementById('navCenter');
             const indicator = document.getElementById('navIndicator');
             const activeLink = navCenter.querySelector('.nav-link-btn.active-page') || navCenter.querySelector('.nav-link-btn');

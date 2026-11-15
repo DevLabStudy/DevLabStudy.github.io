@@ -1,0 +1,37 @@
+/* Ukrycie paska i ramek Google Translate */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-gadget-icon,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+	display: none !important;
+}
+
+body {
+	top: 0px !important;
+	position: static !important;
+}
+
+.goog-text-highlight {
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+
+/* Wygląd selektora języka w pasku nawigacji */
+.lang-select {
+	background: var(--card-bg);
+	color: var(--accent-primary);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 5px 8px;
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 0.72rem;
+	font-weight: 800;
+	cursor: pointer;
+	transition: border-color 0.2s ease;
+}
+
+	.lang-select:hover {
+		border-color: var(--accent-primary);
+	}

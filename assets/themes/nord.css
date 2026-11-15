@@ -1,0 +1,12 @@
+:root {
+    --bg-body: #2e3440;
+    --bg-nav: rgba(46, 52, 64, 0.9);
+    --text-main: #eceff4;
+    --text-muted: #d8dee9;
+    --border: rgba(216, 222, 233, 0.15);
+    --accent-primary: #88c0d0;
+    --accent-secondary: #a3be8c;
+    --accent-contrast: #bf616a;
+    --card-bg: #3b4252;
+    --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
