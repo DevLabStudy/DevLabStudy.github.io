@@ -1,12 +1,12 @@
 :root {
-    --bg-body: #282a36;
-    --bg-nav: rgba(40, 42, 54, 0.9);
-    --text-main: #f8f8f2;
-    --text-muted: #bd93f9;
-    --border: rgba(98, 114, 164, 0.3);
-    --accent-primary: #ff79c6;
-    --accent-secondary: #50fa7b;
-    --accent-contrast: #ffb86c;
-    --card-bg: #343746;
-    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --bg-body: #000000;
+    --bg-nav: rgba(0, 0, 0, 0.92);
+    --text-main: #ffffff;
+    --text-muted: #a1a1aa;
+    --border: rgba(244, 63, 94, 0.25);
+    --accent-primary: #f43f5e;
+    --accent-secondary: #38bdf8;
+    --accent-contrast: #facc15;
+    --card-bg: #0c0c0e;
+    --card-shadow: 0 0 20px rgba(244, 63, 94, 0.08);
 }
