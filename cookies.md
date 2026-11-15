@@ -3,7 +3,7 @@
 ### 1. Informacje ogólne
 Niniejsza Polityka Plików Cookie określa zasady zapisywania i uzyskiwania dostępu do danych na Urządzeniach Użytkowników korzystających ze stron w domenie **devlabstudy.ovh** oraz jej subdomenach (w tym **pc-hub.devlabstudy.ovh** oraz **webcraft.devlabstudy.ovh**).
 
-Administratorem serwisów jest właściciel projektu **DevLabStudy**. Kontakt z administratorem: **devlabstudy@devlabstudy.ovh**.
+Administratorem serwisów jest właściciel projektu **DevLabStudy**. Kontakt z administratorem: [formularz kontaktowy](/kontakt) lub [privacy@devlabstudy.ovh](mailto:privacy@devlabstudy.ovh).
 
 ---
 

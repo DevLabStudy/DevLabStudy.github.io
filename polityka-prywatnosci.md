@@ -26,7 +26,7 @@ permalink: /polityka-prywatnosci/
 ## 1. Informacje ogólne
 Niniejsza polityka określa zasady przetwarzania danych użytkowników stron w domenie **devlabstudy.ovh** i jej subdomenach (w tym **pc-hub.devlabstudy.ovh** oraz **webcraft.devlabstudy.ovh**).
 
-Administratorem serwisów jest właściciel projektu DevLabStudy. Kontakt z administratorem: [formularz kontaktowy](/kontakt) lub [devlabstudy@devlabstudy.ovh](mailto:devlabstudy@devlabstudy.ovh).
+Administratorem serwisów jest właściciel projektu DevLabStudy. Kontakt z administratorem: [formularz kontaktowy](/kontakt) lub [privacy@devlabstudy.ovh](mailto:privacy@devlabstudy.ovh).
 </div>
 
 <div class="legal-section" markdown="1">

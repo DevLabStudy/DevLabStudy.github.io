@@ -2,22 +2,25 @@
 layout: default
 title: Kontakt
 ---
+
 <style>
     .contact-intro {
         max-width: 800px;
         margin-bottom: 50px;
     }
-    .contact-intro h1 {
-        font-size: 3rem;
-        font-weight: 900;
-        margin: 0 0 15px 0;
-        letter-spacing: -1px;
-    }
-    .contact-intro p {
-        color: var(--text-muted);
-        font-size: 1.05rem;
-        line-height: 1.7;
-    }
+
+        .contact-intro h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin: 0 0 15px 0;
+            letter-spacing: -1px;
+        }
+
+        .contact-intro p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
 
     .contact-grid {
         display: grid;
@@ -38,10 +41,10 @@ title: Kontakt
         transition: 0.3s;
     }
 
-    .contact-card:hover {
-        border-color: rgba(0, 210, 255, 0.4);
-        transform: translateY(-3px);
-    }
+        .contact-card:hover {
+            border-color: rgba(0, 210, 255, 0.4);
+            transform: translateY(-3px);
+        }
 
     .contact-category {
         font-family: 'JetBrains Mono', monospace;
@@ -81,17 +84,23 @@ title: Kontakt
         word-break: break-all;
     }
 
-    .email-box a {
-        color: var(--accent-blue);
-        text-decoration: none;
-    }
-    .email-box a:hover {
-        text-decoration: underline;
-    }
+        .email-box a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+            .email-box a:hover {
+                text-decoration: underline;
+            }
 
     @media (max-width: 768px) {
-        .contact-grid { grid-template-columns: 1fr; }
-        .contact-intro h1 { font-size: 2.2rem; }
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .contact-intro h1 {
+            font-size: 2.2rem;
+        }
     }
 </style>
 
@@ -99,7 +108,7 @@ title: Kontakt
     <span class="section-tag">CENTRUM KOMUNIKACJI</span>
     <h1>Kanały Kontaktowe</h1>
     <p>
-        Skontaktuj się ze mną bezpośrednio poprzez jeden z poniższych adresów e-mail. Wybierz odpowiedni kanał w zależności od celu wiadomości.
+        Skontaktuj się ze mną bezpośrednio poprzez jeden z poniższych adresów e-mail lub dedykowany kanał prawny. Wybierz odpowiednią kategorię w zależności od celu wiadomości.
     </p>
 </div>
 
@@ -126,6 +135,18 @@ title: Kontakt
         </div>
         <div class="email-box">
             <a href="mailto:devlabstudy@devlabstudy.ovh">devlabstudy@devlabstudy.ovh</a>
+        </div>
+    </div>
+
+    <!-- Prawny / RODO / Prywatność -->
+    <div class="contact-card">
+        <div>
+            <div class="contact-category">// PRAWNY & PRYWATNOŚĆ</div>
+            <h3 class="contact-title">Prywatność & RODO</h3>
+            <p class="contact-desc">Dedykowany kanał do spraw związanych z polityką prywatności, plikami cookie, żądaniami RODO oraz kwestiami prawnymi.</p>
+        </div>
+        <div class="email-box">
+            <a href="mailto:privacy@devlabstudy.ovh">privacy@devlabstudy.ovh</a>
         </div>
     </div>
 
