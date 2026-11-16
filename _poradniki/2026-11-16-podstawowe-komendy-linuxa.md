@@ -9,25 +9,6 @@ pdf_url: "/assets/downloads/pdfs/linux-komendy.pdf"
 
 > **Chcesz swobodnie zarządzać serwerem, kontenerem LXC lub stacją roboczą z poziomu konsoli?** Ten poradnik zbiera najważniejsze polecenia powłoki Bash/Zsh działające niezależnie od używanej dystrybucji Linuxa.
 
-<div style="background: color-mix(in srgb, var(--accent-secondary, #0ea5e9) 8%, var(--card-bg, #0b1120)); border: 1px solid color-mix(in srgb, var(--accent-secondary, #0ea5e9) 35%, transparent); border-radius: 12px; padding: 20px 24px; margin: 24px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
-    <div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1rem; color: var(--text-main, #ffffff); margin-bottom: 4px;">
-            Wolisz czytać offline?
-        </div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 0.85rem; color: var(--text-muted, #94a3b8);">
-            Pobierz kompletną, sformatowaną instrukcję krok po kroku w formacie PDF.
-        </div>
-    </div>
-    <a href="/assets/downloads/pdfs/linux-komendy.pdf" download="linux-komendy.pdf" style="display: inline-flex; align-items: center; gap: 8px; background: var(--accent-secondary, #38bdf8); color: #050b14; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.82rem; padding: 11px 20px; border-radius: 8px; text-decoration: none; text-transform: uppercase; box-shadow: 0 0 20px color-mix(in srgb, var(--accent-secondary, #38bdf8) 35%, transparent); transition: transform 0.2s ease;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-        POBIERZ PDF
-    </a>
-</div>
-
 ---
 
 ## 1. Nawigacja i zarządzanie plikami oraz katalogami
