@@ -119,6 +119,76 @@
             text-decoration: none;
         }
 
+        /* ── GLOBALNE PRZYCISKI WSPARCIA I MARKETPLACE (ZMIANA Z MOTYWEM) ── */
+        .btn-patreon,
+        .btn-buymeacoffee,
+        .btn-allegro,
+        .btn-vinted,
+        .dashboard a[href*="patreon.com"],
+        .dashboard a[href*="buymeacoffee.com"],
+        .dashboard a[href*="allegro.pl"],
+        .dashboard a[href*="allegrolokalnie.pl"],
+        .dashboard a[href*="vinted.pl"] {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.72rem 1.15rem !important;
+            border-radius: 7px !important;
+            font-family: 'JetBrains Mono', monospace !important;
+            font-weight: 800 !important;
+            font-size: 0.76rem !important;
+            text-decoration: none !important;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: all 0.2s ease !important;
+            box-sizing: border-box;
+        }
+
+        /* Patreon & Vinted -> Główny akcent motywu (--accent-primary) */
+        .btn-patreon,
+        .btn-vinted,
+        .dashboard a[href*="patreon.com"],
+        .dashboard a[href*="vinted.pl"] {
+            background: color-mix(in srgb, var(--accent-primary) 14%, var(--card-bg)) !important;
+            border: 1px solid var(--accent-primary) !important;
+            color: var(--text-main) !important;
+            box-shadow: none !important;
+        }
+
+            .btn-patreon:hover,
+            .btn-vinted:hover,
+            .dashboard a[href*="patreon.com"]:hover,
+            .dashboard a[href*="vinted.pl"]:hover {
+                background: var(--accent-primary) !important;
+                color: var(--card-bg) !important;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-primary) 38%, transparent) !important;
+            }
+
+        /* Buy Me a Coffee & Allegro Lokalnie -> Drugi akcent motywu (--accent-secondary) */
+        .btn-buymeacoffee,
+        .btn-allegro,
+        .dashboard a[href*="buymeacoffee.com"],
+        .dashboard a[href*="allegro.pl"],
+        .dashboard a[href*="allegrolokalnie.pl"] {
+            background: color-mix(in srgb, var(--accent-secondary) 14%, var(--card-bg)) !important;
+            border: 1px solid var(--accent-secondary) !important;
+            color: var(--text-main) !important;
+            box-shadow: none !important;
+        }
+
+            .btn-buymeacoffee:hover,
+            .btn-allegro:hover,
+            .dashboard a[href*="buymeacoffee.com"]:hover,
+            .dashboard a[href*="allegro.pl"]:hover,
+            .dashboard a[href*="allegrolokalnie.pl"]:hover {
+                background: var(--accent-secondary) !important;
+                color: var(--card-bg) !important;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-secondary) 38%, transparent) !important;
+            }
+
         /* ── GÓRNY PASEK NAWIGACJI (DESKTOP) ── */
         .navbar {
             background: var(--bg-nav);

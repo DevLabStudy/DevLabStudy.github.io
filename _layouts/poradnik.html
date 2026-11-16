@@ -1,7 +1,6 @@
 ---
 layout: default
 ---
-
 <style>
     /* Główny kontener strony z układem dwukolumnowym – idealnie wycentrowany */
     .guide-page-wrapper {
@@ -10,7 +9,7 @@ layout: default
         margin: 0 auto;
         padding: 3rem 1.5rem 5rem 1.5rem;
         display: grid;
-        grid-template-columns: 1fr 320px;
+        grid-template-columns: minmax(0, 1fr) 320px;
         gap: 2.5rem;
         align-items: start;
         box-sizing: border-box;
@@ -18,7 +17,7 @@ layout: default
 
     @media (max-width: 1024px) {
         .guide-page-wrapper {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             padding: 1.5rem 1rem 3rem 1rem;
         }
 
@@ -37,6 +36,13 @@ layout: default
         backdrop-filter: blur(12px);
         box-sizing: border-box;
         box-shadow: var(--card-shadow);
+        min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+        .guide-content-area {
+            padding: 1.5rem 1.15rem;
+        }
     }
 
     .guide-header-tag {
@@ -89,6 +95,7 @@ layout: default
         font-family: 'JetBrains Mono', monospace;
         font-size: 1rem;
         margin-bottom: 0.3rem;
+        font-weight: 700;
     }
 
     .pdf-info p {
@@ -127,25 +134,197 @@ layout: default
             stroke: currentColor;
         }
 
-    /* Styl treści artykułu wewnątrz poradnika */
+    /* ── STYL TREŚCI ARTYKUŁU WEWNĄTRZ PORADNIKA (NADPISANIE RESETU TAILWIND) ── */
     .guide-markdown-body {
         color: var(--text-main);
-        font-size: 0.95rem;
-        line-height: 1.7;
+        font-size: 0.96rem;
+        line-height: 1.75;
+        font-family: 'Inter', sans-serif;
     }
 
         .guide-markdown-body h2 {
-            font-size: 1.4rem;
+            font-size: 1.38rem;
+            font-weight: 800;
             color: var(--text-main);
-            margin: 2rem 0 1rem 0;
+            margin: 2.4rem 0 1rem 0;
             font-family: 'JetBrains Mono', monospace;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 0.4rem;
+            padding-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .guide-markdown-body h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 1.8rem 0 0.75rem 0;
+            font-family: 'JetBrains Mono', monospace;
         }
 
         .guide-markdown-body p {
-            margin-bottom: 1.2rem;
+            margin-bottom: 1.15rem;
+            color: var(--text-main);
         }
+
+        .guide-markdown-body strong {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .guide-markdown-body a {
+            color: var(--accent-primary);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .guide-markdown-body hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 2rem 0;
+        }
+
+        /* Cytaty / ramki informacyjne (>) */
+        .guide-markdown-body blockquote {
+            background: color-mix(in srgb, var(--accent-secondary) 7%, var(--bg-body));
+            border-left: 3px solid var(--accent-secondary);
+            padding: 1rem 1.3rem;
+            margin: 1.5rem 0;
+            border-radius: 0 10px 10px 0;
+            color: var(--text-main);
+            font-size: 0.92rem;
+        }
+
+            .guide-markdown-body blockquote p:last-child {
+                margin-bottom: 0;
+            }
+
+        /* Listy punktowane i numerowane */
+        .guide-markdown-body ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin: 0.8rem 0 1.4rem 0;
+        }
+
+        .guide-markdown-body ol {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+            margin: 0.8rem 0 1.4rem 0;
+        }
+
+        .guide-markdown-body li {
+            margin-bottom: 0.55rem;
+            padding-left: 0.25rem;
+        }
+
+            .guide-markdown-body li::marker {
+                color: var(--accent-primary);
+                font-weight: 700;
+            }
+
+            .guide-markdown-body li > ul,
+            .guide-markdown-body li > ol {
+                margin-top: 0.45rem;
+                margin-bottom: 0.45rem;
+            }
+
+        /* Kod inline oraz bloki kodu */
+        .guide-markdown-body code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.83em;
+            background: color-mix(in srgb, var(--accent-primary) 10%, var(--bg-body));
+            color: var(--accent-primary);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, transparent);
+            padding: 0.14rem 0.42rem;
+            border-radius: 5px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .guide-markdown-body pre {
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.1rem 1.3rem;
+            margin: 1.4rem 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+
+            .guide-markdown-body pre code {
+                background: transparent;
+                border: none;
+                padding: 0;
+                color: var(--text-main);
+                font-weight: 400;
+            }
+
+    /* ── TABELE MARKDOWN (RESPONSYWNE + ESTETYCZNE OBRAMOWANIA) ── */
+    .guide-table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        margin: 1.6rem 0 2rem 0;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg-body);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .guide-markdown-body table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+        font-size: 0.86rem;
+        text-align: left;
+    }
+
+    .guide-markdown-body thead {
+        background: color-mix(in srgb, var(--accent-primary) 12%, var(--card-bg));
+        border-bottom: 2px solid color-mix(in srgb, var(--accent-primary) 35%, var(--border));
+    }
+
+    .guide-markdown-body th {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--text-main);
+        padding: 0.85rem 1rem;
+        white-space: nowrap;
+        border-right: 1px solid var(--border);
+    }
+
+        .guide-markdown-body th:last-child {
+            border-right: none;
+        }
+
+    .guide-markdown-body td {
+        padding: 0.8rem 1rem;
+        border-top: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        color: var(--text-main);
+        vertical-align: middle;
+        line-height: 1.5;
+    }
+
+        .guide-markdown-body td:last-child {
+            border-right: none;
+        }
+
+    .guide-markdown-body tbody tr:nth-child(even) {
+        background: color-mix(in srgb, var(--card-bg) 55%, transparent);
+    }
+
+    .guide-markdown-body tbody tr:hover {
+        background: color-mix(in srgb, var(--accent-primary) 6%, transparent);
+    }
+
+    .guide-markdown-body td code {
+        white-space: nowrap;
+        font-size: 0.8rem;
+    }
 
     /* Prawa kolumna: Panel boczny wsparcia (Sidebar) */
     .guide-sidebar {
@@ -172,6 +351,7 @@ layout: default
             font-size: 0.95rem;
             color: var(--text-main);
             margin-bottom: 0.5rem;
+            font-weight: 700;
         }
 
         .support-widget-card p {
@@ -246,6 +426,7 @@ layout: default
             {{ page.description }}
         </div>
 
+        {% if page.pdf_url %}
         <!-- Box pobierania PDF -->
         <div class="pdf-download-banner">
             <div class="pdf-info">
@@ -257,9 +438,10 @@ layout: default
                 Pobierz PDF
             </a>
         </div>
+        {% endif %}
 
         <!-- Treść właściwa artykułu z Markdown -->
-        <div class="guide-markdown-body">
+        <div class="guide-markdown-body" id="guideContentBody">
             {{ content }}
         </div>
     </div>
@@ -279,5 +461,21 @@ layout: default
             </a>
         </div>
     </aside>
-
 </div>
+
+<script>
+    // Automatyczne opakowanie każdej tabeli z Markdown w responsywny kontener przewijania
+    document.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('guideContentBody');
+        if (!container) return;
+
+        container.querySelectorAll('table').forEach(table => {
+            if (!table.parentElement.classList.contains('guide-table-scroll')) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'guide-table-scroll';
+                table.parentNode.insertBefore(wrapper, table);
+                wrapper.appendChild(table);
+            }
+        });
+    });
+</script>

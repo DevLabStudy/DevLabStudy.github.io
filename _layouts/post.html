@@ -304,22 +304,56 @@ layout: default
         gap: 8px;
     }
 
-    .support-btn {
-        padding: 9px 12px;
+    .btn-patreon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        background: color-mix(in srgb, var(--accent-primary) 15%, var(--card-bg));
+        border: 1px solid var(--accent-primary);
+        color: var(--text-main);
+        padding: 0.75rem;
         border-radius: 6px;
-        font-weight: 800;
-        font-size: 0.72rem;
-        text-decoration: none;
         font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        font-size: 0.76rem;
+        text-decoration: none;
         text-transform: uppercase;
-        text-align: center;
-        transition: transform 0.2s, filter 0.2s;
-        display: block;
+        transition: 0.2s;
+        box-sizing: border-box;
     }
 
-        .support-btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.1);
+        .btn-patreon:hover {
+            background: var(--accent-primary);
+            color: var(--card-bg);
+            box-shadow: 0 0 15px color-mix(in srgb, var(--accent-primary) 40%, transparent);
+        }
+
+    .btn-buymeacoffee {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        background: color-mix(in srgb, var(--accent-secondary) 15%, var(--card-bg));
+        border: 1px solid var(--accent-secondary);
+        color: var(--text-main);
+        padding: 0.75rem;
+        border-radius: 6px;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 800;
+        font-size: 0.76rem;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: 0.2s;
+        box-sizing: border-box;
+    }
+
+        .btn-buymeacoffee:hover {
+            background: var(--accent-secondary);
+            color: var(--card-bg);
+            box-shadow: 0 0 15px color-mix(in srgb, var(--accent-secondary) 40%, transparent);
         }
 
     /* SEKCJA KOMENTARZY */
@@ -528,8 +562,8 @@ layout: default
             </div>
             <p class="support-desc">Wspomóż rozwój projektu DevLabStudy:</p>
             <div class="support-buttons">
-                <a href="https://www.patreon.com/DevStudyLab" target="_blank" rel="noopener noreferrer" class="support-btn" style="background:#ff424d;color:#fff;">Patreon // Wspomóż</a>
-                <a href="https://www.buymeacoffee.com/DevLabStudy" target="_blank" rel="noopener" class="support-btn" style="background:#FFDD00;color:#000;">Buy Me a Coffee // Postaw kawę</a>
+                <a href="https://www.patreon.com/DevStudyLab" target="_blank" rel="noopener noreferrer" class="btn-patreon">Patreon // Wspomóż</a>
+                <a href="https://www.buymeacoffee.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="btn-buymeacoffee">Buy Me a Coffee // Postaw kawę</a>
             </div>
         </div>
     </aside>
