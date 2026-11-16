@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="DevLabStudy - Homelab documentation, Proxmox clusters, and Project Orbit.">
     <title>DevLabStudy | {{ page.title }}</title>
 
@@ -58,8 +58,8 @@
         gtag('config', 'G-4MKVDPE216');
     </script>
 
-    <!-- Favicon (Dynamiczny SVG generowany w locie) -->
-    <link rel="icon" type="image/svg+xml" id="dynamicFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><text x='16' y='22' font-family='monospace' font-weight='bold' font-size='16' fill='#fff' text-anchor='middle'>D</text></svg>">
+    <!-- Favicon (Dynamiczny SVG Terminal >_ generowany w locie) -->
+    <link rel="icon" type="image/svg+xml" id="dynamicFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1120'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='%232563eb' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='%232563eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/></svg>">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -96,6 +96,10 @@
             --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-body);
@@ -113,14 +117,15 @@
             text-decoration: none;
         }
 
+        /* ── GÓRNY PASEK NAWIGACJI (DESKTOP) ── */
         .navbar {
             background: var(--bg-nav);
             border-bottom: 1px solid var(--border);
-            padding: 14px 32px;
-            display: grid;
-            grid-template-columns: auto 1fr;
+            padding: 12px 24px;
+            display: flex;
             align-items: center;
-            gap: 20px;
+            justify-content: space-between;
+            gap: 16px;
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -130,38 +135,33 @@
             -webkit-backdrop-filter: blur(16px);
         }
 
-        .nav-top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-        }
-
         .nav-brand {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 900;
             text-decoration: none;
             color: var(--text-main);
             letter-spacing: -0.5px;
             text-transform: uppercase;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             font-family: 'JetBrains Mono', monospace;
+            flex-shrink: 0;
         }
 
             .nav-brand svg {
-                width: 26px;
-                height: 26px;
+                width: 24px;
+                height: 24px;
                 stroke: var(--accent-primary);
+                flex-shrink: 0;
             }
 
         .terminal-cursor {
             display: inline-block;
-            width: 8px;
-            height: 16px;
+            width: 7px;
+            height: 15px;
             background-color: var(--accent-primary);
-            margin-left: 3px;
+            margin-left: 2px;
             vertical-align: -2px;
             animation: terminalBlink 1s infinite steps(1);
         }
@@ -178,15 +178,17 @@
 
         .nav-center {
             display: flex;
-            justify-content: flex-end;
+            justify-content: center;
             align-items: center;
-            gap: 6px;
+            gap: 3px;
             position: relative;
+            flex: 1;
+            min-width: 0;
         }
 
         .nav-indicator {
             position: absolute;
-            bottom: -10px;
+            bottom: -9px;
             left: 0;
             height: 2px;
             background-color: var(--accent-primary);
@@ -202,21 +204,33 @@
                 transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
+        .nav-right-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
         .mobile-menu-toggle {
             display: none;
-            background: transparent;
+            background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 8px;
             color: var(--text-main);
-            padding: 8px 10px;
+            padding: 7px 9px;
             cursor: pointer;
             align-items: center;
             justify-content: center;
+            transition: border-color 0.2s ease;
         }
 
+            .mobile-menu-toggle:hover {
+                border-color: var(--accent-primary);
+            }
+
             .mobile-menu-toggle svg {
-                width: 22px;
-                height: 22px;
+                width: 20px;
+                height: 20px;
                 stroke: var(--accent-primary);
             }
 
@@ -224,17 +238,17 @@
             text-decoration: none;
             color: var(--text-muted);
             font-weight: 600;
-            font-size: 0.82rem;
+            font-size: 0.79rem;
             transition: all 0.2s ease;
-            padding: 6px 12px;
-            border-radius: 8px;
+            padding: 6px 9px;
+            border-radius: 7px;
             background: rgba(100, 116, 139, 0.03);
             border: 1px solid transparent;
             cursor: pointer;
             font-family: 'Inter', sans-serif;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             white-space: nowrap;
             position: relative;
             z-index: 2;
@@ -251,7 +265,7 @@
         .nav-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
@@ -260,15 +274,17 @@
             color: var(--text-main);
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 6px 10px;
+            padding: 6px 8px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 700;
             cursor: pointer;
             transition: border-color 0.2s ease;
+            outline: none;
         }
 
-            .ui-select:hover {
+            .ui-select:hover,
+            .ui-select:focus {
                 border-color: var(--accent-primary);
             }
 
@@ -282,7 +298,7 @@
             left: 0;
             top: 100%;
             padding-top: 10px;
-            min-width: 260px;
+            min-width: 250px;
             opacity: 0;
             visibility: hidden;
             transform: translateY(-8px);
@@ -290,18 +306,19 @@
             z-index: 1050;
         }
 
-        .dropdown:hover .dropdown-content,
-        .dropdown.mobile-open .dropdown-content {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
+        @media (min-width: 1181px) {
+            .dropdown:hover .dropdown-content {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
         }
 
         .dropdown-links-wrapper {
             background-color: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -313,9 +330,9 @@
             align-items: center;
             color: var(--text-main);
             background-color: transparent;
-            padding: 12px 16px;
+            padding: 11px 15px;
             text-decoration: none;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             font-weight: 600;
             border-bottom: 1px solid var(--border);
             transition: background-color 0.15s ease, color 0.15s ease;
@@ -354,7 +371,7 @@
 
             .disabled-link .beta-hover-text {
                 position: absolute;
-                left: 16px;
+                left: 15px;
                 opacity: 0;
                 color: var(--accent-secondary);
                 font-family: 'JetBrains Mono', monospace;
@@ -369,20 +386,22 @@
                 opacity: 1;
             }
 
+        /* ── GŁÓWNY KONTENER ── */
         .dashboard {
             width: 100%;
             max-width: 1500px;
-            padding: 40px;
+            padding: 36px 32px;
             margin: 0 auto;
             box-sizing: border-box;
             flex: 1;
         }
 
+        /* ── STOPKA ── */
         .dashboard-footer {
             background: var(--card-bg);
             border-top: 1px solid var(--border);
-            padding: 60px 40px 30px 40px;
-            margin-top: 80px;
+            padding: 50px 32px 28px 32px;
+            margin-top: 64px;
             box-sizing: border-box;
             font-family: 'JetBrains Mono', monospace;
             width: 100%;
@@ -391,10 +410,10 @@
         .footer-grid {
             width: 100%;
             max-width: 1500px;
-            margin: 0 auto 40px auto;
+            margin: 0 auto 36px auto;
             display: grid;
             grid-template-columns: 1.5fr 1fr 1fr 1fr;
-            gap: 40px;
+            gap: 36px;
             box-sizing: border-box;
         }
 
@@ -402,7 +421,7 @@
             color: var(--text-main);
             font-size: 0.85rem;
             text-transform: uppercase;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             letter-spacing: 1px;
         }
 
@@ -444,8 +463,8 @@
         }
 
         .social-icon-btn {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             background: var(--bg-body);
             border: 1px solid var(--border);
             border-radius: 50%;
@@ -458,8 +477,8 @@
         }
 
             .social-icon-btn svg {
-                width: 14px;
-                height: 14px;
+                width: 15px;
+                height: 15px;
                 fill: currentColor;
             }
 
@@ -473,17 +492,17 @@
         .footer-divider {
             width: 100%;
             max-width: 1500px;
-            margin: 0 auto 25px auto;
+            margin: 0 auto 22px auto;
             border-top: 1px solid var(--border);
         }
 
         .footer-sublinks-bar {
             width: 100%;
             max-width: 1500px;
-            margin: 0 auto 20px auto;
+            margin: 0 auto 18px auto;
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 16px 20px;
             font-size: 0.75rem;
             font-family: 'Inter', sans-serif;
         }
@@ -509,7 +528,7 @@
             font-size: 0.7rem;
             color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
-            gap: 12px;
+            gap: 10px;
         }
 
             .footer-meta-bar span {
@@ -517,6 +536,7 @@
                 font-weight: 700;
             }
 
+        /* ── COOKIES & WHATSAPP ── */
         #cookieBanner {
             display: none;
             position: fixed;
@@ -528,20 +548,21 @@
             background: var(--card-bg);
             border: 1px solid var(--border);
             backdrop-filter: blur(16px);
-            padding: 22px 26px;
+            -webkit-backdrop-filter: blur(16px);
+            padding: 20px 24px;
             border-radius: 12px;
             z-index: 9999;
-            box-shadow: var(--card-shadow);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
             align-items: center;
-            gap: 20px;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
         .wa-widget-wrapper {
             position: fixed;
-            bottom: 25px;
-            right: 25px;
-            z-index: 9998;
+            bottom: 22px;
+            right: 22px;
+            z-index: 9990;
             font-family: 'Inter', sans-serif;
             display: flex;
             align-items: center;
@@ -573,8 +594,8 @@
             }
 
         .wa-float-btn {
-            width: 56px;
-            height: 56px;
+            width: 52px;
+            height: 52px;
             background-color: #25d366;
             color: #fff;
             border-radius: 50%;
@@ -593,21 +614,21 @@
             }
 
             .wa-float-btn svg {
-                width: 28px;
-                height: 28px;
+                width: 26px;
+                height: 26px;
                 fill: currentColor;
             }
 
         .wa-chat-box {
             display: none;
             position: absolute;
-            bottom: 68px;
+            bottom: 64px;
             right: 0;
-            width: 310px;
+            width: 300px;
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 14px;
-            box-shadow: var(--card-shadow);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
             overflow: hidden;
             flex-direction: column;
         }
@@ -669,8 +690,8 @@
         }
 
         .wa-msg-bubble {
-            background: rgba(37, 99, 235, 0.06);
-            border: 1px solid rgba(37, 99, 235, 0.15);
+            background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent);
             color: var(--text-main);
             padding: 10px 12px;
             border-radius: 8px;
@@ -700,11 +721,38 @@
                 background: #20bd5a;
             }
 
-        @media (max-width: 1024px) {
+        /* ── RESPONSYWNOŚĆ (TABLETY I TELEFONY) ── */
+        @media (max-width: 1280px) {
             .navbar {
-                grid-template-columns: 1fr;
-                padding: 12px 18px;
-                gap: 12px;
+                padding: 12px 16px;
+                gap: 10px;
+            }
+
+            .nav-link-btn {
+                font-size: 0.75rem;
+                padding: 5px 7px;
+            }
+
+            .nav-brand {
+                font-size: 1.05rem;
+            }
+        }
+
+        @media (max-width: 1180px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 10px 16px;
+                gap: 0;
+            }
+
+            .nav-brand {
+                order: 1;
+                font-size: 1.05rem;
+            }
+
+            .nav-right-group {
+                order: 2;
+                margin-left: auto;
             }
 
             .mobile-menu-toggle {
@@ -712,13 +760,19 @@
             }
 
             .nav-center {
+                order: 3;
+                flex-basis: 100%;
                 display: none;
                 flex-direction: column;
                 align-items: stretch;
                 width: 100%;
                 gap: 6px;
-                padding-top: 10px;
+                margin-top: 12px;
+                padding-top: 12px;
                 border-top: 1px solid var(--border);
+                max-height: calc(100vh - 76px);
+                overflow-y: auto;
+                padding-bottom: 10px;
             }
 
                 .nav-center.mobile-active {
@@ -730,50 +784,66 @@
             }
 
             .nav-link-btn {
-                justify-content: flex-start;
-                padding: 10px 14px;
+                justify-content: space-between;
+                padding: 11px 14px;
+                width: 100%;
+                font-size: 0.88rem;
+                box-sizing: border-box;
+            }
+
+            .dropdown {
                 width: 100%;
             }
 
             .dropdown-content {
                 position: static;
+                display: none;
                 opacity: 1;
                 visibility: visible;
                 transform: none;
-                padding-top: 4px;
+                padding-top: 6px;
                 padding-left: 12px;
                 min-width: 100%;
+                box-sizing: border-box;
+            }
+
+            .dropdown.mobile-open .dropdown-content {
+                display: block;
+            }
+
+            .dropdown-links-wrapper {
                 box-shadow: none;
+                background: color-mix(in srgb, var(--bg-body) 65%, var(--card-bg));
             }
 
             .dashboard {
-                padding: 30px 20px;
+                padding: 24px 16px;
             }
 
             .dashboard-footer {
-                padding: 40px 20px 30px 20px;
+                padding: 36px 16px 28px 16px;
+                margin-top: 40px;
             }
 
             .footer-grid {
                 grid-template-columns: 1fr;
-                gap: 30px;
+                gap: 26px;
             }
 
             .footer-meta-bar {
                 flex-direction: column;
                 text-align: center;
-                gap: 10px;
+                gap: 8px;
             }
 
             .social-icons-grid {
                 max-width: 100%;
-                justify-content: center;
             }
 
             #cookieBanner {
-                bottom: 10px;
-                left: 10px;
-                right: 10px;
+                bottom: 12px;
+                left: 12px;
+                right: 12px;
                 padding: 16px;
             }
 
@@ -782,12 +852,44 @@
             }
 
             .wa-widget-wrapper {
-                bottom: 15px;
-                right: 15px;
+                bottom: 16px;
+                right: 16px;
             }
 
             .wa-chat-box {
-                width: 280px;
+                width: calc(100vw - 32px);
+                max-width: 310px;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .navbar {
+                padding: 10px 12px;
+            }
+
+            .nav-brand {
+                font-size: 0.92rem;
+                gap: 6px;
+            }
+
+                .nav-brand svg {
+                    width: 20px;
+                    height: 20px;
+                }
+
+            .ui-select {
+                padding: 5px 6px;
+                font-size: 0.68rem;
+                max-width: 96px;
+            }
+
+            .mobile-menu-toggle {
+                padding: 6px 8px;
+            }
+
+            #cookieBanner button {
+                flex: 1 1 auto;
+                text-align: center;
             }
         }
     </style>
@@ -795,41 +897,14 @@
 <body>
 
     <!-- NAGŁÓWEK (COMMAND CENTER) -->
-    <nav class="navbar">
-        <div class="nav-top-row">
-            <a href="/" class="nav-brand notranslate">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="4 17 10 11 4 5"></polyline>
-                    <line x1="12" y1="19" x2="20" y2="19"></line>
-                </svg>
-                DEVLABSTUDY<span class="terminal-cursor"></span>
-            </a>
-
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <div class="nav-controls notranslate">
-                    <select id="themeSelector" class="ui-select" aria-label="Wybierz motyw">
-                        <option value="light-tech">Light Tech</option>
-                        <option value="dark-cyber">Dark Cyber</option>
-                        <option value="amber-gold">Amber Gold</option>
-                        <option value="crimson-oled">Crimson OLED</option>
-                        <option value="matrix">Matrix</option>
-                        <option value="retro-paper">Retro Paper</option>
-                    </select>
-
-                    <select id="langSelector" class="ui-select" aria-label="Wybierz język">
-                        <option value="pl">PL</option>
-                        <option value="en">EN</option>
-                        <option value="de">DE</option>
-                        <option value="cs">CS</option>
-                        <option value="uk">UK</option>
-                    </select>
-                </div>
-
-                <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Menu nawigacyjne">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                </button>
-            </div>
-        </div>
+    <nav class="navbar" id="mainNavbar">
+        <a href="/" class="nav-brand notranslate">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            DEVLABSTUDY<span class="terminal-cursor"></span>
+        </a>
 
         <div class="nav-center" id="navCenter">
             <!-- Linia podążająca za kursorem -->
@@ -881,6 +956,31 @@
             <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Benchmarks</a>
             <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
         </div>
+
+        <div class="nav-right-group">
+            <div class="nav-controls notranslate">
+                <select id="themeSelector" class="ui-select" aria-label="Wybierz motyw">
+                    <option value="light-tech">Light Tech</option>
+                    <option value="dark-cyber">Dark Cyber</option>
+                    <option value="amber-gold">Amber Gold</option>
+                    <option value="crimson-oled">Crimson OLED</option>
+                    <option value="matrix">Matrix</option>
+                    <option value="retro-paper">Retro Paper</option>
+                </select>
+
+                <select id="langSelector" class="ui-select" aria-label="Wybierz język">
+                    <option value="pl">PL</option>
+                    <option value="en">EN</option>
+                    <option value="de">DE</option>
+                    <option value="cs">CS</option>
+                    <option value="uk">UK</option>
+                </select>
+            </div>
+
+            <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Menu nawigacyjne" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
     </nav>
 
     <main class="dashboard">
@@ -921,16 +1021,16 @@
 
     <!-- BANER COOKIES -->
     <div id="cookieBanner">
-        <div style="flex: 1; min-width: 280px;">
+        <div style="flex: 1; min-width: 240px;">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 6px; font-weight: 700;">// Prywatność &amp; Pliki Cookies</div>
-            <p style="color: var(--text-muted); font-size: 0.82rem; line-height: 1.55; margin: 0; font-family: 'Inter', sans-serif;">
+            <p style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; margin: 0; font-family: 'Inter', sans-serif;">
                 Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics i Microsoft Clarity. Poznaj szczegóły w naszej <a href="/polityka-prywatnosci" style="color: var(--accent-primary); text-decoration: underline;">Polityce Prywatności</a>.
             </p>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; width: 100%;">
-            <button id="btnAcceptNecessary" style="background: rgba(100,116,139,0.06); color: var(--text-main); border: 1px solid var(--border); padding: 9px 14px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer;">Wymagane tylko</button>
-            <button id="btnRejectAll" style="background: rgba(225, 29, 72, 0.05); color: var(--accent-contrast); border: 1px solid rgba(225, 29, 72, 0.2); padding: 9px 14px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; cursor: pointer;">Odrzuć opcjonalne</button>
-            <button id="btnAcceptAll" style="background: var(--accent-primary); color: #ffffff; border: none; padding: 10px 18px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.75rem; cursor: pointer; text-transform: uppercase;">Akceptuj wszystkie</button>
+            <button id="btnAcceptNecessary" style="background: rgba(100,116,139,0.06); color: var(--text-main); border: 1px solid var(--border); padding: 9px 12px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; font-weight: 700; cursor: pointer;">Wymagane tylko</button>
+            <button id="btnRejectAll" style="background: rgba(225, 29, 72, 0.05); color: var(--accent-contrast); border: 1px solid rgba(225, 29, 72, 0.2); padding: 9px 12px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; font-weight: 700; cursor: pointer;">Odrzuć opcjonalne</button>
+            <button id="btnAcceptAll" style="background: var(--accent-primary); color: #ffffff; border: none; padding: 10px 16px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.73rem; cursor: pointer; text-transform: uppercase;">Akceptuj wszystkie</button>
         </div>
     </div>
 
@@ -993,7 +1093,7 @@
             <a href="/kontakt">Formularz kontaktowy</a>
         </div>
         <div class="footer-meta-bar notranslate">
-            <div>Page Last Updated: <span>November 15, 2026</span></div>
+            <div>Page Last Updated: <span>November 16, 2026</span></div>
             <div>Page Editor: <span>Tobiasz Kajzer</span></div>
             <div>System Official: <span>DevLabStudy Administrator</span></div>
         </div>
@@ -1028,7 +1128,7 @@
                     document.head.appendChild(link);
                 }
 
-                const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='${accentColor}'/><text x='16' y='22' font-family='monospace' font-weight='bold' font-size='16' fill='#fff' text-anchor='middle'>D</text></svg>`;
+                const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#0b1120'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='${accentColor}' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='${accentColor}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='#ffffff' stroke-width='3' stroke-linecap='round'/></svg>`;
                 link.type = 'image/svg+xml';
                 link.href = 'data:image/svg+xml;base64,' + btoa(svgIcon);
             }
@@ -1061,12 +1161,25 @@
             const observer = new MutationObserver(updateDynamicFavicon);
             observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
 
+            // ── MENU MOBILNE I ZAMYKANIE PO KLIKNIĘCIU POZA ──
+            const mainNavbar = document.getElementById('mainNavbar');
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
             const navCenter = document.getElementById('navCenter');
 
             if (mobileMenuBtn && navCenter) {
-                mobileMenuBtn.addEventListener('click', () => {
-                    navCenter.classList.toggle('mobile-active');
+                mobileMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpen = navCenter.classList.toggle('mobile-active');
+                    mobileMenuBtn.setAttribute('aria-expanded', isOpen);
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 1180 && navCenter.classList.contains('mobile-active')) {
+                        if (!mainNavbar.contains(e.target)) {
+                            navCenter.classList.remove('mobile-active');
+                            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        }
+                    }
                 });
             }
 
@@ -1074,8 +1187,11 @@
             dropdowns.forEach(drop => {
                 const dropBtn = drop.querySelector('.dropbtn');
                 dropBtn.addEventListener('click', (e) => {
-                    if (window.innerWidth <= 1024) {
+                    if (window.innerWidth <= 1180) {
                         e.preventDefault();
+                        dropdowns.forEach(other => {
+                            if (other !== drop) other.classList.remove('mobile-open');
+                        });
                         drop.classList.toggle('mobile-open');
                     }
                 });
@@ -1086,7 +1202,7 @@
             const activeLink = navCenter.querySelector('.nav-link-btn.active-page') || navCenter.querySelector('.nav-link-btn');
 
             function positionIndicator(targetEl, enableAnimation = true) {
-                if (!targetEl || window.innerWidth <= 1024) return;
+                if (!targetEl || window.innerWidth <= 1180) return;
 
                 const parentRect = navCenter.getBoundingClientRect();
                 const targetRect = targetEl.getBoundingClientRect();
@@ -1107,7 +1223,7 @@
             const allNavLinks = navCenter.querySelectorAll('a');
             allNavLinks.forEach(link => {
                 link.addEventListener('click', () => {
-                    if (window.innerWidth > 1024 && indicator.style.opacity === '1') {
+                    if (window.innerWidth > 1180 && indicator.style.opacity === '1') {
                         sessionStorage.setItem('devlab_nav_prev_width', indicator.style.width);
                         sessionStorage.setItem('devlab_nav_prev_transform', indicator.style.transform);
                     }
@@ -1118,7 +1234,7 @@
                 const prevWidth = sessionStorage.getItem('devlab_nav_prev_width');
                 const prevTransform = sessionStorage.getItem('devlab_nav_prev_transform');
 
-                if (prevWidth && prevTransform && window.innerWidth > 1024) {
+                if (prevWidth && prevTransform && window.innerWidth > 1180) {
                     indicator.classList.remove('animated');
                     indicator.style.width = prevWidth;
                     indicator.style.transform = prevTransform;
@@ -1142,22 +1258,23 @@
                 const buttonToHighlight = item.classList.contains('dropdown') ? item.querySelector('.dropbtn') : item;
 
                 item.addEventListener('mouseenter', () => {
-                    if (window.innerWidth > 1024) positionIndicator(buttonToHighlight, true);
+                    if (window.innerWidth > 1180) positionIndicator(buttonToHighlight, true);
                 });
             });
 
             navCenter.addEventListener('mouseleave', () => {
-                if (window.innerWidth > 1024) positionIndicator(activeLink, true);
+                if (window.innerWidth > 1180) positionIndicator(activeLink, true);
             });
 
             window.addEventListener('resize', () => {
-                if (window.innerWidth > 1024) {
+                if (window.innerWidth > 1180) {
                     positionIndicator(activeLink, false);
                 } else {
                     indicator.style.opacity = '0';
                 }
             });
 
+            // ── COOKIE BANNER ──
             const cookieBanner = document.getElementById('cookieBanner');
             const btnAcceptAll = document.getElementById('btnAcceptAll');
             const btnRejectAll = document.getElementById('btnRejectAll');
