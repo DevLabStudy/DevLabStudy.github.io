@@ -1,0 +1,370 @@
+---
+layout: default
+title: "Tobiasz Kajzer — Administracja Sieci, Programowanie & Twórca DevLabStudy"
+description: "Tobiasz Kajzer (Cieszyn) — uczeń technikum informatycznego przygotowujący się do kwalifikacji INF.02, administrator domowego klastra Proxmox VE, programista Rust i C#/.NET, twórca DevLabStudy oraz PC HUB."
+author: "Tobiasz Kajzer"
+permalink: /tobiasz/
+---
+
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://www.devlabstudy.ovh/#tobiasz-kajzer",
+        "name": "Tobiasz Kajzer",
+        "alternateName": "DevLabStudy",
+        "url": "https://www.devlabstudy.ovh/tobiasz/",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Cieszyn, Polska"
+        },
+        "jobTitle": "Założyciel DevLabStudy / Uczeń Technikum Informatycznego",
+        "knowsAbout": [
+          "Administracja sieciami komputerowymi",
+          "MikroTik RouterOS",
+          "Cisco IOS",
+          "Proxmox VE",
+          "Linux System Administration",
+          "Rust Programming",
+          "C# / WPF",
+          "Cyberbezpieczeństwo",
+          "Modelowanie 3D Autodesk"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "Certyfikat",
+            "name": "Certyfikat Cyberbezpieczeństwa Securitum"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "Certyfikat",
+            "name": "Certyfikat Modelowania 3D Autodesk"
+          }
+        ],
+        "sameAs": [
+          "https://www.devlabstudy.ovh/",
+          "https://github.com/DevLabStudy",
+          "https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg",
+          "https://www.youtube.com/channel/UCaTfVaE8Pb95CZvblqjNheA"
+        ]
+      }
+    }
+</script>
+
+<style>
+    .profile-page {
+        max-width: 1050px;
+        margin: 0 auto;
+        padding: 20px;
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .profile-hero {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-left: 5px solid var(--accent-primary);
+        border-radius: 16px;
+        padding: 40px;
+        margin-bottom: 28px;
+        box-shadow: var(--card-shadow);
+    }
+
+    .profile-kicker {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--accent-primary);
+        background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        padding: 4px 10px;
+        border-radius: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        margin-bottom: 14px;
+    }
+
+    .profile-hero h1 {
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 900;
+        color: var(--text-main);
+        margin: 0 0 14px 0;
+        letter-spacing: -1px;
+        line-height: 1.1;
+    }
+
+        .profile-hero h1 span {
+            color: var(--accent-primary);
+        }
+
+    .profile-lead {
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        line-height: 1.75;
+        margin: 0 0 24px 0;
+        max-width: 75ch;
+    }
+
+    .profile-meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+    }
+
+    .profile-meta-pill {
+        background: var(--bg-body);
+        border: 1px solid var(--border);
+        color: var(--text-main);
+        padding: 6px 12px;
+        border-radius: 8px;
+    }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        margin-bottom: 28px;
+    }
+
+    .profile-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: var(--card-shadow);
+        min-width: 0;
+    }
+
+        .profile-card h2 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.7;
+            margin: 0 0 14px 0;
+        }
+
+            .profile-card p:last-child {
+                margin-bottom: 0;
+            }
+
+    .skill-group {
+        margin-bottom: 18px;
+    }
+
+        .skill-group:last-child {
+            margin-bottom: 0;
+        }
+
+    .skill-group-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: var(--accent-primary);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+    }
+
+    .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .skill-tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--text-main);
+        background: var(--bg-body);
+        border: 1px solid var(--border);
+        padding: 5px 10px;
+        border-radius: 6px;
+    }
+
+    .cert-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .cert-item {
+        padding: 14px 16px;
+        background: var(--bg-body);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent-primary);
+        border-radius: 10px;
+    }
+
+        .cert-item strong {
+            display: block;
+            color: var(--text-main);
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .cert-item span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+    .profile-links-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+    }
+
+    .profile-link-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        color: var(--text-main);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+        .profile-link-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+    @media (max-width: 820px) {
+        .profile-page {
+            padding: 12px;
+        }
+
+        .profile-hero {
+            padding: 26px 20px;
+        }
+
+        .profile-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-card {
+            padding: 22px 18px;
+        }
+    }
+</style>
+
+<div class="profile-page">
+    <header class="profile-hero">
+        <span class="profile-kicker">// Profil Techniczny &amp; O Mnie</span>
+        <h1>Tobiasz <span>Kajzer</span></h1>
+        <p class="profile-lead">
+            Pasjonat administracji sieciowej, systemów Linux oraz niskopoziomowego programowania. Założyciel niezależnego laboratorium technologicznego <strong>DevLabStudy</strong> oraz inicjatywy sprzętowej <strong>PC HUB</strong>. Na co dzień buduję, testuję i automatyzuję domową infrastrukturę serwerową od warstwy fizycznej (szafy RACK 10"/19") po własne oprogramowanie w językach Rust i C#.
+        </p>
+        <div class="profile-meta-bar">
+            <span class="profile-meta-pill">Lokalizacja: Cieszyn, Polska</span>
+            <span class="profile-meta-pill">Kierunek: Technik Informatyk (w trakcie nauki — kwalifikacja INF.02)</span>
+            <span class="profile-meta-pill">Obszar: Homelab &amp; Open-Source</span>
+        </div>
+    </header>
+
+    <div class="profile-grid">
+        <section class="profile-card">
+            <h2>// Podejście i Praktyka</h2>
+            <p>
+                Moja nauka opiera się na praktycznym wdrażaniu rozwiązań od podstaw. Zamiast ograniczać się wyłącznie do teorii szkolnej, utrzymuję własne środowiska labowe i testowe — począwszy od routingu brzegowego na MikroTik RouterOS i segmentacji VLAN na przełącznikach Cisco, aż po wielowęzłowe klastry wirtualizacji Proxmox VE.
+            </p>
+            <p>
+                Równolegle tworzę własne narzędzia dla administratorów: parsery języków dziedzinowych (<strong>Pulse Lang</strong>) i narzędzia dyskowe CLI (<strong>DiskScript</strong>) w języku Rust, aplikacje desktopowe WPF do zarządzania infrastrukturą (<strong>Homelab Control Center</strong>), webowe panele dla Dockera (<strong>Orbit</strong>) oraz aplikacje na zegarki Garmin w języku Monkey C.
+            </p>
+            <p>
+                Poza serwerownią zajmuję się składaniem, optymalizacją i testowaniem zestawów komputerowych (PC HUB), gram w szachy turniejowe oraz trenuję siatkówkę i biegi górskie.
+            </p>
+        </section>
+
+        <aside class="profile-card">
+            <h2>// Certyfikaty i Ścieżka Nauki</h2>
+            <ul class="cert-list">
+                <li class="cert-item">
+                    <strong>Securitum — Cyberbezpieczeństwo</strong>
+                    <span>Ukończone szkolenie i certyfikat z bezpieczeństwa systemów i sieci</span>
+                </li>
+                <li class="cert-item">
+                    <strong>Autodesk — Modelowanie 3D</strong>
+                    <span>Certyfikat z zakresu projektowania CAD i modelowania 3D</span>
+                </li>
+                <li class="cert-item">
+                    <strong>Kwalifikacje Zawodowe IT (w trakcie)</strong>
+                    <span>Obecnie przygotowuję się do egzaminu zawodowego INF.02</span>
+                </li>
+            </ul>
+        </aside>
+    </div>
+
+    <section class="profile-card" style="margin-bottom: 28px;">
+        <h2>// Stos Technologiczny</h2>
+        <div class="skill-group">
+            <div class="skill-group-title">Sieci i Infrastruktura</div>
+            <div class="skill-tags">
+                <span class="skill-tag">MikroTik RouterOS</span>
+                <span class="skill-tag">Cisco IOS</span>
+                <span class="skill-tag">VLAN / 802.1Q</span>
+                <span class="skill-tag">NAT / Firewall</span>
+                <span class="skill-tag">Kea DHCP &amp; BIND9</span>
+                <span class="skill-tag">Pi-hole + Unbound</span>
+                <span class="skill-tag">Cloudflare</span>
+            </div>
+        </div>
+        <div class="skill-group">
+            <div class="skill-group-title">Wirtualizacja i Systemy Operacyjne</div>
+            <div class="skill-tags">
+                <span class="skill-tag">Proxmox VE</span>
+                <span class="skill-tag">Docker &amp; Compose</span>
+                <span class="skill-tag">LXC Containers</span>
+                <span class="skill-tag">Debian / Ubuntu</span>
+                <span class="skill-tag">Windows Server</span>
+                <span class="skill-tag">ZFS / RAID</span>
+            </div>
+        </div>
+        <div class="skill-group">
+            <div class="skill-group-title">Programowanie i Narzędzia</div>
+            <div class="skill-tags">
+                <span class="skill-tag">Rust</span>
+                <span class="skill-tag">C# / WPF (.NET)</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Bash Scripting</span>
+                <span class="skill-tag">Monkey C (Garmin IQ)</span>
+                <span class="skill-tag">HTML / CSS / Jekyll</span>
+                <span class="skill-tag">Git &amp; GitHub Actions</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="profile-links-grid">
+            <a href="/devlabstudy/" class="profile-link-btn">O projekcie DevLabStudy <span>→</span></a>
+            <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener" class="profile-link-btn">Profil GitHub <span>↗</span></a>
+            <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener" class="profile-link-btn">Kanał YouTube <span>↗</span></a>
+            <a href="/kontakt" class="profile-link-btn">Kontakt bezpośredni <span>→</span></a>
+        </div>
+    </section>
+</div>

@@ -1,7 +1,234 @@
 ---
 layout: default
-title: DevLabStudy Installer (dinstall)
+title: "DevLabStudy Installer (dinstall) — Multi-Distro CLI & Homelab Utility"
+description: "dinstall — lekkie narzędzie CLI/TUI napisane przez Tobiasza Kajzera (DevLabStudy) do automatycznej instalacji pakietów (apt, dnf, pacman, zypper) oraz konfiguracji homelabu."
+author: "Tobiasz Kajzer"
 ---
+
+<style>
+    .dinstall-container {
+        max-width: 1050px;
+        margin: 0 auto;
+        padding: 20px;
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .dinstall-header {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-left: 5px solid var(--accent-primary);
+        border-radius: 16px;
+        padding: 36px 40px;
+        margin-bottom: 28px;
+        box-shadow: var(--card-shadow);
+    }
+
+        .dinstall-header h1 {
+            font-size: clamp(1.75rem, 4vw, 2.6rem);
+            font-weight: 900;
+            color: var(--text-main);
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            letter-spacing: -0.8px;
+        }
+
+        .dinstall-header .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
+            padding: 4px 12px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .dinstall-header p {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+    .dinstall-section {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 30px 36px;
+        margin-bottom: 24px;
+        box-shadow: var(--card-shadow);
+        min-width: 0;
+    }
+
+        .dinstall-section h2 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dinstall-section p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0 0 14px 0;
+        }
+
+            .dinstall-section p:last-child {
+                margin-bottom: 0;
+            }
+
+        .dinstall-section ul {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            line-height: 1.65;
+            font-size: 0.94rem;
+        }
+
+        .dinstall-section li strong {
+            color: var(--text-main);
+        }
+
+        .dinstall-section code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84em;
+            background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+            color: var(--accent-primary);
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
+        }
+
+    /* BLOKI INSTALACYJNE */
+    .install-option {
+        margin-bottom: 20px;
+    }
+
+    .install-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem !important;
+        font-weight: 800;
+        color: var(--text-main) !important;
+        margin-bottom: 8px !important;
+    }
+
+        .install-label.warning-label {
+            color: var(--accent-primary) !important;
+        }
+
+    .dinstall-section pre {
+        background: var(--bg-body);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 0;
+        overflow-x: auto;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+        .dinstall-section pre code {
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            white-space: pre;
+        }
+
+    .run-box {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px dashed var(--border);
+    }
+
+    /* TABELA METADANYCH */
+    .metadata-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+    }
+
+        .metadata-table tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+            .metadata-table tr:last-child {
+                border-bottom: none;
+            }
+
+        .metadata-table td {
+            padding: 13px 10px;
+            color: var(--text-muted);
+            word-break: break-word;
+        }
+
+        .metadata-table .table-key {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            color: var(--text-main);
+            width: 38%;
+        }
+
+        .metadata-table a {
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+            .metadata-table a:hover {
+                text-decoration: underline;
+            }
+
+    @media (max-width: 768px) {
+        .dinstall-container {
+            padding: 12px;
+        }
+
+        .dinstall-header {
+            padding: 24px 20px;
+        }
+
+        .dinstall-section {
+            padding: 22px 18px;
+        }
+
+        .metadata-table,
+        .metadata-table tbody,
+        .metadata-table tr,
+        .metadata-table td {
+            display: block;
+            width: 100%;
+        }
+
+            .metadata-table tr {
+                padding: 10px 0;
+            }
+
+            .metadata-table td {
+                padding: 3px 0;
+            }
+
+            .metadata-table .table-key {
+                width: 100%;
+                font-size: 0.8rem;
+            }
+    }
+</style>
 
 <div class="dinstall-container">
     <!-- Header -->
@@ -19,7 +246,7 @@ title: DevLabStudy Installer (dinstall)
     <section class="dinstall-section">
         <h2>About the Project</h2>
         <p>
-            <strong>dinstall</strong> is a lightweight, universal CLI/TUI utility built under the <strong>DevLabStudy</strong> framework to streamline software provisioning on fresh Linux installations, Proxmox LXC containers, and homelab test benches. It automatically detects the host system and package manager (supporting <code>apt</code>, <code>dnf</code>, <code>pacman</code>, and <code>zypper</code>), providing a clean interface to search, bundle, and install essential software and modern network stacks like Kea DHCP.
+            <strong>dinstall</strong> is a lightweight, universal CLI/TUI utility built under the <strong>DevLabStudy</strong> framework (by Tobiasz Kajzer) to streamline software provisioning on fresh Linux installations, Proxmox LXC containers, and homelab test benches. It automatically detects the host system and package manager (supporting <code>apt</code>, <code>dnf</code>, <code>pacman</code>, and <code>zypper</code>), providing a clean interface to search, bundle, and install essential software and modern network stacks like Kea DHCP.
         </p>
     </section>
 
@@ -52,7 +279,7 @@ title: DevLabStudy Installer (dinstall)
 
         <!-- Option 3: Manual Git Clone -->
         <div class="install-option">
-            <p class="install-label warning-label">Option 3: Manual Clone & Direct Execution</p>
+            <p class="install-label warning-label">Option 3: Manual Clone &amp; Direct Execution</p>
             <pre><code>git clone https://github.com/DevLabStudy/dinstall.git
 cd dinstall
 sudo python3 dinstall.py</code></pre>
@@ -83,7 +310,7 @@ sudo python3 dinstall.py</code></pre>
             </tr>
             <tr>
                 <td class="table-key">Repository Source:</td>
-                <td><a href="https://github.com/DevLabStudy/dinstall" target="_blank">GitHub / DevLabStudy</a></td>
+                <td><a href="https://github.com/DevLabStudy/dinstall" target="_blank" rel="noopener">GitHub / DevLabStudy</a></td>
             </tr>
             <tr>
                 <td class="table-key">Bootstrap Script:</td>
