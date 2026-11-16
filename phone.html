@@ -10,25 +10,29 @@ permalink: /phone/
         margin: 0 auto;
         color: var(--text-main, #f1f5f9);
     }
+
     .phone-hero {
         margin-bottom: 22px;
         padding: clamp(24px, 5vw, 42px);
-        border: 1px solid rgba(0, 210, 255, 0.22);
+        border: 1px solid var(--border);
         border-radius: 18px;
-        background: linear-gradient(135deg, rgba(0, 210, 255, 0.08), rgba(10, 15, 25, 0.88) 65%);
+        background: linear-gradient(135deg, rgba(0, 210, 255, 0.08), var(--card-bg) 65%);
     }
+
     .phone-kicker {
         color: var(--accent-blue);
         font: 0.75rem 'JetBrains Mono', monospace;
         letter-spacing: 0.12em;
         text-transform: uppercase;
     }
+
     .phone-hero h1 {
         margin: 12px 0;
-        color: var(--text-main, #fff);
+        color: var(--text-main);
         font: 800 clamp(2rem, 5vw, 3.2rem) 'JetBrains Mono', monospace;
         line-height: 1.15;
     }
+
     .phone-hero p {
         max-width: 760px;
         margin: 0;
@@ -36,42 +40,48 @@ permalink: /phone/
         font-size: 1rem;
         line-height: 1.75;
     }
+
     .api-status {
         margin: 22px 0;
         padding: 18px 20px;
         border: 1px solid rgba(255, 115, 64, 0.55);
-        border-left: 5px solid #ff7340;
+        border-left: 5px solid var(--accent-contrast);
         border-radius: 12px;
-        color: #ffe4d6;
+        color: var(--text-main);
         background: rgba(110, 38, 17, 0.28);
         line-height: 1.65;
     }
-    .api-status strong {
-        display: block;
-        margin-bottom: 5px;
-        color: #ff9a70;
-        font: 800 0.95rem 'JetBrains Mono', monospace;
-        text-transform: uppercase;
-    }
+
+        .api-status strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--accent-contrast);
+            font: 800 0.95rem 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+        }
+
     .phone-info {
         margin: 22px 0;
         padding: 16px 18px;
-        border: 1px solid rgba(0, 210, 255, 0.25);
+        border: 1px solid var(--border);
         border-radius: 10px;
         color: var(--text-muted);
-        background: rgba(0, 210, 255, 0.05);
+        background: var(--card-bg);
         line-height: 1.7;
     }
+
     .phone-section-title {
         margin: 30px 0 14px;
-        color: var(--text-main, #fff);
+        color: var(--text-main);
         font: 700 1.35rem 'JetBrains Mono', monospace;
     }
+
     .phone-page hr {
         margin: 30px 0;
         border: 0;
-        border-top: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+        border-top: 1px solid var(--border);
     }
+
     .phone-features {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -79,26 +89,33 @@ permalink: /phone/
         padding: 0;
         list-style: none;
     }
-    .phone-features li {
-        padding: 16px;
-        border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
-        border-radius: 10px;
-        color: var(--text-muted);
-        background: var(--card-bg, rgba(255, 255, 255, 0.03));
-        line-height: 1.6;
-    }
-    .phone-features strong { color: var(--text-main, #f1f5f9); }
+
+        .phone-features li {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-muted);
+            background: var(--card-bg);
+            line-height: 1.6;
+        }
+
+        .phone-features strong {
+            color: var(--text-main);
+        }
+
     .phone-page details {
         padding: 16px 18px;
-        border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+        border: 1px solid var(--border);
         border-radius: 10px;
-        background: rgba(59, 130, 246, 0.04);
+        background: var(--card-bg);
     }
+
     .phone-page summary {
         color: var(--accent-blue);
         font-weight: 700;
         cursor: pointer;
     }
+
     .version-card {
         display: flex;
         align-items: center;
@@ -107,27 +124,33 @@ permalink: /phone/
         gap: 16px;
         margin: 20px 0 10px;
         padding: 18px 22px;
-        border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+        border: 1px solid var(--border);
         border-radius: 14px;
-        background: rgba(255, 255, 255, 0.03);
+        background: var(--card-bg);
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .version-card:hover {
-        border-color: var(--accent-blue);
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
-    }
+
+        .version-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+        }
+
     .version-card-new {
         border-color: rgba(0, 123, 255, 0.5);
         background: rgba(59, 130, 246, 0.06);
     }
+
     .version-info strong {
         display: block;
         font-size: 1.05rem;
+        color: var(--text-main);
     }
+
     .version-info span {
         font-size: 0.85rem;
         color: var(--text-muted);
     }
+
     .dl-btn {
         display: inline-flex;
         align-items: center;
@@ -135,30 +158,61 @@ permalink: /phone/
         padding: 12px 24px;
         border-radius: 12px;
         border: none;
-        background: linear-gradient(135deg, #00d2ff 0%, #007bff 100%);
+        background: linear-gradient(135deg, var(--accent-blue) 0%, #007bff 100%);
         color: #030305;
         font-weight: 700;
         text-decoration: none;
         box-shadow: 0 6px 18px rgba(0, 123, 255, 0.25);
         transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .dl-btn:hover {
-        color: #030305;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 24px rgba(0, 123, 255, 0.35);
-    }
+
+        .dl-btn:hover {
+            color: #030305;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 123, 255, 0.35);
+        }
+
     .dl-btn-old {
         background: linear-gradient(135deg, #64748b 0%, #475569 100%);
-        color: #f1f5f9;
+        color: var(--text-main);
         box-shadow: 0 6px 18px rgba(71, 85, 105, 0.25);
     }
-    .dl-btn-old:hover {
-        color: #fff;
-        box-shadow: 0 10px 24px rgba(71, 85, 105, 0.4);
+
+        .dl-btn-old:hover {
+            color: var(--text-main);
+            box-shadow: 0 10px 24px rgba(71, 85, 105, 0.4);
+        }
+
+    .phone-details-content {
+        margin-top: 12px;
     }
+
+    .phone-details-subtitle {
+        margin: 10px 0 6px;
+        color: var(--text-main);
+    }
+
+    .phone-details-note {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: 0;
+    }
+
+    .phone-link {
+        color: var(--accent-blue);
+        text-decoration: none;
+    }
+
     @media (max-width: 600px) {
-        .version-card { align-items: stretch; }
-        .version-card .dl-btn { justify-content: center; width: 100%; box-sizing: border-box; }
+        .version-card {
+            align-items: stretch;
+        }
+
+            .version-card .dl-btn {
+                justify-content: center;
+                width: 100%;
+                box-sizing: border-box;
+            }
     }
 </style>
 
@@ -178,98 +232,97 @@ permalink: /phone/
         <strong>Informacja o dostępności:</strong> Aplikacja jest projektem edukacyjnym i nie jest obecnie dostępna w Google Play. Instalator APK można pobrać bezpośrednio z tej strony.
     </div>
 
-<hr>
+    <hr>
 
-<h2 class="phone-section-title">Najnowsza wersja: 1.1.1</h2>
-<p>Najnowsze wydanie zawiera przebudowany traceroute i dokładniejszy skaner LAN.</p>
+    <h2 class="phone-section-title">Najnowsza wersja: 1.1.1</h2>
+    <p>Najnowsze wydanie zawiera przebudowany traceroute i dokładniejszy skaner LAN.</p>
 
-<details>
-    <summary>Co nowego w wersji 1.1.1?</summary>
+    <details>
+        <summary>Co nowego w wersji 1.1.1?</summary>
 
-    <div style="margin-top: 12px;">
-        <h3 style="margin: 10px 0 6px;">🛰️ Traceroute – przepisany od zera</h3>
-        <ul>
-            <li>Poprawne wykrywanie kolejnych hopów na trasie pakietów</li>
-            <li>Wymuszenie IPv4 dla stabilnych wyników</li>
-            <li>Automatyczne przewijanie listy wyników</li>
-            <li>Wbudowana diagnostyka, gdy hop nie odpowiada</li>
-        </ul>
+        <div class="phone-details-content">
+            <h3 class="phone-details-subtitle">🛰️ Traceroute – przepisany od zera</h3>
+            <ul>
+                <li>Poprawne wykrywanie kolejnych hopów na trasie pakietów</li>
+                <li>Wymuszenie IPv4 dla stabilnych wyników</li>
+                <li>Automatyczne przewijanie listy wyników</li>
+                <li>Wbudowana diagnostyka, gdy hop nie odpowiada</li>
+            </ul>
 
-        <h3 style="margin: 10px 0 6px;">🔍 Skaner LAN – dokładniejszy i stabilniejszy</h3>
-        <ul>
-            <li>Naprawione wycieki gniazd sieciowych (koniec błędów przy dużych skanach)</li>
-            <li>Pasek postępu pokazuje realny postęp skanowania</li>
-            <li>Lepsze wykrywanie urządzeń uśpionych (telefony, IoT, drukarki)</li>
-            <li>Poprawione rozpoznawanie typu urządzenia po nazwie hosta</li>
-        </ul>
+            <h3 class="phone-details-subtitle">🔍 Skaner LAN – dokładniejszy i stabilniejszy</h3>
+            <ul>
+                <li>Naprawione wycieki gniazd sieciowych (koniec błędów przy dużych skanach)</li>
+                <li>Pasek postępu pokazuje realny postęp skanowania</li>
+                <li>Lepsze wykrywanie urządzeń uśpionych (telefony, IoT, drukarki)</li>
+                <li>Poprawione rozpoznawanie typu urządzenia po nazwie hosta</li>
+            </ul>
 
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">
-            Uwaga: od Androida 10 system blokuje odczyt adresów MAC innych urządzeń – to ograniczenie systemu, nie aplikacji.
-        </p>
+            <p class="phone-details-note">
+                Uwaga: od Androida 10 system blokuje odczyt adresów MAC innych urządzeń – to ograniczenie systemu, nie aplikacji.
+            </p>
+        </div>
+    </details>
+
+    <div class="version-card version-card-new">
+        <div class="version-info">
+            <strong>DevLab Network Toolkit 1.1.1</strong>
+            <span>Android 6.0+ (64-bit) • najnowsza wersja</span>
+        </div>
+        <a href="/assets/downloads/app-release-1.1.1.apk" class="dl-btn" download>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg>
+            Pobierz APK
+        </a>
     </div>
-</details>
 
-<div class="version-card version-card-new">
-    <div class="version-info">
-        <strong>DevLab Network Toolkit 1.1.1</strong>
-        <span>Android 6.0+ (64-bit) • najnowsza wersja</span>
-    </div>
-    <a href="/assets/downloads/app-release-1.1.1.apk" class="dl-btn" download>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        Pobierz APK
-    </a>
-</div>
+    <hr>
 
+    <h2 class="phone-section-title">Funkcje aplikacji</h2>
+    <ul class="phone-features">
+        <li><strong>Skaner LAN</strong><br>Szybkie wykrywanie urządzeń aktywnych w sieci lokalnej.</li>
+        <li><strong>Traceroute</strong><br>Śledzenie trasy pakietów do wybranego hosta, hop po hopie.</li>
+        <li><strong>Skaner portów UDP</strong><br>Sprawdzanie otwartych portów i usług.</li>
+        <li><strong>Kalkulator CIDR / VLSM</strong><br>Obliczenia podsieci dla administratorów sieci.</li>
+        <li><strong>Wbudowana chmura</strong><br>Proste zarządzanie i przechowywanie plików.</li>
+        <li><strong>Funkcje Premium</strong><br>Dodawanie kluczy Premium/VIP jest obecnie niedostępne z powodu problemów z API.</li>
+    </ul>
 
-<hr>
+    <hr>
 
-<h2 class="phone-section-title">Funkcje aplikacji</h2>
-<ul class="phone-features">
-    <li><strong>Skaner LAN</strong><br>Szybkie wykrywanie urządzeń aktywnych w sieci lokalnej.</li>
-    <li><strong>Traceroute</strong><br>Śledzenie trasy pakietów do wybranego hosta, hop po hopie.</li>
-    <li><strong>Skaner portów UDP</strong><br>Sprawdzanie otwartych portów i usług.</li>
-    <li><strong>Kalkulator CIDR / VLSM</strong><br>Obliczenia podsieci dla administratorów sieci.</li>
-    <li><strong>Wbudowana chmura</strong><br>Proste zarządzanie i przechowywanie plików.</li>
-    <li><strong>Funkcje Premium</strong><br>Dodawanie kluczy Premium/VIP jest obecnie niedostępne z powodu problemów z API.</li>
-</ul>
+    <details>
+        <summary>Archiwum starszych wersji (1.1.0 i 1.0.0)</summary>
+        <p>Jeśli najnowsza wersja sprawia problemy na Twoim urządzeniu, możesz pobrać wcześniejsze wydania.</p>
 
-<hr>
+        <div class="version-card">
+            <div class="version-info">
+                <strong>DevLab Network Toolkit 1.1.0</strong>
+                <span>Android 6.0+ (64-bit) • poprzednia stabilna wersja</span>
+            </div>
+            <a href="/assets/downloads/app-release-1.1.0.apk" class="dl-btn dl-btn-old" download>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg>
+                Pobierz APK
+            </a>
+        </div>
 
-<details>
-    <summary>Archiwum starszych wersji (1.1.0 i 1.0.0)</summary>
-    <p>Jeśli najnowsza wersja sprawia problemy na Twoim urządzeniu, możesz pobrać wcześniejsze wydania.</p>
+        <div class="version-card">
+            <div class="version-info">
+                <strong>DevLab Network Toolkit 1.0.0</strong>
+                <span>Android 6.0+ (64-bit) • archiwalna wersja</span>
+            </div>
+            <a href="/assets/downloads/app-release-1.0.0.apk" class="dl-btn dl-btn-old" download>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg>
+                Pobierz APK
+            </a>
+        </div>
 
-<div class="version-card">
-    <div class="version-info">
-        <strong>DevLab Network Toolkit 1.1.0</strong>
-        <span>Android 6.0+ (64-bit) • poprzednia stabilna wersja</span>
-    </div>
-    <a href="/assets/downloads/app-release-1.1.0.apk" class="dl-btn dl-btn-old" download>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        Pobierz APK
-    </a>
-</div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);"><em>Jeśli zainstalowana jest nowsza wersja, przed instalacją starszej trzeba ją odinstalować.</em></p>
+    </details>
 
-<div class="version-card">
-    <div class="version-info">
-        <strong>DevLab Network Toolkit 1.0.0</strong>
-        <span>Android 6.0+ (64-bit) • archiwalna wersja</span>
-    </div>
-    <a href="/assets/downloads/app-release-1.0.0.apk" class="dl-btn dl-btn-old" download>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        Pobierz APK
-    </a>
-</div>
+    <hr>
 
-<p style="font-size: 0.85rem; color: var(--text-muted);"><em>Jeśli zainstalowana jest nowsza wersja, przed instalacją starszej trzeba ją odinstalować.</em></p>
-</details>
-
-<hr>
-
-<h2 class="phone-section-title">Zgłaszanie błędów i kontakt</h2>
-<p>Napotkałeś błąd, masz pomysł na nową funkcję albo chcesz o coś zapytać? Śmiało napisz bezpośrednio na adres dedykowany zgłoszeniom:</p>
-<ul>
-    <li><strong>Błędy i support:</strong> <a href="mailto:bledy@devlabstudy.ovh" style="color: var(--accent-blue); text-decoration: none;">bledy@devlabstudy.ovh</a></li>
-    <li><strong>Kontakt ogólny:</strong> <a href="mailto:devlabstudy@devlabstudy.ovh" style="color: var(--accent-blue); text-decoration: none;">devlabstudy@devlabstudy.ovh</a></li>
-</ul>
+    <h2 class="phone-section-title">Zgłaszanie błędów i kontakt</h2>
+    <p>Napotkałeś błąd, masz pomysł na nową funkcję albo chcesz o coś zapytać? Śmiało napisz bezpośrednio na adres dedykowany zgłoszeniom:</p>
+    <ul>
+        <li><strong>Błędy i support:</strong> <a href="mailto:bledy@devlabstudy.ovh" class="phone-link">bledy@devlabstudy.ovh</a></li>
+        <li><strong>Kontakt ogólny:</strong> <a href="mailto:devlabstudy@devlabstudy.ovh" class="phone-link">devlabstudy@devlabstudy.ovh</a></li>
+    </ul>
 </div>

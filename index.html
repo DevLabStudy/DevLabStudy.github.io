@@ -1,13 +1,58 @@
 ---
 layout: default
-title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
+title: "DevLabStudy — Tobiasz Kajzer | Inżynieria, Automatyzacja i Homelab"
+description: "DevLabStudy — autorski hub technologiczny Tobiasza Kajzera. Programowanie w Rust (DiskScript, Pulse Lang), wirtualizacja Proxmox VE, sieci MikroTik/VLAN i homelab."
+author: "Tobiasz Kajzer"
+keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, Pulse Lang, MikroTik, sieci komputerowe"
 ---
 
+<!-- DANE STRUKTURALNE SEO DLA GOOGLE (POWIĄZANIE FRAZY "TOBIASZ KAJZER" Z STRONĄ) -->
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://www.devlabstudy.ovh/#tobiasz-kajzer",
+          "name": "Tobiasz Kajzer",
+          "alternateName": "DevLabStudy",
+          "url": "https://www.devlabstudy.ovh/",
+          "jobTitle": "Założyciel DevLabStudy / IT & Homelab Engineer",
+          "description": "Twórca ekosystemu DevLabStudy, programista narzędzi CLI w Rust, administrator sieci i infrastruktury Proxmox VE.",
+          "sameAs": [
+            "https://github.com/DevLabStudy",
+            "https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg",
+            "https://www.youtube.com/channel/UCaTfVaE8Pb95CZvblqjNheA"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.devlabstudy.ovh/#website",
+          "url": "https://www.devlabstudy.ovh/",
+          "name": "DevLabStudy — Tobiasz Kajzer",
+          "description": "Inżynieria oprogramowania, automatyzacja, sieci korporacyjne i klaster homelab Proxmox VE.",
+          "author": {
+            "@id": "https://www.devlabstudy.ovh/#tobiasz-kajzer"
+          },
+          "inLanguage": "pl-PL"
+        }
+      ]
+    }
+</script>
+
 <style>
+    /* Blokada poziomego przesuwania całej strony na telefonach */
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
     .dashboard {
         max-width: 1500px !important;
         padding-left: 40px !important;
         padding-right: 40px !important;
+        box-sizing: border-box;
+        width: 100%;
     }
 
     :root {
@@ -44,6 +89,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         display: flex;
         flex-direction: column;
         gap: 4px;
+        min-width: 0;
     }
 
         .section-title-group h2 {
@@ -67,6 +113,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         box-shadow: var(--card-shadow);
         backdrop-filter: blur(12px);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        min-width: 0;
     }
 
         .card:hover {
@@ -104,12 +151,13 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
     }
 
     .hero-modern h1 {
-        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-size: clamp(2rem, 5vw, 4rem);
         font-weight: 900;
         color: var(--text-main);
         margin: 12px 0 16px 0;
-        line-height: 1;
-        letter-spacing: -2px;
+        line-height: 1.05;
+        letter-spacing: -1.5px;
+        word-break: break-word;
     }
 
         .hero-modern h1 span {
@@ -120,9 +168,20 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         color: var(--text-muted);
         font-size: 1.05rem;
         line-height: 1.7;
-        margin-bottom: 30px;
+        margin-bottom: 18px;
         max-width: 72ch;
     }
+
+    .hero-author-line {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        margin-bottom: 28px;
+    }
+
+        .hero-author-line strong {
+            color: var(--text-main);
+        }
 
     .hero-actions {
         display: flex;
@@ -141,9 +200,11 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         text-decoration: none;
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 8px;
         transition: all 0.2s ease;
         cursor: pointer;
+        box-sizing: border-box;
     }
 
         .btn-main.primary {
@@ -185,6 +246,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         border-right: 1px solid var(--border);
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
+        min-width: 0;
     }
 
         .metric-item:first-child {
@@ -221,12 +283,14 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
     .projects-carousel-container {
         margin-bottom: 50px;
         position: relative;
+        width: 100%;
     }
 
     .carousel-wrapper {
         position: relative;
         display: flex;
         align-items: center;
+        width: 100%;
     }
 
     .auto-carousel {
@@ -254,6 +318,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         border-radius: var(--radius);
         box-shadow: var(--card-shadow);
         transition: transform 0.3s ease, border-color 0.3s ease;
+        box-sizing: border-box;
     }
 
         .carousel-card:hover {
@@ -265,6 +330,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 8px;
         margin-bottom: 14px;
     }
 
@@ -345,6 +411,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         display: flex;
         flex-direction: column;
         gap: 20px;
+        min-width: 0;
     }
 
     .featured-post {
@@ -363,6 +430,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         display: flex;
         gap: 12px;
         align-items: center;
+        flex-wrap: wrap;
         margin-bottom: 14px;
     }
 
@@ -486,6 +554,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         padding: 12px 0;
         text-decoration: none;
         transition: opacity 0.2s;
+        gap: 10px;
     }
 
         .yt-widget-row:hover {
@@ -511,6 +580,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
     .yt-sub-counter {
         text-align: right;
         font-family: 'JetBrains Mono', monospace;
+        flex-shrink: 0;
     }
 
         .yt-sub-counter b {
@@ -620,7 +690,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
     /* SEKCJE KLASTRA I ROZBUDOWANE PANEL-DANE */
     .grid-3 {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         gap: 20px;
     }
 
@@ -635,6 +705,8 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
         margin-bottom: 12px;
     }
 
@@ -669,12 +741,14 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
     .cluster-metric-row {
         display: flex;
         justify-content: space-between;
+        gap: 8px;
         color: var(--text-muted);
     }
 
         .cluster-metric-row span:last-child {
             color: var(--text-main);
             font-weight: 700;
+            text-align: right;
         }
 
     .tech-tags {
@@ -702,7 +776,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
 
     .roadmap-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 18px;
     }
 
@@ -724,7 +798,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
             background: color-mix(in srgb, var(--accent-primary) 20%, transparent);
         }
 
-    /* NOWY ROZBUDOWANY PANEL GŁÓWNY (BENTO FEED / NEWS TICKER POD KLASTREM) */
+    /* NOWY ROZBUDOWANY PANEL GŁÓWNY */
     .home-bento-news-grid {
         display: grid;
         grid-template-columns: 2fr 1fr;
@@ -738,6 +812,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         border: 1px solid var(--border);
         border-radius: var(--radius);
         box-shadow: var(--card-shadow);
+        min-width: 0;
     }
 
     .bento-feed-list {
@@ -758,6 +833,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         text-decoration: none;
         transition: 0.2s;
         gap: 12px;
+        min-width: 0;
     }
 
         .bento-feed-item:hover {
@@ -816,6 +892,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         background-color: #22c55e;
         border-radius: 50%;
         box-shadow: 0 0 6px #22c55e;
+        flex-shrink: 0;
     }
 
     .ls-offline-badge {
@@ -824,6 +901,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         background-color: #ef4444;
         border-radius: 50%;
         box-shadow: 0 0 6px #ef4444;
+        flex-shrink: 0;
     }
 
     .cta-banner {
@@ -859,11 +937,25 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         }
 
         .hero-modern {
-            padding: 30px 20px;
+            padding: 28px 20px;
+            margin-bottom: 24px;
         }
+
+            .hero-modern p {
+                font-size: 0.95rem;
+            }
 
         .metrics-grid {
             grid-template-columns: repeat(2, 1fr);
+            margin-bottom: 32px;
+        }
+
+        .metric-item {
+            padding: 18px 16px;
+        }
+
+        .metric-value {
+            font-size: 1.55rem;
         }
 
         .metric-item:first-child {
@@ -877,23 +969,113 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
 
         .metric-item:nth-child(3) {
             border-radius: 0 0 0 var(--radius);
+            border-left: 1px solid var(--border);
         }
 
         .metric-item:last-child {
             border-radius: 0 0 var(--radius) 0;
         }
 
-        .cta-banner {
-            padding: 28px 20px;
+        /* Na telefonie karuzela zamienia się w czystą pionową listę (bez przesuwania w bok) */
+        .carousel-nav-btn,
+        .carousel-status-label {
+            display: none !important;
         }
 
-        .carousel-nav-btn {
-            display: none;
+        .auto-carousel {
+            flex-direction: column;
+            overflow-x: visible;
+            gap: 14px;
+            padding: 0;
+        }
+
+        .carousel-card {
+            flex: 1 1 auto;
+            width: 100%;
+            padding: 22px;
+        }
+
+        .featured-post {
+            padding: 24px 20px;
+        }
+
+        .featured-heading {
+            font-size: 1.3rem;
+        }
+
+        .timeline-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 16px;
+        }
+
+        .timeline-left-side {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .bento-feed-box,
+        .side-box,
+        .cluster-box {
+            padding: 20px;
+        }
+
+        .bento-feed-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .bento-feed-title {
+            white-space: normal !important;
+        }
+
+        .live-status-footer-bar {
+            padding: 20px;
+            gap: 16px;
+        }
+
+        .cta-banner {
+            padding: 24px 20px;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .hero-actions {
+            flex-direction: column;
+            width: 100%;
+        }
+
+            .hero-actions .btn-main {
+                width: 100%;
+            }
+
+        .metrics-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .metric-item {
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-radius: 0 !important;
+        }
+
+            .metric-item:first-child {
+                border-radius: var(--radius) var(--radius) 0 0 !important;
+            }
+
+            .metric-item:last-child {
+                border-radius: 0 0 var(--radius) var(--radius) !important;
+            }
+
+        .grid-3, .sidebar, .roadmap-grid {
+            grid-template-columns: 1fr;
         }
     }
 </style>
 
-<!-- NOWY HERO - PRZEBUDOWANY -->
+<!-- HERO -->
 <div class="hero-modern">
     <div class="hero-inner">
         <span class="badge-tag">// Code, Systems &amp; Hardware Lab</span>
@@ -901,6 +1083,9 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         <p>
             Niezależny hub technologiczny skupiony wokół projektowania oprogramowania (Rust, narzędzia CLI), zaawansowanej wirtualizacji (Proxmox VE, klastry), sieci korporacyjnych (VLAN, MikroTik) oraz inżynierii sprzętowej.
         </p>
+        <div class="hero-author-line">
+            // Autor projektu i administrator infrastruktury: <strong>Tobiasz Kajzer</strong>
+        </div>
         <div class="hero-actions">
             <a href="/narzedzia" class="btn-main primary">Narzędzia Sieciowe →</a>
             <a href="/linux" class="btn-main secondary">Linux Sandbox Terminal</a>
@@ -928,14 +1113,14 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
     </div>
 </section>
 
-<!-- ZAPĘTLONA KARUZELA PROJEKTÓW -->
+<!-- PROJEKTY (KARUZELA NA DESKTOPIE / PIONOWA LISTA NA TELEFONIE) -->
 <div class="projects-carousel-container">
     <div class="section-header">
         <div class="section-title-group">
             <h2>// Autorskie Projekty i Oprogramowanie</h2>
             <span>Repozytoria Open-Source, aplikacje oraz projekty systemowe</span>
         </div>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ Zapętlone auto-scroll ]</span>
+        <span class="carousel-status-label" style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ Zapętlone auto-scroll ]</span>
     </div>
     <div class="carousel-wrapper">
         <button class="carousel-nav-btn prev" id="carouselPrev" aria-label="Przewiń w lewo">‹</button>
@@ -958,7 +1143,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
                     </div>
                     <p class="carousel-text">Dedykowany interpreter języka dziedzinowego stworzony z myślą o automatycznym sortowaniu i parsowaniu plików konfiguracyjnych.</p>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-primary);">[ FAZA: PARSER ]</span>
+                <a href="/pulse" class="carousel-link">Dokumentacja DSL →</a>
             </div>
             <div class="carousel-card">
                 <div>
@@ -978,7 +1163,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
                     </div>
                     <p class="carousel-text">Minimalistyczna, autorska tarcza zegarka dla urządzeń Garmin (Instinct 2, Fenix) zaprojektowana w klimacie terminalowym.</p>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted);">[ CONNECT IQ ]</span>
+                <a href="/apps" class="carousel-link">Aplikacje Garmin →</a>
             </div>
             <div class="carousel-card">
                 <div>
@@ -998,7 +1183,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
                     </div>
                     <p class="carousel-text">Zestaw dedykowanych skryptów w Bashu usprawniających procesy backupów, wdrażania kontenerów LXC oraz monitoringu.</p>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-primary);">[ BASH / LINUX ]</span>
+                <a href="/dinstall" class="carousel-link">Zobacz dinstall →</a>
             </div>
         </div>
         <button class="carousel-nav-btn next" id="carouselNext" aria-label="Przewiń w prawo">›</button>
@@ -1161,7 +1346,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
                 <div class="cluster-box-desc">Węzeł roboczy dedykowany pod środowiska testowe, migracje oraz backupy (Obecnie wyłączony / konserwacja).</div>
                 <div class="cluster-metrics-list" style="border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.03);">
                     <div class="cluster-metric-row"><span>STATUS:</span><span style="color: #ef4444;">Brak zasilania / Testy</span></div>
-                    <div class="cluster-metric-row"><span>OSTATNI PING:</span><span>> 48h temu</span></div>
+                    <div class="cluster-metric-row"><span>OSTATNI PING:</span><span>&gt; 48h temu</span></div>
                     <div class="cluster-metric-row"><span>ZAPASOWY POOL:</span><span>Wstrzymany</span></div>
                     <div class="cluster-metric-row"><span>TRYB:</span><span>Offline Maintenance</span></div>
                 </div>
@@ -1181,7 +1366,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
         <div class="bento-feed-list">
             {% for p in all_posts limit:3 %}
             <a href="{{ p.url | relative_url }}" class="bento-feed-item">
-                <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                <div style="display:flex; align-items:center; gap:12px; min-width:0; flex-wrap: wrap;">
                     <span class="badge-tag">[{{ p.category | default: "LOG" | upcase }}]</span>
                     <span class="bento-feed-title" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ p.title }}</span>
                 </div>
@@ -1197,9 +1382,9 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
             Wszystkie usługi brzegowe działają prawidłowo. Firewall MikroTik blokuje nieautoryzowane próby skanowania portów WAN.
         </p>
         <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--accent-primary); background:color-mix(in srgb, var(--accent-primary) 8%, transparent); padding: 10px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--accent-primary) 30%, transparent);">
-            > uptime: 42d 18h 22m<br>
-            > packet loss: 0.0%<br>
-            > firewall rules: active
+            &gt; uptime: 42d 18h 22m<br>
+            &gt; packet loss: 0.0%<br>
+            &gt; firewall rules: active
         </div>
     </div>
 </div>
@@ -1258,7 +1443,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
 <section class="cta-banner">
     <div>
         <h2 style="font-size: 1.4rem; font-weight: 900; color: var(--text-main); margin: 0 0 6px 0;">Chcesz przetestować swój sprzęt w realnym Homelabie?</h2>
-        <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0; line-height: 1.5;">Realizuję rzetelne testy podzespołów sieciowych i serwerowych w środowisku produkcyjnym.</p>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0; line-height: 1.5;">Realizuję rzetelne testy podzespołów sieciowych i serwerowych w środowisku produkcyjnym — kontakt: Tobiasz Kajzer.</p>
     </div>
     <div class="hero-actions">
         <a href="/sponsors" class="btn-main primary">Zostań Partnerem</a>
@@ -1267,13 +1452,13 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
 </section>
 
 <script>
-    /* BEZPIECZNA KARUZELA (BEZ PRZYSPIESZANIA) */
+    /* KARUZELA TYLKO NA DESKTOPIE (> 860px) — NA TELEFONIE PIONOWA LISTA */
     document.addEventListener('DOMContentLoaded', function () {
         const scroller = document.getElementById('autoCarousel');
         const btnPrev = document.getElementById('carouselPrev');
         const btnNext = document.getElementById('carouselNext');
 
-        if (scroller) {
+        if (scroller && window.innerWidth > 860) {
             const originalContent = scroller.innerHTML;
             scroller.innerHTML += originalContent + originalContent;
 
@@ -1307,8 +1492,6 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
 
             scroller.addEventListener('mouseenter', stopAutoScroll);
             scroller.addEventListener('mouseleave', resumeAutoScroll);
-            scroller.addEventListener('touchstart', stopAutoScroll, { passive: true });
-            scroller.addEventListener('touchend', resumeAutoScroll, { passive: true });
 
             if (btnPrev && btnNext) {
                 btnPrev.addEventListener('click', () => {
@@ -1324,7 +1507,7 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
             }
         }
 
-        /* POPRAWIONA LINIA NAWIGACJI (BEZ POWROTU NA POCZĄTEK PO KLIKNIĘCIU) */
+        /* POPRAWIONA LINIA NAWIGACJI */
         const navContainer = document.getElementById('navLinksContainer');
         const hoverLine = document.getElementById('navHoverLine');
         const navButtons = navContainer ? navContainer.querySelectorAll('.nav-link-btn') : [];
@@ -1349,7 +1532,6 @@ title: "DevLabStudy — Inżynieria, Automatyzacja i Homelab"
                     positionLine(btn);
                 });
 
-                // Po kliknięciu przypisujemy nową pozycję jako stały punkt odniesienia, zapobiegając cofaniu
                 btn.addEventListener('click', () => {
                     positionLine(btn);
                 });

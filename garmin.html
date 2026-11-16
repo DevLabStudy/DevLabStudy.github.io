@@ -8,6 +8,7 @@ title: Garmin Apps
         max-width: 900px;
         margin: 20px auto;
     }
+
     .app-header {
         margin-bottom: 40px;
         display: flex;
@@ -16,6 +17,7 @@ title: Garmin Apps
         flex-wrap: wrap;
         gap: 15px;
     }
+
     .app-title {
         font-size: 3rem;
         font-weight: 900;
@@ -23,11 +25,13 @@ title: Garmin Apps
         font-family: 'Inter', sans-serif;
         letter-spacing: -1px;
     }
+
     .app-desc {
         color: var(--text-muted);
         font-size: 1.05rem;
         line-height: 1.7;
     }
+
     .status-badge {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.75rem;
@@ -40,12 +44,14 @@ title: Garmin Apps
         text-transform: uppercase;
         letter-spacing: 1px;
     }
+
     .garmin-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
         gap: 25px;
         margin-bottom: 30px;
     }
+
     .garmin-card {
         background: var(--card-bg);
         border: 1px solid var(--border);
@@ -59,17 +65,23 @@ title: Garmin Apps
         justify-content: space-between;
         transition: 0.3s;
     }
-    .garmin-card::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; width: 4px; height: 100%;
-        background: var(--accent-blue);
-    }
-    .garmin-card:hover {
-        border-color: var(--accent-blue);
-        transform: translateY(-3px);
-        background: rgba(10, 15, 25, 0.85);
-    }
+
+        .garmin-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-blue);
+        }
+
+        .garmin-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-3px);
+            background: rgba(10, 15, 25, 0.85);
+        }
+
     .card-meta {
         display: flex;
         gap: 10px;
@@ -77,6 +89,7 @@ title: Garmin Apps
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.7rem;
     }
+
     .tech-tag {
         background: rgba(0, 210, 255, 0.1);
         color: var(--accent-blue);
@@ -84,6 +97,7 @@ title: Garmin Apps
         border-radius: 4px;
         border: 1px solid rgba(0, 210, 255, 0.2);
     }
+
     .license-tag {
         background: rgba(255, 255, 255, 0.05);
         color: var(--text-muted);
@@ -91,6 +105,20 @@ title: Garmin Apps
         border-radius: 4px;
         border: 1px solid rgba(255, 255, 255, 0.1);
     }
+
+    .card-title {
+        margin: 0 0 10px 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.1rem;
+    }
+
+    .card-desc {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
     .btn-github {
         display: inline-flex;
         align-items: center;
@@ -109,12 +137,14 @@ title: Garmin Apps
         margin-top: 20px;
         width: fit-content;
     }
-    .btn-github:hover {
-        background: var(--accent-blue);
-        color: #030305;
-        border-color: var(--accent-blue);
-        transform: translateY(-2px);
-    }
+
+        .btn-github:hover {
+            background: var(--accent-blue);
+            color: #030305;
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
     .legal-note {
         background: rgba(255, 94, 0, 0.05);
         border: 1px solid rgba(255, 94, 0, 0.2);
@@ -126,13 +156,16 @@ title: Garmin Apps
         font-family: 'JetBrains Mono', monospace;
         line-height: 1.6;
     }
-    .legal-note span {
-        color: var(--accent-contrast);
-        font-weight: 700;
-    }
+
+        .legal-note span {
+            color: var(--accent-contrast);
+            font-weight: 700;
+        }
 
     @media (max-width: 768px) {
-        .garmin-grid { grid-template-columns: 1fr; }
+        .garmin-grid {
+            grid-template-columns: 1fr;
+        }
     }
 </style>
 
@@ -158,8 +191,8 @@ title: Garmin Apps
                     <span class="tech-tag">Monkey C</span>
                     <span class="license-tag">MIT License</span>
                 </div>
-                <h3 style="margin: 0 0 10px 0; font-family: 'JetBrains Mono', monospace; color: #fff; font-size: 1.1rem;">Garmin-to-do-list</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                <h3 class="card-title">Garmin-to-do-list</h3>
+                <p class="card-desc">
                     Source code of my app to do list on Garmin. Lekka aplikacja do zarządzania listą zadań bezpośrednio na nadgarstku.
                 </p>
             </div>
@@ -175,8 +208,8 @@ title: Garmin Apps
                     <span class="tech-tag">Monkey C</span>
                     <span class="license-tag">MIT License</span>
                 </div>
-                <h3 style="margin: 0 0 10px 0; font-family: 'JetBrains Mono', monospace; color: #fff; font-size: 1.1rem;">Garmin-watchface</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;">
+                <h3 class="card-title">Garmin-watchface</h3>
+                <p class="card-desc">
                     Source code of my own garmin watch face. Autorska tarcza zegarka projektowana z myślą o czytelności i niskim zużyciu energii.
                 </p>
             </div>
