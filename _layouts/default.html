@@ -1241,10 +1241,10 @@
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
             const themeVersion = '{{ site.time | date: "%s" }}';
 
-            // ── AUTOMATYCZNE WYKRYWANIE JĘZYKA PRZEGLĄDARKI ──
+            // ── AUTOMATYCZNE WYKRYWANIE JĘZYKA PRZEGLĄDARKI (Z POMINIĘCIEM BOTÓW I LIGHTHOUSE) ──
             const supportedLangs = ['pl', 'en', 'fr', 'de', 'es', 'it', 'cs', 'uk'];
             const storedLang = localStorage.getItem('devlab_lang');
-            const isBot = /bot|crawl|spider|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent);
+            const isBot = Boolean(navigator.webdriver) || /bot|crawl|spider|lighthouse|pagespeed|gtmetrix|headless/i.test(navigator.userAgent);
 
             function detectBrowserLang() {
                 const browserLangs = navigator.languages && navigator.languages.length
