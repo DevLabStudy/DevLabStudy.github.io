@@ -3,6 +3,44 @@ layout: default
 title: "ScriptCraft // CLI & Automation Lab"
 ---
 
+<style>
+    @keyframes iconPulse {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-3px);
+        }
+    }
+
+    .scriptcraft-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--accent-primary);
+        color: var(--card-bg);
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 800;
+        font-size: 0.85rem;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+        box-shadow: 0 4px 20px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+    }
+
+        .scriptcraft-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 30px color-mix(in srgb, var(--accent-primary) 50%, transparent);
+        }
+
+            .scriptcraft-btn:hover svg {
+                animation: iconPulse 0.8s ease infinite;
+            }
+</style>
+
 <div style="max-width: 1000px; margin: 0 auto;">
 
     <!-- NAGŁÓWEK SEKCJI -->
@@ -53,7 +91,7 @@ title: "ScriptCraft // CLI & Automation Lab"
         <a href="https://scriptcraft.devlabstudy.ovh"
            target="_blank"
            rel="noopener noreferrer"
-           style="display: inline-flex; align-items: center; gap: 10px; background: var(--accent-primary); color: var(--card-bg); padding: 12px 24px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.85rem; text-decoration: none; text-transform: uppercase; transition: 0.25s; box-shadow: 0 4px 20px color-mix(in srgb, var(--accent-primary) 30%, transparent);">
+           class="scriptcraft-btn">
             <svg viewBox="0 0 24 24" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
             Przejdź do scriptcraft.devlabstudy.ovh
         </a>

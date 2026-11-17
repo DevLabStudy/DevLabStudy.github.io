@@ -8,7 +8,7 @@ permalink: /phone/
     .phone-page {
         max-width: 1000px;
         margin: 0 auto;
-        color: var(--text-main, #f1f5f9);
+        color: var(--text-main);
     }
 
     .phone-hero {
@@ -16,11 +16,11 @@ permalink: /phone/
         padding: clamp(24px, 5vw, 42px);
         border: 1px solid var(--border);
         border-radius: 18px;
-        background: linear-gradient(135deg, rgba(0, 210, 255, 0.08), var(--card-bg) 65%);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 10%, transparent), var(--card-bg) 65%);
     }
 
     .phone-kicker {
-        color: var(--accent-blue);
+        color: var(--accent-primary);
         font: 0.75rem 'JetBrains Mono', monospace;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -44,18 +44,18 @@ permalink: /phone/
     .api-status {
         margin: 22px 0;
         padding: 18px 20px;
-        border: 1px solid rgba(255, 115, 64, 0.55);
-        border-left: 5px solid var(--accent-contrast);
+        border: 1px solid color-mix(in srgb, var(--accent-secondary) 55%, transparent);
+        border-left: 5px solid var(--accent-secondary);
         border-radius: 12px;
         color: var(--text-main);
-        background: rgba(110, 38, 17, 0.28);
+        background: color-mix(in srgb, var(--accent-secondary) 15%, var(--card-bg));
         line-height: 1.65;
     }
 
         .api-status strong {
             display: block;
             margin-bottom: 5px;
-            color: var(--accent-contrast);
+            color: var(--accent-secondary);
             font: 800 0.95rem 'JetBrains Mono', monospace;
             text-transform: uppercase;
         }
@@ -111,7 +111,7 @@ permalink: /phone/
     }
 
     .phone-page summary {
-        color: var(--accent-blue);
+        color: var(--accent-primary);
         font-weight: 700;
         cursor: pointer;
     }
@@ -131,13 +131,13 @@ permalink: /phone/
     }
 
         .version-card:hover {
-            border-color: var(--accent-blue);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
         }
 
     .version-card-new {
-        border-color: rgba(0, 123, 255, 0.5);
-        background: rgba(59, 130, 246, 0.06);
+        border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent);
+        background: color-mix(in srgb, var(--accent-primary) 6%, var(--card-bg));
     }
 
     .version-info strong {
@@ -158,29 +158,31 @@ permalink: /phone/
         padding: 12px 24px;
         border-radius: 12px;
         border: none;
-        background: linear-gradient(135deg, var(--accent-blue) 0%, #007bff 100%);
-        color: #030305;
+        background: var(--accent-primary);
+        color: var(--card-bg);
         font-weight: 700;
         text-decoration: none;
-        box-shadow: 0 6px 18px rgba(0, 123, 255, 0.25);
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-primary) 25%, transparent);
         transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
         .dl-btn:hover {
-            color: #030305;
+            color: var(--card-bg);
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(0, 123, 255, 0.35);
+            box-shadow: 0 10px 24px color-mix(in srgb, var(--accent-primary) 35%, transparent);
         }
 
     .dl-btn-old {
-        background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+        background: var(--bg-body);
         color: var(--text-main);
-        box-shadow: 0 6px 18px rgba(71, 85, 105, 0.25);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
         .dl-btn-old:hover {
             color: var(--text-main);
-            box-shadow: 0 10px 24px rgba(71, 85, 105, 0.4);
+            border-color: var(--accent-primary);
+            box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-primary) 15%, transparent);
         }
 
     .phone-details-content {
@@ -199,7 +201,7 @@ permalink: /phone/
     }
 
     .phone-link {
-        color: var(--accent-blue);
+        color: var(--accent-primary);
         text-decoration: none;
     }
 
