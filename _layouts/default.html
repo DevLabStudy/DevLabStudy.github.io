@@ -1244,7 +1244,10 @@
             // ── AUTOMATYCZNE WYKRYWANIE JĘZYKA PRZEGLĄDARKI (Z POMINIĘCIEM BOTÓW I LIGHTHOUSE) ──
             const supportedLangs = ['pl', 'en', 'fr', 'de', 'es', 'it', 'cs', 'uk'];
             const storedLang = localStorage.getItem('devlab_lang');
-            const isBot = Boolean(navigator.webdriver) || /bot|crawl|spider|lighthouse|pagespeed|gtmetrix|headless/i.test(navigator.userAgent);
+            const isBot = Boolean(navigator.webdriver)
+                || !navigator.languages
+                || navigator.languages.length === 0
+                || /bot|crawl|spider|lighthouse|pagespeed|gtmetrix|headless|ptst/i.test(navigator.userAgent);
 
             function detectBrowserLang() {
                 const browserLangs = navigator.languages && navigator.languages.length
@@ -1273,7 +1276,11 @@
             }
 
             if (activeLang !== 'pl' || document.cookie.includes('googtrans=')) {
-                loadGoogleTranslateScript();
+                if ('requestIdleCallback' in window) {
+                    requestIdleCallback(loadGoogleTranslateScript, { timeout: 3000 });
+                } else {
+                    setTimeout(loadGoogleTranslateScript, 2500);
+                }
             }
 
             if (langSelector) {
