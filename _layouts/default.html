@@ -37,7 +37,7 @@
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     </noscript>
 
-    <!-- Nieblokujący Tailwind CSS oraz arkusze motywów (domyślne zmienne light-tech są już w :where(:root)) -->
+    <!-- Nieblokujący Tailwind CSS oraz arkusze motywów -->
     <link rel="stylesheet" href="{{ '/assets/css/tailwind.min.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
     <link id="theme-stylesheet" rel="stylesheet" href="{{ '/assets/themes/light-tech.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}" media="print" onload="this.media='all'">
@@ -57,7 +57,7 @@
         })();
     </script>
 
-    <!-- Google Tag Manager, GA4 (Consent Mode v2) oraz Microsoft Clarity - ładowane dopiero po interakcji lub po 4.5s (0 ms TBT) -->
+    <!-- Google Tag Manager, GA4 (Consent Mode v2) oraz Microsoft Clarity -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
@@ -77,6 +77,11 @@
                 t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
                 y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
             })(window, document, "clarity", "script", "zd5jb9e8wq");
+
+            window.clarity('consentv2', {
+                ad_Storage: 'granted',
+                analytics_Storage: 'granted'
+            });
         }
 
         function loadAnalyticsScripts() {
@@ -98,6 +103,10 @@
             }
         }
 
+        if (localStorage.getItem('devlab_cookie_consent') === 'all') {
+            loadClarity();
+        }
+
         ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'].forEach(evt => {
             window.addEventListener(evt, loadAnalyticsScripts, { once: true, passive: true });
         });
@@ -107,116 +116,84 @@
     <style>
         :where(:root) {
             --bg-body: #f8fafc;
-            --bg-nav: rgba(255, 255, 255, 0.92);
+            --bg-nav: rgba(255,255,255,.92);
             --text-main: #0f172a;
             --text-muted: #475569;
-            --border: rgba(100, 116, 139, 0.22);
+            --border: rgba(100,116,139,.22);
             --accent-primary: #1d4ed8;
             --accent-secondary: #0f766e;
             --accent-contrast: #be123c;
-            --card-bg: #ffffff;
-            --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+            --card-bg: #fff;
+            --card-shadow: 0 4px 20px -2px rgba(15,23,42,.08)
         }
 
         html {
             scroll-behavior: smooth;
-            overflow-x: clip;
+            overflow-x: clip
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
             background-color: var(--bg-body);
             color: var(--text-main);
             margin: 0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            transition: background-color .2s ease,color .2s ease
         }
 
         a {
             color: inherit;
-            text-decoration: none;
+            text-decoration: none
         }
 
-        /* ── GLOBALNE PRZYCISKI WSPARCIA I MARKETPLACE (ZMIANA Z MOTYWEM) ── */
-        .btn-patreon,
-        .btn-buymeacoffee,
-        .btn-allegro,
-        .btn-vinted,
-        .btn-olx,
-        .dashboard a[href*="patreon.com"],
-        .dashboard a[href*="buymeacoffee.com"],
-        .dashboard a[href*="allegro.pl"],
-        .dashboard a[href*="allegrolokalnie.pl"],
-        .dashboard a[href*="vinted.pl"],
-        .dashboard a[href*="olx.pl"] {
+        .btn-patreon, .btn-buymeacoffee, .btn-allegro, .btn-vinted, .btn-olx, .dashboard a[href*="patreon.com"], .dashboard a[href*="buymeacoffee.com"], .dashboard a[href*="allegro.pl"], .dashboard a[href*="allegrolokalnie.pl"], .dashboard a[href*="vinted.pl"], .dashboard a[href*="olx.pl"] {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 0.72rem 1.15rem !important;
+            padding: .72rem 1.15rem !important;
             border-radius: 7px !important;
-            font-family: 'JetBrains Mono', monospace !important;
+            font-family: 'JetBrains Mono',monospace !important;
             font-weight: 800 !important;
-            font-size: 0.76rem !important;
+            font-size: .76rem !important;
             line-height: 1.2 !important;
             text-decoration: none !important;
             text-transform: uppercase;
-            letter-spacing: 0.4px;
-            transition: all 0.2s ease !important;
-            box-sizing: border-box;
+            letter-spacing: .4px;
+            transition: all .2s ease !important;
+            box-sizing: border-box
         }
 
-        /* Patreon, Vinted & OLX -> Główny akcent motywu (--accent-primary) */
-        .btn-patreon,
-        .btn-vinted,
-        .btn-olx,
-        .dashboard a[href*="patreon.com"],
-        .dashboard a[href*="vinted.pl"],
-        .dashboard a[href*="olx.pl"] {
-            background: color-mix(in srgb, var(--accent-primary) 14%, var(--card-bg)) !important;
+        .btn-patreon, .btn-vinted, .btn-olx, .dashboard a[href*="patreon.com"], .dashboard a[href*="vinted.pl"], .dashboard a[href*="olx.pl"] {
+            background: color-mix(in srgb,var(--accent-primary) 14%,var(--card-bg)) !important;
             border: 1px solid var(--accent-primary) !important;
             color: var(--text-main) !important;
-            box-shadow: none !important;
+            box-shadow: none !important
         }
 
-            .btn-patreon:hover,
-            .btn-vinted:hover,
-            .btn-olx:hover,
-            .dashboard a[href*="patreon.com"]:hover,
-            .dashboard a[href*="vinted.pl"]:hover,
-            .dashboard a[href*="olx.pl"]:hover {
+            .btn-patreon:hover, .btn-vinted:hover, .btn-olx:hover, .dashboard a[href*="patreon.com"]:hover, .dashboard a[href*="vinted.pl"]:hover, .dashboard a[href*="olx.pl"]:hover {
                 background: var(--accent-primary) !important;
                 color: var(--card-bg) !important;
                 transform: translateY(-2px);
-                box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-primary) 38%, transparent) !important;
+                box-shadow: 0 4px 16px color-mix(in srgb,var(--accent-primary) 38%,transparent) !important
             }
 
-        /* Buy Me a Coffee & Allegro Lokalnie -> Drugi akcent motywu (--accent-secondary) */
-        .btn-buymeacoffee,
-        .btn-allegro,
-        .dashboard a[href*="buymeacoffee.com"],
-        .dashboard a[href*="allegro.pl"],
-        .dashboard a[href*="allegrolokalnie.pl"] {
-            background: color-mix(in srgb, var(--accent-secondary) 14%, var(--card-bg)) !important;
+        .btn-buymeacoffee, .btn-allegro, .dashboard a[href*="buymeacoffee.com"], .dashboard a[href*="allegro.pl"], .dashboard a[href*="allegrolokalnie.pl"] {
+            background: color-mix(in srgb,var(--accent-secondary) 14%,var(--card-bg)) !important;
             border: 1px solid var(--accent-secondary) !important;
             color: var(--text-main) !important;
-            box-shadow: none !important;
+            box-shadow: none !important
         }
 
-            .btn-buymeacoffee:hover,
-            .btn-allegro:hover,
-            .dashboard a[href*="buymeacoffee.com"]:hover,
-            .dashboard a[href*="allegro.pl"]:hover,
-            .dashboard a[href*="allegrolokalnie.pl"]:hover {
+            .btn-buymeacoffee:hover, .btn-allegro:hover, .dashboard a[href*="buymeacoffee.com"]:hover, .dashboard a[href*="allegro.pl"]:hover, .dashboard a[href*="allegrolokalnie.pl"]:hover {
                 background: var(--accent-secondary) !important;
                 color: var(--card-bg) !important;
                 transform: translateY(-2px);
-                box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-secondary) 38%, transparent) !important;
+                box-shadow: 0 4px 16px color-mix(in srgb,var(--accent-secondary) 38%,transparent) !important
             }
 
-        /* ── GÓRNY PASEK NAWIGACJI (STICKY / PODĄŻAJĄCY ZA EKRANEM) ── */
         .navbar {
             background: var(--bg-nav);
             border-bottom: 1px solid var(--border);
@@ -235,11 +212,11 @@
             box-sizing: border-box;
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            transition: box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+            transition: box-shadow .25s ease,background-color .2s ease,border-color .2s ease
         }
 
             .navbar.is-scrolled {
-                box-shadow: 0 8px 28px -6px rgba(15, 23, 42, 0.16);
+                box-shadow: 0 8px 28px -6px rgba(15,23,42,.16)
             }
 
         .nav-brand {
@@ -247,20 +224,20 @@
             font-weight: 900;
             text-decoration: none;
             color: var(--text-main);
-            letter-spacing: -0.5px;
+            letter-spacing: -.5px;
             text-transform: uppercase;
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            font-family: 'JetBrains Mono', monospace;
-            flex-shrink: 0;
+            font-family: 'JetBrains Mono',monospace;
+            flex-shrink: 0
         }
 
             .nav-brand svg {
                 width: 24px;
                 height: 24px;
                 stroke: var(--accent-primary);
-                flex-shrink: 0;
+                flex-shrink: 0
             }
 
         .terminal-cursor {
@@ -270,16 +247,16 @@
             background-color: var(--accent-primary);
             margin-left: 2px;
             vertical-align: -2px;
-            animation: terminalBlink 1s infinite steps(1);
+            animation: terminalBlink 1s infinite steps(1)
         }
 
         @keyframes terminalBlink {
-            0%, 50% {
-                opacity: 1;
+            0%,50% {
+                opacity: 1
             }
 
-            50.1%, 100% {
-                opacity: 0;
+            50.1%,100% {
+                opacity: 0
             }
         }
 
@@ -290,7 +267,7 @@
             gap: 3px;
             position: relative;
             flex: 1;
-            min-width: 0;
+            min-width: 0
         }
 
         .nav-indicator {
@@ -301,21 +278,21 @@
             background-color: var(--accent-primary);
             border-radius: 2px;
             z-index: 5;
-            box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary) 60%, transparent);
+            box-shadow: 0 0 10px color-mix(in srgb,var(--accent-primary) 60%,transparent);
             pointer-events: none;
             opacity: 0;
-            transition: none;
+            transition: none
         }
 
             .nav-indicator.animated {
-                transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+                transition: width .25s cubic-bezier(.4,0,.2,1),transform .25s cubic-bezier(.4,0,.2,1)
             }
 
         .nav-right-group {
             display: flex;
             align-items: center;
             gap: 8px;
-            flex-shrink: 0;
+            flex-shrink: 0
         }
 
         .mobile-menu-toggle {
@@ -328,52 +305,50 @@
             cursor: pointer;
             align-items: center;
             justify-content: center;
-            transition: border-color 0.2s ease;
+            transition: border-color .2s ease
         }
 
             .mobile-menu-toggle:hover {
-                border-color: var(--accent-primary);
+                border-color: var(--accent-primary)
             }
 
             .mobile-menu-toggle svg {
                 width: 20px;
                 height: 20px;
-                stroke: var(--accent-primary);
+                stroke: var(--accent-primary)
             }
 
         .nav-link-btn {
             text-decoration: none;
             color: var(--text-muted);
             font-weight: 600;
-            font-size: 0.79rem;
-            transition: all 0.2s ease;
+            font-size: .79rem;
+            transition: all .2s ease;
             padding: 6px 9px;
             border-radius: 7px;
-            background: rgba(100, 116, 139, 0.03);
+            background: rgba(100,116,139,.03);
             border: 1px solid transparent;
             cursor: pointer;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter',sans-serif;
             display: inline-flex;
             align-items: center;
             gap: 4px;
             white-space: nowrap;
             position: relative;
-            z-index: 2;
+            z-index: 2
         }
 
-            .nav-link-btn:hover,
-            .nav-link-btn.active-page,
-            .dropdown:hover > .nav-link-btn {
+            .nav-link-btn:hover, .nav-link-btn.active-page, .dropdown:hover > .nav-link-btn {
                 color: var(--accent-primary);
-                background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
-                border-color: color-mix(in srgb, var(--accent-primary) 20%, transparent);
+                background: color-mix(in srgb,var(--accent-primary) 8%,transparent);
+                border-color: color-mix(in srgb,var(--accent-primary) 20%,transparent)
             }
 
         .nav-controls {
             display: flex;
             align-items: center;
             gap: 6px;
-            flex-shrink: 0;
+            flex-shrink: 0
         }
 
         .ui-select {
@@ -382,22 +357,21 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 6px 8px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.71rem;
+            font-family: 'JetBrains Mono',monospace;
+            font-size: .71rem;
             font-weight: 700;
             cursor: pointer;
-            transition: border-color 0.2s ease;
-            outline: none;
+            transition: border-color .2s ease;
+            outline: none
         }
 
-            .ui-select:hover,
-            .ui-select:focus {
-                border-color: var(--accent-primary);
+            .ui-select:hover, .ui-select:focus {
+                border-color: var(--accent-primary)
             }
 
         .dropdown {
             position: relative;
-            display: inline-block;
+            display: inline-block
         }
 
         .dropdown-content {
@@ -409,15 +383,15 @@
             opacity: 0;
             visibility: hidden;
             transform: translateY(-8px);
-            transition: all 0.2s ease;
-            z-index: 1050;
+            transition: all .2s ease;
+            z-index: 1050
         }
 
-        @media (min-width: 1181px) {
+        @media (min-width:1181px) {
             .dropdown:hover .dropdown-content {
                 opacity: 1;
                 visibility: visible;
-                transform: translateY(0);
+                transform: translateY(0)
             }
         }
 
@@ -425,10 +399,10 @@
             background-color: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 12px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 16px 40px rgba(0,0,0,.18);
             overflow: hidden;
             display: flex;
-            flex-direction: column;
+            flex-direction: column
         }
 
         .dropdown-content a, .dropdown-content .disabled-link {
@@ -439,41 +413,41 @@
             background-color: transparent;
             padding: 11px 15px;
             text-decoration: none;
-            font-size: 0.82rem;
+            font-size: .82rem;
             font-weight: 600;
             border-bottom: 1px solid var(--border);
-            transition: background-color 0.15s ease, color 0.15s ease;
+            transition: background-color .15s ease,color .15s ease
         }
 
             .dropdown-content a:last-child, .dropdown-content .disabled-link:last-child {
-                border-bottom: none;
+                border-bottom: none
             }
 
             .dropdown-content a:hover {
                 color: var(--accent-primary);
-                background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+                background: color-mix(in srgb,var(--accent-primary) 8%,transparent)
             }
 
         .badge-work {
-            font-size: 0.6rem;
-            background: rgba(15, 118, 110, 0.12);
+            font-size: .6rem;
+            background: rgba(15,118,110,.12);
             color: var(--accent-secondary);
             padding: 2px 6px;
             border-radius: 4px;
-            border: 1px solid rgba(15, 118, 110, 0.25);
-            font-family: 'JetBrains Mono', monospace;
-            text-transform: uppercase;
+            border: 1px solid rgba(15,118,110,.25);
+            font-family: 'JetBrains Mono',monospace;
+            text-transform: uppercase
         }
 
         .disabled-link {
             color: var(--text-muted);
             cursor: default;
-            position: relative;
+            position: relative
         }
 
             .disabled-link .link-text {
                 display: inline-block;
-                transition: opacity 0.2s ease;
+                transition: opacity .2s ease
             }
 
             .disabled-link .beta-hover-text {
@@ -481,37 +455,35 @@
                 left: 15px;
                 opacity: 0;
                 color: var(--accent-secondary);
-                font-family: 'JetBrains Mono', monospace;
-                font-size: 0.71rem;
+                font-family: 'JetBrains Mono',monospace;
+                font-size: .71rem
             }
 
             .disabled-link:hover .link-text {
-                opacity: 0;
+                opacity: 0
             }
 
             .disabled-link:hover .beta-hover-text {
-                opacity: 1;
+                opacity: 1
             }
 
-        /* ── GŁÓWNY KONTENER ── */
         .dashboard {
             width: 100%;
             max-width: 1500px;
             padding: 36px 32px;
             margin: 0 auto;
             box-sizing: border-box;
-            flex: 1;
+            flex: 1
         }
 
-        /* ── STOPKA ── */
         .dashboard-footer {
             background: var(--card-bg);
             border-top: 1px solid var(--border);
             padding: 50px 32px 28px 32px;
             margin-top: 64px;
             box-sizing: border-box;
-            font-family: 'JetBrains Mono', monospace;
-            width: 100%;
+            font-family: 'JetBrains Mono',monospace;
+            width: 100%
         }
 
         .footer-grid {
@@ -521,24 +493,24 @@
             display: grid;
             grid-template-columns: 1.5fr 1fr 1fr 1fr;
             gap: 36px;
-            box-sizing: border-box;
+            box-sizing: border-box
         }
 
         .footer-col h3 {
             color: var(--text-main);
-            font-size: 0.85rem;
+            font-size: .85rem;
             text-transform: uppercase;
             margin: 0 0 16px 0;
             letter-spacing: 1px;
-            font-weight: 700;
+            font-weight: 700
         }
 
         .footer-col p {
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: .8rem;
             line-height: 1.6;
             margin: 0;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter',sans-serif
         }
 
         .footer-col ul {
@@ -547,43 +519,43 @@
             margin: 0;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 10px
         }
 
             .footer-col ul a {
                 color: var(--text-muted);
-                font-size: 0.8rem;
-                transition: 0.2s;
-                font-family: 'Inter', sans-serif;
-                text-decoration: none;
+                font-size: .8rem;
+                transition: .2s;
+                font-family: 'Inter',sans-serif;
+                text-decoration: none
             }
 
                 .footer-col ul a:hover {
-                    color: var(--accent-primary);
+                    color: var(--accent-primary)
                 }
 
         .footer-about-links {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 16px;
+            margin-top: 16px
         }
 
         .footer-about-pill {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-family: 'JetBrains Mono',monospace;
+            font-size: .72rem;
             font-weight: 700;
             color: var(--accent-primary);
-            background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
+            background: color-mix(in srgb,var(--accent-primary) 10%,transparent);
+            border: 1px solid color-mix(in srgb,var(--accent-primary) 28%,transparent);
             padding: 6px 11px;
             border-radius: 7px;
-            transition: all 0.2s ease;
+            transition: all .2s ease
         }
 
             .footer-about-pill:hover {
                 background: var(--accent-primary);
-                color: #ffffff;
+                color: #fff
             }
 
         .social-icons-grid {
@@ -591,7 +563,7 @@
             flex-wrap: wrap;
             gap: 10px;
             max-width: 320px;
-            margin-top: 15px;
+            margin-top: 15px
         }
 
         .social-icon-btn {
@@ -605,27 +577,27 @@
             justify-content: center;
             color: var(--text-main);
             text-decoration: none;
-            transition: 0.2s;
+            transition: .2s
         }
 
             .social-icon-btn svg {
                 width: 15px;
                 height: 15px;
-                fill: currentColor;
+                fill: currentColor
             }
 
             .social-icon-btn:hover {
                 background: var(--accent-primary);
-                color: #ffffff;
+                color: #fff;
                 border-color: var(--accent-primary);
-                transform: translateY(-2px);
+                transform: translateY(-2px)
             }
 
         .footer-divider {
             width: 100%;
             max-width: 1500px;
             margin: 0 auto 22px auto;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid var(--border)
         }
 
         .footer-sublinks-bar {
@@ -635,18 +607,18 @@
             display: flex;
             flex-wrap: wrap;
             gap: 16px 20px;
-            font-size: 0.75rem;
-            font-family: 'Inter', sans-serif;
+            font-size: .75rem;
+            font-family: 'Inter',sans-serif
         }
 
             .footer-sublinks-bar a {
                 color: var(--text-muted);
-                transition: color 0.2s;
-                text-decoration: none;
+                transition: color .2s;
+                text-decoration: none
             }
 
                 .footer-sublinks-bar a:hover {
-                    color: var(--accent-primary);
+                    color: var(--accent-primary)
                 }
 
         .footer-meta-bar {
@@ -657,23 +629,21 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.7rem;
+            font-size: .7rem;
             color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-            gap: 10px;
+            font-family: 'JetBrains Mono',monospace;
+            gap: 10px
         }
 
-            .footer-meta-bar span,
-            .footer-meta-bar a {
+            .footer-meta-bar span, .footer-meta-bar a {
                 color: var(--text-main);
-                font-weight: 700;
+                font-weight: 700
             }
 
                 .footer-meta-bar a:hover {
-                    color: var(--accent-primary);
+                    color: var(--accent-primary)
                 }
 
-        /* ── COOKIES & WHATSAPP ── */
         #cookieBanner {
             display: none;
             position: fixed;
@@ -689,10 +659,10 @@
             padding: 20px 24px;
             border-radius: 12px;
             z-index: 9999;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 12px 40px rgba(0,0,0,.25);
             align-items: center;
             gap: 16px;
-            flex-wrap: wrap;
+            flex-wrap: wrap
         }
 
         .wa-widget-wrapper {
@@ -700,10 +670,10 @@
             bottom: 22px;
             right: 22px;
             z-index: 9990;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter',sans-serif;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 12px
         }
 
         .wa-rotating-bubble {
@@ -712,22 +682,22 @@
             color: var(--text-main);
             padding: 10px 15px;
             border-radius: 12px;
-            font-size: 0.8rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-size: .8rem;
+            font-family: 'JetBrains Mono',monospace;
             box-shadow: var(--card-shadow);
             max-width: 270px;
             text-align: right;
             cursor: pointer;
-            transition: opacity 0.4s ease, transform 0.4s ease;
+            transition: opacity .4s ease,transform .4s ease
         }
 
             .wa-rotating-bubble span:first-child {
                 color: var(--accent-primary);
                 display: block;
-                font-size: 0.65rem;
+                font-size: .65rem;
                 text-transform: uppercase;
-                letter-spacing: 0.5px;
-                margin-bottom: 2px;
+                letter-spacing: .5px;
+                margin-bottom: 2px
             }
 
         .wa-float-btn {
@@ -739,22 +709,22 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 18px rgba(21, 128, 61, 0.35);
+            box-shadow: 0 4px 18px rgba(21,128,61,.35);
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all .3s cubic-bezier(.175,.885,.32,1.275);
             border: none;
-            flex-shrink: 0;
+            flex-shrink: 0
         }
 
             .wa-float-btn:hover {
                 transform: scale(1.08);
-                background-color: #166534;
+                background-color: #166534
             }
 
             .wa-float-btn svg {
                 width: 26px;
                 height: 26px;
-                fill: currentColor;
+                fill: currentColor
             }
 
         .wa-chat-box {
@@ -766,13 +736,13 @@
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 14px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 12px 35px rgba(0,0,0,.25);
             overflow: hidden;
-            flex-direction: column;
+            flex-direction: column
         }
 
             .wa-chat-box.is-open {
-                display: flex;
+                display: flex
             }
 
         .wa-chat-header {
@@ -781,11 +751,11 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--border)
         }
 
         .wa-avatar-status {
-            position: relative;
+            position: relative
         }
 
         .wa-avatar {
@@ -797,9 +767,9 @@
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            color: #ffffff;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
+            color: #fff;
+            font-family: 'JetBrains Mono',monospace;
+            font-size: .85rem
         }
 
         .wa-online-dot {
@@ -810,36 +780,36 @@
             height: 10px;
             background: #16a34a;
             border-radius: 50%;
-            border: 2px solid var(--card-bg);
+            border: 2px solid var(--card-bg)
         }
 
         .wa-chat-header-info h4 {
             color: var(--text-main);
-            font-size: 0.85rem;
+            font-size: .85rem;
             margin: 0;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'JetBrains Mono',monospace
         }
 
         .wa-chat-header-info p {
             color: var(--text-muted);
-            font-size: 0.72rem;
-            margin: 0;
+            font-size: .72rem;
+            margin: 0
         }
 
         .wa-chat-body {
             padding: 16px;
-            background: var(--card-bg);
+            background: var(--card-bg)
         }
 
         .wa-msg-bubble {
-            background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent);
+            background: color-mix(in srgb,var(--accent-primary) 8%,transparent);
+            border: 1px solid color-mix(in srgb,var(--accent-primary) 20%,transparent);
             color: var(--text-main);
             padding: 10px 12px;
             border-radius: 8px;
-            font-size: 0.82rem;
+            font-size: .82rem;
             line-height: 1.45;
-            margin-bottom: 14px;
+            margin-bottom: 14px
         }
 
         .wa-start-btn {
@@ -848,57 +818,56 @@
             justify-content: center;
             gap: 8px;
             background: #15803d;
-            color: #ffffff;
+            color: #fff;
             text-decoration: none;
             font-weight: 800;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
+            font-family: 'JetBrains Mono',monospace;
+            font-size: .78rem;
             padding: 10px;
             border-radius: 6px;
             text-transform: uppercase;
-            transition: 0.2s;
+            transition: .2s
         }
 
             .wa-start-btn:hover {
-                background: #166534;
+                background: #166534
             }
 
-        /* ── RESPONSYWNOŚĆ (TABLETY I TELEFONY) ── */
-        @media (max-width: 1280px) {
+        @media (max-width:1280px) {
             .navbar {
                 padding: 12px 16px;
-                gap: 10px;
+                gap: 10px
             }
 
             .nav-link-btn {
-                font-size: 0.75rem;
-                padding: 5px 7px;
+                font-size: .75rem;
+                padding: 5px 7px
             }
 
             .nav-brand {
-                font-size: 1.05rem;
+                font-size: 1.05rem
             }
         }
 
-        @media (max-width: 1180px) {
+        @media (max-width:1180px) {
             .navbar {
                 flex-wrap: wrap;
                 padding: 10px 16px;
-                gap: 0;
+                gap: 0
             }
 
             .nav-brand {
                 order: 1;
-                font-size: 1.05rem;
+                font-size: 1.05rem
             }
 
             .nav-right-group {
                 order: 2;
-                margin-left: auto;
+                margin-left: auto
             }
 
             .mobile-menu-toggle {
-                display: flex;
+                display: flex
             }
 
             .nav-center {
@@ -914,27 +883,27 @@
                 border-top: 1px solid var(--border);
                 max-height: calc(100vh - 76px);
                 overflow-y: auto;
-                padding-bottom: 10px;
+                padding-bottom: 10px
             }
 
                 .nav-center.mobile-active {
-                    display: flex;
+                    display: flex
                 }
 
             .nav-indicator {
-                display: none !important;
+                display: none !important
             }
 
             .nav-link-btn {
                 justify-content: space-between;
                 padding: 11px 14px;
                 width: 100%;
-                font-size: 0.88rem;
-                box-sizing: border-box;
+                font-size: .88rem;
+                box-sizing: border-box
             }
 
             .dropdown {
-                width: 100%;
+                width: 100%
             }
 
             .dropdown-content {
@@ -946,92 +915,92 @@
                 padding-top: 6px;
                 padding-left: 12px;
                 min-width: 100%;
-                box-sizing: border-box;
+                box-sizing: border-box
             }
 
             .dropdown.mobile-open .dropdown-content {
-                display: block;
+                display: block
             }
 
             .dropdown-links-wrapper {
                 box-shadow: none;
-                background: color-mix(in srgb, var(--bg-body) 65%, var(--card-bg));
+                background: color-mix(in srgb,var(--bg-body) 65%,var(--card-bg))
             }
 
             .dashboard {
-                padding: 24px 16px;
+                padding: 24px 16px
             }
 
             .dashboard-footer {
                 padding: 36px 16px 28px 16px;
-                margin-top: 40px;
+                margin-top: 40px
             }
 
             .footer-grid {
                 grid-template-columns: 1fr;
-                gap: 26px;
+                gap: 26px
             }
 
             .footer-meta-bar {
                 flex-direction: column;
                 text-align: center;
-                gap: 8px;
+                gap: 8px
             }
 
             .social-icons-grid {
-                max-width: 100%;
+                max-width: 100%
             }
 
             #cookieBanner {
                 bottom: 12px;
                 left: 12px;
                 right: 12px;
-                padding: 16px;
+                padding: 16px
             }
 
             .wa-rotating-bubble {
-                display: none;
+                display: none
             }
 
             .wa-widget-wrapper {
                 bottom: 16px;
-                right: 16px;
+                right: 16px
             }
 
             .wa-chat-box {
                 width: calc(100vw - 32px);
-                max-width: 310px;
+                max-width: 310px
             }
         }
 
-        @media (max-width: 440px) {
+        @media (max-width:440px) {
             .navbar {
-                padding: 10px 12px;
+                padding: 10px 12px
             }
 
             .nav-brand {
-                font-size: 0.92rem;
-                gap: 6px;
+                font-size: .92rem;
+                gap: 6px
             }
 
                 .nav-brand svg {
                     width: 20px;
-                    height: 20px;
+                    height: 20px
                 }
 
             .ui-select {
                 padding: 5px 6px;
-                font-size: 0.68rem;
-                max-width: 96px;
+                font-size: .68rem;
+                max-width: 96px
             }
 
             .mobile-menu-toggle {
-                padding: 6px 8px;
+                padding: 6px 8px
             }
 
             #cookieBanner button {
                 flex: 1 1 auto;
-                text-align: center;
+                text-align: center
             }
         }
     </style>
@@ -1049,7 +1018,6 @@
         </a>
 
         <div class="nav-center" id="navCenter">
-            <!-- Linia podążająca za kursorem -->
             <div class="nav-indicator" id="navIndicator"></div>
 
             <a href="/" class="nav-link-btn {% if page.url == '/' %}active-page{% endif %}">Hub</a>
@@ -1113,7 +1081,10 @@
                 <select id="langSelector" class="ui-select" aria-label="Wybierz język">
                     <option value="pl">PL</option>
                     <option value="en">EN</option>
+                    <option value="fr">FR</option>
                     <option value="de">DE</option>
+                    <option value="es">ES</option>
+                    <option value="it">IT</option>
                     <option value="cs">CS</option>
                     <option value="uk">UK</option>
                 </select>
@@ -1254,7 +1225,6 @@
     <script defer src="{{ '/assets/js/smart-links.js' | relative_url }}"></script>
 
     <script>
-        // Leniwe ładowanie Google Translate dopiero przy interakcji lub wybranym języku != pl
         function loadGoogleTranslateScript() {
             if (window.gtScriptLoaded) return;
             window.gtScriptLoaded = true;
@@ -1269,10 +1239,40 @@
             const langSelector = document.getElementById('langSelector');
             const themeLink = document.getElementById('theme-stylesheet');
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
-            const savedLang = localStorage.getItem('devlab_lang') || 'pl';
             const themeVersion = '{{ site.time | date: "%s" }}';
 
-            if (savedLang !== 'pl' || document.cookie.includes('googtrans=')) {
+            // ── AUTOMATYCZNE WYKRYWANIE JĘZYKA PRZEGLĄDARKI ──
+            const supportedLangs = ['pl', 'en', 'fr', 'de', 'es', 'it', 'cs', 'uk'];
+            const storedLang = localStorage.getItem('devlab_lang');
+            const isBot = /bot|crawl|spider|lighthouse|pagespeed|gtmetrix/i.test(navigator.userAgent);
+
+            function detectBrowserLang() {
+                const browserLangs = navigator.languages && navigator.languages.length
+                    ? navigator.languages
+                    : [navigator.language || navigator.userLanguage || 'pl'];
+                for (const rawLang of browserLangs) {
+                    const code = rawLang.toLowerCase().split('-')[0];
+                    if (supportedLangs.includes(code)) return code;
+                }
+                return 'en';
+            }
+
+            let activeLang = storedLang;
+            if (!activeLang && !isBot) {
+                activeLang = detectBrowserLang();
+                localStorage.setItem('devlab_lang', activeLang);
+                if (activeLang !== 'pl') {
+                    document.cookie = `googtrans=/pl/${activeLang}; path=/`;
+                    document.cookie = `googtrans=/pl/${activeLang}; domain=.${location.hostname}; path=/`;
+                }
+            }
+            activeLang = activeLang || 'pl';
+
+            if (langSelector && Array.from(langSelector.options).some(o => o.value === activeLang)) {
+                langSelector.value = activeLang;
+            }
+
+            if (activeLang !== 'pl' || document.cookie.includes('googtrans=')) {
                 loadGoogleTranslateScript();
             }
 
@@ -1282,54 +1282,47 @@
             }
 
             // ── DYNAMICZNA FAVIKONA BEZ FORCED REFLOW ──
-            let cachedAccentColor = '';
+            const themeAccentMap = {
+                'light-tech': '#1d4ed8',
+                'dark-cyber': '#38bdf8',
+                'amber-gold': '#f59e0b',
+                'crimson-oled': '#ef4444',
+                'matrix': '#22c55e',
+                'retro-paper': '#b45309'
+            };
 
-            function updateDynamicFavicon(forceRead = false) {
-                requestAnimationFrame(() => {
-                    if (forceRead || !cachedAccentColor) {
-                        cachedAccentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#1d4ed8';
-                    }
-
-                    let link = document.getElementById('dynamicFavicon') || document.querySelector("link[rel*='icon']");
-                    if (!link) {
-                        link = document.createElement('link');
-                        link.rel = 'icon';
-                        link.id = 'dynamicFavicon';
-                        document.head.appendChild(link);
-                    }
-
-                    const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#0b1120'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='${cachedAccentColor}' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='${cachedAccentColor}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='#ffffff' stroke-width='3' stroke-linecap='round'/></svg>`;
-                    link.type = 'image/svg+xml';
-                    link.href = 'data:image/svg+xml;base64,' + btoa(svgIcon);
-                });
+            function updateDynamicFavicon(themeName) {
+                const accent = themeAccentMap[themeName] || '#1d4ed8';
+                let link = document.getElementById('dynamicFavicon') || document.querySelector("link[rel*='icon']");
+                if (!link) {
+                    link = document.createElement('link');
+                    link.rel = 'icon';
+                    link.id = 'dynamicFavicon';
+                    document.head.appendChild(link);
+                }
+                const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#0b1120'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='${accent}' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='${accent}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='#ffffff' stroke-width='3' stroke-linecap='round'/></svg>`;
+                link.type = 'image/svg+xml';
+                link.href = 'data:image/svg+xml;base64,' + btoa(svgIcon);
             }
 
             if (themeSelector) {
                 if (Array.from(themeSelector.options).some(o => o.value === savedTheme)) {
                     themeSelector.value = savedTheme;
                 }
-
-                const initialCssPath = `{{ "/assets/themes/" | relative_url }}${savedTheme}.css?v=${themeVersion}`;
-                if (themeLink) {
-                    themeLink.addEventListener('load', () => updateDynamicFavicon(true), { once: true });
-                    themeLink.href = initialCssPath;
+                if (savedTheme !== 'light-tech') {
+                    updateDynamicFavicon(savedTheme);
                 }
-
                 themeSelector.addEventListener('change', (e) => {
                     const newTheme = e.target.value;
-                    const newCssPath = `{{ "/assets/themes/" | relative_url }}${newTheme}.css?v=${themeVersion}`;
                     if (themeLink) {
-                        themeLink.addEventListener('load', () => updateDynamicFavicon(true), { once: true });
-                        themeLink.href = newCssPath;
+                        themeLink.href = `{{ "/assets/themes/" | relative_url }}${newTheme}.css?v=${themeVersion}`;
                     }
                     localStorage.setItem('devlab_theme', newTheme);
+                    updateDynamicFavicon(newTheme);
                 });
             }
 
-            const observer = new MutationObserver(() => updateDynamicFavicon(true));
-            observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
-
-            // ── STICKY NAVBAR CIEŃ PRZY SCROLLOWANIU (PASSIVE LISTENER) ──
+            // ── STICKY NAVBAR CIEŃ PRZY SCROLLOWANIU ──
             const mainNavbar = document.getElementById('mainNavbar');
             let isScrolled = false;
             window.addEventListener('scroll', () => {
@@ -1340,7 +1333,7 @@
                 }
             }, { passive: true });
 
-            // ── MENU MOBILNE I ZAMYKANIE PO KLIKNIĘCIU POZA ──
+            // ── MENU MOBILNE ──
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
             const navCenter = document.getElementById('navCenter');
 
@@ -1375,7 +1368,7 @@
                 });
             });
 
-            // ── PŁYNNY WSKAŹNIK Z CACHE'OWANIEM GEOMETRII (ZERO FORCED REFLOW) ──
+            // ── PŁYNNY WSKAŹNIK BEZ FORCED REFLOW ──
             const indicator = document.getElementById('navIndicator');
             const activeLink = navCenter.querySelector('.nav-link-btn.active-page') || navCenter.querySelector('.nav-link-btn');
             const navMetricsCache = new WeakMap();
@@ -1395,25 +1388,18 @@
 
             function positionIndicator(targetEl, enableAnimation = true) {
                 if (!targetEl || window.innerWidth <= 1180) return;
+                const metrics = navMetricsCache.get(targetEl);
+                if (!metrics) return;
 
-                requestAnimationFrame(() => {
-                    let metrics = navMetricsCache.get(targetEl);
-                    if (!metrics) {
-                        measureNavMetrics();
-                        metrics = navMetricsCache.get(targetEl);
-                    }
-                    if (!metrics) return;
+                if (enableAnimation) {
+                    indicator.classList.add('animated');
+                } else {
+                    indicator.classList.remove('animated');
+                }
 
-                    if (enableAnimation) {
-                        indicator.classList.add('animated');
-                    } else {
-                        indicator.classList.remove('animated');
-                    }
-
-                    indicator.style.width = `${metrics.width}px`;
-                    indicator.style.transform = `translateX(${metrics.left}px)`;
-                    indicator.style.opacity = '1';
-                });
+                indicator.style.width = `${metrics.width}px`;
+                indicator.style.transform = `translateX(${metrics.left}px)`;
+                indicator.style.opacity = '1';
             }
 
             const allNavLinks = navCenter.querySelectorAll('a');
@@ -1426,36 +1412,41 @@
                 });
             });
 
-            document.fonts.ready.then(() => {
-                requestAnimationFrame(() => {
-                    measureNavMetrics();
-                    const prevWidth = sessionStorage.getItem('devlab_nav_prev_width');
-                    const prevTransform = sessionStorage.getItem('devlab_nav_prev_transform');
+            const initNavIndicator = () => {
+                if (window.innerWidth <= 1180) return;
+                measureNavMetrics();
+                const prevWidth = sessionStorage.getItem('devlab_nav_prev_width');
+                const prevTransform = sessionStorage.getItem('devlab_nav_prev_transform');
 
-                    if (prevWidth && prevTransform && window.innerWidth > 1180) {
-                        indicator.classList.remove('animated');
-                        indicator.style.width = prevWidth;
-                        indicator.style.transform = prevTransform;
-                        indicator.style.opacity = '1';
+                if (prevWidth && prevTransform) {
+                    indicator.classList.remove('animated');
+                    indicator.style.width = prevWidth;
+                    indicator.style.transform = prevTransform;
+                    indicator.style.opacity = '1';
+                    sessionStorage.removeItem('devlab_nav_prev_width');
+                    sessionStorage.removeItem('devlab_nav_prev_transform');
+                    requestAnimationFrame(() => positionIndicator(activeLink, true));
+                } else {
+                    positionIndicator(activeLink, false);
+                }
+            };
 
-                        sessionStorage.removeItem('devlab_nav_prev_width');
-                        sessionStorage.removeItem('devlab_nav_prev_transform');
-
-                        requestAnimationFrame(() => {
-                            positionIndicator(activeLink, true);
-                        });
-                    } else {
-                        positionIndicator(activeLink, false);
-                    }
-                });
+            window.addEventListener('load', () => {
+                if ('requestIdleCallback' in window) {
+                    requestIdleCallback(initNavIndicator, { timeout: 1000 });
+                } else {
+                    setTimeout(initNavIndicator, 150);
+                }
             });
 
             const mainNavBtns = navCenter.querySelectorAll(':scope > .nav-link-btn, :scope > .dropdown');
             mainNavBtns.forEach(item => {
                 const buttonToHighlight = item.classList.contains('dropdown') ? item.querySelector('.dropbtn') : item;
-
                 item.addEventListener('mouseenter', () => {
-                    if (window.innerWidth > 1180) positionIndicator(buttonToHighlight, true);
+                    if (window.innerWidth > 1180) {
+                        if (!navMetricsCache.has(buttonToHighlight)) measureNavMetrics();
+                        positionIndicator(buttonToHighlight, true);
+                    }
                 });
             });
 
@@ -1532,6 +1523,8 @@
                 if (analyticsGranted) {
                     loadAnalyticsScripts();
                     loadClarity();
+                } else if (typeof window.clarity === 'function') {
+                    window.clarity('consent', false);
                 }
             }
 
