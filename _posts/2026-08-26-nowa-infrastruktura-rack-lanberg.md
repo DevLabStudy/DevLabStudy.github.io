@@ -12,7 +12,7 @@ Projekt nie doszedłby do skutku w tak dopracowanej formie, gdyby nie bezpośred
 
 ---
 
-## 🛠️ Nowa Architektura RACK (19" oraz 10")
+## Nowa Architektura RACK (19" oraz 10")
 
 W celu optymalizacji przestrzeni roboczej oraz zminimalizowania bałaganu kablowego, cała sieć została rozdzielona pomiędzy dwa niezależne punkty:
 
@@ -37,7 +37,7 @@ Dzięki eliminacji prądożernych, starszych komputerów stacjonarnych z roli st
 
 ---
 
-## 📸 Nowy Wygląd i Aktualizacja Strony
+## Nowy Wygląd i Aktualizacja Strony
 
 Zaktualizowaliśmy również strukturę i wygląd naszej strony głównej oraz zakładki **HomeLab Inventory**:
 * Usunęliśmy wycofane z użytku switche (D-Link).
