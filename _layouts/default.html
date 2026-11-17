@@ -1237,36 +1237,59 @@
 
     <div id="google_translate_element" style="display:none;"></div>
 
-    <!-- Skrypty z defer (nie blokują renderowania i poprawiają TBT) -->
+    <!-- Skrypty lokalne z defer -->
     <script defer src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/js/smart-links.js' | relative_url }}"></script>
-    <script defer src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     <script>
+        // Leniwe ładowanie Google Translate dopiero przy interakcji lub wybranym języku != pl
+        function loadGoogleTranslateScript() {
+            if (window.gtScriptLoaded) return;
+            window.gtScriptLoaded = true;
+            const s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+            document.body.appendChild(s);
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const themeSelector = document.getElementById('themeSelector');
+            const langSelector = document.getElementById('langSelector');
             const themeLink = document.getElementById('theme-stylesheet');
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
+            const savedLang = localStorage.getItem('devlab_lang') || 'pl';
             const themeVersion = '{{ site.time | date: "%s" }}';
 
-            function updateDynamicFavicon() {
-                const computedColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim();
-                const accentColor = computedColor || '#1d4ed8';
+            if (savedLang !== 'pl' || document.cookie.includes('googtrans=')) {
+                loadGoogleTranslateScript();
+            }
 
-                let link = document.getElementById('dynamicFavicon');
-                if (!link) {
-                    link = document.querySelector("link[rel*='icon']");
-                }
-                if (!link) {
-                    link = document.createElement('link');
-                    link.rel = 'icon';
-                    link.id = 'dynamicFavicon';
-                    document.head.appendChild(link);
-                }
+            if (langSelector) {
+                langSelector.addEventListener('focus', loadGoogleTranslateScript, { once: true });
+                langSelector.addEventListener('change', loadGoogleTranslateScript, { once: true });
+            }
 
-                const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#0b1120'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='${accentColor}' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='${accentColor}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='#ffffff' stroke-width='3' stroke-linecap='round'/></svg>`;
-                link.type = 'image/svg+xml';
-                link.href = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+            // ── DYNAMICZNA FAVIKONA BEZ FORCED REFLOW ──
+            let cachedAccentColor = '';
+
+            function updateDynamicFavicon(forceRead = false) {
+                requestAnimationFrame(() => {
+                    if (forceRead || !cachedAccentColor) {
+                        cachedAccentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#1d4ed8';
+                    }
+
+                    let link = document.getElementById('dynamicFavicon') || document.querySelector("link[rel*='icon']");
+                    if (!link) {
+                        link = document.createElement('link');
+                        link.rel = 'icon';
+                        link.id = 'dynamicFavicon';
+                        document.head.appendChild(link);
+                    }
+
+                    const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#0b1120'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='${cachedAccentColor}' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='${cachedAccentColor}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='#ffffff' stroke-width='3' stroke-linecap='round'/></svg>`;
+                    link.type = 'image/svg+xml';
+                    link.href = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+                });
             }
 
             if (themeSelector) {
@@ -1276,6 +1299,7 @@
 
                 const initialCssPath = `{{ "/assets/themes/" | relative_url }}${savedTheme}.css?v=${themeVersion}`;
                 if (themeLink) {
+                    themeLink.addEventListener('load', () => updateDynamicFavicon(true), { once: true });
                     themeLink.href = initialCssPath;
                 }
 
@@ -1283,18 +1307,14 @@
                     const newTheme = e.target.value;
                     const newCssPath = `{{ "/assets/themes/" | relative_url }}${newTheme}.css?v=${themeVersion}`;
                     if (themeLink) {
+                        themeLink.addEventListener('load', () => updateDynamicFavicon(true), { once: true });
                         themeLink.href = newCssPath;
                     }
                     localStorage.setItem('devlab_theme', newTheme);
-
-                    setTimeout(updateDynamicFavicon, 150);
                 });
             }
 
-            updateDynamicFavicon();
-            setTimeout(updateDynamicFavicon, 200);
-
-            const observer = new MutationObserver(updateDynamicFavicon);
+            const observer = new MutationObserver(() => updateDynamicFavicon(true));
             observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
 
             // ── MENU MOBILNE I ZAMYKANIE PO KLIKNIĘCIU POZA ──
@@ -1333,27 +1353,45 @@
                 });
             });
 
-            // ── PŁYNNY WSKAŹNIK Z PAMIĘCIĄ POPRZEDNIEJ POZYCJI (SPA-LIKE) ──
+            // ── PŁYNNY WSKAŹNIK Z CACHE'OWANIEM GEOMETRII (ZERO FORCED REFLOW) ──
             const indicator = document.getElementById('navIndicator');
             const activeLink = navCenter.querySelector('.nav-link-btn.active-page') || navCenter.querySelector('.nav-link-btn');
+            const navMetricsCache = new WeakMap();
+
+            function measureNavMetrics() {
+                if (window.innerWidth <= 1180) return;
+                const parentRect = navCenter.getBoundingClientRect();
+                const items = navCenter.querySelectorAll(':scope > .nav-link-btn, :scope > .dropdown > .dropbtn');
+                items.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    navMetricsCache.set(el, {
+                        left: rect.left - parentRect.left,
+                        width: rect.width
+                    });
+                });
+            }
 
             function positionIndicator(targetEl, enableAnimation = true) {
                 if (!targetEl || window.innerWidth <= 1180) return;
 
-                const parentRect = navCenter.getBoundingClientRect();
-                const targetRect = targetEl.getBoundingClientRect();
-                const leftOffset = targetRect.left - parentRect.left;
-                const targetWidth = targetRect.width;
+                requestAnimationFrame(() => {
+                    let metrics = navMetricsCache.get(targetEl);
+                    if (!metrics) {
+                        measureNavMetrics();
+                        metrics = navMetricsCache.get(targetEl);
+                    }
+                    if (!metrics) return;
 
-                if (enableAnimation) {
-                    indicator.classList.add('animated');
-                } else {
-                    indicator.classList.remove('animated');
-                }
+                    if (enableAnimation) {
+                        indicator.classList.add('animated');
+                    } else {
+                        indicator.classList.remove('animated');
+                    }
 
-                indicator.style.width = `${targetWidth}px`;
-                indicator.style.transform = `translateX(${leftOffset}px)`;
-                indicator.style.opacity = '1';
+                    indicator.style.width = `${metrics.width}px`;
+                    indicator.style.transform = `translateX(${metrics.left}px)`;
+                    indicator.style.opacity = '1';
+                });
             }
 
             const allNavLinks = navCenter.querySelectorAll('a');
@@ -1367,26 +1405,27 @@
             });
 
             document.fonts.ready.then(() => {
-                const prevWidth = sessionStorage.getItem('devlab_nav_prev_width');
-                const prevTransform = sessionStorage.getItem('devlab_nav_prev_transform');
+                requestAnimationFrame(() => {
+                    measureNavMetrics();
+                    const prevWidth = sessionStorage.getItem('devlab_nav_prev_width');
+                    const prevTransform = sessionStorage.getItem('devlab_nav_prev_transform');
 
-                if (prevWidth && prevTransform && window.innerWidth > 1180) {
-                    indicator.classList.remove('animated');
-                    indicator.style.width = prevWidth;
-                    indicator.style.transform = prevTransform;
-                    indicator.style.opacity = '1';
+                    if (prevWidth && prevTransform && window.innerWidth > 1180) {
+                        indicator.classList.remove('animated');
+                        indicator.style.width = prevWidth;
+                        indicator.style.transform = prevTransform;
+                        indicator.style.opacity = '1';
 
-                    sessionStorage.removeItem('devlab_nav_prev_width');
-                    sessionStorage.removeItem('devlab_nav_prev_transform');
+                        sessionStorage.removeItem('devlab_nav_prev_width');
+                        sessionStorage.removeItem('devlab_nav_prev_transform');
 
-                    requestAnimationFrame(() => {
                         requestAnimationFrame(() => {
                             positionIndicator(activeLink, true);
                         });
-                    });
-                } else {
-                    positionIndicator(activeLink, false);
-                }
+                    } else {
+                        positionIndicator(activeLink, false);
+                    }
+                });
             });
 
             const mainNavBtns = navCenter.querySelectorAll(':scope > .nav-link-btn, :scope > .dropdown');
@@ -1402,12 +1441,17 @@
                 if (window.innerWidth > 1180) positionIndicator(activeLink, true);
             });
 
+            let resizeTimer;
             window.addEventListener('resize', () => {
-                if (window.innerWidth > 1180) {
-                    positionIndicator(activeLink, false);
-                } else {
-                    indicator.style.opacity = '0';
-                }
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (window.innerWidth > 1180) {
+                        measureNavMetrics();
+                        positionIndicator(activeLink, false);
+                    } else {
+                        indicator.style.opacity = '0';
+                    }
+                }, 100);
             });
 
             // ── COOKIE BANNER ──
