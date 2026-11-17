@@ -41,12 +41,6 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 </script>
 
 <style>
-    /* Blokada poziomego przesuwania całej strony na telefonach */
-    html, body {
-        max-width: 100%;
-        overflow-x: hidden;
-    }
-
     .dashboard {
         max-width: 1500px !important;
         padding-left: 40px !important;
@@ -1452,7 +1446,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 </section>
 
 <script>
-    /* KARUZELA TYLKO NA DESKTOPIE (> 860px) — NA TELEFONIE PIONOWA LISTA */
+    /* KARUZELA TYLKO NA DESKTOPIE (> 860px) — BEZ FORCED REFLOW */
     document.addEventListener('DOMContentLoaded', function () {
         const scroller = document.getElementById('autoCarousel');
         const btnPrev = document.getElementById('carouselPrev');
@@ -1462,21 +1456,47 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
             const originalContent = scroller.innerHTML;
             scroller.innerHTML += originalContent + originalContent;
 
-            let scrollInterval;
-            const scrollSpeed = 0.8;
-            const scrollDelay = 20;
+            let singleSetWidth = 0;
+            let currentScroll = 0;
             let isUserInteracting = false;
+            let isVisible = true;
+            const scrollSpeed = 0.6; // px na klatkę
 
-            function startAutoScroll() {
-                if (scrollInterval) clearInterval(scrollInterval);
-                scrollInterval = setInterval(() => {
-                    if (!isUserInteracting) {
-                        scroller.scrollLeft += scrollSpeed;
-                        if (scroller.scrollLeft >= scroller.scrollWidth / 3) {
-                            scroller.scrollLeft -= (scroller.scrollWidth / 3);
-                        }
+            function measureScroller() {
+                singleSetWidth = scroller.scrollWidth / 3;
+                if (currentScroll === 0) {
+                    currentScroll = singleSetWidth;
+                    scroller.scrollLeft = currentScroll;
+                }
+            }
+
+            requestAnimationFrame(() => {
+                measureScroller();
+                requestAnimationFrame(stepAutoScroll);
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 860) {
+                    singleSetWidth = scroller.scrollWidth / 3;
+                }
+            }, { passive: true });
+
+            if ('IntersectionObserver' in window) {
+                const visObserver = new IntersectionObserver((entries) => {
+                    isVisible = entries[0].isIntersecting;
+                }, { threshold: 0.05 });
+                visObserver.observe(scroller);
+            }
+
+            function stepAutoScroll() {
+                if (!isUserInteracting && isVisible && singleSetWidth > 0 && window.innerWidth > 860) {
+                    currentScroll += scrollSpeed;
+                    if (currentScroll >= singleSetWidth * 2) {
+                        currentScroll -= singleSetWidth;
                     }
-                }, scrollDelay);
+                    scroller.scrollLeft = currentScroll;
+                }
+                requestAnimationFrame(stepAutoScroll);
             }
 
             function stopAutoScroll() {
@@ -1484,67 +1504,28 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
             }
 
             function resumeAutoScroll() {
+                currentScroll = scroller.scrollLeft;
                 isUserInteracting = false;
             }
-
-            scroller.scrollLeft = scroller.scrollWidth / 3;
-            startAutoScroll();
 
             scroller.addEventListener('mouseenter', stopAutoScroll);
             scroller.addEventListener('mouseleave', resumeAutoScroll);
 
             if (btnPrev && btnNext) {
+                let resumeTimeout;
                 btnPrev.addEventListener('click', () => {
                     stopAutoScroll();
                     scroller.scrollBy({ left: -360, behavior: 'smooth' });
-                    setTimeout(resumeAutoScroll, 2500);
+                    clearTimeout(resumeTimeout);
+                    resumeTimeout = setTimeout(resumeAutoScroll, 2500);
                 });
                 btnNext.addEventListener('click', () => {
                     stopAutoScroll();
                     scroller.scrollBy({ left: 360, behavior: 'smooth' });
-                    setTimeout(resumeAutoScroll, 2500);
+                    clearTimeout(resumeTimeout);
+                    resumeTimeout = setTimeout(resumeAutoScroll, 2500);
                 });
             }
-        }
-
-        /* POPRAWIONA LINIA NAWIGACJI */
-        const navContainer = document.getElementById('navLinksContainer');
-        const hoverLine = document.getElementById('navHoverLine');
-        const navButtons = navContainer ? navContainer.querySelectorAll('.nav-link-btn') : [];
-
-        if (navContainer && hoverLine && navButtons.length > 0) {
-            const activeBtn = navContainer.querySelector('.nav-link-btn.active-page');
-
-            function positionLine(targetElement) {
-                const containerRect = navContainer.getBoundingClientRect();
-                const targetRect = targetElement.getBoundingClientRect();
-                hoverLine.style.width = `${targetRect.width}px`;
-                hoverLine.style.transform = `translateX(${targetRect.left - containerRect.left}px)`;
-                hoverLine.style.opacity = '1';
-            }
-
-            if (activeBtn) {
-                positionLine(activeBtn);
-            }
-
-            navButtons.forEach(btn => {
-                btn.addEventListener('mouseenter', () => {
-                    positionLine(btn);
-                });
-
-                btn.addEventListener('click', () => {
-                    positionLine(btn);
-                });
-            });
-
-            navContainer.addEventListener('mouseleave', () => {
-                const currentActive = navContainer.querySelector('.nav-link-btn.active-page') || activeBtn;
-                if (currentActive) {
-                    positionLine(currentActive);
-                } else {
-                    hoverLine.style.opacity = '0';
-                }
-            });
         }
     });
 
