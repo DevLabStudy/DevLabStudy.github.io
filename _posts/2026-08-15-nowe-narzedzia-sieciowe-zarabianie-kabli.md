@@ -7,7 +7,7 @@ category: homelab
 
 Kolejny krok w stronę uporządkowania sieci i przygotowań pod szafy rackowe zrobiony! Do DevLabu dotarła paczka z kompletem narzędzi oraz akcesoriów do tworzenia własnego okablowania ethernetowego.
 
-![Narzędzia sieciowe](/assets/images/narzedzia.jpg)
+![Narzędzia sieciowe](/assets/images/narzedzia.webp)
 *Kompletny zestaw: zaciskarka, tester okablowania oraz ściągacze izolacji.*
 
 ## Co wpadło na warsztat?
@@ -27,7 +27,7 @@ Gotowe patchcordy ze sklepu często są za długie lub za krótkie, co w szafie 
 ![Moduły Keystone](/assets/images/keystone.webp)
 *Moduły Keystone do montażu w patchpanelu.*
 
-![Wtyki i końcówki RJ45](/assets/images/koncowki.jpg)
+![Wtyki i końcówki RJ45](/assets/images/koncowki.webp)
 *Zapas wtyków i osłonek RJ45 do zarabiania patchcordów.*
 
 Wkrótce pierwsze testy w praktyce przy układaniu połączeń między switchami!
