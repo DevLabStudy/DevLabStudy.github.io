@@ -1,0 +1,105 @@
+{
+  "$schema": "https://webmcp.org/schemas/ai-catalog.schema.json",
+  "version": "1.0.0",
+  "name": "DevLabStudy",
+  "description": "Ekosystem technologiczny, dokumentacja infrastruktury homelab (Proxmox VE, Cisco, MikroTik), benchmarki sprzętowe oraz open-source'owe narzędzia CLI prowadzone przez Tobiasza Kajzera.",
+  "url": "https://www.devlabstudy.ovh",
+  "llms_txt": "https://www.devlabstudy.ovh/llms.txt",
+  "sitemap": "https://www.devlabstudy.ovh/sitemap.xml",
+  "author": {
+    "name": "Tobiasz Kajzer",
+    "url": "https://www.devlabstudy.ovh/tobiasz/"
+  },
+  "resources": [
+    {
+      "id": "hub",
+      "name": "DevLabStudy Hub",
+      "description": "Strona główna ekosystemu, przegląd projektów, narzędzi sieciowych i aktualności.",
+      "url": "https://www.devlabstudy.ovh/",
+      "type": "webpage",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "homelab-docs",
+      "name": "Dokumentacja HomeLab",
+      "description": "Architektura sieciowa, VLAN, routery MikroTik, przełączniki Cisco Catalyst oraz klastry Proxmox VE.",
+      "url": "https://www.devlabstudy.ovh/homelab",
+      "type": "documentation",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "benchmarks",
+      "name": "Baza Benchmarks & Testy",
+      "description": "Wyniki testów wydajnościowych podzespołów PC i serwerów.",
+      "url": "https://www.devlabstudy.ovh/benchmarks",
+      "type": "dataset",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "pulse-lang",
+      "name": "Pulse Lang (DSL)",
+      "description": "Dokumentacja open-source'owego języka skryptowego napisanego w Rust do sortowania plików.",
+      "url": "https://www.devlabstudy.ovh/pulse",
+      "type": "software",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "scriptdisk",
+      "name": "ScriptDisk (DiskScript)",
+      "description": "Narzędzie CLI do automatyzacji operacji dyskowych i zarządzania plikami.",
+      "url": "https://www.devlabstudy.ovh/disk",
+      "type": "software",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "network-tools",
+      "name": "Narzędzia Sieciowe",
+      "description": "Kalkulatory podsieci i narzędzia diagnostyczne dla administratorów sieci.",
+      "url": "https://www.devlabstudy.ovh/narzedzia",
+      "type": "tool",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "orbit-dashboard",
+      "name": "Orbit Dashboard",
+      "description": "Interfejs monitorowania telemetrii i usług infrastrukturalnych.",
+      "url": "https://www.devlabstudy.ovh/orbit",
+      "type": "application",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "guides",
+      "name": "Baza Poradników & Instrukcje PDF",
+      "description": "Poradniki administracyjne z zakresu systemów Linux, sieci i sprzętu.",
+      "url": "https://www.devlabstudy.ovh/poradniki",
+      "type": "documentation",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "blog",
+      "name": "Blog Techniczny",
+      "description": "Publikacje techniczne, analizy bezpieczeństwa i opisy projektów.",
+      "url": "https://www.devlabstudy.ovh/blog",
+      "type": "article-feed",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "news",
+      "name": "Centrum Newsów",
+      "description": "Wiadomości technologiczne ze świata hardware, serwerów i AI.",
+      "url": "https://www.devlabstudy.ovh/newsy",
+      "type": "article-feed",
+      "mimeType": "text/html",
+      "language": "pl"
+    }
+  ]
+}

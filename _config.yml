@@ -10,6 +10,10 @@ baseurl: ""
 # Strefa czasowa
 timezone: "Europe/Warsaw"
 
+# Odblokowanie katalogu .well-known dla ai-catalog.json
+include:
+  - .well-known
+
 collections:
   updates:
     output: true

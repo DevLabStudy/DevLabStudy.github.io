@@ -1,0 +1,27 @@
+# DevLabStudy
+
+> Prywatny ekosystem technologiczny, laboratorium badawcze i baza wiedzy prowadzona przez Tobiasza Kajzera. Serwis dokumentuje budowę klastrów Proxmox VE, konfigurację sieci enterprise (Cisco, MikroTik, VLAN), inżynierię sprzętową oraz rozwój autorskich narzędzi CLI i aplikacji.
+
+## Infrastruktura i Dokumentacja
+- [Strona Główna (Hub)](https://www.devlabstudy.ovh/): Centrum nawigacji po projektach, narzędziach sieciowych, dokumentacji homelab i publikacjach technicznych.
+- [Infrastruktura HomeLab](https://www.devlabstudy.ovh/homelab): Szczegółowa dokumentacja szaf rack 10" i 19", topologii sieciowej, routerów MikroTik, przełączników Cisco Catalyst oraz węzłów wirtualizacji Proxmox VE.
+- [Baza Benchmarks & Testy](https://www.devlabstudy.ovh/benchmarks): Empiryczne wyniki testów wydajnościowych procesorów, kart graficznych, pamięci masowych i konfiguracji sprzętowych.
+- [Poradniki & Instrukcje PDF](https://www.devlabstudy.ovh/poradniki): Praktyczne przewodniki z zakresu administracji systemami Linux, sieci komputerowych oraz diagnostyki sprzętu.
+- [Linux & Sandbox Terminal](https://www.devlabstudy.ovh/linux): Dokumentacja środowisk linuksowych oraz dostęp do interaktywnego terminala testowego.
+- [Narzędzia Sieciowe](https://www.devlabstudy.ovh/narzedzia): Zestaw autorskich kalkulatorów i narzędzi diagnostycznych dla administratorów sieci.
+
+## Oprogramowanie i Aplikacje
+- [Orbit Dashboard](https://www.devlabstudy.ovh/orbit): Panel monitorowania i zarządzania zasobami infrastruktury oraz telemetrią usług.
+- [Pulse Lang (DSL)](https://www.devlabstudy.ovh/pulse): Open-source'owy język skryptowy (DSL) napisany w Rust, przeznaczony do automatyzacji sortowania plików i zadań systemowych.
+- [ScriptDisk (DiskScript)](https://www.devlabstudy.ovh/disk): Narzędzie skryptowe do automatyzacji operacji dyskowych i zarządzania przestrzenią dyskową.
+- [dinstall CLI](https://www.devlabstudy.ovh/dinstall): Narzędzie wiersza poleceń wspomagające szybkie wdrażanie i instalację środowisk oraz pakietów.
+- [ScriptCraft CLI](https://www.devlabstudy.ovh/script): Usługi i gotowe moduły automatyzacji zadań administracyjnych w środowiskach serwerowych.
+- [Mobile App](https://www.devlabstudy.ovh/phone): Aplikacje mobilne Android i Wear OS do synchronizacji zadań oraz obsługi ekosystemu DevLabStudy.
+
+## Publikacje, Usługi i Autor
+- [Blog Techniczny](https://www.devlabstudy.ovh/blog): Artykuły analityczne, opisy wdrożeń, testy bezpieczeństwa oraz zapiski z prac badawczych.
+- [Centrum Newsów](https://www.devlabstudy.ovh/newsy): Aktualności ze świata sprzętu komputerowego, serwerów, AI oraz sieci.
+- [WebCraft Studio](https://www.devlabstudy.ovh/webcraft): Projektowanie i wdrażanie nowoczesnych, zoptymalizowanych stron internetowych.
+- [O autorze — Tobiasz Kajzer](https://www.devlabstudy.ovh/tobiasz/): Biogram, kwalifikacje techniczne, certyfikaty oraz zakres działalności założyciela DevLabStudy.
+- [O projekcie DevLabStudy](https://www.devlabstudy.ovh/devlabstudy/): Misja, architektura ekosystemu oraz historia rozwoju inicjatywy.
+- [Partnerzy & Sponsors](https://www.devlabstudy.ovh/sponsors): Informacje o współpracy technologicznej, barterach sprzętowych i partnerach projektu.
