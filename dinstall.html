@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "DevLabStudy Installer (dinstall) — Multi-Distro CLI & Homelab Utility"
-description: "dinstall — lekkie narzędzie CLI/TUI napisane przez Tobiasza Kajzera (DevLabStudy) do automatycznej instalacji pakietów (apt, dnf, pacman, zypper) oraz konfiguracji homelabu."
+title: "DevLabStudy Installer (dinstall) — Wielodystrybucyjne narzędzie CLI i homelabu"
+description: "dinstall — lekkie narzędzie CLI/TUI stworzone przez Tobiasza Kajzera (DevLabStudy) do automatycznej instalacji pakietów (apt, dnf, pacman, zypper) oraz konfiguracji homelabu."
 author: "Tobiasz Kajzer"
 ---
 
@@ -231,89 +231,89 @@ author: "Tobiasz Kajzer"
 </style>
 
 <div class="dinstall-container">
-    <!-- Header -->
+    <!-- Nagłówek -->
     <header class="dinstall-header">
         <h1>
             DevLabStudy Installer
             <span class="badge">v0.2-beta</span>
         </h1>
         <p>
-            An interactive, terminal-based multi-distribution package manager and homelab hub utility.
+            Interaktywne, wielodystrybucyjne narzędzie wiersza poleceń do zarządzania pakietami i konfiguracji homelabu.
         </p>
     </header>
 
-    <!-- Overview -->
+    <!-- O projekcie -->
     <section class="dinstall-section">
-        <h2>About the Project</h2>
+        <h2>O projekcie</h2>
         <p>
-            <strong>dinstall</strong> is a lightweight, universal CLI/TUI utility built under the <strong>DevLabStudy</strong> framework (by Tobiasz Kajzer) to streamline software provisioning on fresh Linux installations, Proxmox LXC containers, and homelab test benches. It automatically detects the host system and package manager (supporting <code>apt</code>, <code>dnf</code>, <code>pacman</code>, and <code>zypper</code>), providing a clean interface to search, bundle, and install essential software and modern network stacks like Kea DHCP.
+            <strong>dinstall</strong> to lekkie, uniwersalne narzędzie CLI/TUI stworzone w ramach ekosystemu <strong>DevLabStudy</strong> (przez Tobiasza Kajzera) w celu usprawnienia instalacji oprogramowania na świeżych systemach Linux, kontenerach Proxmox LXC oraz stanowiskach testowych homelabu. Narzędzie automatycznie wykrywa system hosta i menedżer pakietów (obsługując <code>apt</code>, <code>dnf</code>, <code>pacman</code> oraz <code>zypper</code>), udostępniając przejrzysty interfejs do wyszukiwania, tworzenia zestawów i instalacji kluczowego oprogramowania oraz nowoczesnych stosów sieciowych, takich jak Kea DHCP.
         </p>
     </section>
 
-    <!-- Key Features -->
+    <!-- Kluczowe funkcje -->
     <section class="dinstall-section">
-        <h2>Key Features</h2>
+        <h2>Kluczowe funkcje</h2>
         <ul>
-            <li><strong>Cross-Distribution Support:</strong> Automatically adapts to Debian/Ubuntu (<code>apt</code>), Fedora/RHEL (<code>dnf</code>), Arch Linux (<code>pacman</code>), and openSUSE (<code>zypper</code>).</li>
-            <li><strong>Smart Bundles:</strong> Pre-configured sets for modern services (such as Kea DHCP and BIND9 DNS), web stacks, and advanced network toolkits.</li>
-            <li><strong>Repository Search:</strong> Direct live querying of package archives tailored to the active package manager.</li>
-            <li><strong>Privilege Aware:</strong> Automatically verifies root execution to ensure seamless system deployments.</li>
+            <li><strong>Wsparcie dla wielu dystrybucji:</strong> Automatycznie dopasowuje się do Debian/Ubuntu (<code>apt</code>), Fedora/RHEL (<code>dnf</code>), Arch Linux (<code>pacman</code>) oraz openSUSE (<code>zypper</code>).</li>
+            <li><strong>Inteligentne zestawy (Bundles):</strong> Wstępnie skonfigurowane pakiety dla nowoczesnych usług (takich jak Kea DHCP i BIND9 DNS), stosów webowych oraz zaawansowanych narzędzi sieciowych.</li>
+            <li><strong>Wyszukiwanie w repozytoriach:</strong> Bezpośrednie, aktywne odpytywanie archiwów pakietów dopasowane do aktywnego menedżera.</li>
+            <li><strong>Kontrola uprawnień:</strong> Automatyczna weryfikacja uprawnień roota (administratora), co gwarantuje bezproblemowe wdrażanie w systemie.</li>
         </ul>
     </section>
 
-    <!-- Installation Methods -->
+    <!-- Metody instalacji -->
     <section class="dinstall-section install-box">
-        <h2>🚀 Installation Commands</h2>
+        <h2>🚀 Polecenia instalacyjne</h2>
 
-        <!-- Option 1: curl -->
+        <!-- Opcja 1: curl -->
         <div class="install-option">
-            <p class="install-label">Option 1: Quick Install via cURL (Recommended)</p>
+            <p class="install-label">Opcja 1: Szybka instalacja przez cURL (zalecana)</p>
             <pre><code>curl -sSL https://www.devlabstudy.ovh/assets/downloads/install.sh | bash</code></pre>
         </div>
 
-        <!-- Option 2: wget -->
+        <!-- Opcja 2: wget -->
         <div class="install-option">
-            <p class="install-label">Option 2: Quick Install via Wget</p>
+            <p class="install-label">Opcja 2: Szybka instalacja przez Wget</p>
             <pre><code>wget -qO- https://www.devlabstudy.ovh/assets/downloads/install.sh | bash</code></pre>
         </div>
 
-        <!-- Option 3: Manual Git Clone -->
+        <!-- Opcja 3: Ręczne klonowanie Git -->
         <div class="install-option">
-            <p class="install-label warning-label">Option 3: Manual Clone &amp; Direct Execution</p>
+            <p class="install-label warning-label">Opcja 3: Ręczne klonowanie i bezpośrednie uruchomienie</p>
             <pre><code>git clone https://github.com/DevLabStudy/dinstall.git
 cd dinstall
 sudo python3 dinstall.py</code></pre>
         </div>
 
-        <!-- How to Run -->
+        <!-- Jak uruchomić -->
         <div class="run-box">
-            <p>Launch the interactive terminal hub directly with administrator privileges:</p>
+            <p>Uruchom interaktywny panel terminala bezpośrednio z uprawnieniami administratora:</p>
             <pre><code>sudo python3 dinstall.py</code></pre>
         </div>
     </section>
 
-    <!-- Release Info Table -->
+    <!-- Tabela metadanych -->
     <section class="dinstall-section">
-        <h2>Package Metadata</h2>
+        <h2>Metadane pakietu</h2>
         <table class="metadata-table">
             <tr>
-                <td class="table-key">Release Version:</td>
+                <td class="table-key">Wersja wydania:</td>
                 <td>0.2-beta</td>
             </tr>
             <tr>
-                <td class="table-key">Supported Managers:</td>
+                <td class="table-key">Obsługiwane menedżery:</td>
                 <td><code>apt</code>, <code>dnf</code>, <code>pacman</code>, <code>zypper</code></td>
             </tr>
             <tr>
-                <td class="table-key">Terminal Executable:</td>
+                <td class="table-key">Komenda w terminalu:</td>
                 <td><code>dinstall</code></td>
             </tr>
             <tr>
-                <td class="table-key">Repository Source:</td>
+                <td class="table-key">Źródło repozytorium:</td>
                 <td><a href="https://github.com/DevLabStudy/dinstall" target="_blank" rel="noopener">GitHub / DevLabStudy</a></td>
             </tr>
             <tr>
-                <td class="table-key">Bootstrap Script:</td>
+                <td class="table-key">Skrypt rozruchowy:</td>
                 <td><a href="https://www.devlabstudy.ovh/assets/downloads/install.sh">install.sh</a></td>
             </tr>
         </table>

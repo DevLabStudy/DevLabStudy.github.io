@@ -1,0 +1,8 @@
+Package: devlab-installer
+Version: 1.0.0
+Architecture: all
+Maintainer: Tobiasz Kajzer <devlabstudy@devlabstudy.ovh>
+Depends: python3, whiptail, sudo
+Section: utils
+Priority: optional
+Description: Interaktywny instalator pakietów CLI dla systemu Debian/Ubuntu od DevLabStudy.

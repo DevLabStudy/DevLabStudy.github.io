@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+import subprocess
+import sys
+import os
+
+# Application database with concise English descriptions
+APP_CATALOG = {
+    "System Utilities": [
+        ("nano", "Simple text editor"),
+        ("htop", "Interactive process viewer"),
+        ("curl", "Command line tool for URLs"),
+        ("git", "Version control system"),
+        ("fastfetch", "System information display tool"),
+        ("cowsay", "Talking cow gadget"),
+        ("sl", "Steam locomotive animation"),
+    ],
+    "Services & Servers": [
+        ("docker.io", "Docker container platform"),
+        ("docker-compose", "Multi-container Docker orchestration"),
+        ("vsftpd", "Lightweight FTP server"),
+        ("apache2", "Apache HTTP server"),
+        ("nginx", "Web server and reverse proxy"),
+        ("openssh-server", "SSH server for remote access"),
+    ],
+    "Networking & Homelab": [
+        ("nmap", "Network scanner and audit tool"),
+        ("net-tools", "Classic tools (ifconfig, netstat)"),
+        ("wireguard", "Modern VPN protocol"),
+        ("tshark", "CLI packet analyzer"),
+    ]
+}
+
+def get_apt_prefix():
+    if os.geteuid() == 0:
+        return []
+    return ["sudo"]
+
+def run_whiptail(cmd):
+    result = subprocess.run(cmd, stderr=subprocess.PIPE, text=True)
+    if result.returncode == 0:
+        return result.stderr.strip()
+    return None
+
+def main_menu(selected_packages):
+    while True:
+        menu_items = [
+            "1", "Browse by categories",
+            "2", "Search package (apt)",
+            "3", f"Proceed to install ({len(selected_packages)} selected)",
+            "4", "Exit"
+        ]
+        
+        cmd = [
+            "whiptail", "--title", "DevLabStudy Installer (dinstall)",
+            "--menu", f"Selected packages: {len(selected_packages)}\nChoose an option:",
+            "15", "70", "4"
+        ] + menu_items
+        
+        choice = run_whiptail(cmd)
+        
+        if choice in ["1", '"1"']:
+            category_menu(selected_packages)
+        elif choice in ["2", '"2"']:
+            search_packages(selected_packages)
+        elif choice in ["3", '"3"']:
+            if confirm_and_install(selected_packages):
+                break
+        else:
+            print("Installation cancelled.")
+            sys.exit(0)
+
+def category_menu(selected_packages):
+    cat_keys = list(APP_CATALOG.keys())
+    menu_items = []
+    for idx, cat in enumerate(cat_keys, start=1):
+        menu_items.extend([str(idx), cat])
+        
+    cmd = [
+        "whiptail", "--title", "Package Categories",
+        "--menu", "Select category:", "14", "65", str(len(cat_keys))
+    ] + menu_items
+    
+    choice = run_whiptail(cmd)
+    if choice:
+        cat_index = int(choice.replace('"', '')) - 1
+        selected_cat = cat_keys[cat_index]
+        checklist_menu(selected_cat, APP_CATALOG[selected_cat], selected_packages)
+
+def checklist_menu(title, items, selected_packages):
+    checklist_args = []
+    for pkg, desc in items:
+        status = "ON" if pkg in selected_packages else "OFF"
+        short_desc = (desc[:32] + '...') if len(desc) > 35 else desc
+        checklist_args.extend([pkg, short_desc, status])
+        
+    cmd = [
+        "whiptail", "--title", f"Category: {title}",
+        "--checklist", "SPACE = select/unselect, ENTER = confirm:",
+        "18", "72", "8"
+    ] + checklist_args
+    
+    result = run_whiptail(cmd)
+    if result is not None:
+        chosen_in_cat = [pkg.replace('"', '') for pkg in result.split()]
+        for pkg, _ in items:
+            if pkg in selected_packages and pkg not in chosen_in_cat:
+                selected_packages.remove(pkg)
+            elif pkg in chosen_in_cat and pkg not in selected_packages:
+                selected_packages.append(pkg)
+
+def search_packages(selected_packages):
+    cmd = [
+        "whiptail", "--title", "APT Search",
+        "--inputbox", "Enter package name to search:", "10", "60"
+    ]
+    query = run_whiptail(cmd)
+    if query:
+        query = query.replace('"', '').strip()
+        try:
+            search_out = subprocess.check_output(["apt-cache", "search", query], text=True)
+            lines = [line for line in search_out.splitlines() if line][:8]
+            
+            if not lines:
+                run_whiptail(["whiptail", "--msgbox", "No results found.", "10", "50"])
+                return
+                
+            items = []
+            for line in lines:
+                parts = line.split(" - ", 1)
+                pkg_name = parts[0].strip()
+                desc = parts[1][:30] if len(parts) > 1 else "No description"
+                items.append((pkg_name, desc))
+                
+            checklist_menu(f"Results: {query}", items, selected_packages)
+        except Exception as e:
+            run_whiptail(["whiptail", "--msgbox", f"Error: {e}", "10", "50"])
+
+def confirm_and_install(selected_packages):
+    if not selected_packages:
+        run_whiptail(["whiptail", "--msgbox", "No packages selected!", "10", "50"])
+        return False
+        
+    pkg_list_str = "\n".join([f" • {pkg}" for pkg in selected_packages])
+    cmd = [
+        "whiptail", "--title", "Summary",
+        "--yesno", f"Start installation of following packages?\n\n{pkg_list_str}",
+        "16", "60"
+    ]
+    
+    result = subprocess.run(cmd)
+    if result.returncode == 0:
+        os.system("clear")
+        print("==================================================")
+        print("  DevLabStudy Installer - Package Installation  ")
+        print("==================================================\n")
+        
+        prefix = get_apt_prefix()
+        
+        print("[1/2] Updating package list (apt update)...")
+        subprocess.run(prefix + ["apt", "update"])
+        
+        print("\n[2/2] Installing selected packages...")
+        cmd_install = prefix + ["apt", "install", "-y"] + selected_packages
+        res = subprocess.run(cmd_install)
+        
+        if res.returncode == 0:
+            print("\n[OK] Success! Packages installed.")
+        else:
+            print("\n[Error during package installation.]")
+            
+        input("\nPress ENTER to complete...")
+        return True
+    return False
+
+if __name__ == "__main__":
+    selected_packages = []
+    main_menu(selected_packages)
