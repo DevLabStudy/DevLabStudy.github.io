@@ -19,7 +19,7 @@ Na początek zaktualizuj listę pakietów w systemie, a następnie zainstaluj de
 sudo apt update && sudo apt install vsftpd
 ```
 
-![Instalacja pakietu vsftpd](/assets/images/instalacja_vsftpd.png)
+![Instalacja pakietu vsftpd](/assets/images/instalacja_vsftpd.webp)
 
 Po zakończeniu procesu instalacji sprawdź stan usługi, aby upewnić się, że działa poprawnie:
 
@@ -27,7 +27,7 @@ Po zakończeniu procesu instalacji sprawdź stan usługi, aby upewnić się, że
 sudo systemctl status vsftpd
 ```
 
-![Status usługi vsftpd](/assets/images/status_vsftpd.png)
+![Status usługi vsftpd](/assets/images/status_vsftpd.webp)
 
 ---
 
@@ -45,19 +45,19 @@ W pliku odszukaj i dostosuj następujące parametry (usuwając znak `#` na pocz�
 ```text
 local_enable=YES
 ```
-![Parametr local_enable](/assets/images/local_enable.png)
+![Parametr local_enable](/assets/images/local_enable.webp)
 
 * Zezwól na zapis na serwerze (żeby móc przesyłać pliki z Windowsa):
 ```text
 write_enable=YES
 ```
-![Parametr write_enable](/assets/images/write_enable.png)
+![Parametr write_enable](/assets/images/write_enable.webp)
 
 * Zablokuj użytkowników w ich katalogach domowych (chroot):
 ```text
 chroot_local_user=YES
 ```
-![Parametr chroot_local_user](/assets/images/chroot_local_user.png)
+![Parametr chroot_local_user](/assets/images/chroot_local_user.webp)
 
 Zapisz plik skrótem `Ctrl + O`, potwierdź klawiszem `Enter`, a następnie wyjdź za pomocą `Ctrl + X`.
 
@@ -71,7 +71,7 @@ Stwórz dedykowane konto systemowe, za pomocą którego będziesz logować się 
 sudo adduser ftpuser
 ```
 
-![Tworzenie nowego użytkownika](/assets/images/nowy_user.png)
+![Tworzenie nowego użytkownika](/assets/images/nowy_user.webp)
 
 Podaj i potwierdź bezpieczne hasło dla nowego użytkownika.
 
@@ -86,7 +86,7 @@ sudo ip addr add 10.0.0.1/24 dev enp0s3
 sudo ip link set enp0s3 up
 ```
 
-![Konfiguracja karty sieciowej na Linuksie](/assets/images/karta_sieciowa_linux.png)
+![Konfiguracja karty sieciowej na Linuksie](/assets/images/karta_sieciowa_linux.webp)
 
 Zweryfikuj poprawność przypisania adresu IP komendą:
 
@@ -94,11 +94,11 @@ Zweryfikuj poprawność przypisania adresu IP komendą:
 ip a
 ```
 
-![Weryfikacja adresu IP](/assets/images/weryfikacja_adresu_ip.png)
+![Weryfikacja adresu IP](/assets/images/weryfikacja_adresu_ip.webp)
 
 Upewnij się, że komputer z systemem Windows 11 w tej samej sieci wewnętrznej ma odpowiednio skonfigurowaną kartę (np. adres z puli `10.0.0.x`).
 
-![Konfiguracja karty sieciowej na Windows 11](/assets/images/karta_sieciowa_windows.png)
+![Konfiguracja karty sieciowej na Windows 11](/assets/images/karta_sieciowa_windows.webp)
 
 ---
 
@@ -110,7 +110,7 @@ Ze względów bezpieczeństwa demon `vsftpd` wymaga, aby główny katalog domowy
 sudo chmod a-w /home/ftpuser
 ```
 
-![Nadawanie uprawnień](/assets/images/nadanie_uprawnien.png)
+![Nadawanie uprawnień](/assets/images/nadanie_uprawnien.webp)
 
 Następnie utwórz podkatalog przeznaczony na pliki oraz przypisz do niego odpowiedniego właściciela:
 
@@ -137,6 +137,6 @@ ftp://10.0.0.1
 
 Podczas próby połączenia podaj utworzone dane logowania (`ftpuser` oraz skonfigurowane hasło).
 
-![Wpisywanie hasła FTP](/assets/images/wpisanie_hasla_ftp.png)
+![Wpisywanie hasła FTP](/assets/images/wpisanie_hasla_ftp.webp)
 
 Po pomyślnym uwierzytelnieniu uzyskasz pełny dostęp do przestrzeni dyskowej serwera w sieci wewnętrznej.
