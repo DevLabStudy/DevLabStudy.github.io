@@ -12,7 +12,6 @@
     <!-- Preconnect dla szybszego połączenia z zewnętrznymi zasobami -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:title" content="{{ page.title | default: 'Home' }} | DevLabStudy" />
@@ -38,8 +37,8 @@
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     </noscript>
 
-    <!-- Tailwind CSS z defer (nie blokuje pierwszego renderowania) -->
-    <script defer src="https://cdn.tailwindcss.com"></script>
+    <!-- Statyczny, skompilowany Tailwind CSS -->
+    <link rel="stylesheet" href="{{ '/assets/css/tailwind.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
     <!-- Dynamiczne arkusze stylów -->
     <link id="theme-stylesheet" rel="stylesheet" href="{{ '/assets/themes/light-tech.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -120,6 +119,7 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: clip;
         }
 
         body {
@@ -130,7 +130,6 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow-x: hidden;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
@@ -216,7 +215,7 @@
                 box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-secondary) 38%, transparent) !important;
             }
 
-        /* ── GÓRNY PASEK NAWIGACJI (DESKTOP) ── */
+        /* ── GÓRNY PASEK NAWIGACJI (STICKY / PODĄŻAJĄCY ZA EKRANEM) ── */
         .navbar {
             background: var(--bg-nav);
             border-bottom: 1px solid var(--border);
@@ -225,14 +224,22 @@
             align-items: center;
             justify-content: space-between;
             gap: 16px;
+            position: -webkit-sticky;
             position: sticky;
             top: 0;
+            left: 0;
+            right: 0;
             z-index: 1000;
             width: 100%;
             box-sizing: border-box;
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
+            transition: box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
+
+            .navbar.is-scrolled {
+                box-shadow: 0 8px 28px -6px rgba(15, 23, 42, 0.16);
+            }
 
         .nav-brand {
             font-size: 1.15rem;
@@ -1317,8 +1324,18 @@
             const observer = new MutationObserver(() => updateDynamicFavicon(true));
             observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
 
-            // ── MENU MOBILNE I ZAMYKANIE PO KLIKNIĘCIU POZA ──
+            // ── STICKY NAVBAR CIEŃ PRZY SCROLLOWANIU (PASSIVE LISTENER) ──
             const mainNavbar = document.getElementById('mainNavbar');
+            let isScrolled = false;
+            window.addEventListener('scroll', () => {
+                const shouldBeScrolled = window.scrollY > 10;
+                if (shouldBeScrolled !== isScrolled) {
+                    isScrolled = shouldBeScrolled;
+                    mainNavbar.classList.toggle('is-scrolled', isScrolled);
+                }
+            }, { passive: true });
+
+            // ── MENU MOBILNE I ZAMYKANIE PO KLIKNIĘCIU POZA ──
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
             const navCenter = document.getElementById('navCenter');
 
