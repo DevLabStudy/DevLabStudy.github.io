@@ -8,14 +8,14 @@ permalink: /sponsors
     .sponsors-wrapper {
         display: flex;
         flex-direction: column;
-        gap: 42px;
+        gap: 44px;
     }
 
-    /* Nagłówek sekcji w stylu terminalowym */
+    /* Nagłówek sekcji */
     .tier-header {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 8px;
         margin-bottom: 18px;
     }
 
@@ -23,16 +23,17 @@ permalink: /sponsors
         display: flex;
         align-items: center;
         gap: 12px;
+        flex-wrap: wrap;
     }
 
     .tier-index {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 800;
         color: var(--accent-primary);
         background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
         border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
-        padding: 3px 8px;
+        padding: 3px 9px;
         border-radius: 6px;
         letter-spacing: 0.5px;
     }
@@ -46,8 +47,20 @@ permalink: /sponsors
         letter-spacing: -0.3px;
     }
 
+    .tier-count {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        background: color-mix(in srgb, var(--text-main) 5%, transparent);
+        border: 1px solid var(--border);
+        padding: 2px 8px;
+        border-radius: 999px;
+    }
+
     .tier-line {
         flex: 1;
+        min-width: 24px;
         height: 1px;
         background: var(--border);
     }
@@ -60,7 +73,7 @@ permalink: /sponsors
         font-family: 'Inter', sans-serif;
     }
 
-    /* Siatka kart Bento (szersze, pełne karty zamiast małych kafelków z dziurami) */
+    /* Siatka kart */
     .bento-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -68,7 +81,7 @@ permalink: /sponsors
         align-items: stretch;
     }
 
-    /* Główna karta partnera */
+    /* Karta partnera */
     .partner-card {
         background: var(--card-bg);
         border: 1px solid var(--border);
@@ -76,13 +89,10 @@ permalink: /sponsors
         padding: 20px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
         gap: 16px;
         transition: all 0.25s ease;
         backdrop-filter: blur(10px);
         box-shadow: var(--card-shadow);
-        position: relative;
-        overflow: hidden;
     }
 
         .partner-card:hover {
@@ -91,7 +101,11 @@ permalink: /sponsors
             box-shadow: 0 12px 28px color-mix(in srgb, var(--accent-primary) 16%, transparent);
         }
 
-    /* Górny pasek karty: status + strzałka */
+    /* Lekkie wyróżnienie dla kluczowego wsparcia sprzętowego */
+    .partner-card--featured {
+        border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border));
+    }
+
     .partner-card-top {
         display: flex;
         align-items: center;
@@ -112,11 +126,16 @@ permalink: /sponsors
         border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
     }
 
+    .status-pill--muted {
+        background: color-mix(in srgb, var(--text-main) 6%, transparent);
+        color: var(--text-muted);
+        border-color: var(--border);
+    }
+
     .external-hint {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         color: var(--text-muted);
-        text-decoration: none;
         transition: color 0.2s ease;
     }
 
@@ -124,7 +143,7 @@ permalink: /sponsors
         color: var(--accent-primary);
     }
 
-    /* Ekspozycja logo */
+    /* Ekspozycja logotypu */
     .logo-stage {
         height: 84px;
         border-radius: 10px;
@@ -133,7 +152,6 @@ permalink: /sponsors
         justify-content: center;
         padding: 14px 20px;
         text-decoration: none;
-        transition: transform 0.25s ease;
     }
 
     .logo-stage-light {
@@ -158,10 +176,10 @@ permalink: /sponsors
         transform: scale(1.16);
     }
 
-    /* Treść wewnątrz karty */
+    /* Treść karty */
     .partner-info h3 {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.95rem;
+        font-size: 0.96rem;
         font-weight: 800;
         color: var(--text-main);
         margin: 0 0 6px 0;
@@ -175,10 +193,12 @@ permalink: /sponsors
         margin: 0;
     }
 
-    /* Dolny przycisk akcji lub kopiowania kodu */
+    /* Akcje na dole karty */
     .partner-action {
         margin-top: auto;
-        padding-top: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
     }
 
     .partner-link-btn {
@@ -206,9 +226,8 @@ permalink: /sponsors
             background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
         }
 
-    /* Przycisk kodu rabatowego */
     .promo-code-btn {
-        background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+        background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
         border: 1px dashed var(--accent-primary);
         border-radius: 8px;
         padding: 9px 14px;
@@ -219,17 +238,19 @@ permalink: /sponsors
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 10px;
         transition: all 0.2s ease;
         width: 100%;
+        box-sizing: border-box;
     }
 
         .promo-code-btn:hover {
-            background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+            background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
         }
 
         .promo-code-btn .code-label {
             color: var(--text-muted);
-            font-size: 0.7rem;
+            font-size: 0.69rem;
             font-weight: 700;
         }
 
@@ -249,7 +270,7 @@ permalink: /sponsors
                 color: #22c55e;
             }
 
-    /* Karta zaproszenia do danej sekcji (zamiast 3 pustych slotów) */
+    /* Karta zaproszenia do kategorii */
     .open-slot-card {
         background: transparent;
         border: 1px dashed var(--border);
@@ -302,11 +323,11 @@ permalink: /sponsors
         font-family: 'Inter', sans-serif;
         font-size: 0.78rem;
         color: var(--text-muted);
-        max-width: 220px;
+        max-width: 230px;
         line-height: 1.45;
     }
 
-    /* Dolny baner CTA */
+    /* Baner CTA */
     .cta-banner {
         background: linear-gradient( 135deg, color-mix(in srgb, var(--accent-primary) 12%, var(--card-bg)), var(--card-bg) );
         border: 1px solid color-mix(in srgb, var(--accent-primary) 45%, var(--border));
@@ -368,21 +389,22 @@ permalink: /sponsors
 
 <div class="sponsors-wrapper">
 
-    <!-- 01. PARTNERZY SPRZĘTOWI -->
+    <!-- 01. INFRASTRUKTURA & HARDWARE -->
     <section>
         <div class="tier-header">
             <div class="tier-badge-row">
                 <span class="tier-index">01 // HARDWARE</span>
-                <h2 class="tier-title">Partnerzy Sprzętowi &amp; RACK</h2>
+                <h2 class="tier-title">Infrastruktura &amp; Sprzęt RACK</h2>
+                <span class="tier-count">1 AKTYWNY</span>
                 <div class="tier-line"></div>
             </div>
-            <p class="tier-subtitle">Marki dostarczające fizyczną infrastrukturę do laboratorium DevLabStudy — szafy RACK, przełączniki PoE+, okablowanie strukturalne oraz podzespoły testowe.</p>
+            <p class="tier-subtitle">Fizyczne zaplecze sieciowe i serwerowe budujące domowy lab DevLabStudy.</p>
         </div>
 
         <div class="bento-grid">
-            <article class="partner-card">
+            <article class="partner-card partner-card--featured">
                 <div class="partner-card-top">
-                    <span class="status-pill">Wsparcie: Infrastruktura</span>
+                    <span class="status-pill">Wsparcie sprzętowe</span>
                     <span class="external-hint">lanberg.eu ↗</span>
                 </div>
                 <a href="https://lanberg.eu" target="_blank" rel="noopener noreferrer" class="logo-stage logo-stage-light" title="Lanberg - Sprzęt sieciowy i szafy RACK">
@@ -390,7 +412,7 @@ permalink: /sponsors
                 </a>
                 <div class="partner-info">
                     <h3>Lanberg</h3>
-                    <p>Szafa wisząca 12U 19", otwarte stelaże 10", zarządzalny switch 24-portowy PoE+, patch panele, listwy PDU oraz okablowanie Cat6.</p>
+                    <p>Szafa wisząca 12U 19", otwarte stelaże 10", zarządzalny switch 24-portowy PoE+, patch panele, PDU oraz okablowanie Cat6 w głównym labie.</p>
                 </div>
                 <div class="partner-action">
                     <a href="https://lanberg.eu" target="_blank" rel="noopener noreferrer" class="partner-link-btn">Odwiedź stronę partnera →</a>
@@ -399,45 +421,71 @@ permalink: /sponsors
 
             <a href="mailto:contact@devlabstudy.ovh?subject=Wsp%C3%B3%C5%82praca%20sprz%C4%99towa%20-%20DevLabStudy" class="open-slot-card">
                 <div class="open-slot-icon">+</div>
-                <div class="open-slot-title">Miejsce dla marki Hardware</div>
-                <div class="open-slot-desc">Szukasz testów sprzętu sieciowego, serwerowego lub akcesoriów RACK w realnym homelabie? Napisz.</div>
+                <div class="open-slot-title">Kolejna marka Hardware</div>
+                <div class="open-slot-desc">Switche, dyski, obudowy, UPS-y lub sprzęt sieciowy do testów i recenzji w labie.</div>
             </a>
         </div>
     </section>
 
-    <!-- 02. PARTNERZY TECHNOLOGICZNI -->
+    <!-- 02. AFILIACJA & SPOŁECZNOŚĆ -->
     <section>
         <div class="tier-header">
             <div class="tier-badge-row">
-                <span class="tier-index">02 // CLOUD &amp; SOFTWARE</span>
-                <h2 class="tier-title">Partnerzy Technologiczni</h2>
+                <span class="tier-index">02 // COMMUNITY</span>
+                <h2 class="tier-title">Afiliacja &amp; Kody dla Społeczności</h2>
+                <span class="tier-count">1 AKTYWNY</span>
                 <div class="tier-line"></div>
             </div>
-            <p class="tier-subtitle">Dostawcy chmury, środowisk serwerowych i oprogramowania wspierający produkcję materiałów oraz rozwój projektów open-source.</p>
+            <p class="tier-subtitle">Rozwiązania ze zniżką dla widzów i czytelników — oszczędzasz na starcie i wspierasz kanał.</p>
         </div>
 
         <div class="bento-grid">
             <article class="partner-card">
                 <div class="partner-card-top">
-                    <span class="status-pill">Status: Licencja PRO</span>
-                    <span class="external-hint">tapelark.com ↗</span>
+                    <span class="status-pill">Rabat -10% dla widzów</span>
+                    <span class="external-hint">fygonas.com ↗</span>
                 </div>
-                <a href="https://tapelark.com/pl/" target="_blank" rel="noopener noreferrer" class="logo-stage logo-stage-cream" title="Tapelark - rejestrator dźwięku dla Linuksa i macOS">
-                    <img src="{{ '/assets/images/tepelark.webp' | relative_url }}" alt="Tapelark Logo" class="logo-tapelark">
+                <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener noreferrer" class="logo-stage logo-stage-light" title="FygoOS - System zarządzania pamięcią masową i NAS">
+                    <img src="{{ '/assets/images/logo.webp' | relative_url }}" alt="FygoOS Logo">
                 </a>
                 <div class="partner-info">
-                    <h3>Tapelark</h3>
-                    <p>Profesjonalny rejestrator dźwięku dla systemów Linux i macOS wykorzystywany podczas nagrywania materiałów technicznych i tutoriali.</p>
+                    <h3>FygoNAS</h3>
+                    <p>System do budowy własnego serwera NAS i zarządzania przestrzenią dyskową. Kod obniża cenę o 10%, a link wspiera rozwój DevLabStudy.</p>
                 </div>
                 <div class="partner-action">
-                    <a href="https://tapelark.com/pl/" target="_blank" rel="noopener noreferrer" class="partner-link-btn">Sprawdź narzędzie →</a>
+                    <button type="button" class="promo-code-btn" onclick="copySponsorCode(this, '6Y4MFZ')" title="Kliknij, aby skopiować kod rabatowy -10%">
+                        <span class="code-label">KOD RABATOWY -10%:</span>
+                        <span class="code-value">6Y4MFZ</span>
+                    </button>
+                    <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener noreferrer" class="partner-link-btn">Przejdź z linkiem partnerskim →</a>
                 </div>
             </article>
 
-            <!-- GOTOWY BLOK POD OVHCLOUD (odkomentuj po dopięciu współpracy)
+            <a href="mailto:contact@devlabstudy.ovh?subject=Program%20partnerski%20%2F%20kod%20rabatowy%20-%20DevLabStudy" class="open-slot-card">
+                <div class="open-slot-icon">+</div>
+                <div class="open-slot-title">Nowy kod lub afiliacja</div>
+                <div class="open-slot-desc">Masz produkt lub usługę przydatną w homelabie, sieciach albo programowaniu?</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 03. CHMURA & SERWERY -->
+    <section>
+        <div class="tier-header">
+            <div class="tier-badge-row">
+                <span class="tier-index">03 // CLOUD</span>
+                <h2 class="tier-title">Chmura &amp; Infrastruktura Serwerowa</h2>
+                <span class="tier-count">W PRZYGOTOWANIU</span>
+                <div class="tier-line"></div>
+            </div>
+            <p class="tier-subtitle">Środowiska VPS, węzły testowe i zasoby chmurowe do projektów webowych oraz sieciowych.</p>
+        </div>
+
+        <div class="bento-grid">
+            <!-- GOTOWY BLOK POD OVHCLOUD (odkomentuj po potwierdzeniu współpracy)
             <article class="partner-card">
                 <div class="partner-card-top">
-                    <span class="status-pill">Wsparcie: Cloud &amp; VPS</span>
+                    <span class="status-pill">Wsparcie chmurowe</span>
                     <span class="external-hint">ovhcloud.com ↗</span>
                 </div>
                 <a href="https://www.ovhcloud.com/pl/" target="_blank" rel="noopener noreferrer" class="logo-stage logo-stage-light" title="OVHcloud - Infrastruktura Cloud i serwery VPS">
@@ -445,7 +493,7 @@ permalink: /sponsors
                 </a>
                 <div class="partner-info">
                     <h3>OVHcloud</h3>
-                    <p>Zewnętrzna infrastruktura serwerowa VPS oraz zasoby chmurowe do testów sieciowych, wirtualizacji i hostingu usług.</p>
+                    <p>Zasoby VPS i infrastruktura chmurowa wykorzystywana do testów sieciowych, wdrożeń i projektów DevLabStudy.</p>
                 </div>
                 <div class="partner-action">
                     <a href="https://www.ovhcloud.com/pl/" target="_blank" rel="noopener noreferrer" class="partner-link-btn">Odwiedź OVHcloud →</a>
@@ -453,53 +501,57 @@ permalink: /sponsors
             </article>
             -->
 
-            <a href="mailto:contact@devlabstudy.ovh?subject=Wsp%C3%B3%C5%82praca%20Software%20%2F%20Cloud%20-%20DevLabStudy" class="open-slot-card">
+            <a href="mailto:contact@devlabstudy.ovh?subject=Wsp%C3%B3%C5%82praca%20Cloud%20%2F%20VPS%20-%20DevLabStudy" class="open-slot-card">
                 <div class="open-slot-icon">+</div>
-                <div class="open-slot-title">Miejsce dla Cloud / Software</div>
-                <div class="open-slot-desc">Udostępniasz VPS, storage lub narzędzia dla administratorów i developerów? Dołącz do ekosystemu.</div>
+                <div class="open-slot-title">Partner Chmurowy / VPS</div>
+                <div class="open-slot-desc">Instancje VPS, hosting lub storage do realnych testów wydajnościowych i tutoriali.</div>
             </a>
         </div>
     </section>
 
-    <!-- 03. AFILIACJA I KODY RABATOWE -->
+    <!-- 04. NARZĘDZIA & OPROGRAMOWANIE -->
     <section>
         <div class="tier-header">
             <div class="tier-badge-row">
-                <span class="tier-index">03 // COMMUNITY PERKS</span>
-                <h2 class="tier-title">Afiliacja i Zniżki dla Widzów</h2>
+                <span class="tier-index">04 // TOOLS</span>
+                <h2 class="tier-title">Narzędzia &amp; Licencje Software</h2>
+                <span class="tier-count">1 AKTYWNY</span>
                 <div class="tier-line"></div>
             </div>
-            <p class="tier-subtitle">Sprawdzone rozwiązania ze zniżką dla społeczności DevLabStudy — korzystając z kodu, oszczędzasz i bezpośrednio wspierasz rozwój laboratorium.</p>
+            <p class="tier-subtitle">Programy i licencje wspierające codzienną pracę, nagrywanie i produkcję materiałów.</p>
         </div>
 
         <div class="bento-grid">
             <article class="partner-card">
                 <div class="partner-card-top">
-                    <span class="status-pill">Rabat: -10% z kodem</span>
-                    <span class="external-hint">fygonas.com ↗</span>
+                    <span class="status-pill status-pill--muted">Licencja PRO</span>
+                    <span class="external-hint">tapelark.com ↗</span>
                 </div>
-                <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener noreferrer" class="logo-stage logo-stage-light" title="FygoOS - System zarządzania pamięcią masową i NAS">
-                    <img src="{{ '/assets/images/logo.webp' | relative_url }}" alt="FygoOS Logo">
+                <a href="https://tapelark.com/pl/" target="_blank" rel="noopener noreferrer" class="logo-stage logo-stage-cream" title="Tapelark - rejestrator dźwięku dla Linuksa i macOS">
+                    <img src="{{ '/assets/images/tepelark.webp' | relative_url }}" alt="Tapelark Logo" class="logo-tapelark">
                 </a>
                 <div class="partner-info">
-                    <h3>FygoOS</h3>
-                    <p>Lekki system operacyjny do budowy własnego serwera NAS oraz zarządzania macierzami dyskowymi w domowym labie.</p>
+                    <h3>Tapelark</h3>
+                    <p>Narzędzie do nagrywania dźwięku na systemach Linux i macOS używane w zapleczu produkcyjnym przy materiałach wideo.</p>
                 </div>
                 <div class="partner-action">
-                    <button type="button" class="promo-code-btn" onclick="copySponsorCode(this, '6Y4MFZ')" title="Kliknij, aby skopiować kod rabatowy -10%">
-                        <span class="code-label">KLIKNIJ ABY SKOPIOWAĆ:</span>
-                        <span class="code-value">6Y4MFZ</span>
-                    </button>
+                    <a href="https://tapelark.com/pl/" target="_blank" rel="noopener noreferrer" class="partner-link-btn">Sprawdź narzędzie →</a>
                 </div>
             </article>
+
+            <a href="mailto:contact@devlabstudy.ovh?subject=Wsp%C3%B3%C5%82praca%20Software%20-%20DevLabStudy" class="open-slot-card">
+                <div class="open-slot-icon">+</div>
+                <div class="open-slot-title">Narzędzia dla twórców i sysadminów</div>
+                <div class="open-slot-desc">Aplikacje desktopowe, narzędzia dev/ops lub licencje pod testy w praktyce.</div>
+            </a>
         </div>
     </section>
 
-    <!-- DOLNY BANER CTA -->
+    <!-- BANER CTA -->
     <div class="cta-banner">
         <div class="cta-text">
-            <h2>Chcesz zostać partnerem DevLabStudy?</h2>
-            <p>Tworzymy praktyczne materiały o sieciach, wirtualizacji Proxmox VE, serwerach RACK i narzędziach Linux/Rust. Chętnie przetestujemy Twój sprzęt lub usługę w realnym środowisku.</p>
+            <h2>Chcesz nawiązać współpracę z DevLabStudy?</h2>
+            <p>Łączymy praktyczne testy sieciowe, wirtualizację Proxmox VE, sprzęt RACK i projekty open-source z przejrzystą prezentacją w materiałach wideo oraz na stronie.</p>
         </div>
         <a href="mailto:contact@devlabstudy.ovh?subject=Propozycja%20wsp%C3%B3%C5%82pracy%20-%20DevLabStudy" class="contact-btn">Nawiąż współpracę →</a>
     </div>
@@ -511,25 +563,32 @@ permalink: /sponsors
         const valueEl = btn.querySelector('.code-value');
         const labelEl = btn.querySelector('.code-label');
 
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(code);
-        } else {
-            const tempInput = document.createElement('input');
-            tempInput.value = code;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-        }
-
-        btn.classList.add('copied');
-        labelEl.textContent = '✓ SKOPIOWANO KOD:';
-        valueEl.textContent = code;
-
-        setTimeout(() => {
-            btn.classList.remove('copied');
-            labelEl.textContent = 'KLIKNIJ ABY SKOPIOWAĆ:';
+        const finishCopy = () => {
+            btn.classList.add('copied');
+            labelEl.textContent = '✓ SKOPIOWANO KOD:';
             valueEl.textContent = code;
-        }, 2000);
+
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                labelEl.textContent = 'KOD RABATOWY -10%:';
+                valueEl.textContent = code;
+            }, 2000);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(code).then(finishCopy).catch(() => fallbackCopy(code, finishCopy));
+        } else {
+            fallbackCopy(code, finishCopy);
+        }
+    }
+
+    function fallbackCopy(code, callback) {
+        const tempInput = document.createElement('input');
+        tempInput.value = code;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        callback();
     }
 </script>
