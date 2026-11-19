@@ -45,15 +45,44 @@ layout: default
         }
     }
 
+    .guide-header-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.8rem;
+    }
+
     .guide-header-tag {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.75rem;
         color: var(--accent-primary);
         text-transform: uppercase;
         letter-spacing: 2px;
-        margin-bottom: 0.8rem;
         font-weight: 700;
     }
+
+    .guide-category-badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--accent-secondary);
+        background: color-mix(in srgb, var(--accent-secondary) 11%, var(--bg-body));
+        border: 1px solid color-mix(in srgb, var(--accent-secondary) 32%, transparent);
+        padding: 0.3rem 0.7rem;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+        .guide-category-badge:hover {
+            background: var(--accent-secondary);
+            color: var(--card-bg);
+            border-color: var(--accent-secondary);
+        }
 
     .guide-title {
         font-size: clamp(1.8rem, 3vw, 2.6rem);
@@ -475,11 +504,16 @@ layout: default
         }
 </style>
 
-<div class="guide-page-wrapper">
+{% assign detected_category = page.category | default: "PORADNIK" | strip | upcase %}
+
+<div class="guide-page-wrapper" data-category="{{ detected_category | escape }}">
 
     <!-- LEWA KOLUMNA: TREŚĆ I POBIERANIE PDF -->
     <div class="guide-content-area">
-        <div class="guide-header-tag">// Baza Wiedzy DevLabStudy</div>
+        <div class="guide-header-top">
+            <div class="guide-header-tag">// Baza Wiedzy DevLabStudy</div>
+            <a href="{{ '/poradniki' | relative_url }}" class="guide-category-badge" title="Zobacz wszystkie poradniki w bazie">[{{ detected_category }}] &rarr;</a>
+        </div>
         <h1 class="guide-title">{{ page.title }}</h1>
 
         <div class="guide-intro-box">

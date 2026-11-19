@@ -3,7 +3,8 @@ layout: poradnik
 title: "Jak skonfigurować bezpieczny serwer FTP (vsftpd) na Debianie i podłączyć go do Windowsa 11?"
 description: "Kompleksowy poradnik krok po kroku: instalacja vsftpd, konfiguracja uprawnień chroot, zmiana statycznego IP w sieci wewnętrznej oraz montowanie udziału FTP na Windows 11."
 date: 2026-11-17
-category: "SYSTEMY / LINUX"
+category: "LINUX"
+tags: [linux, debian, vsftpd, ftp, chroot, sieci, windows-11, inf02]
 pdf_url: "/assets/downloads/pdfs/2026-11-17_Poradnik_vsftpd_Debian_Windows_11.pdf"
 ---
 

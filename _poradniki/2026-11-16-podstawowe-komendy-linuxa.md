@@ -3,7 +3,8 @@ layout: poradnik
 title: "Kompletny przewodnik po terminalu Linux — podstawowe komendy dla każdej dystrybucji"
 description: "Praktyczna ściągawka i instrukcja obsługi wiersza poleceń (CLI) w systemach Linux. Nawigacja po systemie plików, uprawnienia, procesy, sieć oraz menedżery pakietów (APT, DNF, Pacman, Zypper)."
 date: 2026-11-16
-category: "LINUX / ADMINISTRACJA"
+category: "LINUX"
+tags: [linux, cli, terminal, bash, zsh, uprawnienia, systemd, sieci, apt, dnf, pacman, zypper, inf02]
 pdf_url: "/assets/downloads/pdfs/linux-komendy.pdf"
 ---
 
@@ -15,14 +16,14 @@ pdf_url: "/assets/downloads/pdfs/linux-komendy.pdf"
 
 Struktura katalogów w systemie Linux opiera się na jednym drzewie zaczynającym się od katalogu głównego (`/`). Większość operacji na plikach wykonasz za pomocą kilku podstawowych narzędzi:
 
-* `pwd` — wyświetla pełną ścieżkę bieżącego katalogu roboczego (*Print Working Directory*).
-* `ls -la` — listuje wszystkie pliki i katalogi (wraz z ukrytymi zaczynającymi się od kropki) oraz ich uprawnieniami i rozmiarem.
-* `cd /sciezka/do/katalogu` — zmienia bieżący katalog (`cd ..` cofa o poziom wyżej, `cd ~` przenosi do katalogu domowego).
-* `mkdir -p projekt/src` — tworzy nowy katalog wraz z brakującymi katalogami nadrzędnymi.
-* `cp -r zrodlo/ cel/` — kopiuje pliki lub całe katalogi rekurencyjnie (`-r`).
-* `mv stara_nazwa.txt nowa_nazwa.txt` — przenosi pliki lub zmienia ich nazwę.
-* `rm -rf katalog/` — trwale usuwa pliki lub niepuste katalogi bez pytania o potwierdzenie (używaj ostrożnie).
-* `cat`, `less`, `head -n 20`, `tail -f /var/log/syslog` — podgląd zawartości plików tekstowych oraz śledzenie logów systemowych na żywo.
+- `pwd` — wyświetla pełną ścieżkę bieżącego katalogu roboczego (*Print Working Directory*).
+- `ls -la` — listuje wszystkie pliki i katalogi (wraz z ukrytymi zaczynającymi się od kropki) oraz ich uprawnieniami i rozmiarem.
+- `cd /sciezka/do/katalogu` — zmienia bieżący katalog (`cd ..` cofa o poziom wyżej, `cd ~` przenosi do katalogu domowego).
+- `mkdir -p projekt/src` — tworzy nowy katalog wraz z brakującymi katalogami nadrzędnymi.
+- `cp -r zrodlo/ cel/` — kopiuje pliki lub całe katalogi rekurencyjnie (`-r`).
+- `mv stara_nazwa.txt nowa_nazwa.txt` — przenosi pliki lub zmienia ich nazwę.
+- `rm -rf katalog/` — trwale usuwa pliki lub niepuste katalogi bez pytania o potwierdzenie (używaj ostrożnie).
+- `cat`, `less`, `head -n 20`, `tail -f /var/log/syslog` — podgląd zawartości plików tekstowych oraz śledzenie logów systemowych na żywo.
 
 ---
 
@@ -32,10 +33,10 @@ Linux jest systemem wieloużytkownikowym, w którym każdy plik i katalog posiad
 
 1. **Podnoszenie uprawnień:** Poprzedzenie polecenia komendą `sudo` (np. `sudo apt update`) wykonuje je z uprawnieniami administratora (`root`).
 2. **Zmiana uprawnień (`chmod`):**
-   * `chmod +x skrypt.sh` — nadaje plikowi prawo do uruchamiania jako program.
-   * `chmod 640 tajny_plik.conf` — ustawia pełny odczyt/zapis dla właściciela (`6`), tylko odczyt dla grupy (`4`) i brak dostępu dla pozostałych (`0`).
+  - `chmod +x skrypt.sh` — nadaje plikowi prawo do uruchamiania jako program.
+  - `chmod 640 tajny_plik.conf` — ustawia pełny odczyt/zapis dla właściciela (`6`), tylko odczyt dla grupy (`4`) i brak dostępu dla pozostałych (`0`).
 3. **Zmiana właściciela (`chown`):**
-   * `sudo chown -R uzytkownik:grupa /var/www/html` — zmienia właściciela i grupę dla całego katalogu i jego zawartości.
+  - `sudo chown -R uzytkownik:grupa /var/www/html` — zmienia właściciela i grupę dla całego katalogu i jego zawartości.
 
 ---
 
@@ -57,13 +58,13 @@ Podstawowe narzędzia GNU/Linux są wspólne dla wszystkich systemów, natomiast
 
 Do szybkiej diagnostyki obciążenia serwera lub stacji roboczej służą wbudowane narzędzia systemowe:
 
-* `htop` lub `top` — interaktywny podgląd użycia CPU, pamięci RAM, swap oraz aktywnych procesów.
-* `ps aux | grep nazwa` — wyszukuje konkretny uruchomiony proces i jego identyfikator **PID**.
-* `kill -9 <PID>` — wymusza natychmiastowe zakończenie zawieszonego procesu o podanym numerze PID.
-* `free -h` — wyświetla zużycie pamięci RAM i przestrzeni wymiany w czytelnych jednostkach (`Gi`, `Mi`).
-* `df -h` — pokazuje wolne i zajęte miejsce na wszystkich zamontowanych partycjach.
-* `du -sh *` — oblicza sumaryczny rozmiar każdego pliku i podkatalogu w bieżącej lokalizacji.
-* `lsblk` — prezentuje drzewo dysków fizycznych, partycji oraz punktów montowania.
+- `htop` lub `top` — interaktywny podgląd użycia CPU, pamięci RAM, swap oraz aktywnych procesów.
+- `ps aux | grep nazwa` — wyszukuje konkretny uruchomiony proces i jego identyfikator **PID**.
+- `kill -9 <PID>` — wymusza natychmiastowe zakończenie zawieszonego procesu o podanym numerze PID.
+- `free -h` — wyświetla zużycie pamięci RAM i przestrzeni wymiany w czytelnych jednostkach (`Gi`, `Mi`).
+- `df -h` — pokazuje wolne i zajęte miejsce na wszystkich zamontowanych partycjach.
+- `du -sh *` — oblicza sumaryczny rozmiar każdego pliku i podkatalogu w bieżącej lokalizacji.
+- `lsblk` — prezentuje drzewo dysków fizycznych, partycji oraz punktów montowania.
 
 ---
 
@@ -72,13 +73,13 @@ Do szybkiej diagnostyki obciążenia serwera lub stacji roboczej służą wbudow
 W nowoczesnych dystrybucjach za uruchamianie demonów i usług w tle odpowiada `systemd`, a konfigurację sieciową sprawdzisz za pomocą pakietu `iproute2`:
 
 1. **Kontrola usług (`systemctl`):**
-   * `sudo systemctl status nginx` — sprawdza aktualny stan usługi i ostatnie wpisy z jej dziennika.
-   * `sudo systemctl restart ssh` — restartuje usługę po zmianie pliku konfiguracyjnego.
-   * `sudo systemctl enable --now docker` — włącza autostart usługi przy rozruchu systemu i uruchamia ją natychmiast.
-   * `journalctl -u nginx -n 50 --no-pager` — wyświetla ostatnie 50 linii logów konkretnej usługi.
+  - `sudo systemctl status nginx` — sprawdza aktualny stan usługi i ostatnie wpisy z jej dziennika.
+  - `sudo systemctl restart ssh` — restartuje usługę po zmianie pliku konfiguracyjnego.
+  - `sudo systemctl enable --now docker` — włącza autostart usługi przy rozruchu systemu i uruchamia ją natychmiast.
+  - `journalctl -u nginx -n 50 --no-pager` — wyświetla ostatnie 50 linii logów konkretnej usługi.
 2. **Narzędzia sieciowe:**
-   * `ip a` oraz `ip r` — wyświetla przypisane adresy IP na interfejsach sieciowych oraz tablicę routingu (bramę domyślną).
-   * `ss -tulpn` — pokazuje wszystkie otwarte porty nasłuchujące TCP/UDP wraz z przypisanymi do nich procesami.
-   * `ping -c 4 1.1.1.1` — testuje łączność sieciową i opóźnienia.
-   * `curl -I https://devlabstudy.ovh` — pobiera nagłówki odpowiedzi HTTP serwera.
-   * `ssh uzytkownik@192.168.9.10` — nawiązuje szyfrowane połączenie zdalne z innym hostem.
+  - `ip a` oraz `ip r` — wyświetla przypisane adresy IP na interfejsach sieciowych oraz tablicę routingu (bramę domyślną).
+  - `ss -tulpn` — pokazuje wszystkie otwarte porty nasłuchujące TCP/UDP wraz z przypisanymi do nich procesami.
+  - `ping -c 4 1.1.1.1` — testuje łączność sieciową i opóźnienia.
+  - `curl -I https://devlabstudy.ovh` — pobiera nagłówki odpowiedzi HTTP serwera.
+  - `ssh uzytkownik@192.168.9.10` — nawiązuje szyfrowane połączenie zdalne z innym hostem.

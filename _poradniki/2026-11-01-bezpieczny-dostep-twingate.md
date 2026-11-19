@@ -3,7 +3,8 @@ layout: poradnik
 title: "Jak skonfigurować bezpieczny dostęp do domowej sieci z każdego miejsca przez Twingate?"
 description: "Porzuć skomplikowane przekierowywanie portów i tradycyjne VPN-y. Wdróż nowoczesny dostęp Zero Trust do swojego homelaba w kilkanaście minut."
 date: 2026-11-01
-category: "SIECI / HOMELAB"
+category: "VPN"
+tags: [twingate, zero-trust, homelab, zdalny-dostep, docker, proxmox]
 pdf_url: "/assets/downloads/pdfs/twingate.pdf"
 ---
 
@@ -16,8 +17,8 @@ pdf_url: "/assets/downloads/pdfs/twingate.pdf"
 Tradycyjne sieci VPN dają urządzeniu pełny dostęp do całej podsieci po uwierzytelnieniu. **Twingate** działa inaczej – zapewnia dostęp wyłącznie do konkretnych, autoryzowanych zasobów (np. pojedynczych adresów IP w homelabie), nie wymagając przy tym publicznego adresu IP ani przekierowywania portów (Port Forwarding) na domowym routerze.
 
 Całość opiera się na dwóch głównych elementach:
-* **Controller / Chmura:** Zarządza uwierzytelnianiem użytkowników i uprawnieniami.
-* **Connector:** Lekki komponent uruchomiony w Twojej sieci domowej, który inicjuje bezpieczny tunel wyjściowy (outbound-only).
+- **Controller / Chmura:** Zarządza uwierzytelnianiem użytkowników i uprawnieniami.
+- **Connector:** Lekki komponent uruchomiony w Twojej sieci domowej, który inicjuje bezpieczny tunel wyjściowy (outbound-only).
 
 ---
 
