@@ -415,6 +415,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
             color: var(--text-main);
             background-color: transparent;
             padding: 11px 15px;
@@ -433,6 +434,18 @@
                 color: var(--accent-primary);
                 background: color-mix(in srgb,var(--accent-primary) 8%,transparent)
             }
+
+        .dropdown-item-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap
+        }
+
+        .dropdown-arrow {
+            flex-shrink: 0;
+            opacity: .75
+        }
 
         .badge-work {
             font-size: .6rem;
@@ -1038,8 +1051,8 @@
                 <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}">Usługi ▾</a>
                 <div class="dropdown-content">
                     <div class="dropdown-links-wrapper">
-                        <a href="/webcraft"><span class="notranslate" translate="no">WebCraft</span> Studio <span>↗</span></a>
-                        <a href="/script"><span class="notranslate" translate="no">ScriptCraft</span> CLI <span>↗</span></a>
+                        <a href="/webcraft"><span class="dropdown-item-title"><span class="notranslate" translate="no">WebCraft</span> Studio</span><span class="dropdown-arrow" aria-hidden="true">↗</span></a>
+                        <a href="/script"><span class="dropdown-item-title"><span class="notranslate" translate="no">ScriptCraft</span> CLI</span><span class="dropdown-arrow" aria-hidden="true">↗</span></a>
                     </div>
                 </div>
             </div>
@@ -1050,21 +1063,21 @@
                 <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Aplikacje ▾</a>
                 <div class="dropdown-content">
                     <div class="dropdown-links-wrapper">
-                        <a href="/orbit"><span class="notranslate" translate="no">Orbit</span> Dashboard <span>↗</span></a>
+                        <a href="/orbit"><span class="dropdown-item-title"><span class="notranslate" translate="no">Orbit</span> Dashboard</span><span class="dropdown-arrow" aria-hidden="true">↗</span></a>
                         <div class="disabled-link">
                             <span class="link-text">Homelab Control Center</span>
                             <span class="beta-hover-text">[ Awaiting Certificate ]</span>
                             <span class="badge-work">In Work</span>
                         </div>
-                        <a href="/dinstall"><span class="notranslate" translate="no">dinstall</span> CLI <span>↗</span></a>
-                        <a href="/pulse"><span class="notranslate" translate="no">Pulse</span> Lang (DSL) <span>↗</span></a>
-                        <a href="/disk"><span class="notranslate" translate="no">ScriptDisk</span> <span>↗</span></a>
+                        <a href="/dinstall"><span class="dropdown-item-title"><span class="notranslate" translate="no">dinstall</span> CLI</span><span class="dropdown-arrow" aria-hidden="true">↗</span></a>
+                        <a href="/pulse"><span class="dropdown-item-title"><span class="notranslate" translate="no">Pulse</span> Lang (DSL)</span><span class="dropdown-arrow" aria-hidden="true">↗</span></a>
+                        <a href="/disk"><span class="dropdown-item-title"><span class="notranslate" translate="no">DiskScript</span></span><span class="dropdown-arrow" aria-hidden="true">↗</span></a>
                         <div class="disabled-link">
                             <span class="link-text">Garmin Watch Face</span>
                             <span class="beta-hover-text">[ Watch Face Tests ]</span>
                             <span class="badge-work">In Work</span>
                         </div>
-                        <a href="/phone">Mobile App <span>↗</span></a>
+                        <a href="/phone"><span class="dropdown-item-title">Mobile App</span><span class="dropdown-arrow" aria-hidden="true">↗</span></a>
                     </div>
                 </div>
             </div>
