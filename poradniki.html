@@ -234,15 +234,28 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
 
 <!-- Pasek kategorii (wykrywanych automatycznie) + wyszukiwarka -->
 <div class="guides-controls-bar">
-    <div class="guides-category-filters" id="categoryFilters" role="group" aria-label="Filtruj według kategorii">
+    <div class="guides-category-filters" id="categoryFilters" role="group" aria-label="Filtruj według kategorii i tagów">
         <button type="button" class="category-filter-btn active" data-category="ALL">
             Wszystkie <span class="category-count">({{ sorted_guides.size }})</span>
         </button>
         {% for cat in unique_categories %}
+        {% assign cat_lower = cat | downcase %}
         {% assign cat_count = 0 %}
         {% for guide in sorted_guides %}
-        {% assign guide_cat = guide.category | default: "PORADNIK" | strip | upcase %}
-        {% if guide_cat == cat %}
+        {% assign guide_cat_lower = guide.category | default: "PORADNIK" | strip | downcase %}
+        {% assign guide_tags_lower = guide.tags | join: " " | downcase %}
+        {% assign has_cat = false %}
+        {% if guide_cat_lower == cat_lower %}
+        {% assign has_cat = true %}
+        {% endif %}
+        {% assign has_tag = false %}
+        {% for tag in guide.tags %}
+        {% assign t_clean = tag | strip | downcase %}
+        {% if t_clean == cat_lower %}
+        {% assign has_tag = true %}
+        {% endif %}
+        {% endfor %}
+        {% if has_cat or has_tag %}
         {% assign cat_count = cat_count | plus: 1 %}
         {% endif %}
         {% endfor %}
@@ -262,7 +275,11 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
 <div class="guides-grid" id="guidesGrid">
     {% for guide in sorted_guides %}
     {% assign card_cat = guide.category | default: "PORADNIK" | strip | upcase %}
-    <a href="{{ guide.url | relative_url }}" class="guide-item-card" data-category="{{ card_cat | escape }}">
+    {% assign card_tags = guide.tags | join: "," | downcase %}
+    <a href="{{ guide.url | relative_url }}"
+       class="guide-item-card"
+       data-category="{{ card_cat | escape }}"
+       data-tags="{{ card_tags | escape }}">
         <div class="guide-item-meta">
             <span>[{{ card_cat }}]</span>
             <span>// {{ guide.date | date: "%Y.%m.%d" }}</span>
@@ -291,15 +308,31 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
 
     function filterGuides() {
         const term = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        const activeCatLower = activeCategory.toLowerCase();
         let visibleCount = 0;
 
         guideCards.forEach(card => {
-            const cardCategory = (card.dataset.category || '').toUpperCase();
+            const cardCategoryLower = (card.dataset.category || '').toLowerCase();
+            const cardTagsList = (card.dataset.tags || '')
+                .split(',')
+                .map(t => t.trim().toLowerCase())
+                .filter(Boolean);
+
             const title = card.querySelector('.guide-item-title').textContent.toLowerCase();
             const desc = card.querySelector('.guide-item-desc').textContent.toLowerCase();
+            const tagsText = cardTagsList.join(' ');
 
-            const matchesCategory = activeCategory === 'ALL' || cardCategory === activeCategory;
-            const matchesSearch = !term || title.includes(term) || desc.includes(term) || cardCategory.toLowerCase().includes(term);
+            const matchesCategory =
+                activeCategory === 'ALL' ||
+                cardCategoryLower === activeCatLower ||
+                cardTagsList.includes(activeCatLower);
+
+            const matchesSearch =
+                !term ||
+                title.includes(term) ||
+                desc.includes(term) ||
+                cardCategoryLower.includes(term) ||
+                tagsText.includes(term);
 
             if (matchesCategory && matchesSearch) {
                 card.style.display = 'flex';
