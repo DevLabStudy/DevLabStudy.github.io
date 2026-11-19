@@ -4,7 +4,7 @@ title: "Kompletny przewodnik po terminalu Linux — podstawowe komendy dla każd
 description: "Praktyczna ściągawka i instrukcja obsługi wiersza poleceń (CLI) w systemach Linux. Nawigacja po systemie plików, uprawnienia, procesy, sieć oraz menedżery pakietów (APT, DNF, Pacman, Zypper)."
 date: 2026-11-16
 category: "LINUX"
-tags: [linux, cli, terminal, bash, zsh, uprawnienia, systemd, sieci, apt, dnf, pacman, zypper, inf02]
+tags: [linux, cli, terminal, bash, zsh, uprawnienia, systemd, apt, dnf, pacman, zypper, inf02]
 pdf_url: "/assets/downloads/pdfs/linux-komendy.pdf"
 ---
 

@@ -4,7 +4,7 @@ title: "Jak skonfigurować bezpieczny dostęp do domowej sieci z każdego miejsc
 description: "Porzuć skomplikowane przekierowywanie portów i tradycyjne VPN-y. Wdróż nowoczesny dostęp Zero Trust do swojego homelaba w kilkanaście minut."
 date: 2026-11-01
 category: "VPN"
-tags: [twingate, zero-trust, homelab, zdalny-dostep, docker, proxmox]
+tags: [twingate, zero-trust, homelab, zdalny-dostep, vpn]
 pdf_url: "/assets/downloads/pdfs/twingate.pdf"
 ---
 

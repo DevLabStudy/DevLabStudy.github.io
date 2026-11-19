@@ -4,7 +4,7 @@ title: "Jak postawić Proxmox VE na starym sprzęcie i skonfigurować pierwszy k
 description: "Kompletny przewodnik po domowej wirtualizacji. Daj drugie życie starym terminalom i laptopom, budując stabilny homelab od zera."
 date: 2026-11-01
 category: "PROXMOX"
-tags: [proxmox, proxmox-ve, wirtualizacja, lxc, kontenery, homelab, terminal]
+tags: [proxmox, proxmox-ve, wirtualizacja, lxc, kontenery, homelab, terminal, linux]
 pdf_url: "/assets/downloads/pdfs/proxmox-homelab-guide.pdf"
 ---
 
