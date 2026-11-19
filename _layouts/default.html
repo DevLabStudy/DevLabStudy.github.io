@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="{{ page.description | default: 'DevLabStudy - Homelab documentation, Proxmox clusters, and Project Orbit.' }}">
-    <meta name="author" content="Tobiasz Kajzer">
+    <meta name="author" content="Tobiasz Kajzer" translate="no">
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
     <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json">
     <title>DevLabStudy | {{ page.title }}</title>
@@ -141,6 +141,12 @@
             display: flex;
             flex-direction: column;
             transition: background-color .2s ease,color .2s ease
+        }
+
+        /* Blokada tłumaczenia dla imienia, nazwiska i nazw własnych */
+        .notranslate,
+        [translate="no"] {
+            translate: none;
         }
 
         a {
@@ -1009,7 +1015,7 @@
 
     <!-- NAGŁÓWEK (COMMAND CENTER) -->
     <nav class="navbar" id="mainNavbar">
-        <a href="/" class="nav-brand notranslate">
+        <a href="/" class="nav-brand notranslate" translate="no">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="4 17 10 11 4 5"></polyline>
                 <line x1="12" y1="19" x2="20" y2="19"></line>
@@ -1032,27 +1038,27 @@
                 <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}">Usługi ▾</a>
                 <div class="dropdown-content">
                     <div class="dropdown-links-wrapper">
-                        <a href="/webcraft">WebCraft Studio <span>↗</span></a>
-                        <a href="/script">ScriptCraft CLI <span>↗</span></a>
+                        <a href="/webcraft"><span class="notranslate" translate="no">WebCraft</span> Studio <span>↗</span></a>
+                        <a href="/script"><span class="notranslate" translate="no">ScriptCraft</span> CLI <span>↗</span></a>
                     </div>
                 </div>
             </div>
 
-            <a href="/sponsors" class="nav-link-btn {% if page.url contains 'sponsors' %}active-page{% endif %}">Sponsors</a>
+            <a href="/sponsors" class="nav-link-btn {% if page.url contains 'sponsors' %}active-page{% endif %}">Partnerzy</a>
 
             <div class="dropdown" id="dropdownApps">
-                <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Apps ▾</a>
+                <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Aplikacje ▾</a>
                 <div class="dropdown-content">
                     <div class="dropdown-links-wrapper">
-                        <a href="/orbit">Orbit Dashboard <span>↗</span></a>
+                        <a href="/orbit"><span class="notranslate" translate="no">Orbit</span> Dashboard <span>↗</span></a>
                         <div class="disabled-link">
                             <span class="link-text">Homelab Control Center</span>
                             <span class="beta-hover-text">[ Awaiting Certificate ]</span>
                             <span class="badge-work">In Work</span>
                         </div>
-                        <a href="/dinstall">dinstall CLI <span>↗</span></a>
-                        <a href="/pulse">Pulse Lang (DSL) <span>↗</span></a>
-                        <a href="/disk">ScriptDisk <span>↗</span></a>
+                        <a href="/dinstall"><span class="notranslate" translate="no">dinstall</span> CLI <span>↗</span></a>
+                        <a href="/pulse"><span class="notranslate" translate="no">Pulse</span> Lang (DSL) <span>↗</span></a>
+                        <a href="/disk"><span class="notranslate" translate="no">ScriptDisk</span> <span>↗</span></a>
                         <div class="disabled-link">
                             <span class="link-text">Garmin Watch Face</span>
                             <span class="beta-hover-text">[ Watch Face Tests ]</span>
@@ -1063,12 +1069,12 @@
                 </div>
             </div>
 
-            <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Benchmarks</a>
+            <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Testy</a>
             <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
         </div>
 
         <div class="nav-right-group">
-            <div class="nav-controls notranslate">
+            <div class="nav-controls notranslate" translate="no">
                 <select id="themeSelector" class="ui-select" aria-label="Wybierz motyw">
                     <option value="light-tech">Light Tech</option>
                     <option value="dark-cyber">Dark Cyber</option>
@@ -1103,17 +1109,17 @@
     <!-- WHATSAPP WIDGET -->
     <div class="wa-widget-wrapper">
         <div class="wa-rotating-bubble" id="waBubble">
-            <span>// DevLabStudy Hub</span>
+            <span class="notranslate" translate="no">// DevLabStudy Hub</span>
             <span id="waBubbleText">Masz pytanie do dokumentacji homelabu?</span>
         </div>
         <div class="wa-chat-box" id="waChatBox">
             <div class="wa-chat-header">
                 <div class="wa-avatar-status">
-                    <div class="wa-avatar notranslate">DL</div>
+                    <div class="wa-avatar notranslate" translate="no">DL</div>
                     <div class="wa-online-dot"></div>
                 </div>
                 <div class="wa-chat-header-info">
-                    <h4 class="notranslate">DevLabStudy</h4>
+                    <h4 class="notranslate" translate="no">DevLabStudy</h4>
                     <p>Infrastruktura i projekty</p>
                 </div>
             </div>
@@ -1151,26 +1157,26 @@
     <footer class="dashboard-footer">
         <div class="footer-grid">
             <div class="footer-col">
-                <h3 style="color: var(--accent-primary);" class="notranslate">DevLabStudy_</h3>
+                <h3 style="color: var(--accent-primary);" class="notranslate" translate="no">DevLabStudy_</h3>
                 <p style="margin-bottom: 12px;">
-                    Prywatny ekosystem technologiczny i marka badawcza prowadzona przez Tobiasza Kajzera. Zajmujemy się dokumentacją infrastruktury homelab, klastrów Proxmox, konfiguracją sieci enterprise oraz tworzeniem dedykowanego oprogramowania.
+                    Prywatny ekosystem technologiczny i marka badawcza prowadzona przez <span class="notranslate" translate="no">Tobiasza Kajzera</span>. Zajmujemy się dokumentacją infrastruktury homelab, klastrów Proxmox, konfiguracją sieci enterprise oraz tworzeniem dedykowanego oprogramowania.
                 </p>
                 <p>
                     Rozwijamy autorskie narzędzia, skrypty instalacyjne CLI, rozwiązania IoT/Wearables oraz dedykowane strony WWW.
                 </p>
                 <div class="footer-about-links">
-                    <a href="/tobiasz/" class="footer-about-pill notranslate">Tobiasz Kajzer →</a>
-                    <a href="/devlabstudy/" class="footer-about-pill">O projekcie DevLabStudy →</a>
+                    <a href="/tobiasz/" class="footer-about-pill notranslate" translate="no">Tobiasz Kajzer →</a>
+                    <a href="/devlabstudy/" class="footer-about-pill">O projekcie <span class="notranslate" translate="no">DevLabStudy</span> →</a>
                 </div>
             </div>
             <div class="footer-col">
                 <h3>Nawigacja &amp; Baza</h3>
                 <ul>
                     <li><a href="/">Strona Główna (Hub)</a></li>
-                    <li><a href="/devlabstudy/">O projekcie DevLabStudy</a></li>
-                    <li><a href="/tobiasz/">O autorze — Tobiasz Kajzer</a></li>
+                    <li><a href="/devlabstudy/">O projekcie <span class="notranslate" translate="no">DevLabStudy</span></a></li>
+                    <li><a href="/tobiasz/">O autorze — <span class="notranslate" translate="no">Tobiasz Kajzer</span></a></li>
                     <li><a href="/homelab">Infrastruktura HomeLab</a></li>
-                    <li><a href="/benchmarks">Baza Benchmarks &amp; Testy</a></li>
+                    <li><a href="/benchmarks">Baza Testów &amp; Benchmarków</a></li>
                     <li><a href="/blog">Dziennik / Blog Techniczny</a></li>
                     <li><a href="/poradniki">Baza Poradników &amp; PDF</a></li>
                 </ul>
@@ -1178,11 +1184,11 @@
             <div class="footer-col">
                 <h3>Usługi &amp; Projekty</h3>
                 <ul>
-                    <li><a href="/webcraft">Tworzenie stron – WebCraft Studio</a></li>
-                    <li><a href="/script">Automatyzacja – ScriptCraft CLI</a></li>
+                    <li><a href="/webcraft">Tworzenie stron – <span class="notranslate" translate="no">WebCraft</span> Studio</a></li>
+                    <li><a href="/script">Automatyzacja – <span class="notranslate" translate="no">ScriptCraft</span> CLI</a></li>
                     <li><a href="/newsy">Centrum Newsów &amp; Media</a></li>
-                    <li><a href="/orbit">Orbit Dashboard</a></li>
-                    <li><a href="/sponsors">Partnerzy &amp; Sponsors</a></li>
+                    <li><a href="/orbit"><span class="notranslate" translate="no">Orbit</span> Dashboard</a></li>
+                    <li><a href="/sponsors">Partnerzy</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -1211,10 +1217,10 @@
             <a href="#" id="openCookieSettings" style="color: var(--accent-primary);">Ustawienia Cookies</a>
             <a href="/kontakt">Formularz kontaktowy</a>
         </div>
-        <div class="footer-meta-bar notranslate">
+        <div class="footer-meta-bar notranslate" translate="no">
             <div>Page Last Updated: <span>November 17, 2026</span></div>
-            <div>Page Editor: <a href="/tobiasz/">Tobiasz Kajzer</a></div>
-            <div>System Official: <a href="/devlabstudy/">DevLabStudy Administrator</a></div>
+            <div>Page Editor: <a href="/tobiasz/" class="notranslate" translate="no">Tobiasz Kajzer</a></div>
+            <div>System Official: <a href="/devlabstudy/" class="notranslate" translate="no">DevLabStudy Administrator</a></div>
         </div>
     </footer>
 
@@ -1225,6 +1231,32 @@
     <script defer src="{{ '/assets/js/smart-links.js' | relative_url }}"></script>
 
     <script>
+        function applyGoogTransCookie(lang) {
+            if (!lang || lang === 'pl') {
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+                if (location.hostname && location.hostname !== 'localhost') {
+                    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=.${location.hostname}; path=/`;
+                }
+                return;
+            }
+            const value = `/pl/${lang}`;
+            document.cookie = `googtrans=${value}; path=/`;
+            if (location.hostname && location.hostname !== 'localhost') {
+                document.cookie = `googtrans=${value}; domain=.${location.hostname}; path=/`;
+            }
+        }
+
+        function triggerGoogTransSelect(lang) {
+            const gtCombo = document.querySelector('.goog-te-combo');
+            if (!gtCombo) return false;
+            const targetLang = lang || 'pl';
+            if (gtCombo.value !== targetLang) {
+                gtCombo.value = targetLang;
+                gtCombo.dispatchEvent(new Event('change'));
+            }
+            return true;
+        }
+
         function loadGoogleTranslateScript() {
             if (window.gtScriptLoaded) return;
             window.gtScriptLoaded = true;
@@ -1241,7 +1273,7 @@
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
             const themeVersion = '{{ site.time | date: "%s" }}';
 
-            // ── AUTOMATYCZNE WYKRYWANIE JĘZYKA PRZEGLĄDARKI (Z POMINIĘCIEM BOTÓW I LIGHTHOUSE) ──
+            // ── WYKRYWANIE JĘZYKA Z UWZGLĘDNIENIEM PRZEGLĄDARKI I STREFY CZASOWEJ ──
             const supportedLangs = ['pl', 'en', 'fr', 'de', 'es', 'it', 'cs', 'uk'];
             const storedLang = localStorage.getItem('devlab_lang');
             const isBot = Boolean(navigator.webdriver)
@@ -1249,25 +1281,51 @@
                 || navigator.languages.length === 0
                 || /bot|crawl|spider|lighthouse|pagespeed|gtmetrix|headless|ptst/i.test(navigator.userAgent);
 
-            function detectBrowserLang() {
+            function getTimeZone() {
+                try {
+                    return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                } catch (_) {
+                    return '';
+                }
+            }
+
+            function detectVisitorLang() {
                 const browserLangs = navigator.languages && navigator.languages.length
                     ? navigator.languages
-                    : [navigator.language || navigator.userLanguage || 'pl'];
-                for (const rawLang of browserLangs) {
-                    const code = rawLang.toLowerCase().split('-')[0];
-                    if (supportedLangs.includes(code)) return code;
+                    : [navigator.language || navigator.userLanguage || ''];
+
+                const normalizedBrowserLangs = browserLangs
+                    .map(l => (l || '').toLowerCase().split('-')[0])
+                    .filter(Boolean);
+
+                const tz = getTimeZone();
+                const isFrenchZone = tz === 'Europe/Paris';
+                const isPolishZone = tz === 'Europe/Warsaw';
+                const isCzechZone = tz === 'Europe/Prague';
+
+                for (const code of normalizedBrowserLangs) {
+                    if (supportedLangs.includes(code)) {
+                        if (code === 'en' && isFrenchZone && !normalizedBrowserLangs.includes('fr')) {
+                            return 'fr';
+                        }
+                        if (code === 'en' && isPolishZone && !normalizedBrowserLangs.includes('pl')) {
+                            return 'pl';
+                        }
+                        return code;
+                    }
                 }
+
+                if (isPolishZone) return 'pl';
+                if (isFrenchZone) return 'fr';
+                if (isCzechZone) return 'cs';
                 return 'en';
             }
 
             let activeLang = storedLang;
             if (!activeLang && !isBot) {
-                activeLang = detectBrowserLang();
+                activeLang = detectVisitorLang();
                 localStorage.setItem('devlab_lang', activeLang);
-                if (activeLang !== 'pl') {
-                    document.cookie = `googtrans=/pl/${activeLang}; path=/`;
-                    document.cookie = `googtrans=/pl/${activeLang}; domain=.${location.hostname}; path=/`;
-                }
+                applyGoogTransCookie(activeLang);
             }
             activeLang = activeLang || 'pl';
 
@@ -1285,7 +1343,21 @@
 
             if (langSelector) {
                 langSelector.addEventListener('focus', loadGoogleTranslateScript, { once: true });
-                langSelector.addEventListener('change', loadGoogleTranslateScript, { once: true });
+                langSelector.addEventListener('change', (e) => {
+                    const selectedLang = e.target.value || 'pl';
+                    localStorage.setItem('devlab_lang', selectedLang);
+                    applyGoogTransCookie(selectedLang);
+                    loadGoogleTranslateScript();
+
+                    if (!triggerGoogTransSelect(selectedLang)) {
+                        const timer = setInterval(() => {
+                            if (triggerGoogTransSelect(selectedLang)) {
+                                clearInterval(timer);
+                            }
+                        }, 150);
+                        setTimeout(() => clearInterval(timer), 4000);
+                    }
+                });
             }
 
             // ── DYNAMICZNA FAVIKONA BEZ FORCED REFLOW ──
