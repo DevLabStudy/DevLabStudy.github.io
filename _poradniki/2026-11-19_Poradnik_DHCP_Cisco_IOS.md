@@ -16,7 +16,7 @@ pdf_url: "/assets/downloads/pdfs/2026-11-19_Poradnik_DHCP_Cisco_IOS.pdf"
 
 W tej topologii ruch z komputera klienckiego **PC1** (`PC-PT`) przechodzi przez przełączniki **Switch1** (`2960-24TT`) oraz **Switch0** (`2960-24TT`) do routera **Router0** (`PT8200`), gdzie uruchamiamy serwer DHCP.
 
-![Układ sieci w Cisco Packet Tracer](/assets/images/dhcp-uklad.png)
+![Układ sieci w Cisco Packet Tracer](/assets/images/dhcp-uklad.webp)
 
 Założenia adresacji dla sieci lokalnej:
 * **Sieć i maska:** `10.0.0.0` z maską `255.255.255.0` (`/24`)
@@ -39,7 +39,7 @@ interface <interfejs_routera>
  no shutdown
 ```
 
-![Nadanie adresu IP na interfejsie routera](/assets/images/adres-dhcp.png)
+![Nadanie adresu IP na interfejsie routera](/assets/images/adres-dhcp.webp)
 
 ---
 
@@ -53,7 +53,7 @@ Przejdź do konfiguracji globalnej routera, utwórz pulę o nazwie `test2` i zde
 ip dhcp pool test2
 ```
 
-![Tworzenie puli DHCP test2](/assets/images/dhcp-pool.png)
+![Tworzenie puli DHCP test2](/assets/images/dhcp-pool.webp)
 
 2. **Określenie podsieci i maski (`network`):**
 
@@ -61,7 +61,7 @@ ip dhcp pool test2
 network 10.0.0.0 255.255.255.0
 ```
 
-![Komenda network w puli DHCP](/assets/images/dhcp-network.png)
+![Komenda network w puli DHCP](/assets/images/dhcp-network.webp)
 
 3. **Ustawienie bramy domyślnej (`default-router`):**
 
@@ -69,7 +69,7 @@ network 10.0.0.0 255.255.255.0
 default-router 10.0.0.1
 ```
 
-![Komenda default-router w puli DHCP](/assets/images/dhcp-router.png)
+![Komenda default-router w puli DHCP](/assets/images/dhcp-router.webp)
 
 4. **Wskazanie serwera DNS (`dns-server`):**
 
@@ -77,7 +77,7 @@ default-router 10.0.0.1
 dns-server 10.0.0.1
 ```
 
-![Komenda dns-server w puli DHCP](/assets/images/dhcp-dns.png)
+![Komenda dns-server w puli DHCP](/assets/images/dhcp-dns.webp)
 
 > W standardowym Cisco IOS w trybie `dhcp-config` poprawną komendą jest `dns-server <IP>` — uważaj, aby nie pomylić jej z zapisem `default-dns`.
 
@@ -87,11 +87,11 @@ dns-server 10.0.0.1
 
 Na komputerze **PC1** wejdź w ustawienia karty sieciowej (`FastEthernet0` -> zakładka **IP Configuration** / **Gateway/DNS IPv4**) i zaznacz opcję **DHCP**.
 
-![Zakładka Gateway/DNS IPv4 z wybranym DHCP](/assets/images/dhcp-wynik-pc.png)
+![Zakładka Gateway/DNS IPv4 z wybranym DHCP](/assets/images/dhcp-wynik-pc.webp)
 
 Po chwili komputer powinien automatycznie pobrać pełną konfigurację sieciową z routera (`10.0.0.2`, maska `255.255.255.0`, brama `10.0.0.1` oraz DNS `10.0.0.1`).
 
-![Pobrane ustawienia IPv4 przez DHCP na PC1](/assets/images/dhcp-wynik-pc-2.png)
+![Pobrane ustawienia IPv4 przez DHCP na PC1](/assets/images/dhcp-wynik-pc-2.webp)
 
 Dla pełnej pewności na routerze możesz dodatkowo zweryfikować dzierżawę i pule poleceniami:
 
