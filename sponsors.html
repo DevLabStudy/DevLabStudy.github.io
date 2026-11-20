@@ -11,6 +11,71 @@ permalink: /sponsors
         gap: 44px;
     }
 
+    /* Pasek Media Kit na górze */
+    .mediakit-bar {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        box-shadow: var(--card-shadow);
+    }
+
+    .mediakit-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-width: 640px;
+    }
+
+    .mediakit-kicker {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 800;
+        color: var(--accent-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+    }
+
+    .mediakit-info p {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .mediakit-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 9px;
+        background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
+        color: var(--accent-primary);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        font-weight: 800;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+    }
+
+        .mediakit-btn:hover {
+            background: var(--accent-primary);
+            color: #ffffff;
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
     /* Nagłówek sekcji */
     .tier-header {
         display: flex;
@@ -361,6 +426,13 @@ permalink: /sponsors
             margin: 0;
         }
 
+    .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+    }
+
     .contact-btn {
         display: inline-flex;
         align-items: center;
@@ -388,6 +460,17 @@ permalink: /sponsors
 </style>
 
 <div class="sponsors-wrapper">
+
+    <!-- MEDIA KIT BAR -->
+    <div class="mediakit-bar">
+        <div class="mediakit-info">
+            <span class="mediakit-kicker">// Dla Partnerów &amp; Marek</span>
+            <p>Specyfikacja zaplecza sprzętowego, formaty publikacji (artykuły techniczne, testy wideo, dokumentacja PDF) oraz zasady współpracy w jednym dokumencie.</p>
+        </div>
+        <a href="{{ '/assets/downloads/media-kit.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" class="mediakit-btn">
+            Media Kit (PDF) ↗
+        </a>
+    </div>
 
     <!-- 01. INFRASTRUKTURA & HARDWARE -->
     <section>
@@ -553,7 +636,10 @@ permalink: /sponsors
             <h2>Chcesz nawiązać współpracę z DevLabStudy?</h2>
             <p>Łączymy praktyczne testy sieciowe, wirtualizację Proxmox VE, sprzęt RACK i projekty open-source z przejrzystą prezentacją w materiałach wideo oraz na stronie.</p>
         </div>
-        <a href="mailto:contact@devlabstudy.ovh?subject=Propozycja%20wsp%C3%B3%C5%82pracy%20-%20DevLabStudy" class="contact-btn">Nawiąż współpracę →</a>
+        <div class="cta-actions">
+            <a href="{{ '/assets/media-kit.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" class="mediakit-btn">Media Kit (PDF) ↗</a>
+            <a href="mailto:contact@devlabstudy.ovh?subject=Propozycja%20wsp%C3%B3%C5%82pracy%20-%20DevLabStudy" class="contact-btn">Nawiąż współpracę →</a>
+        </div>
     </div>
 
 </div>

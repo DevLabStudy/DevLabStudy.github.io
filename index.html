@@ -21,8 +21,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
           "description": "Twórca ekosystemu DevLabStudy, programista narzędzi CLI w Rust, administrator sieci i infrastruktury Proxmox VE.",
           "sameAs": [
             "https://github.com/DevLabStudy",
-            "https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg",
-            "https://www.youtube.com/channel/UCaTfVaE8Pb95CZvblqjNheA"
+            "https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg"
           ]
         },
         {
@@ -42,7 +41,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
 <style>
     .dashboard {
-        max-width: 1500px !important;
+        max-width: 1520px !important;
         padding-left: 40px !important;
         padding-right: 40px !important;
         box-sizing: border-box;
@@ -51,6 +50,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
     :root {
         --radius: 16px;
+        --radius-sm: 10px;
         --gap: 28px;
     }
 
@@ -59,20 +59,27 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         align-items: center;
         gap: 6px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 800;
         color: var(--accent-primary);
         background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 32%, transparent);
         padding: 4px 10px;
         border-radius: 6px;
         text-transform: uppercase;
         letter-spacing: 0.8px;
+        white-space: nowrap;
     }
+
+        .badge-tag.secondary {
+            color: var(--accent-secondary);
+            background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
+            border-color: color-mix(in srgb, var(--accent-secondary) 32%, transparent);
+        }
 
     .section-header {
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         justify-content: space-between;
         margin-bottom: 24px;
         flex-wrap: wrap;
@@ -88,7 +95,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
         .section-title-group h2 {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.25rem;
+            font-size: 1.28rem;
             font-weight: 900;
             color: var(--text-main);
             margin: 0;
@@ -96,7 +103,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
 
         .section-title-group span {
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
         }
 
@@ -106,51 +113,44 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         border-radius: var(--radius);
         box-shadow: var(--card-shadow);
         backdrop-filter: blur(12px);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
         min-width: 0;
     }
 
         .card:hover {
-            border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border));
+            border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border));
             transform: translateY(-3px);
+            box-shadow: 0 14px 32px -8px color-mix(in srgb, var(--accent-primary) 14%, transparent);
         }
 
-    /* HERO */
+    /* NOWY DWUKOLUMNOWY HERO COMMAND DECK */
     .hero-modern {
-        padding: 50px;
-        background: linear-gradient(135deg, var(--card-bg) 0%, color-mix(in srgb, var(--accent-primary) 4%, var(--card-bg)) 100%);
+        padding: 44px;
+        background: radial-gradient(circle at 92% 14%, color-mix(in srgb, var(--accent-primary) 14%, transparent), transparent 46%), radial-gradient(circle at 75% 88%, color-mix(in srgb, var(--accent-secondary) 10%, transparent), transparent 45%), var(--card-bg);
         border: 1px solid var(--border);
         border-radius: var(--radius);
         position: relative;
         overflow: hidden;
-        margin-bottom: 40px;
+        margin-bottom: 36px;
         box-shadow: var(--card-shadow);
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.9fr);
+        gap: 32px;
+        align-items: center;
     }
-
-        .hero-modern::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            width: 40%;
-            background: radial-gradient(circle at right center, color-mix(in srgb, var(--accent-primary) 15%, transparent) 0%, transparent 70%);
-            pointer-events: none;
-        }
 
     .hero-inner {
         position: relative;
         z-index: 1;
-        max-width: 850px;
     }
 
     .hero-modern h1 {
-        font-size: clamp(2rem, 5vw, 4rem);
+        font-size: clamp(2.1rem, 4.6vw, 3.75rem);
         font-weight: 900;
         color: var(--text-main);
-        margin: 12px 0 16px 0;
-        line-height: 1.05;
-        letter-spacing: -1.5px;
+        margin: 14px 0 16px 0;
+        line-height: 1.04;
+        letter-spacing: -1.6px;
         word-break: break-word;
     }
 
@@ -160,17 +160,22 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
     .hero-modern p {
         color: var(--text-muted);
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         line-height: 1.7;
         margin-bottom: 18px;
-        max-width: 72ch;
+        max-width: 68ch;
     }
 
     .hero-author-line {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         color: var(--text-muted);
-        margin-bottom: 28px;
+        margin-bottom: 26px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--text-main) 4%, transparent);
+        border: 1px dashed var(--border);
+        display: inline-block;
     }
 
         .hero-author-line strong {
@@ -179,16 +184,16 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
     .hero-actions {
         display: flex;
-        gap: 14px;
+        gap: 12px;
         flex-wrap: wrap;
     }
 
     .btn-main {
-        padding: 12px 24px;
+        padding: 12px 22px;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
-        font-size: 0.8rem;
-        border-radius: 10px;
+        font-size: 0.78rem;
+        border-radius: var(--radius-sm);
         text-transform: uppercase;
         letter-spacing: 0.5px;
         text-decoration: none;
@@ -205,11 +210,11 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
             background: var(--accent-primary);
             color: #ffffff;
             border: 1px solid var(--accent-primary);
-            box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+            box-shadow: 0 6px 20px color-mix(in srgb, var(--accent-primary) 32%, transparent);
         }
 
             .btn-main.primary:hover {
-                opacity: 0.92;
+                filter: brightness(1.06);
                 transform: translateY(-2px);
             }
 
@@ -225,39 +230,134 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                 transform: translateY(-2px);
             }
 
-    /* METRYKI */
+    /* PRAWA KONSOLA PODGLĄDU W HERO */
+    .hero-deck {
+        position: relative;
+        z-index: 1;
+        background: var(--bg-body);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hero-deck-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+    }
+
+    .hero-deck-tabs {
+        display: flex;
+        gap: 6px;
+    }
+
+    .deck-tab-btn {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 5px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.18s ease;
+    }
+
+        .deck-tab-btn.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: #ffffff;
+        }
+
+    .deck-pane {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 0.78rem;
+    }
+
+        .deck-pane.active {
+            display: flex;
+        }
+
+    .deck-kv {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+    }
+
+        .deck-kv span:first-child {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+        }
+
+        .deck-kv span:last-child {
+            color: var(--text-main);
+            font-weight: 800;
+            text-align: right;
+        }
+
+    /* METRYKI (BENTO BAR) */
     .metrics-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
         margin-bottom: 50px;
-        border-radius: var(--radius);
-        overflow: hidden;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        backdrop-filter: none;
     }
 
-    .metric-item {
-        padding: 24px;
-        background: var(--card-bg);
-        border-right: 1px solid var(--border);
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        min-width: 0;
-    }
-
-        .metric-item:first-child {
-            border-left: 1px solid var(--border);
-            border-top-left-radius: var(--radius);
-            border-bottom-left-radius: var(--radius);
+        .metrics-grid:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: transparent;
         }
 
-        .metric-item:last-child {
-            border-right: 1px solid var(--border);
-            border-top-right-radius: var(--radius);
-            border-bottom-right-radius: var(--radius);
+    .metric-item {
+        padding: 22px 24px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--accent-primary);
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        min-width: 0;
+        transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+        .metric-item:nth-child(2) {
+            border-top-color: var(--accent-secondary);
+        }
+
+        .metric-item:nth-child(3) {
+            border-top-color: var(--accent-contrast);
+        }
+
+        .metric-item:nth-child(4) {
+            border-top-color: var(--accent-primary);
+        }
+
+        .metric-item:hover {
+            transform: translateY(-3px);
+            border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border));
         }
 
     .metric-value {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1.9rem;
+        font-size: 2rem;
         font-weight: 900;
         color: var(--text-main);
         line-height: 1.1;
@@ -268,14 +368,15 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
 
     .metric-desc {
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         color: var(--text-muted);
         margin-top: 6px;
+        font-weight: 500;
     }
 
     /* ZAPĘTLONA KARUZELA */
     .projects-carousel-container {
-        margin-bottom: 50px;
+        margin-bottom: 52px;
         position: relative;
         width: 100%;
     }
@@ -302,8 +403,8 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
 
     .carousel-card {
-        flex: 0 0 340px;
-        padding: 28px;
+        flex: 0 0 345px;
+        padding: 26px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -311,7 +412,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         border: 1px solid var(--border);
         border-radius: var(--radius);
         box-shadow: var(--card-shadow);
-        transition: transform 0.3s ease, border-color 0.3s ease;
+        transition: transform 0.25s ease, border-color 0.25s ease;
         box-sizing: border-box;
     }
 
@@ -325,21 +426,29 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         justify-content: space-between;
         align-items: center;
         gap: 8px;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
     }
 
     .carousel-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1.1rem;
+        font-size: 1.12rem;
         font-weight: 800;
         color: var(--text-main);
     }
 
+    .carousel-stack {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        color: var(--accent-secondary);
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
     .carousel-text {
         color: var(--text-muted);
-        font-size: 0.86rem;
-        line-height: 1.6;
-        margin-bottom: 24px;
+        font-size: 0.87rem;
+        line-height: 1.62;
+        margin-bottom: 22px;
     }
 
     .carousel-link {
@@ -393,10 +502,10 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     /* GŁÓWNY UKŁAD */
     .main-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 380px;
+        grid-template-columns: minmax(0, 1fr) 390px;
         gap: var(--gap);
         align-items: start;
-        margin-bottom: 50px;
+        margin-bottom: 52px;
     }
 
     .sidebar {
@@ -409,7 +518,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     }
 
     .featured-post {
-        padding: 36px;
+        padding: 34px;
         border-left: 5px solid var(--accent-primary);
         text-decoration: none;
         display: block;
@@ -425,7 +534,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         gap: 12px;
         align-items: center;
         flex-wrap: wrap;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
     }
 
     .featured-date {
@@ -435,12 +544,12 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     }
 
     .featured-heading {
-        font-size: 1.6rem;
+        font-size: 1.55rem;
         font-weight: 900;
         color: var(--text-main);
         line-height: 1.25;
         margin: 0 0 12px 0;
-        letter-spacing: -0.5px;
+        letter-spacing: -0.4px;
     }
 
         .featured-heading:hover {
@@ -497,7 +606,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
     .chip-btn {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 800;
         cursor: pointer;
         color: var(--text-muted);
@@ -514,8 +623,8 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
 
         .chip-btn.active {
-            color: var(--accent-primary);
-            background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+            color: #ffffff;
+            background: var(--accent-primary);
             border-color: var(--accent-primary);
         }
 
@@ -552,17 +661,13 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     }
 
         .yt-widget-row:hover {
-            opacity: 0.8;
-        }
-
-        .yt-widget-row + .yt-widget-row {
-            border-top: 1px dashed var(--border);
+            opacity: 0.85;
         }
 
     .yt-channel-name {
         font-weight: 800;
         color: var(--text-main);
-        font-size: 0.92rem;
+        font-size: 0.94rem;
     }
 
     .yt-channel-sub {
@@ -628,8 +733,8 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     .promo-code-bar {
         width: 100%;
         margin-top: 8px;
-        background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
-        border: 1px dashed color-mix(in srgb, var(--accent-primary) 40%, transparent);
+        background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
+        border: 1px dashed color-mix(in srgb, var(--accent-primary) 45%, transparent);
         border-radius: 8px;
         padding: 8px 12px;
         color: var(--text-main);
@@ -643,7 +748,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     }
 
         .promo-code-bar:hover {
-            background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+            background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
             border-color: var(--accent-primary);
         }
 
@@ -678,7 +783,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
         .market-chip:hover {
             transform: translateY(-2px);
-            filter: brightness(1.1);
+            filter: brightness(1.08);
         }
 
     /* SEKCJE KLASTRA I ROZBUDOWANE PANEL-DANE */
@@ -707,7 +812,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     .cluster-box-hw {
         font-weight: 800;
         color: var(--text-main);
-        font-size: 1.12rem;
+        font-size: 1.14rem;
         margin-bottom: 6px;
         font-family: 'JetBrains Mono', monospace;
     }
@@ -727,8 +832,8 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.75rem;
         background: var(--bg-body);
-        padding: 10px 12px;
-        border-radius: 8px;
+        padding: 12px;
+        border-radius: 10px;
         border: 1px solid var(--border);
     }
 
@@ -789,7 +894,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
             margin-top: 6px;
             border: 2px solid var(--accent-primary);
             border-radius: 3px;
-            background: color-mix(in srgb, var(--accent-primary) 20%, transparent);
+            background: color-mix(in srgb, var(--accent-primary) 22%, transparent);
         }
 
     /* NOWY ROZBUDOWANY PANEL GŁÓWNY */
@@ -801,7 +906,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     }
 
     .bento-feed-box {
-        padding: 30px;
+        padding: 28px;
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-radius: var(--radius);
@@ -812,7 +917,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     .bento-feed-list {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
         margin-top: 16px;
     }
 
@@ -820,7 +925,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 16px;
+        padding: 13px 16px;
         background: var(--bg-body);
         border: 1px solid var(--border);
         border-radius: 10px;
@@ -913,7 +1018,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     }
 
     @media (max-width: 1100px) {
-        .main-grid, .home-bento-news-grid {
+        .hero-modern, .main-grid, .home-bento-news-grid {
             grid-template-columns: 1fr;
         }
 
@@ -931,7 +1036,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
 
         .hero-modern {
-            padding: 28px 20px;
+            padding: 26px 20px;
             margin-bottom: 24px;
         }
 
@@ -941,6 +1046,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
         .metrics-grid {
             grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
             margin-bottom: 32px;
         }
 
@@ -950,24 +1056,6 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
         .metric-value {
             font-size: 1.55rem;
-        }
-
-        .metric-item:first-child {
-            border-radius: var(--radius) 0 0 0;
-        }
-
-        .metric-item:nth-child(2) {
-            border-radius: 0 var(--radius) 0 0;
-            border-right: 1px solid var(--border);
-        }
-
-        .metric-item:nth-child(3) {
-            border-radius: 0 0 0 var(--radius);
-            border-left: 1px solid var(--border);
-        }
-
-        .metric-item:last-child {
-            border-radius: 0 0 var(--radius) 0;
         }
 
         .carousel-nav-btn,
@@ -1049,31 +1137,17 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
             grid-template-columns: 1fr;
         }
 
-        .metric-item {
-            border-left: 1px solid var(--border);
-            border-right: 1px solid var(--border);
-            border-radius: 0 !important;
-        }
-
-            .metric-item:first-child {
-                border-radius: var(--radius) var(--radius) 0 0 !important;
-            }
-
-            .metric-item:last-child {
-                border-radius: 0 0 var(--radius) var(--radius) !important;
-            }
-
         .grid-3, .sidebar, .roadmap-grid {
             grid-template-columns: 1fr;
         }
     }
 </style>
 
-<!-- HERO -->
+<!-- HERO COMMAND DECK -->
 <div class="hero-modern">
     <div class="hero-inner">
         <span class="badge-tag">// Code, Systems &amp; Hardware Lab</span>
-        <h1><span class="notranslate">DEVLAB STUDY</span></h1>
+        <h1><span class="notranslate">DEVLAB</span> <span>STUDY</span></h1>
         <p>
             Niezależny hub technologiczny skupiony wokół projektowania oprogramowania (Rust, narzędzia CLI), zaawansowanej wirtualizacji (Proxmox VE, klastry), sieci korporacyjnych (VLAN, MikroTik) oraz inżynierii sprzętowej.
         </p>
@@ -1083,12 +1157,45 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         <div class="hero-actions">
             <a href="/narzedzia" class="btn-main primary">Narzędzia Sieciowe →</a>
             <a href="/linux" class="btn-main secondary">Linux Sandbox Terminal</a>
+            <a href="/uslugi/" class="btn-main secondary">Usługi &amp; Cennik</a>
         </div>
     </div>
+
+    <aside class="hero-deck" aria-label="Podgląd środowiska">
+        <div class="hero-deck-top">
+            <span style="font-size:0.7rem; font-weight:800; color:var(--accent-primary);">// LAB SNAPSHOT</span>
+            <div class="hero-deck-tabs" id="heroDeckTabs">
+                <button type="button" class="deck-tab-btn active" data-pane="net">Sieć</button>
+                <button type="button" class="deck-tab-btn" data-pane="virt">Cluster</button>
+                <button type="button" class="deck-tab-btn" data-pane="code">Stack</button>
+            </div>
+        </div>
+
+        <div class="deck-pane active" id="deck-pane-net">
+            <div class="deck-kv"><span>ROUTER</span><span>MikroTik hEX gr3 / Cisco</span></div>
+            <div class="deck-kv"><span>SWITCHING</span><span>Lanberg PoE+ &amp; 2.5G</span></div>
+            <div class="deck-kv"><span>SEGMENTACJA</span><span>VLAN (Main / IoT / Guests)</span></div>
+            <div class="deck-kv"><span>DNS &amp; VPN</span><span>Pi-hole + Unbound + Twingate</span></div>
+        </div>
+
+        <div class="deck-pane" id="deck-pane-virt">
+            <div class="deck-kv"><span>HYPERVISOR</span><span>Proxmox VE (3 węzły)</span></div>
+            <div class="deck-kv"><span>NODE 1</span><span>Intel NUC (LXC / Prod)</span></div>
+            <div class="deck-kv"><span>NODE 2</span><span>Fujitsu Futro S520 (Edge)</span></div>
+            <div class="deck-kv"><span>NODE 3</span><span>HP Compaq 8200 (Offline)</span></div>
+        </div>
+
+        <div class="deck-pane" id="deck-pane-code">
+            <div class="deck-kv"><span>SYSTEM CLI</span><span>Rust (DiskScript, Pulse Lang)</span></div>
+            <div class="deck-kv"><span>LINUX OPS</span><span>Debian, Arch, Nobara</span></div>
+            <div class="deck-kv"><span>WEB &amp; SKRYPTY</span><span>WebCraft &amp; ScriptCraft</span></div>
+            <div class="deck-kv"><span>CERTYFIKATY</span><span>Securitum · Autodesk 3D</span></div>
+        </div>
+    </aside>
 </div>
 
 <!-- METRYKI (BENTO BAR) -->
-<section class="metrics-grid card" aria-label="Skrót infrastruktury">
+<section class="metrics-grid" aria-label="Skrót infrastruktury">
     <div class="metric-item">
         <div class="metric-value notranslate">3<span>x</span></div>
         <div class="metric-desc">Węzły klastra Proxmox VE</div>
@@ -1125,6 +1232,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                         <span class="carousel-title notranslate">DiskScript</span>
                         <span class="badge-tag">Open Source</span>
                     </div>
+                    <div class="carousel-stack">RUST · LINUX STORAGE CLI</div>
                     <p class="carousel-text">Narzędzie CLI napisane w języku Rust przeznaczone do zaawansowanego i bezpiecznego zarządzania dyskami oraz partycjami w Linuksie.</p>
                 </div>
                 <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer" class="carousel-link">Repozytorium GitHub →</a>
@@ -1133,8 +1241,9 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                 <div>
                     <div class="carousel-top">
                         <span class="carousel-title notranslate">Pulse Lang</span>
-                        <span class="badge-tag">W Rozwoju</span>
+                        <span class="badge-tag secondary">W Rozwoju</span>
                     </div>
+                    <div class="carousel-stack">RUST · CUSTOM DSL INTERPRETER</div>
                     <p class="carousel-text">Dedykowany interpreter języka dziedzinowego stworzony z myślą o automatycznym sortowaniu i parsowaniu plików konfiguracyjnych.</p>
                 </div>
                 <a href="/pulse" class="carousel-link">Dokumentacja DSL →</a>
@@ -1145,6 +1254,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                         <span class="carousel-title notranslate">Multi-GPU Workstation</span>
                         <span class="badge-tag">Sprzęt</span>
                     </div>
+                    <div class="carousel-stack">XEON E5-2680 · RADEON PRO WX</div>
                     <p class="carousel-text">Wydajna stacja robocza oparta na procesorze Intel Xeon E5-2680 oraz kartach Radeon Pro WX do renderowania 3D i wirtualizacji.</p>
                 </div>
                 <a href="/homelab" class="carousel-link">Zobacz architekturę →</a>
@@ -1153,8 +1263,9 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                 <div>
                     <div class="carousel-top">
                         <span class="carousel-title notranslate">DarkTech Watchface</span>
-                        <span class="badge-tag">Garmin SDK</span>
+                        <span class="badge-tag secondary">Garmin SDK</span>
                     </div>
+                    <div class="carousel-stack">CONNECT IQ · INSTINCT / FENIX</div>
                     <p class="carousel-text">Minimalistyczna, autorska tarcza zegarka dla urządzeń Garmin (Instinct 2, Fenix) zaprojektowana w klimacie terminalowym.</p>
                 </div>
                 <a href="/apps" class="carousel-link">Aplikacje Garmin →</a>
@@ -1165,6 +1276,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                         <span class="carousel-title notranslate">Homelab Core</span>
                         <span class="badge-tag">Infrastruktura</span>
                     </div>
+                    <div class="carousel-stack">PROXMOX VE · MIKROTIK · CISCO</div>
                     <p class="carousel-text">Centralny klaster wysokiej dostępności zarządzany przez Proxmox VE, zintegrowany z przełącznikami MikroTik oraz Cisco.</p>
                 </div>
                 <a href="/homelab" class="carousel-link">Dokumentacja klastra →</a>
@@ -1173,8 +1285,9 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                 <div>
                     <div class="carousel-top">
                         <span class="carousel-title notranslate">Automatyzacja CLI</span>
-                        <span class="badge-tag">Skrypty</span>
+                        <span class="badge-tag secondary">Skrypty</span>
                     </div>
+                    <div class="carousel-stack">DEBIAN · BASH · LXC BACKUP</div>
                     <p class="carousel-text">Zestaw dedykowanych skryptów w Bashu usprawniających procesy backupów, wdrażania kontenerów LXC oraz monitoringu.</p>
                 </div>
                 <a href="/dinstall" class="carousel-link">Zobacz dinstall →</a>
@@ -1195,7 +1308,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
             <a href="/blog" class="carousel-link">Wszystkie wpisy ➔</a>
         </div>
 
-        {% assign all_posts = site.posts | concat: site.newsy | sort: 'date' | reverse %}
+        {% assign all_posts = site.posts | sort: 'date' | reverse %}
         {% assign first = all_posts | first %}
         {% if first %}
         <a href="{{ first.url | relative_url }}" class="featured-post card">
@@ -1235,13 +1348,6 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                     <div class="yt-channel-sub">@YouTube Tech Hub</div>
                 </div>
                 <div class="yt-sub-counter"><b class="notranslate">43+</b><small>SUBÓW</small></div>
-            </a>
-            <a class="yt-widget-row" href="https://www.youtube.com/channel/UCaTfVaE8Pb95CZvblqjNheA" target="_blank" rel="noopener noreferrer">
-                <div>
-                    <div class="yt-channel-name notranslate">PC Hub</div>
-                    <div class="yt-channel-sub">@YouTube Hardware</div>
-                </div>
-                <div class="yt-sub-counter"><b class="notranslate">0+</b><small>SUBÓW</small></div>
             </a>
         </div>
 
@@ -1338,7 +1444,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                 </div>
                 <div class="cluster-box-hw notranslate">HP Compaq Elite 8200</div>
                 <div class="cluster-box-desc">Węzeł roboczy dedykowany pod środowiska testowe, migracje oraz backupy (Obecnie wyłączony / konserwacja).</div>
-                <div class="cluster-metrics-list" style="border-color: rgba(220,38,38,0.2); background: rgba(220,38,38,0.03);">
+                <div class="cluster-metrics-list" style="border-color: rgba(220, 38, 38, 0.2); background: rgba(220, 38, 38, 0.03);">
                     <div class="cluster-metric-row"><span>STATUS:</span><span style="color: #dc2626;">Brak zasilania / Testy</span></div>
                     <div class="cluster-metric-row"><span>OSTATNI PING:</span><span>&gt; 48h temu</span></div>
                     <div class="cluster-metric-row"><span>ZAPASOWY POOL:</span><span>Wstrzymany</span></div>
@@ -1350,12 +1456,12 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     </div>
 </section>
 
-<!-- DODATKOWY PANEL: OSTATNIE AKTUALNOŚCI -->
+<!-- DODATKOWY PANEL: OSTATNIE WPISY W DZIENNIKU + SZYBKI DIAGNOSTA -->
 <div class="home-bento-news-grid">
     <div class="bento-feed-box card">
         <div class="section-title-group" style="margin-bottom: 0;">
-            <h2>// Ostatnie Wpisy w Bazie Wiedzy i Newsach</h2>
-            <span>Szybki podgląd nowości publikowanych w repozytoriach i artykułach</span>
+            <h2>// Ostatnie Wpisy w Bazie Wiedzy i Blogu</h2>
+            <span>Szybki podgląd wpisów publikowanych w repozytoriach i artykułach</span>
         </div>
         <div class="bento-feed-list">
             {% for p in all_posts limit:3 %}
@@ -1372,10 +1478,10 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
     <div class="side-box card" style="display: flex; flex-direction: column; justify-content: center;">
         <div class="side-box-title" style="margin-bottom: 12px;"><span>// SZYBKI DIAGNOSTA</span></div>
-        <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0 0 14px 0; line-height: 1.5;">
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0 0 14px 0; line-height: 1.55;">
             Wszystkie usługi brzegowe działają prawidłowo. Firewall MikroTik blokuje nieautoryzowane próby skanowania portów WAN.
         </p>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--accent-primary); background:color-mix(in srgb, var(--accent-primary) 8%, transparent); padding: 10px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--accent-primary) 30%, transparent);">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--accent-primary); background:color-mix(in srgb, var(--accent-primary) 8%, transparent); padding: 12px; border-radius: 10px; border: 1px dashed color-mix(in srgb, var(--accent-primary) 35%, transparent); line-height: 1.65;">
             &gt; uptime: 42d 18h 22m<br>
             &gt; packet loss: 0.0%<br>
             &gt; firewall rules: active
@@ -1441,11 +1547,31 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     </div>
     <div class="hero-actions">
         <a href="/sponsors" class="btn-main primary">Zostań Partnerem</a>
+        <a href="/assets/media-kit.pdf" target="_blank" rel="noopener noreferrer" class="btn-main secondary">Media Kit (PDF) ↗</a>
         <a href="/kontakt" class="btn-main secondary">Kontakt</a>
     </div>
 </section>
 
 <script>
+    /* PRZEŁĄCZNIK ZAKŁADEK W KONSOLI HERO */
+    (function () {
+        const tabBar = document.getElementById('heroDeckTabs');
+        if (!tabBar) return;
+        const btns = tabBar.querySelectorAll('.deck-tab-btn');
+        const panes = document.querySelectorAll('.deck-pane');
+
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const target = btn.getAttribute('data-pane');
+                panes.forEach(p => {
+                    p.classList.toggle('active', p.id === 'deck-pane-' + target);
+                });
+            });
+        });
+    })();
+
     /* KARUZELA TYLKO NA DESKTOPIE (> 860px) — ZERO FORCED REFLOW */
     window.addEventListener('load', function () {
         const scroller = document.getElementById('autoCarousel');
@@ -1470,7 +1596,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
         scroller.appendChild(frag);
 
-        const CARD_STEP = 360; // 340px karta + 20px gap
+        const CARD_STEP = 365; // 345px karta + 20px gap
         let singleSetWidth = cardCount * CARD_STEP;
         let currentScroll = singleSetWidth;
         let isUserInteracting = false;
