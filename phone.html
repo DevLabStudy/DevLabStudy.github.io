@@ -5,33 +5,118 @@ permalink: /phone/
 ---
 
 <style>
+    :root {
+        --ph-mx: 50%;
+        --ph-my: 30%;
+        --ph-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
+        --ph-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
+        --ph-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
+    }
+
+    @keyframes phGridPan {
+        0% {
+            background-position: 0 0, 0 0;
+        }
+
+        100% {
+            background-position: 44px 44px, 44px 44px;
+        }
+    }
+
+    @keyframes phPulse {
+        0%, 49% {
+            opacity: 1;
+        }
+
+        50%, 100% {
+            opacity: 0.2;
+        }
+    }
+
+    @keyframes phCardIn {
+        0% {
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
     .phone-page {
-        max-width: 1000px;
+        max-width: 1080px;
         margin: 0 auto;
+        padding: 14px 12px 28px;
+        box-sizing: border-box;
+        width: 100%;
         color: var(--text-main);
     }
 
     .phone-hero {
+        position: relative;
+        overflow: hidden;
         margin-bottom: 22px;
-        padding: clamp(24px, 5vw, 42px);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 10%, transparent), var(--card-bg) 65%);
+        padding: clamp(26px, 5vw, 42px);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
+        border-left: 5px solid var(--accent-primary);
+        border-radius: 22px;
+        background: radial-gradient(540px circle at var(--ph-mx) var(--ph-my), var(--ph-glow), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
+        box-shadow: var(--card-shadow);
+        animation: phCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+        .phone-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
+            animation: phGridPan 18s linear infinite;
+            pointer-events: none;
+        }
+
+    .phone-hero-inner {
+        position: relative;
+        z-index: 2;
     }
 
     .phone-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
         color: var(--accent-primary);
-        font: 0.75rem 'JetBrains Mono', monospace;
-        letter-spacing: 0.12em;
+        font: 800 0.72rem 'JetBrains Mono', monospace;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
+    }
+
+    .ph-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--accent-secondary);
+        transform: rotate(45deg);
+        animation: phPulse 2s infinite ease-in-out;
     }
 
     .phone-hero h1 {
         margin: 12px 0;
         color: var(--text-main);
-        font: 800 clamp(2rem, 5vw, 3.2rem) 'JetBrains Mono', monospace;
-        line-height: 1.15;
+        font: 900 clamp(2rem, 5vw, 3.1rem) 'JetBrains Mono', monospace;
+        letter-spacing: -1.3px;
+        line-height: 1.1;
     }
+
+        .phone-hero h1 span {
+            background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
 
     .phone-hero p {
         max-width: 760px;
@@ -42,77 +127,126 @@ permalink: /phone/
     }
 
     .api-status {
+        position: relative;
+        overflow: hidden;
         margin: 22px 0;
-        padding: 18px 20px;
-        border: 1px solid color-mix(in srgb, var(--accent-secondary) 55%, transparent);
+        padding: 18px 22px;
+        border: 1px solid color-mix(in srgb, var(--accent-secondary) 55%, var(--border));
         border-left: 5px solid var(--accent-secondary);
-        border-radius: 12px;
+        border-radius: 16px;
         color: var(--text-main);
-        background: color-mix(in srgb, var(--accent-secondary) 15%, var(--card-bg));
+        background: radial-gradient(360px circle at var(--ph-mx) var(--ph-my), var(--ph-glow-sec), transparent 72%), color-mix(in srgb, var(--accent-secondary) 11%, var(--card-bg));
+        box-shadow: var(--card-shadow);
         line-height: 1.65;
+        animation: phCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 60ms;
     }
 
         .api-status strong {
             display: block;
             margin-bottom: 5px;
             color: var(--accent-secondary);
-            font: 800 0.95rem 'JetBrains Mono', monospace;
+            font: 800 0.92rem 'JetBrains Mono', monospace;
             text-transform: uppercase;
         }
 
     .phone-info {
+        position: relative;
+        overflow: hidden;
         margin: 22px 0;
-        padding: 16px 18px;
+        padding: 18px 22px;
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 16px;
         color: var(--text-muted);
         background: var(--card-bg);
+        box-shadow: var(--card-shadow);
         line-height: 1.7;
+        animation: phCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 110ms;
     }
+
+        .phone-info strong {
+            color: var(--text-main);
+        }
 
     .phone-section-title {
         margin: 30px 0 14px;
         color: var(--text-main);
-        font: 700 1.35rem 'JetBrains Mono', monospace;
+        font: 900 1.32rem 'JetBrains Mono', monospace;
+        display: flex;
+        align-items: center;
+        gap: 12px;
     }
+
+        .phone-section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, color-mix(in srgb, var(--accent-primary) 35%, var(--border)), transparent);
+        }
 
     .phone-page hr {
         margin: 30px 0;
         border: 0;
-        border-top: 1px solid var(--border);
+        border-top: 1px dashed var(--border);
     }
 
     .phone-features {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 12px;
+        gap: 14px;
         padding: 0;
         list-style: none;
     }
 
         .phone-features li {
-            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            padding: 18px 20px;
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-top: 3px solid var(--accent-primary);
+            border-radius: 14px;
             color: var(--text-muted);
             background: var(--card-bg);
+            box-shadow: var(--card-shadow);
             line-height: 1.6;
+            transition: transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+            transform-style: preserve-3d;
         }
+
+            .phone-features li:nth-child(even) {
+                border-top-color: var(--accent-secondary);
+            }
+
+            .phone-features li:hover {
+                border-color: var(--accent-primary);
+                box-shadow: 0 16px 32px -12px var(--ph-glow);
+            }
 
         .phone-features strong {
             color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
         }
 
     .phone-page details {
-        padding: 16px 18px;
+        padding: 18px 22px;
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 16px;
         background: var(--card-bg);
+        box-shadow: var(--card-shadow);
+        transition: border-color 0.2s ease;
     }
+
+        .phone-page details[open] {
+            border-color: color-mix(in srgb, var(--accent-primary) 45%, var(--border));
+        }
 
     .phone-page summary {
         color: var(--accent-primary);
-        font-weight: 700;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 800;
         cursor: pointer;
     }
 
@@ -123,31 +257,37 @@ permalink: /phone/
         flex-wrap: wrap;
         gap: 16px;
         margin: 20px 0 10px;
-        padding: 18px 22px;
+        padding: 20px 24px;
         border: 1px solid var(--border);
-        border-radius: 14px;
+        border-left: 4px solid var(--accent-secondary);
+        border-radius: 16px;
         background: var(--card-bg);
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
         .version-card:hover {
             border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -12px var(--ph-glow);
         }
 
     .version-card-new {
-        border-color: color-mix(in srgb, var(--accent-primary) 50%, transparent);
-        background: color-mix(in srgb, var(--accent-primary) 6%, var(--card-bg));
+        border-left-color: var(--accent-primary);
+        border-color: color-mix(in srgb, var(--accent-primary) 45%, var(--border));
+        background: radial-gradient(360px circle at var(--ph-mx) var(--ph-my), var(--ph-glow), transparent 72%), color-mix(in srgb, var(--accent-primary) 6%, var(--card-bg));
     }
 
     .version-info strong {
         display: block;
+        font-family: 'JetBrains Mono', monospace;
         font-size: 1.05rem;
         color: var(--text-main);
     }
 
     .version-info span {
-        font-size: 0.85rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
         color: var(--text-muted);
     }
 
@@ -155,34 +295,38 @@ permalink: /phone/
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        padding: 12px 24px;
-        border-radius: 12px;
+        padding: 12px 22px;
+        border-radius: 10px;
         border: none;
-        background: var(--accent-primary);
-        color: var(--card-bg);
-        font-weight: 700;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        color: #ffffff;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
         text-decoration: none;
-        box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-primary) 25%, transparent);
-        transition: transform 0.15s ease, box-shadow 0.2s ease;
+        box-shadow: 0 10px 22px -10px var(--ph-glow);
+        transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.2s ease;
     }
 
         .dl-btn:hover {
-            color: var(--card-bg);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px color-mix(in srgb, var(--accent-primary) 35%, transparent);
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 16px 28px -10px var(--ph-glow);
         }
 
     .dl-btn-old {
-        background: var(--bg-body);
+        background: var(--ph-well);
         color: var(--text-main);
-        border: 1px solid var(--border);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border-strong);
+        box-shadow: none;
     }
 
         .dl-btn-old:hover {
-            color: var(--text-main);
+            color: var(--accent-primary);
             border-color: var(--accent-primary);
-            box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+            box-shadow: 0 8px 20px -10px var(--ph-glow);
         }
 
     .phone-details-content {
@@ -190,8 +334,10 @@ permalink: /phone/
     }
 
     .phone-details-subtitle {
-        margin: 10px 0 6px;
+        margin: 12px 0 6px;
         color: var(--text-main);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.98rem;
     }
 
     .phone-details-note {
@@ -202,10 +348,20 @@ permalink: /phone/
 
     .phone-link {
         color: var(--accent-primary);
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
         text-decoration: none;
     }
 
+        .phone-link:hover {
+            text-decoration: underline;
+        }
+
     @media (max-width: 600px) {
+        .phone-page {
+            padding: 8px 4px 18px;
+        }
+
         .version-card {
             align-items: stretch;
         }
@@ -219,60 +375,62 @@ permalink: /phone/
 </style>
 
 <div class="phone-page">
-    <header class="phone-hero">
-        <span class="phone-kicker">DevLabStudy // Android App</span>
-        <h1>DevLab Network Toolkit</h1>
-        <p>Aplikacja na Androida z narzędziami diagnostycznymi dla administratorów i pasjonatów sieci. Skanuj sieć lokalną, sprawdzaj trasę pakietów i wykonuj obliczenia adresacji z poziomu telefonu.</p>
+    <header class="phone-hero" id="phHero">
+        <div class="phone-hero-inner">
+            <span class="phone-kicker"><span class="ph-dot"></span> <span class="notranslate" translate="no">DevLabStudy // Android App</span></span>
+            <h1 class="notranslate" translate="no">DevLab Network <span>Toolkit</span></h1>
+            <p>Aplikacja na <span class="notranslate" translate="no">Androida</span> z narzędziami diagnostycznymi dla administratorów i pasjonatów sieci. Skanuj sieć lokalną, sprawdzaj trasę pakietów i wykonuj obliczenia adresacji z poziomu telefonu.</p>
+        </div>
     </header>
 
-    <section class="api-status" role="alert" aria-live="assertive">
-        <strong>Ważne: problemy z API</strong>
-        Aktualnie występują problemy z API. Dodawanie i aktywacja kluczy Premium/VIP nie działają. Funkcje wymagające połączenia z API mogą być niedostępne do czasu usunięcia problemu.
+    <section class="api-status ph-fx" role="alert" aria-live="assertive">
+        <strong>Ważne: problemy z <span class="notranslate" translate="no">API</span></strong>
+        Aktualnie występują problemy z <span class="notranslate" translate="no">API</span>. Dodawanie i aktywacja kluczy <span class="notranslate" translate="no">Premium/VIP</span> nie działają. Funkcje wymagające połączenia z <span class="notranslate" translate="no">API</span> mogą być niedostępne do czasu usunięcia problemu.
     </section>
 
-    <div class="phone-info">
-        <strong>Informacja o dostępności:</strong> Aplikacja jest projektem edukacyjnym i nie jest obecnie dostępna w Google Play. Instalator APK można pobrać bezpośrednio z tej strony.
+    <div class="phone-info ph-fx">
+        <strong>Informacja o dostępności:</strong> Aplikacja jest projektem edukacyjnym i nie jest obecnie dostępna w <span class="notranslate" translate="no">Google Play</span>. Instalator <span class="notranslate" translate="no">APK</span> można pobrać bezpośrednio z tej strony.
     </div>
 
     <hr>
 
-    <h2 class="phone-section-title">Najnowsza wersja: 1.1.1</h2>
-    <p>Najnowsze wydanie zawiera przebudowany traceroute i dokładniejszy skaner LAN.</p>
+    <h2 class="phone-section-title">Najnowsza wersja: <span class="notranslate" translate="no">1.1.1</span></h2>
+    <p>Najnowsze wydanie zawiera przebudowany <span class="notranslate" translate="no">traceroute</span> i dokładniejszy skaner <span class="notranslate" translate="no">LAN</span>.</p>
 
     <details>
-        <summary>Co nowego w wersji 1.1.1?</summary>
+        <summary>Co nowego w wersji <span class="notranslate" translate="no">1.1.1</span>?</summary>
 
         <div class="phone-details-content">
-            <h3 class="phone-details-subtitle">🛰️ Traceroute – przepisany od zera</h3>
+            <h3 class="phone-details-subtitle">🛰️ <span class="notranslate" translate="no">Traceroute</span> – przepisany od zera</h3>
             <ul>
                 <li>Poprawne wykrywanie kolejnych hopów na trasie pakietów</li>
-                <li>Wymuszenie IPv4 dla stabilnych wyników</li>
+                <li>Wymuszenie <span class="notranslate" translate="no">IPv4</span> dla stabilnych wyników</li>
                 <li>Automatyczne przewijanie listy wyników</li>
                 <li>Wbudowana diagnostyka, gdy hop nie odpowiada</li>
             </ul>
 
-            <h3 class="phone-details-subtitle">🔍 Skaner LAN – dokładniejszy i stabilniejszy</h3>
+            <h3 class="phone-details-subtitle">🔍 Skaner <span class="notranslate" translate="no">LAN</span> – dokładniejszy i stabilniejszy</h3>
             <ul>
                 <li>Naprawione wycieki gniazd sieciowych (koniec błędów przy dużych skanach)</li>
                 <li>Pasek postępu pokazuje realny postęp skanowania</li>
-                <li>Lepsze wykrywanie urządzeń uśpionych (telefony, IoT, drukarki)</li>
+                <li>Lepsze wykrywanie urządzeń uśpionych (telefony, <span class="notranslate" translate="no">IoT</span>, drukarki)</li>
                 <li>Poprawione rozpoznawanie typu urządzenia po nazwie hosta</li>
             </ul>
 
             <p class="phone-details-note">
-                Uwaga: od Androida 10 system blokuje odczyt adresów MAC innych urządzeń – to ograniczenie systemu, nie aplikacji.
+                Uwaga: od <span class="notranslate" translate="no">Androida 10</span> system blokuje odczyt adresów <span class="notranslate" translate="no">MAC</span> innych urządzeń – to ograniczenie systemu, nie aplikacji.
             </p>
         </div>
     </details>
 
-    <div class="version-card version-card-new">
+    <div class="version-card version-card-new ph-fx">
         <div class="version-info">
-            <strong>DevLab Network Toolkit 1.1.1</strong>
-            <span>Android 6.0+ (64-bit) • najnowsza wersja</span>
+            <strong class="notranslate" translate="no">DevLab Network Toolkit 1.1.1</strong>
+            <span><span class="notranslate" translate="no">Android 6.0+ (64-bit)</span> • najnowsza wersja</span>
         </div>
         <a href="/assets/downloads/apk/app-release-1.1.1.apk" class="dl-btn" download>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg>
-            Pobierz APK
+            Pobierz <span class="notranslate" translate="no">APK</span>
         </a>
     </div>
 
@@ -280,39 +438,39 @@ permalink: /phone/
 
     <h2 class="phone-section-title">Funkcje aplikacji</h2>
     <ul class="phone-features">
-        <li><strong>Skaner LAN</strong><br>Szybkie wykrywanie urządzeń aktywnych w sieci lokalnej.</li>
-        <li><strong>Traceroute</strong><br>Śledzenie trasy pakietów do wybranego hosta, hop po hopie.</li>
-        <li><strong>Skaner portów UDP</strong><br>Sprawdzanie otwartych portów i usług.</li>
-        <li><strong>Kalkulator CIDR / VLSM</strong><br>Obliczenia podsieci dla administratorów sieci.</li>
-        <li><strong>Wbudowana chmura</strong><br>Proste zarządzanie i przechowywanie plików.</li>
-        <li><strong>Funkcje Premium</strong><br>Dodawanie kluczy Premium/VIP jest obecnie niedostępne z powodu problemów z API.</li>
+        <li class="ph-tilt"><strong>Skaner <span class="notranslate" translate="no">LAN</span></strong><br>Szybkie wykrywanie urządzeń aktywnych w sieci lokalnej.</li>
+        <li class="ph-tilt"><strong class="notranslate" translate="no">Traceroute</strong><br>Śledzenie trasy pakietów do wybranego hosta, hop po hopie.</li>
+        <li class="ph-tilt"><strong>Skaner portów <span class="notranslate" translate="no">UDP</span></strong><br>Sprawdzanie otwartych portów i usług.</li>
+        <li class="ph-tilt"><strong>Kalkulator <span class="notranslate" translate="no">CIDR / VLSM</span></strong><br>Obliczenia podsieci dla administratorów sieci.</li>
+        <li class="ph-tilt"><strong>Wbudowana chmura</strong><br>Proste zarządzanie i przechowywanie plików.</li>
+        <li class="ph-tilt"><strong>Funkcje <span class="notranslate" translate="no">Premium</span></strong><br>Dodawanie kluczy <span class="notranslate" translate="no">Premium/VIP</span> jest obecnie niedostępne z powodu problemów z <span class="notranslate" translate="no">API</span>.</li>
     </ul>
 
     <hr>
 
     <details>
-        <summary>Archiwum starszych wersji (1.1.0 i 1.0.0)</summary>
+        <summary>Archiwum starszych wersji (<span class="notranslate" translate="no">1.1.0</span> i <span class="notranslate" translate="no">1.0.0</span>)</summary>
         <p>Jeśli najnowsza wersja sprawia problemy na Twoim urządzeniu, możesz pobrać wcześniejsze wydania.</p>
 
         <div class="version-card">
             <div class="version-info">
-                <strong>DevLab Network Toolkit 1.1.0</strong>
-                <span>Android 6.0+ (64-bit) • poprzednia stabilna wersja</span>
+                <strong class="notranslate" translate="no">DevLab Network Toolkit 1.1.0</strong>
+                <span><span class="notranslate" translate="no">Android 6.0+ (64-bit)</span> • poprzednia stabilna wersja</span>
             </div>
             <a href="/assets/downloads/apk/app-release-1.1.0.apk" class="dl-btn dl-btn-old" download>
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg>
-                Pobierz APK
+                Pobierz <span class="notranslate" translate="no">APK</span>
             </a>
         </div>
 
         <div class="version-card">
             <div class="version-info">
-                <strong>DevLab Network Toolkit 1.0.0</strong>
-                <span>Android 6.0+ (64-bit) • archiwalna wersja</span>
+                <strong class="notranslate" translate="no">DevLab Network Toolkit 1.0.0</strong>
+                <span><span class="notranslate" translate="no">Android 6.0+ (64-bit)</span> • archiwalna wersja</span>
             </div>
             <a href="/assets/downloads/apk/app-release-1.0.0.apk" class="dl-btn dl-btn-old" download>
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg>
-                Pobierz APK
+                Pobierz <span class="notranslate" translate="no">APK</span>
             </a>
         </div>
 
@@ -324,7 +482,46 @@ permalink: /phone/
     <h2 class="phone-section-title">Zgłaszanie błędów i kontakt</h2>
     <p>Napotkałeś błąd, masz pomysł na nową funkcję albo chcesz o coś zapytać? Śmiało napisz bezpośrednio na adres dedykowany zgłoszeniom:</p>
     <ul>
-        <li><strong>Błędy i support:</strong> <a href="mailto:bledy@devlabstudy.ovh" class="phone-link">bledy@devlabstudy.ovh</a></li>
-        <li><strong>Kontakt ogólny:</strong> <a href="mailto:devlabstudy@devlabstudy.ovh" class="phone-link">devlabstudy@devlabstudy.ovh</a></li>
+        <li><strong>Błędy i support:</strong> <a href="mailto:bledy@devlabstudy.ovh" class="phone-link notranslate" translate="no">bledy@devlabstudy.ovh</a></li>
+        <li><strong>Kontakt ogólny:</strong> <a href="mailto:devlabstudy@devlabstudy.ovh" class="phone-link notranslate" translate="no">devlabstudy@devlabstudy.ovh</a></li>
     </ul>
 </div>
+
+<script>
+    (function () {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var hero = document.getElementById('phHero');
+        var fxEls = [].slice.call(document.querySelectorAll('.ph-fx'));
+        var tilts = [].slice.call(document.querySelectorAll('.ph-tilt'));
+
+        if (hero && !reduced) {
+            hero.addEventListener('pointermove', function (e) {
+                var r = hero.getBoundingClientRect();
+                hero.style.setProperty('--ph-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+                hero.style.setProperty('--ph-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+            }, { passive: true });
+        }
+
+        fxEls.forEach(function (el) {
+            el.addEventListener('pointermove', function (e) {
+                var r = el.getBoundingClientRect();
+                el.style.setProperty('--ph-mx', (e.clientX - r.left) + 'px');
+                el.style.setProperty('--ph-my', (e.clientY - r.top) + 'px');
+            }, { passive: true });
+        });
+
+        var canTilt = window.innerWidth > 768 && !reduced;
+        tilts.forEach(function (card) {
+            card.addEventListener('pointermove', function (e) {
+                if (!canTilt) return;
+                var r = card.getBoundingClientRect();
+                var px = (e.clientX - r.left) / r.width - 0.5;
+                var py = (e.clientY - r.top) / r.height - 0.5;
+                card.style.transform = 'perspective(850px) rotateX(' + (-py * 4.5).toFixed(2) + 'deg) rotateY(' + (px * 5.5).toFixed(2) + 'deg) translateY(-3px)';
+            }, { passive: true });
+            card.addEventListener('pointerleave', function () {
+                card.style.transform = '';
+            });
+        });
+    })();
+</script>

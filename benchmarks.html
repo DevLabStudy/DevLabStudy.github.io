@@ -5,172 +5,657 @@ url: /benchmarks
 ---
 
 <style>
-    .hub-header {
-        text-align: center;
-        max-width: 800px;
-        margin: 20px auto 40px auto;
+    :root {
+        --bm-mx: 50%;
+        --bm-my: 35%;
+        --bm-glow-1: color-mix(in srgb, var(--accent-primary) 24%, transparent);
+        --bm-glow-2: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
+        --bm-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
     }
 
-    .category-section {
-        margin-bottom: 50px;
+    @keyframes bmGridPan {
+        0% {
+            background-position: 0 0, 0 0;
+        }
+
+        100% {
+            background-position: 42px 42px, 42px 42px;
+        }
     }
+
+    @keyframes bmPulse {
+        0%, 49% {
+            opacity: 1;
+        }
+
+        50%, 100% {
+            opacity: 0.2;
+        }
+    }
+
+    @keyframes bmCardIn {
+        0% {
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    /* BANER HERO BENCHMARKS */
+    .bm-hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, var(--border));
+        background: radial-gradient(520px circle at var(--bm-mx) var(--bm-my), var(--bm-glow-1), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
+        padding: 36px 38px;
+        margin-bottom: 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) auto;
+        gap: 28px;
+        align-items: center;
+        box-shadow: var(--card-shadow);
+    }
+
+        .bm-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
+            animation: bmGridPan 18s linear infinite;
+            pointer-events: none;
+        }
+
+    .bm-hero-left, .bm-hero-stats {
+        position: relative;
+        z-index: 2;
+    }
+
+    .bm-kicker {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--accent-primary);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .bm-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--accent-secondary);
+        transform: rotate(45deg);
+        animation: bmPulse 2s infinite ease-in-out;
+    }
+
+    .bm-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: clamp(2rem, 4.4vw, 3.35rem);
+        font-weight: 900;
+        letter-spacing: -1.6px;
+        line-height: 1.02;
+        margin: 12px 0;
+        color: var(--text-main);
+    }
+
+        .bm-title span {
+            background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+    .bm-lead {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.96rem;
+        line-height: 1.65;
+        max-width: 62ch;
+    }
+
+    .bm-hero-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(125px, 1fr));
+        gap: 12px;
+    }
+
+    .bm-stat-pill {
+        background: var(--bm-well);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, var(--border));
+        border-radius: 16px;
+        padding: 16px 18px;
+        text-align: left;
+    }
+
+        .bm-stat-pill .num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--accent-primary);
+        }
+
+        .bm-stat-pill.sec .num {
+            color: var(--accent-secondary);
+        }
+
+        .bm-stat-pill .lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 6px;
+            letter-spacing: 0.6px;
+        }
+
+    /* PASEK FILTRÓW I WYSZUKIWARKI */
+    .bm-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 18px;
+        margin-bottom: 34px;
+        border-radius: 16px;
+        background: var(--bm-well);
+        border: 1px solid var(--border);
+    }
+
+    .bm-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .bm-tab {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+        .bm-tab:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-main);
+            transform: translateY(-2px);
+        }
+
+        .bm-tab.is-active {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 8px 20px -8px var(--bm-glow-1);
+        }
+
+    .bm-search-box {
+        position: relative;
+        min-width: 250px;
+        flex: 0 1 320px;
+    }
+
+        .bm-search-box input {
+            width: 100%;
+            padding: 9px 14px 9px 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .bm-search-box input:focus {
+                border-color: var(--accent-primary);
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 14%, transparent);
+            }
+
+        .bm-search-box span {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 900;
+            color: var(--accent-primary);
+            pointer-events: none;
+        }
+
+    /* SEKCJE KATEGORII */
+    .category-section {
+        margin-bottom: 46px;
+    }
+
+        .category-section[hidden] {
+            display: none;
+        }
 
     .category-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         color: var(--accent-primary);
         text-transform: uppercase;
         margin-bottom: 20px;
         font-weight: 800;
-        letter-spacing: 1.5px;
+        letter-spacing: 1.4px;
         display: flex;
         align-items: center;
         gap: 12px;
     }
 
+        .category-title.sec {
+            color: var(--accent-secondary);
+        }
+
         .category-title::after {
             content: '';
             flex: 1;
             height: 1px;
-            background: var(--border);
+            background: linear-gradient(90deg, color-mix(in srgb, var(--accent-primary) 35%, var(--border)), transparent);
         }
 
     .devices-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 25px;
+        gap: 20px;
     }
 
+    /* KARTA URZĄDZENIA — SPLIT-RAIL + 3D TILT + SPOTLIGHT */
     .device-card {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 6px minmax(0, 1fr);
         background: var(--card-bg);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, var(--border));
-        border-radius: 14px;
-        padding: 25px;
-        backdrop-filter: blur(10px);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition: all 0.3s ease;
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, var(--border));
+        border-radius: 16px;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        transform-style: preserve-3d;
+        animation: bmCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+        .device-card[hidden] {
+            display: none;
+        }
+
+        .device-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(260px circle at var(--bm-mx) var(--bm-my), var(--bm-glow-1), transparent 72%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
 
         .device-card:hover {
             border-color: var(--accent-primary);
-            transform: translateY(-3px);
-            box-shadow: var(--card-shadow);
+            box-shadow: 0 20px 38px -14px var(--bm-glow-1);
         }
 
-    .btn-open-test {
-        display: inline-block;
-        background: var(--accent-primary);
-        color: #ffffff;
-        padding: 10px 18px;
-        border-radius: 8px;
+            .device-card:hover::after {
+                opacity: 1;
+            }
+
+    .device-rail {
+        background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+    }
+
+        .device-rail.mobile-rail {
+            background: linear-gradient(180deg, var(--accent-secondary), var(--accent-contrast));
+        }
+
+    .device-body {
+        position: relative;
+        z-index: 2;
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .device-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .device-name {
         font-family: 'JetBrains Mono', monospace;
         font-weight: 900;
-        font-size: 0.8rem;
+        color: var(--text-main);
+        font-size: 1.16rem;
+        line-height: 1.25;
+    }
+
+    .status-tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 4px 9px;
+        border-radius: 6px;
+        white-space: nowrap;
+        color: var(--accent-secondary);
+        background: color-mix(in srgb, var(--accent-secondary) 13%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-secondary) 32%, transparent);
+    }
+
+        .status-tag.mobile {
+            color: var(--accent-primary);
+            background: color-mix(in srgb, var(--accent-primary) 13%, transparent);
+            border-color: color-mix(in srgb, var(--accent-primary) 32%, transparent);
+        }
+
+    .device-spec {
+        color: var(--text-muted);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        line-height: 1.6;
+        margin: 0;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--bm-well);
+        border: 1px solid var(--border);
+    }
+
+    .btn-open-test {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        color: #ffffff;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 800;
+        font-size: 0.76rem;
+        letter-spacing: 0.5px;
         text-transform: uppercase;
         text-decoration: none;
-        margin-top: 15px;
         text-align: center;
-        transition: opacity 0.2s;
+        transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.22s ease;
     }
 
         .btn-open-test:hover {
-            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px var(--bm-glow-1);
         }
+
+    .bm-empty-msg {
+        display: none;
+        padding: 28px;
+        border-radius: 16px;
+        border: 1px dashed var(--border-strong);
+        background: var(--bm-well);
+        text-align: center;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+        margin-bottom: 24px;
+    }
+
+        .bm-empty-msg.is-shown {
+            display: block;
+        }
+
+    @media (max-width: 860px) {
+        .bm-hero {
+            grid-template-columns: 1fr;
+            padding: 24px 20px;
+        }
+
+        .bm-search-box {
+            flex: 1 1 100%;
+            min-width: 0;
+        }
+
+        .devices-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>
 
-<div class="hub-header">
-    <h1 style="font-family: 'JetBrains Mono', monospace; font-size: 3rem; color: var(--text-main); margin: 0 0 10px 0;">
-        BENCHMARKS
-    </h1>
-    <p style="color: var(--text-muted); font-size: 1rem;">
-        Wybierz kategorię urządzeń, aby przejść do szczegółowych raportów z testów.
-    </p>
+<section class="bm-hero" id="bmHero">
+    <div class="bm-hero-left">
+        <span class="bm-kicker"><span class="bm-dot"></span> HARDWARE LAB // BENCHMARKS</span>
+        <h1 class="bm-title notranslate" translate="no">BENCH<span>MARKS</span></h1>
+        <p class="bm-lead">
+            Baza udokumentowanych testów syntetycznych, pomiarów temperatur, poboru mocy oraz wydajności w grach i zadaniach użytkowych. Wybierz platformę, aby przejść do pełnego raportu.
+        </p>
+    </div>
+
+    <div class="bm-hero-stats">
+        <div class="bm-stat-pill">
+            <div class="num notranslate" id="statPcCount">1</div>
+            <div class="lbl">Zestawy PC</div>
+        </div>
+        <div class="bm-stat-pill sec">
+            <div class="num notranslate" id="statPhoneCount">1</div>
+            <div class="lbl">Smartfony</div>
+        </div>
+    </div>
+</section>
+
+<!-- FILTRY I WYSZUKIWARKA -->
+<div class="bm-toolbar">
+    <div class="bm-tabs" role="tablist" aria-label="Filtr kategorii testów">
+        <button type="button" class="bm-tab is-active" data-filter="all">Wszystkie</button>
+        <button type="button" class="bm-tab" data-filter="pc">Komputery PC</button>
+        <button type="button" class="bm-tab" data-filter="mobile">Telefony &amp; Mobile</button>
+    </div>
+
+    <div class="bm-search-box">
+        <span>/</span>
+        <input type="search" id="bmSearchInput" placeholder="Szukaj modelu, CPU, GPU..." aria-label="Szukaj w bazie testów">
+    </div>
+</div>
+
+<div class="bm-empty-msg" id="bmEmptyMsg">
+    // Brak raportów spełniających kryteria wyszukiwania.
 </div>
 
 <!-- KATEGORIA 1: KOMPUTERY PC -->
-<div class="category-section">
-    <div class="category-title">// 1. KOMPUTERY PC & ZESTAWY CUSTOM</div>
+<div class="category-section" data-section="pc">
+    <div class="category-title">// 1. KOMPUTERY PC &amp; ZESTAWY CUSTOM</div>
     <div class="devices-grid">
 
         {% if site.data.komputery %}
         {% for pc in site.data.komputery %}
-        <div class="device-card">
-            <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: var(--text-main); font-size: 1.2rem;">{{ pc.title }}</span>
-                    <span style="color: #10b981; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[ZAKOŃCZONY]</span>
+        <article class="device-card bm-tilt" data-type="pc" data-search="{{ pc.title | downcase }} {{ pc.totalCost }}">
+            <div class="device-rail" aria-hidden="true"></div>
+            <div class="device-body">
+                <div>
+                    <div class="device-head">
+                        <span class="device-name notranslate" translate="no">{{ pc.title }}</span>
+                        <span class="status-tag">[ZAKOŃCZONY]</span>
+                    </div>
+                    <p class="device-spec">
+                        Koszt całkowity: <strong>{{ pc.totalCost }} PLN</strong>
+                    </p>
                 </div>
-                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">
-                    Koszt całkowity: {{ pc.totalCost }} PLN
-                </p>
+                <a href="{{ pc.url }}" class="btn-open-test">
+                    Otwórz Raport Z Testów PC →
+                </a>
             </div>
-            <a href="{{ pc.url }}" class="btn-open-test">
-                Otwórz Raport Z Testów PC →
-            </a>
-        </div>
+        </article>
         {% endfor %}
         {% else %}
         <!-- FALLBACK HARDCODED -->
-        <div class="device-card">
-            <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: var(--text-main); font-size: 1.2rem;">PC #1: BUDGET 1080P</span>
-                    <span style="color: #10b981; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[ZAKOŃCZONY]</span>
+        <article class="device-card bm-tilt" data-type="pc" data-search="pc #1 budget 1080p ryzen 5 1600af rx 570 4gb 16gb ddr4">
+            <div class="device-rail" aria-hidden="true"></div>
+            <div class="device-body">
+                <div>
+                    <div class="device-head">
+                        <span class="device-name notranslate" translate="no">PC #1: BUDGET 1080P</span>
+                        <span class="status-tag">[ZAKOŃCZONY]</span>
+                    </div>
+                    <p class="device-spec">
+                        Ryzen 5 1600AF | RX 570 4GB | 16GB DDR4
+                    </p>
                 </div>
-                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">
-                    Ryzen 5 1600AF | RX 570 4GB | 16GB DDR4
-                </p>
+                <a href="/testy/komputery/pc-1-ryzen-rx570/" class="btn-open-test">
+                    Otwórz Raport Z Testów PC #1 →
+                </a>
             </div>
-            <a href="/testy/komputery/pc-1-ryzen-rx570/" class="btn-open-test">
-                Otwórz Raport Z Testów PC #1 →
-            </a>
-        </div>
+        </article>
         {% endif %}
 
     </div>
 </div>
 
 <!-- KATEGORIA 2: TELEFONY & MOBILE -->
-<div class="category-section">
-    <div class="category-title">// 2. TELEFONY & URZĄDZENIA MOBILNE</div>
+<div class="category-section" data-section="mobile">
+    <div class="category-title sec">// 2. TELEFONY &amp; URZĄDZENIA MOBILNE</div>
     <div class="devices-grid">
 
         {% if site.data.telefony %}
         {% for phone in site.data.telefony %}
-        <div class="device-card">
-            <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: var(--text-main); font-size: 1.2rem;">{{ phone.title }}</span>
-                    <span style="color: #a855f7; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[PRZETESTOWANY]</span>
+        <article class="device-card bm-tilt" data-type="mobile" data-search="{{ phone.title | downcase }} {{ phone.cpu | downcase }} {{ phone.ram | downcase }} {{ phone.os | downcase }}">
+            <div class="device-rail mobile-rail" aria-hidden="true"></div>
+            <div class="device-body">
+                <div>
+                    <div class="device-head">
+                        <span class="device-name notranslate" translate="no">{{ phone.title }}</span>
+                        <span class="status-tag mobile">[PRZETESTOWANY]</span>
+                    </div>
+                    <p class="device-spec">
+                        {{ phone.cpu }} | {{ phone.ram }} RAM | {{ phone.os }}
+                    </p>
                 </div>
-                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">
-                    {{ phone.cpu }} | {{ phone.ram }} RAM | {{ phone.os }}
-                </p>
+                <a href="/testy/telefony/{{ phone.id }}/" class="btn-open-test">
+                    Otwórz Raport Z Testów Telefonu →
+                </a>
             </div>
-            <a href="/testy/telefony/{{ phone.id }}/" class="btn-open-test">
-                Otwórz Raport Z Testów Telefonu →
-            </a>
-        </div>
+        </article>
         {% endfor %}
         {% else %}
         <!-- KARTA DLA MOTOROLA MOTO G35 5G -->
-        <div class="device-card">
-            <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <span style="font-family: 'JetBrains Mono', monospace; font-weight: 900; color: var(--text-main); font-size: 1.2rem;">MOTO G35 5G</span>
-                    <span style="color: #a855f7; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800;">[PRZETESTOWANY]</span>
+        <article class="device-card bm-tilt" data-type="mobile" data-search="moto g35 5g unisoc t760 mali-g57 8 gb ram android 16">
+            <div class="device-rail mobile-rail" aria-hidden="true"></div>
+            <div class="device-body">
+                <div>
+                    <div class="device-head">
+                        <span class="device-name notranslate" translate="no">MOTO G35 5G</span>
+                        <span class="status-tag mobile">[PRZETESTOWANY]</span>
+                    </div>
+                    <p class="device-spec">
+                        Unisoc T760 | Mali-G57 | 8 GB RAM | Android 16
+                    </p>
                 </div>
-                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">
-                    Unisoc T760 | Mali-G57 | 8 GB RAM | Android 16
-                </p>
+                <a href="/testy/telefony/moto-g35-5g/" class="btn-open-test">
+                    Otwórz Raport Z Testów Telefonu →
+                </a>
             </div>
-            <a href="/testy/telefony/moto-g35-5g/" class="btn-open-test">
-                Otwórz Raport Z Testów Telefonu →
-            </a>
-        </div>
+        </article>
         {% endif %}
 
     </div>
 </div>
+
+<script>
+    (function () {
+        var cards = [].slice.call(document.querySelectorAll('.device-card'));
+        var sections = [].slice.call(document.querySelectorAll('.category-section'));
+        var tabs = [].slice.call(document.querySelectorAll('.bm-tab'));
+        var searchInput = document.getElementById('bmSearchInput');
+        var emptyMsg = document.getElementById('bmEmptyMsg');
+        var hero = document.getElementById('bmHero');
+
+        /* AUTOMATYCZNE LICZNIKI W HERO */
+        var pcStat = document.getElementById('statPcCount');
+        var mobStat = document.getElementById('statPhoneCount');
+        if (pcStat) pcStat.textContent = cards.filter(function (c) { return c.dataset.type === 'pc'; }).length;
+        if (mobStat) mobStat.textContent = cards.filter(function (c) { return c.dataset.type === 'mobile'; }).length;
+
+        /* POŚWIATA KURSORA I 3D TILT */
+        if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            hero.addEventListener('pointermove', function (e) {
+                var r = hero.getBoundingClientRect();
+                hero.style.setProperty('--bm-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+                hero.style.setProperty('--bm-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+            }, { passive: true });
+        }
+
+        var canTilt = window.innerWidth > 860 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        cards.forEach(function (card, idx) {
+            card.style.animationDelay = (idx * 65) + 'ms';
+            card.addEventListener('pointermove', function (e) {
+                var r = card.getBoundingClientRect();
+                card.style.setProperty('--bm-mx', (e.clientX - r.left) + 'px');
+                card.style.setProperty('--bm-my', (e.clientY - r.top) + 'px');
+                if (canTilt) {
+                    var px = (e.clientX - r.left) / r.width - 0.5;
+                    var py = (e.clientY - r.top) / r.height - 0.5;
+                    card.style.transform = 'perspective(900px) rotateX(' + (-py * 4.5).toFixed(2) + 'deg) rotateY(' + (px * 5.5).toFixed(2) + 'deg) translateY(-3px)';
+                }
+            }, { passive: true });
+            card.addEventListener('pointerleave', function () {
+                card.style.transform = '';
+            });
+        });
+
+        /* FILTROWANIE KATEGORII + SZUKAJKA */
+        var activeType = 'all';
+        function applyFilters() {
+            var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            var visibleTotal = 0;
+
+            cards.forEach(function (card) {
+                var matchType = activeType === 'all' || card.dataset.type === activeType;
+                var hay = (card.dataset.search || card.textContent || '').toLowerCase();
+                var matchQuery = !q || hay.indexOf(q) !== -1;
+                var show = matchType && matchQuery;
+                card.hidden = !show;
+                if (show) visibleTotal++;
+            });
+
+            sections.forEach(function (sec) {
+                var anyVisible = [].slice.call(sec.querySelectorAll('.device-card')).some(function (c) { return !c.hidden; });
+                sec.hidden = !anyVisible;
+            });
+
+            if (emptyMsg) emptyMsg.classList.toggle('is-shown', visibleTotal === 0);
+        }
+
+        tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                tabs.forEach(function (t) { t.classList.remove('is-active'); });
+                tab.classList.add('is-active');
+                activeType = tab.dataset.filter || 'all';
+                applyFilters();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyFilters);
+        }
+    })();
+</script>

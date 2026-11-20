@@ -2,15 +2,35 @@
 layout: default
 ---
 <style>
+    :root {
+        --gd-mx: 50%;
+        --gd-my: 25%;
+        --gd-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
+        --gd-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
+        --gd-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
+    }
+
+    @keyframes gdCardIn {
+        0% {
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
     /* Główny kontener strony z układem dwukolumnowym – idealnie wycentrowany */
     .guide-page-wrapper {
         width: 100%;
-        max-width: 1350px;
+        max-width: 1360px;
         margin: 0 auto;
-        padding: 3rem 1.5rem 5rem 1.5rem;
+        padding: 1.5rem 1.25rem 4.5rem 1.25rem;
         display: grid;
         grid-template-columns: minmax(0, 1fr) 320px;
-        gap: 2.5rem;
+        gap: 2.2rem;
         align-items: start;
         box-sizing: border-box;
     }
@@ -18,7 +38,7 @@ layout: default
     @media (max-width: 1024px) {
         .guide-page-wrapper {
             grid-template-columns: minmax(0, 1fr);
-            padding: 1.5rem 1rem 3rem 1rem;
+            padding: 1.2rem 0.75rem 3rem 0.75rem;
         }
 
         .guide-sidebar {
@@ -29,19 +49,42 @@ layout: default
 
     /* Lewa kolumna: Treść poradnika */
     .guide-content-area {
+        position: relative;
+        overflow: hidden;
         background: var(--card-bg);
         border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 2.5rem;
-        backdrop-filter: blur(12px);
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 20px;
+        padding: 2.4rem 2.6rem;
         box-sizing: border-box;
         box-shadow: var(--card-shadow);
         min-width: 0;
+        animation: gdCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+        .guide-content-area::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(420px circle at var(--gd-mx) var(--gd-my), var(--gd-glow), transparent 72%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        .guide-content-area:hover::after {
+            opacity: 1;
+        }
+
+        .guide-content-area > * {
+            position: relative;
+            z-index: 2;
+        }
 
     @media (max-width: 640px) {
         .guide-content-area {
             padding: 1.5rem 1.15rem;
+            border-radius: 16px;
         }
     }
 
@@ -51,70 +94,73 @@ layout: default
         align-items: center;
         justify-content: space-between;
         gap: 0.75rem;
-        margin-bottom: 0.8rem;
+        margin-bottom: 0.85rem;
     }
 
     .guide-header-tag {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         color: var(--accent-primary);
         text-transform: uppercase;
-        letter-spacing: 2px;
-        font-weight: 700;
+        letter-spacing: 1.6px;
+        font-weight: 800;
     }
 
     .guide-category-badge {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
-        font-weight: 700;
+        font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         color: var(--accent-secondary);
         background: color-mix(in srgb, var(--accent-secondary) 11%, var(--bg-body));
         border: 1px solid color-mix(in srgb, var(--accent-secondary) 32%, transparent);
-        padding: 0.3rem 0.7rem;
-        border-radius: 6px;
+        padding: 0.35rem 0.75rem;
+        border-radius: 8px;
         text-decoration: none;
-        transition: all 0.2s ease;
+        transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
         .guide-category-badge:hover {
-            background: var(--accent-secondary);
-            color: var(--card-bg);
-            border-color: var(--accent-secondary);
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
+            border-color: transparent;
+            transform: translateY(-1px);
         }
 
     .guide-title {
-        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        font-size: clamp(1.8rem, 3.2vw, 2.55rem);
         font-weight: 900;
         color: var(--text-main);
-        margin-bottom: 1.2rem;
-        line-height: 1.25;
-        font-family: 'Inter', sans-serif;
+        margin: 0 0 1.2rem 0;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        font-family: 'JetBrains Mono', monospace;
     }
 
     .guide-intro-box {
-        background: color-mix(in srgb, var(--accent-primary) 6%, transparent);
+        background: var(--gd-well);
+        border: 1px solid var(--border);
         border-left: 3px solid var(--accent-primary);
-        padding: 1.2rem 1.5rem;
-        border-radius: 0 8px 8px 0;
+        padding: 1.15rem 1.45rem;
+        border-radius: 12px;
         color: var(--text-muted);
-        font-size: 0.92rem;
-        line-height: 1.6;
+        font-size: 0.94rem;
+        line-height: 1.65;
         margin-bottom: 2rem;
     }
 
     /* Przycisk pobierania PDF */
     .pdf-download-banner {
-        background: linear-gradient(135deg, color-mix(in srgb, var(--accent-secondary) 10%, transparent) 0%, var(--card-bg) 100%);
-        border: 1px solid color-mix(in srgb, var(--accent-secondary) 30%, transparent);
-        border-radius: 12px;
-        padding: 1.5rem 1.8rem;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--accent-secondary) 12%, transparent) 0%, var(--gd-well) 100%);
+        border: 1px solid color-mix(in srgb, var(--accent-secondary) 35%, var(--border));
+        border-radius: 14px;
+        padding: 1.45rem 1.75rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.5rem;
-        margin-bottom: 2.5rem;
+        gap: 1.4rem;
+        margin-bottom: 2.3rem;
         flex-wrap: wrap;
         box-sizing: border-box;
     }
@@ -122,22 +168,22 @@ layout: default
     .pdf-info h4 {
         color: var(--text-main);
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1rem;
-        margin-bottom: 0.3rem;
-        font-weight: 700;
+        font-size: 0.98rem;
+        margin: 0 0 0.25rem 0;
+        font-weight: 800;
     }
 
     .pdf-info p {
         color: var(--text-muted);
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         margin: 0;
     }
 
     .btn-download-pdf {
-        background: var(--accent-secondary);
-        color: var(--card-bg);
-        padding: 0.8rem 1.5rem;
-        border-radius: 6px;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        color: #ffffff;
+        padding: 0.82rem 1.5rem;
+        border-radius: 10px;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
         font-size: 0.78rem;
@@ -146,15 +192,16 @@ layout: default
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        transition: 0.2s;
-        box-shadow: 0 4px 20px color-mix(in srgb, var(--accent-secondary) 30%, transparent);
+        transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.22s ease;
+        box-shadow: 0 10px 22px -10px var(--gd-glow);
         white-space: nowrap;
         box-sizing: border-box;
     }
 
         .btn-download-pdf:hover {
+            color: #ffffff;
             transform: translateY(-2px);
-            box-shadow: 0 6px 25px color-mix(in srgb, var(--accent-secondary) 50%, transparent);
+            box-shadow: 0 16px 28px -10px var(--gd-glow);
         }
 
         .btn-download-pdf svg {
@@ -167,15 +214,15 @@ layout: default
     .guide-markdown-body {
         color: var(--text-main);
         font-size: 0.96rem;
-        line-height: 1.75;
+        line-height: 1.76;
         font-family: 'Inter', sans-serif;
     }
 
         .guide-markdown-body h2 {
-            font-size: 1.38rem;
-            font-weight: 800;
+            font-size: 1.32rem;
+            font-weight: 900;
             color: var(--text-main);
-            margin: 2.4rem 0 1rem 0;
+            margin: 2.3rem 0 1rem 0;
             font-family: 'JetBrains Mono', monospace;
             border-bottom: 1px solid var(--border);
             padding-bottom: 0.5rem;
@@ -183,10 +230,10 @@ layout: default
         }
 
         .guide-markdown-body h3 {
-            font-size: 1.12rem;
-            font-weight: 700;
+            font-size: 1.1rem;
+            font-weight: 800;
             color: var(--accent-primary);
-            margin: 1.8rem 0 0.75rem 0;
+            margin: 1.75rem 0 0.7rem 0;
             font-family: 'JetBrains Mono', monospace;
         }
 
@@ -208,7 +255,7 @@ layout: default
 
         .guide-markdown-body hr {
             border: 0;
-            border-top: 1px solid var(--border);
+            border-top: 1px dashed var(--border);
             margin: 2rem 0;
         }
 
@@ -218,16 +265,17 @@ layout: default
             height: auto;
             display: block;
             margin: 1.8rem auto;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1px solid var(--border);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            box-shadow: var(--card-shadow);
             cursor: zoom-in;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease;
         }
 
             .guide-markdown-body img:hover {
                 transform: scale(1.01);
-                box-shadow: 0 6px 25px color-mix(in srgb, var(--accent-primary) 25%, transparent);
+                border-color: var(--accent-primary);
+                box-shadow: 0 14px 30px -12px var(--gd-glow);
             }
 
     /* Styl modala powiększenia zdjęcia (LightBox) */
@@ -237,7 +285,7 @@ layout: default
         left: 0;
         width: 100vw;
         height: 100vh;
-        background: rgba(0, 0, 0, 0.85);
+        background: rgba(2, 6, 12, 0.85);
         backdrop-filter: blur(8px);
         display: flex;
         align-items: center;
@@ -259,9 +307,9 @@ layout: default
         max-width: 95vw;
         max-height: 90vh;
         object-fit: contain;
-        border-radius: 12px;
+        border-radius: 14px;
         border: 2px solid var(--accent-primary);
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
         cursor: zoom-out;
         transform: scale(0.95);
         transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -274,11 +322,12 @@ layout: default
 
     /* Cytaty / ramki informacyjne (>) */
     .guide-markdown-body blockquote {
-        background: color-mix(in srgb, var(--accent-secondary) 7%, var(--bg-body));
+        background: color-mix(in srgb, var(--accent-secondary) 8%, var(--gd-well));
+        border: 1px solid var(--border);
         border-left: 3px solid var(--accent-secondary);
         padding: 1rem 1.3rem;
         margin: 1.5rem 0;
-        border-radius: 0 10px 10px 0;
+        border-radius: 0 12px 12px 0;
         color: var(--text-main);
         font-size: 0.92rem;
     }
@@ -307,7 +356,7 @@ layout: default
 
         .guide-markdown-body li::marker {
             color: var(--accent-primary);
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .guide-markdown-body li > ul,
@@ -320,19 +369,20 @@ layout: default
     .guide-markdown-body code {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.83em;
-        background: color-mix(in srgb, var(--accent-primary) 10%, var(--bg-body));
+        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
         color: var(--accent-primary);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, transparent);
-        padding: 0.14rem 0.42rem;
-        border-radius: 5px;
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
+        padding: 0.14rem 0.45rem;
+        border-radius: 6px;
         font-weight: 600;
         word-break: break-word;
     }
 
     .guide-markdown-body pre {
-        background: var(--bg-body);
-        border: 1px solid var(--border);
-        border-radius: 10px;
+        background: var(--gd-well);
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--accent-secondary);
+        border-radius: 12px;
         padding: 1.1rem 1.3rem;
         margin: 1.4rem 0;
         overflow-x: auto;
@@ -355,9 +405,9 @@ layout: default
         overflow-x: auto;
         margin: 1.6rem 0 2rem 0;
         border: 1px solid var(--border);
-        border-radius: 10px;
-        background: var(--bg-body);
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        border-radius: 12px;
+        background: var(--gd-well);
+        box-shadow: var(--card-shadow);
     }
 
     .guide-markdown-body table {
@@ -375,7 +425,7 @@ layout: default
 
     .guide-markdown-body th {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.4px;
@@ -425,29 +475,33 @@ layout: default
     }
 
     .support-widget-card {
+        position: relative;
+        overflow: hidden;
         background: var(--card-bg);
         border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 1.8rem;
-        backdrop-filter: blur(12px);
+        border-left: 4px solid var(--accent-secondary);
+        border-radius: 18px;
+        padding: 1.75rem;
         text-align: center;
         box-shadow: var(--card-shadow);
         box-sizing: border-box;
+        animation: gdCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 100ms;
     }
 
         .support-widget-card h3 {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             color: var(--text-main);
-            margin-bottom: 0.5rem;
-            font-weight: 700;
+            margin: 0 0 0.55rem 0;
+            font-weight: 900;
         }
 
         .support-widget-card p {
             color: var(--text-muted);
-            font-size: 0.8rem;
-            line-height: 1.5;
-            margin-bottom: 1.2rem;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            margin-bottom: 1.25rem;
         }
 
     .btn-patreon {
@@ -456,25 +510,26 @@ layout: default
         justify-content: center;
         gap: 8px;
         width: 100%;
-        background: color-mix(in srgb, var(--accent-primary) 15%, var(--card-bg));
+        background: color-mix(in srgb, var(--accent-primary) 13%, var(--gd-well));
         border: 1px solid var(--accent-primary);
         color: var(--text-main);
-        padding: 0.75rem;
-        border-radius: 6px;
+        padding: 0.78rem;
+        border-radius: 10px;
         font-family: 'JetBrains Mono', monospace;
-        font-weight: 700;
-        font-size: 0.78rem;
+        font-weight: 800;
+        font-size: 0.76rem;
         text-decoration: none;
         text-transform: uppercase;
         margin-bottom: 0.8rem;
-        transition: 0.2s;
+        transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
         box-sizing: border-box;
     }
 
         .btn-patreon:hover {
             background: var(--accent-primary);
-            color: var(--card-bg);
-            box-shadow: 0 0 15px color-mix(in srgb, var(--accent-primary) 40%, transparent);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px var(--gd-glow);
         }
 
     .btn-buymeacoffee {
@@ -483,24 +538,25 @@ layout: default
         justify-content: center;
         gap: 8px;
         width: 100%;
-        background: color-mix(in srgb, var(--accent-secondary) 15%, var(--card-bg));
+        background: color-mix(in srgb, var(--accent-secondary) 13%, var(--gd-well));
         border: 1px solid var(--accent-secondary);
         color: var(--text-main);
-        padding: 0.75rem;
-        border-radius: 6px;
+        padding: 0.78rem;
+        border-radius: 10px;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         text-decoration: none;
         text-transform: uppercase;
-        transition: 0.2s;
+        transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
         box-sizing: border-box;
     }
 
         .btn-buymeacoffee:hover {
             background: var(--accent-secondary);
-            color: var(--card-bg);
-            box-shadow: 0 0 15px color-mix(in srgb, var(--accent-secondary) 40%, transparent);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px var(--gd-glow-sec);
         }
 </style>
 
@@ -509,10 +565,10 @@ layout: default
 <div class="guide-page-wrapper" data-category="{{ detected_category | escape }}">
 
     <!-- LEWA KOLUMNA: TREŚĆ I POBIERANIE PDF -->
-    <div class="guide-content-area">
+    <div class="guide-content-area" id="gdArticleCard">
         <div class="guide-header-top">
-            <div class="guide-header-tag">// Baza Wiedzy DevLabStudy</div>
-            <a href="{{ '/poradniki' | relative_url }}" class="guide-category-badge" title="Zobacz wszystkie poradniki w bazie">[{{ detected_category }}] &rarr;</a>
+            <div class="guide-header-tag">// Baza Wiedzy <span class="notranslate" translate="no">DevLabStudy</span></div>
+            <a href="{{ '/poradniki' | relative_url }}" class="guide-category-badge" title="Zobacz wszystkie poradniki w bazie">[<span class="notranslate" translate="no">{{ detected_category }}</span>] &rarr;</a>
         </div>
         <h1 class="guide-title">{{ page.title }}</h1>
 
@@ -525,11 +581,11 @@ layout: default
         <div class="pdf-download-banner">
             <div class="pdf-info">
                 <h4>Wolisz czytać offline?</h4>
-                <p>Pobierz kompletną, sformatowaną instrukcję krok po kroku w formacie PDF.</p>
+                <p>Pobierz kompletną, sformatowaną instrukcję krok po kroku w formacie <span class="notranslate" translate="no">PDF</span>.</p>
             </div>
             <a href="{{ page.pdf_url }}" class="btn-download-pdf" download>
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Pobierz PDF
+                Pobierz <span class="notranslate" translate="no">PDF</span>
             </a>
         </div>
         {% endif %}
@@ -544,13 +600,13 @@ layout: default
     <aside class="guide-sidebar">
         <div class="support-widget-card">
             <h3>// Wspomóż Projekt</h3>
-            <p>Tworzę darmowe poradniki i narzędzia Open Source. Jeśli materiał Ci pomógł, możesz postawić kawę lub wesprzeć rozwój homelaba!</p>
+            <p>Tworzę darmowe poradniki i narzędzia <span class="notranslate" translate="no">Open Source</span>. Jeśli materiał Ci pomógł, możesz postawić kawę lub wesprzeć rozwój homelaba!</p>
 
-            <a href="https://www.patreon.com/DevStudyLab" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+            <a href="https://www.patreon.com/DevStudyLab" target="_blank" rel="noopener noreferrer" class="btn-patreon notranslate" translate="no">
                 Support on Patreon
             </a>
 
-            <a href="https://www.buymeacoffee.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="btn-buymeacoffee">
+            <a href="https://www.buymeacoffee.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="btn-buymeacoffee notranslate" translate="no">
                 Buy Me a Coffee
             </a>
         </div>
@@ -564,6 +620,16 @@ layout: default
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var articleCard = document.getElementById('gdArticleCard');
+        if (articleCard && !reduced) {
+            articleCard.addEventListener('pointermove', function (e) {
+                var r = articleCard.getBoundingClientRect();
+                articleCard.style.setProperty('--gd-mx', (e.clientX - r.left) + 'px');
+                articleCard.style.setProperty('--gd-my', (e.clientY - r.top) + 'px');
+            }, { passive: true });
+        }
+
         const container = document.getElementById('guideContentBody');
         if (!container) return;
 

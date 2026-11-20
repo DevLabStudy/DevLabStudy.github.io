@@ -6,79 +6,212 @@ author: "Tobiasz Kajzer"
 ---
 
 <style>
+    :root {
+        --di-mx: 50%;
+        --di-my: 30%;
+        --di-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
+        --di-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
+        --di-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
+    }
+
+    @keyframes diGridPan {
+        0% {
+            background-position: 0 0, 0 0;
+        }
+
+        100% {
+            background-position: 44px 44px, 44px 44px;
+        }
+    }
+
+    @keyframes diPulse {
+        0%, 49% {
+            opacity: 1;
+        }
+
+        50%, 100% {
+            opacity: 0.2;
+        }
+    }
+
+    @keyframes diCardIn {
+        0% {
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
     .dinstall-container {
-        max-width: 1050px;
+        max-width: 1120px;
         margin: 0 auto;
-        padding: 20px;
+        padding: 14px 12px 24px;
         box-sizing: border-box;
         width: 100%;
     }
 
+    /* HERO NAGŁÓWEK */
     .dinstall-header {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(540px circle at var(--di-mx) var(--di-my), var(--di-glow), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
         border-left: 5px solid var(--accent-primary);
-        border-radius: 16px;
-        padding: 36px 40px;
-        margin-bottom: 28px;
-        box-shadow: var(--card-shadow);
-    }
-
-        .dinstall-header h1 {
-            font-size: clamp(1.75rem, 4vw, 2.6rem);
-            font-weight: 900;
-            color: var(--text-main);
-            margin: 0 0 12px 0;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            letter-spacing: -0.8px;
-        }
-
-        .dinstall-header .badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: var(--accent-primary);
-            background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
-            padding: 4px 12px;
-            border-radius: 8px;
-            letter-spacing: 0.5px;
-        }
-
-        .dinstall-header p {
-            color: var(--text-muted);
-            font-size: 1.02rem;
-            line-height: 1.6;
-            margin: 0;
-        }
-
-    .dinstall-section {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 30px 36px;
+        border-radius: 22px;
+        padding: 34px 38px;
         margin-bottom: 24px;
         box-shadow: var(--card-shadow);
-        min-width: 0;
+        animation: diCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+        .dinstall-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
+            animation: diGridPan 18s linear infinite;
+            pointer-events: none;
+        }
+
+    .dinstall-header-inner {
+        position: relative;
+        z-index: 2;
+    }
+
+    .di-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--accent-primary);
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        margin-bottom: 10px;
+    }
+
+    .di-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--accent-secondary);
+        transform: rotate(45deg);
+        animation: diPulse 2s infinite ease-in-out;
+    }
+
+    .dinstall-header h1 {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+        font-weight: 900;
+        color: var(--text-main);
+        margin: 0 0 12px 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        letter-spacing: -1px;
+        line-height: 1.1;
+    }
+
+    .dinstall-header .badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        padding: 5px 13px;
+        border-radius: 999px;
+        letter-spacing: 0.5px;
+    }
+
+    .dinstall-header p {
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.65;
+        margin: 0;
+        max-width: 72ch;
+    }
+
+    /* SEKCJE */
+    .dinstall-section {
+        position: relative;
+        overflow: hidden;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px 34px;
+        margin-bottom: 22px;
+        box-shadow: var(--card-shadow);
+        min-width: 0;
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        animation: diCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+        .dinstall-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0.75;
+            transition: opacity 0.2s ease;
+        }
+
+        .dinstall-section::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(300px circle at var(--di-mx) var(--di-my), var(--di-glow), transparent 72%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        .dinstall-section:hover {
+            border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
+            box-shadow: 0 18px 36px -14px var(--di-glow);
+        }
+
+            .dinstall-section:hover::before {
+                opacity: 1;
+            }
+
+            .dinstall-section:hover::after {
+                opacity: 1;
+            }
+
+        .dinstall-section > * {
+            position: relative;
+            z-index: 2;
+        }
 
         .dinstall-section h2 {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.2rem;
+            font-size: 1.16rem;
             font-weight: 900;
             color: var(--text-main);
             margin: 0 0 16px 0;
             padding-bottom: 10px;
             border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .dinstall-section p {
             color: var(--text-muted);
             font-size: 0.95rem;
-            line-height: 1.7;
+            line-height: 1.72;
             margin: 0 0 14px 0;
         }
 
@@ -88,7 +221,8 @@ author: "Tobiasz Kajzer"
 
         .dinstall-section ul {
             margin: 0;
-            padding-left: 20px;
+            padding-left: 0;
+            list-style: none;
             color: var(--text-muted);
             display: flex;
             flex-direction: column;
@@ -97,41 +231,93 @@ author: "Tobiasz Kajzer"
             font-size: 0.94rem;
         }
 
-        .dinstall-section li strong {
-            color: var(--text-main);
+        .dinstall-section li {
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: var(--di-well);
+            border: 1px solid var(--border);
+            transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.2s ease;
         }
+
+            .dinstall-section li:hover {
+                transform: translateX(4px);
+                border-color: color-mix(in srgb, var(--accent-primary) 38%, var(--border));
+            }
+
+            .dinstall-section li strong {
+                color: var(--text-main);
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.88rem;
+            }
 
         .dinstall-section code {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.84em;
-            background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+            font-size: 0.83em;
+            background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
             color: var(--accent-primary);
-            padding: 2px 6px;
-            border-radius: 5px;
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
         }
 
-    /* BLOKI INSTALACYJNE */
+    /* BLOKI INSTALACYJNE + PRZYCISK KOPIOWANIA */
     .install-option {
         margin-bottom: 20px;
     }
 
+    .install-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+    }
+
     .install-label {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.82rem !important;
+        font-size: 0.8rem !important;
         font-weight: 800;
         color: var(--text-main) !important;
-        margin-bottom: 8px !important;
+        margin-bottom: 0 !important;
     }
 
         .install-label.warning-label {
             color: var(--accent-primary) !important;
         }
 
+    .di-copy-btn {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--di-well);
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+        .di-copy-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        .di-copy-btn.is-copied {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+            color: #ffffff;
+        }
+
     .dinstall-section pre {
-        background: var(--bg-body);
-        border: 1px solid var(--border);
-        border-radius: 10px;
+        background: var(--di-well);
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--accent-secondary);
+        border-radius: 12px;
         padding: 14px 18px;
         margin: 0;
         overflow-x: auto;
@@ -144,15 +330,15 @@ author: "Tobiasz Kajzer"
             border: none;
             padding: 0;
             color: var(--text-main);
-            font-size: 0.85rem;
-            line-height: 1.5;
+            font-size: 0.84rem;
+            line-height: 1.55;
             white-space: pre;
         }
 
     .run-box {
-        margin-top: 24px;
+        margin-top: 22px;
         padding-top: 20px;
-        border-top: 1px dashed var(--border);
+        border-top: 1px dashed var(--border-strong);
     }
 
     /* TABELA METADANYCH */
@@ -164,14 +350,19 @@ author: "Tobiasz Kajzer"
 
         .metadata-table tr {
             border-bottom: 1px solid var(--border);
+            transition: background-color 0.18s ease;
         }
+
+            .metadata-table tr:hover {
+                background: color-mix(in srgb, var(--accent-primary) 4%, transparent);
+            }
 
             .metadata-table tr:last-child {
                 border-bottom: none;
             }
 
         .metadata-table td {
-            padding: 13px 10px;
+            padding: 13px 12px;
             color: var(--text-muted);
             word-break: break-word;
         }
@@ -196,15 +387,17 @@ author: "Tobiasz Kajzer"
 
     @media (max-width: 768px) {
         .dinstall-container {
-            padding: 12px;
+            padding: 8px 4px 16px;
         }
 
         .dinstall-header {
             padding: 24px 20px;
+            border-radius: 18px;
         }
 
         .dinstall-section {
             padding: 22px 18px;
+            border-radius: 16px;
         }
 
         .metadata-table,
@@ -232,26 +425,29 @@ author: "Tobiasz Kajzer"
 
 <div class="dinstall-container">
     <!-- Nagłówek -->
-    <header class="dinstall-header">
-        <h1>
-            DevLabStudy Installer
-            <span class="badge">v0.2-beta</span>
-        </h1>
-        <p>
-            Interaktywne, wielodystrybucyjne narzędzie wiersza poleceń do zarządzania pakietami i konfiguracji homelabu.
-        </p>
+    <header class="dinstall-header" id="diHero">
+        <div class="dinstall-header-inner">
+            <span class="di-kicker"><span class="di-dot"></span> CLI / TUI PACKAGE &amp; HOMELAB TOOL</span>
+            <h1>
+                DevLabStudy Installer
+                <span class="badge notranslate" translate="no">v0.2-beta</span>
+            </h1>
+            <p>
+                Interaktywne, wielodystrybucyjne narzędzie wiersza poleceń do zarządzania pakietami i konfiguracji homelabu.
+            </p>
+        </div>
     </header>
 
     <!-- O projekcie -->
-    <section class="dinstall-section">
+    <section class="dinstall-section di-fx">
         <h2>O projekcie</h2>
         <p>
-            <strong>dinstall</strong> to lekkie, uniwersalne narzędzie CLI/TUI stworzone w ramach ekosystemu <strong>DevLabStudy</strong> (przez Tobiasza Kajzera) w celu usprawnienia instalacji oprogramowania na świeżych systemach Linux, kontenerach Proxmox LXC oraz stanowiskach testowych homelabu. Narzędzie automatycznie wykrywa system hosta i menedżer pakietów (obsługując <code>apt</code>, <code>dnf</code>, <code>pacman</code> oraz <code>zypper</code>), udostępniając przejrzysty interfejs do wyszukiwania, tworzenia zestawów i instalacji kluczowego oprogramowania oraz nowoczesnych stosów sieciowych, takich jak Kea DHCP.
+            <strong class="notranslate" translate="no">dinstall</strong> to lekkie, uniwersalne narzędzie CLI/TUI stworzone w ramach ekosystemu <strong class="notranslate" translate="no">DevLabStudy</strong> (przez <span class="notranslate" translate="no">Tobiasza Kajzera</span>) w celu usprawnienia instalacji oprogramowania na świeżych systemach Linux, kontenerach Proxmox LXC oraz stanowiskach testowych homelabu. Narzędzie automatycznie wykrywa system hosta i menedżer pakietów (obsługując <code>apt</code>, <code>dnf</code>, <code>pacman</code> oraz <code>zypper</code>), udostępniając przejrzysty interfejs do wyszukiwania, tworzenia zestawów i instalacji kluczowego oprogramowania oraz nowoczesnych stosów sieciowych, takich jak Kea DHCP.
         </p>
     </section>
 
     <!-- Kluczowe funkcje -->
-    <section class="dinstall-section">
+    <section class="dinstall-section di-fx">
         <h2>Kluczowe funkcje</h2>
         <ul>
             <li><strong>Wsparcie dla wielu dystrybucji:</strong> Automatycznie dopasowuje się do Debian/Ubuntu (<code>apt</code>), Fedora/RHEL (<code>dnf</code>), Arch Linux (<code>pacman</code>) oraz openSUSE (<code>zypper</code>).</li>
@@ -262,51 +458,63 @@ author: "Tobiasz Kajzer"
     </section>
 
     <!-- Metody instalacji -->
-    <section class="dinstall-section install-box">
+    <section class="dinstall-section install-box di-fx">
         <h2>🚀 Polecenia instalacyjne</h2>
 
         <!-- Opcja 1: curl -->
         <div class="install-option">
-            <p class="install-label">Opcja 1: Szybka instalacja przez cURL (zalecana)</p>
-            <pre><code>curl -sSL https://www.devlabstudy.ovh/assets/downloads/install.sh | bash</code></pre>
+            <div class="install-label-row">
+                <p class="install-label">Opcja 1: Szybka instalacja przez cURL (zalecana)</p>
+                <button type="button" class="di-copy-btn" data-copy-target="cmd-curl">Kopiuj</button>
+            </div>
+            <pre><code id="cmd-curl" class="notranslate" translate="no">curl -sSL https://www.devlabstudy.ovh/assets/downloads/install.sh | bash</code></pre>
         </div>
 
         <!-- Opcja 2: wget -->
         <div class="install-option">
-            <p class="install-label">Opcja 2: Szybka instalacja przez Wget</p>
-            <pre><code>wget -qO- https://www.devlabstudy.ovh/assets/downloads/install.sh | bash</code></pre>
+            <div class="install-label-row">
+                <p class="install-label">Opcja 2: Szybka instalacja przez Wget</p>
+                <button type="button" class="di-copy-btn" data-copy-target="cmd-wget">Kopiuj</button>
+            </div>
+            <pre><code id="cmd-wget" class="notranslate" translate="no">wget -qO- https://www.devlabstudy.ovh/assets/downloads/install.sh | bash</code></pre>
         </div>
 
         <!-- Opcja 3: Ręczne klonowanie Git -->
         <div class="install-option">
-            <p class="install-label warning-label">Opcja 3: Ręczne klonowanie i bezpośrednie uruchomienie</p>
-            <pre><code>git clone https://github.com/DevLabStudy/dinstall.git
+            <div class="install-label-row">
+                <p class="install-label warning-label">Opcja 3: Ręczne klonowanie i bezpośrednie uruchomienie</p>
+                <button type="button" class="di-copy-btn" data-copy-target="cmd-git">Kopiuj</button>
+            </div>
+            <pre><code id="cmd-git" class="notranslate" translate="no">git clone https://github.com/DevLabStudy/dinstall.git
 cd dinstall
 sudo python3 dinstall.py</code></pre>
         </div>
 
         <!-- Jak uruchomić -->
         <div class="run-box">
-            <p>Uruchom interaktywny panel terminala bezpośrednio z uprawnieniami administratora:</p>
-            <pre><code>sudo python3 dinstall.py</code></pre>
+            <div class="install-label-row">
+                <p style="margin:0;">Uruchom interaktywny panel terminala bezpośrednio z uprawnieniami administratora:</p>
+                <button type="button" class="di-copy-btn" data-copy-target="cmd-run">Kopiuj</button>
+            </div>
+            <pre><code id="cmd-run" class="notranslate" translate="no">sudo python3 dinstall.py</code></pre>
         </div>
     </section>
 
     <!-- Tabela metadanych -->
-    <section class="dinstall-section">
+    <section class="dinstall-section di-fx">
         <h2>Metadane pakietu</h2>
         <table class="metadata-table">
             <tr>
                 <td class="table-key">Wersja wydania:</td>
-                <td>0.2-beta</td>
+                <td class="notranslate" translate="no">0.2-beta</td>
             </tr>
             <tr>
                 <td class="table-key">Obsługiwane menedżery:</td>
-                <td><code>apt</code>, <code>dnf</code>, <code>pacman</code>, <code>zypper</code></td>
+                <td class="notranslate" translate="no"><code>apt</code>, <code>dnf</code>, <code>pacman</code>, <code>zypper</code></td>
             </tr>
             <tr>
                 <td class="table-key">Komenda w terminalu:</td>
-                <td><code>dinstall</code></td>
+                <td class="notranslate" translate="no"><code>dinstall</code></td>
             </tr>
             <tr>
                 <td class="table-key">Źródło repozytorium:</td>
@@ -319,3 +527,62 @@ sudo python3 dinstall.py</code></pre>
         </table>
     </section>
 </div>
+
+<script>
+    (function () {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var hero = document.getElementById('diHero');
+        var sections = [].slice.call(document.querySelectorAll('.di-fx'));
+
+        if (hero && !reduced) {
+            hero.addEventListener('pointermove', function (e) {
+                var r = hero.getBoundingClientRect();
+                hero.style.setProperty('--di-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+                hero.style.setProperty('--di-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+            }, { passive: true });
+        }
+
+        sections.forEach(function (sec, idx) {
+            sec.style.animationDelay = (idx * 70) + 'ms';
+            sec.addEventListener('pointermove', function (e) {
+                var r = sec.getBoundingClientRect();
+                sec.style.setProperty('--di-mx', (e.clientX - r.left) + 'px');
+                sec.style.setProperty('--di-my', (e.clientY - r.top) + 'px');
+            }, { passive: true });
+        });
+
+        document.querySelectorAll('.di-copy-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var target = document.getElementById(btn.getAttribute('data-copy-target'));
+                if (!target) return;
+                var txt = target.textContent || '';
+                var done = function () {
+                    var prev = btn.textContent;
+                    btn.textContent = 'SKOPIOWANO ✓';
+                    btn.classList.add('is-copied');
+                    setTimeout(function () {
+                        btn.textContent = prev;
+                        btn.classList.remove('is-copied');
+                    }, 1600);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt, done); });
+                } else {
+                    fallbackCopy(txt, done);
+                }
+            });
+        });
+
+        function fallbackCopy(text, cb) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+            cb();
+        }
+    })();
+</script>

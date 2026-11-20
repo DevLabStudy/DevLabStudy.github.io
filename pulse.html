@@ -4,119 +4,374 @@ title: Pulse Language (DSL) - Dokumentacja
 ---
 
 <style>
+    :root {
+        --pl-mx: 50%;
+        --pl-my: 30%;
+        --pl-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
+        --pl-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
+        --pl-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
+    }
+
+    @keyframes plGridPan {
+        0% {
+            background-position: 0 0, 0 0;
+        }
+
+        100% {
+            background-position: 44px 44px, 44px 44px;
+        }
+    }
+
+    @keyframes plPulse {
+        0%, 49% {
+            opacity: 1;
+        }
+
+        50%, 100% {
+            opacity: 0.2;
+        }
+    }
+
+    @keyframes plCardIn {
+        0% {
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
     .pulse-page {
-        max-width: 1000px;
+        max-width: 1080px;
         margin: 0 auto;
+        padding: 14px 12px 28px;
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    /* HERO NAGŁÓWEK */
+    .pl-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 34px 38px;
+        margin-bottom: 24px;
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
+        border-left: 5px solid var(--accent-primary);
+        border-radius: 22px;
+        background: radial-gradient(540px circle at var(--pl-mx) var(--pl-my), var(--pl-glow), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
+        box-shadow: var(--card-shadow);
+        animation: plCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+        .pl-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
+            animation: plGridPan 18s linear infinite;
+            pointer-events: none;
+        }
+
+    .pl-hero-inner {
+        position: relative;
+        z-index: 2;
+    }
+
+    .pl-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--accent-primary);
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+        margin-bottom: 10px;
+    }
+
+    .pl-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--accent-secondary);
+        transform: rotate(45deg);
+        animation: plPulse 2s infinite ease-in-out;
     }
 
     .pulse-title {
-        font-size: 2.5rem;
+        font-size: clamp(2rem, 4.6vw, 3.1rem);
+        font-weight: 900;
         font-family: 'JetBrains Mono', monospace;
-        margin-bottom: 10px;
+        margin: 0 0 12px;
         color: var(--text-main);
+        letter-spacing: -1.3px;
+        line-height: 1.08;
     }
 
         .pulse-title span {
-            color: var(--accent-contrast);
+            background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
     .pulse-desc {
         color: var(--text-muted);
-        font-size: 1.1rem;
-        margin-bottom: 40px;
-        line-height: 1.8;
+        font-size: 1.02rem;
+        margin: 0;
+        max-width: 74ch;
+        line-height: 1.75;
     }
 
+    /* KARTY */
     .pulse-card {
+        position: relative;
+        overflow: hidden;
         background: var(--card-bg);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 35px;
-        margin-bottom: 30px;
+        border-radius: 20px;
+        padding: 30px 34px;
+        margin-bottom: 22px;
+        box-shadow: var(--card-shadow);
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        animation: plCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+        .pulse-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0.75;
+            transition: opacity 0.2s ease;
+        }
+
+        .pulse-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(320px circle at var(--pl-mx) var(--pl-my), var(--pl-glow), transparent 72%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        .pulse-card:hover {
+            border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
+            box-shadow: 0 18px 36px -14px var(--pl-glow);
+        }
+
+            .pulse-card:hover::before {
+                opacity: 1;
+            }
+
+            .pulse-card:hover::after {
+                opacity: 1;
+            }
+
+        .pulse-card > * {
+            position: relative;
+            z-index: 2;
+        }
 
         .pulse-card h3 {
             color: var(--text-main);
-            margin-bottom: 15px;
+            margin: 0 0 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
             font-family: 'JetBrains Mono', monospace;
+            font-weight: 900;
             font-size: 1.2rem;
         }
 
         .pulse-card p {
             color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.7;
-            margin-bottom: 15px;
+            font-size: 0.92rem;
+            line-height: 1.72;
+            margin-bottom: 16px;
         }
 
     .pulse-list {
         color: var(--text-muted);
-        font-size: 0.9rem;
-        padding-left: 20px;
+        font-size: 0.92rem;
+        padding-left: 0;
+        list-style: none;
+        margin: 0;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
     }
+
+        .pulse-list li {
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: var(--pl-well);
+            border: 1px solid var(--border);
+            line-height: 1.65;
+            transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.2s ease;
+        }
+
+            .pulse-list li:hover {
+                transform: translateX(4px);
+                border-color: color-mix(in srgb, var(--accent-primary) 38%, var(--border));
+            }
 
         .pulse-list strong {
             color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+    .pulse-card code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.83em;
+        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
+        color: var(--accent-primary);
+        padding: 2px 7px;
+        border-radius: 6px;
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
+    }
+
+    .pl-code-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 800;
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+
+    .pl-copy-btn {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--pl-well);
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+        .pl-copy-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        .pl-copy-btn.is-copied {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+            color: #ffffff;
         }
 
     .pulse-code {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 20px;
+        background: var(--pl-well);
+        border: 1px solid var(--border-strong);
+        border-left: 3px solid var(--accent-secondary);
+        border-radius: 12px;
+        padding: 18px 20px;
         overflow-x: auto;
-        color: var(--accent-blue);
+        color: var(--accent-secondary);
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.85rem;
-        line-height: 1.6;
+        line-height: 1.65;
         margin: 0;
     }
+
+        .pulse-code code {
+            background: none;
+            border: none;
+            padding: 0;
+            color: inherit;
+            font-size: inherit;
+        }
 
     .pulse-code-run {
         color: var(--text-main);
     }
 
     .pulse-link {
-        color: var(--accent-blue);
+        color: var(--accent-primary);
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
         text-decoration: none;
     }
 
         .pulse-link:hover {
             text-decoration: underline;
         }
+
+    @media (max-width: 768px) {
+        .pulse-page {
+            padding: 8px 4px 18px;
+        }
+
+        .pl-hero {
+            padding: 24px 20px;
+            border-radius: 18px;
+        }
+
+        .pulse-card {
+            padding: 22px 18px;
+            border-radius: 16px;
+        }
+    }
 </style>
 
 <div class="pulse-page">
-    <h1 class="pulse-title">
-        Pulse Language <span>// Pro DSL</span>
-    </h1>
-    <p class="pulse-desc">
-        <strong>Pulse</strong> to autorski, wysokowydajny język dziedzinowy (DSL) napisany w języku Rust, wyposażony we własny lekser, parser AST oraz zaawansowany silnik automatyzacji i inteligentnego sortowania plików.
-    </p>
+    <header class="pl-hero" id="plHero">
+        <div class="pl-hero-inner">
+            <span class="pl-kicker"><span class="pl-dot"></span> <span class="notranslate" translate="no">RUST DSL // AST &amp; AUTOMATION ENGINE</span></span>
+            <h1 class="pulse-title">
+                <span class="notranslate" translate="no">Pulse Language</span> <span>// Pro DSL</span>
+            </h1>
+            <p class="pulse-desc">
+                <strong class="notranslate" translate="no">Pulse</strong> to autorski, wysokowydajny język dziedzinowy (<span class="notranslate" translate="no">DSL</span>) napisany w języku <span class="notranslate" translate="no">Rust</span>, wyposażony we własny lekser, parser <span class="notranslate" translate="no">AST</span> oraz zaawansowany silnik automatyzacji i inteligentnego sortowania plików.
+            </p>
+        </div>
+    </header>
 
     <!-- Sekcja Architektury -->
-    <div class="pulse-card">
+    <div class="pulse-card pl-fx">
         <h3>Architektura i Kompilacja</h3>
         <p>
-            Projekt łączy w sobie nowoczesne podejście do kompilatorów. Kod źródłowy w języku Pulse przechodzi przez dwa główne etapy przed wykonaniem operacji systemowych:
+            Projekt łączy w sobie nowoczesne podejście do kompilatorów. Kod źródłowy w języku <span class="notranslate" translate="no">Pulse</span> przechodzi przez dwa główne etapy przed wykonaniem operacji systemowych:
         </p>
         <ul class="pulse-list">
-            <li><strong>Lekser (<code>lexer.rs</code>):</strong> Analizuje surowy strumień tekstowy i tokenizuje słowa kluczowe (np. <code>rule</code>, <code>match</code>, <code>extension</code>, <code>fallback</code>).</li>
-            <li><strong>Parser AST (<code>parser.rs</code>):</strong> Buduje w pamięci strukturalne drzewo składniowe, które precyzyjnie definiuje reguły oraz powiązane z nimi akcje.</li>
-            <li><strong>Silnik Wykonawczy (<code>main.rs</code>):</strong> Przetwarza pliki w katalogu źródłowym, dynamicznie tworząc strukturę podfolderów wg typów rozszerzeń.</li>
+            <li><strong>Lekser (<code class="notranslate" translate="no">lexer.rs</code>):</strong> Analizuje surowy strumień tekstowy i tokenizuje słowa kluczowe (np. <code class="notranslate" translate="no">rule</code>, <code class="notranslate" translate="no">match</code>, <code class="notranslate" translate="no">extension</code>, <code class="notranslate" translate="no">fallback</code>).</li>
+            <li><strong>Parser <span class="notranslate" translate="no">AST</span> (<code class="notranslate" translate="no">parser.rs</code>):</strong> Buduje w pamięci strukturalne drzewo składniowe, które precyzyjnie definiuje reguły oraz powiązane z nimi akcje.</li>
+            <li><strong>Silnik Wykonawczy (<code class="notranslate" translate="no">main.rs</code>):</strong> Przetwarza pliki w katalogu źródłowym, dynamicznie tworząc strukturę podfolderów wg typów rozszerzeń.</li>
         </ul>
     </div>
 
     <!-- Przykładowy Skrypt -->
-    <div class="pulse-card">
+    <div class="pulse-card pl-fx">
         <h3>Składnia Przykładowego Skryptu</h3>
         <p>
-            Plik konfiguracyjny języka Pulse pozwala na elastyczne definiowanie reguł i zachowań domyślnych:
+            Plik konfiguracyjny języka <span class="notranslate" translate="no">Pulse</span> pozwala na elastyczne definiowanie reguł i zachowań domyślnych:
         </p>
-        <pre class="pulse-code"><code>source "./pobrane_pliki"
+        <div class="pl-code-toolbar">
+            <span>// przykładowy skrypt .pulse</span>
+            <button type="button" class="pl-copy-btn" data-pl-copy="pl-script-sample">Kopiuj</button>
+        </div>
+        <pre class="pulse-code"><code id="pl-script-sample" class="notranslate" translate="no">source "./pobrane_pliki"
 
 rule "Zakupy i Faktury" {
     match name_contains ["Allegro", "zakup", "faktura", "paragon"]
@@ -139,12 +394,16 @@ fallback {
     </div>
 
     <!-- Instrukcja Uruchomienia -->
-    <div class="pulse-card">
-        <h3>Instrukcja Uruchomienia (Quickstart)</h3>
+    <div class="pulse-card pl-fx">
+        <h3>Instrukcja Uruchomienia (<span class="notranslate" translate="no">Quickstart</span>)</h3>
         <p>
-            Upewnij się, że masz zainstalowany system Rust oraz menedżer pakietów Cargo (pobierz ze strony <a href="https://rustup.rs" target="_blank" class="pulse-link">rustup.rs</a>). Następnie wykonaj w terminalu:
+            Upewnij się, że masz zainstalowany system <span class="notranslate" translate="no">Rust</span> oraz menedżer pakietów <span class="notranslate" translate="no">Cargo</span> (pobierz ze strony <a href="https://rustup.rs" target="_blank" rel="noopener" class="pulse-link notranslate" translate="no">rustup.rs</a>). Następnie wykonaj w terminalu:
         </p>
-        <pre class="pulse-code pulse-code-run"><code># 1. Sklonuj oficjalne repozytorium projektu
+        <div class="pl-code-toolbar">
+            <span>// terminal</span>
+            <button type="button" class="pl-copy-btn" data-pl-copy="pl-quickstart-cmd">Kopiuj</button>
+        </div>
+        <pre class="pulse-code pulse-code-run"><code id="pl-quickstart-cmd" class="notranslate" translate="no"># 1. Sklonuj oficjalne repozytorium projektu
 git clone https://github.com/DevLabStudy/pulse-lang.git
 
 # 2. Przejdź do katalogu projektu
@@ -154,3 +413,50 @@ cd pulse-lang
 cargo run</code></pre>
     </div>
 </div>
+
+<script>
+    (function () {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var hero = document.getElementById('plHero');
+        var cards = [].slice.call(document.querySelectorAll('.pl-fx'));
+
+        if (hero && !reduced) {
+            hero.addEventListener('pointermove', function (e) {
+                var r = hero.getBoundingClientRect();
+                hero.style.setProperty('--pl-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+                hero.style.setProperty('--pl-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+            }, { passive: true });
+        }
+
+        cards.forEach(function (card, idx) {
+            card.style.animationDelay = ((idx + 1) * 75) + 'ms';
+            card.addEventListener('pointermove', function (e) {
+                var r = card.getBoundingClientRect();
+                card.style.setProperty('--pl-mx', (e.clientX - r.left) + 'px');
+                card.style.setProperty('--pl-my', (e.clientY - r.top) + 'px');
+            }, { passive: true });
+        });
+
+        document.querySelectorAll('[data-pl-copy]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var target = document.getElementById(btn.getAttribute('data-pl-copy'));
+                if (!target) return;
+                var txt = target.textContent || '';
+                var done = function () {
+                    var prev = btn.textContent;
+                    btn.textContent = 'SKOPIOWANO ✓';
+                    btn.classList.add('is-copied');
+                    setTimeout(function () {
+                        btn.textContent = prev;
+                        btn.classList.remove('is-copied');
+                    }, 1600);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt).then(done).catch(function () {});
+                } else {
+                    done();
+                }
+            });
+        });
+    })();
+</script>

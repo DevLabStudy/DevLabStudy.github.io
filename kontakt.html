@@ -4,81 +4,292 @@ title: Kontakt
 ---
 
 <style>
+    :root {
+        --ct-mx: 50%;
+        --ct-my: 30%;
+        --ct-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
+        --ct-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
+        --ct-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
+    }
+
+    @keyframes ctGridPan {
+        0% {
+            background-position: 0 0, 0 0;
+        }
+
+        100% {
+            background-position: 44px 44px, 44px 44px;
+        }
+    }
+
+    @keyframes ctPulse {
+        0%, 49% {
+            opacity: 1;
+        }
+
+        50%, 100% {
+            opacity: 0.2;
+        }
+    }
+
+    @keyframes ctCardIn {
+        0% {
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .contact-shell {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 14px 12px 28px;
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    /* HERO NAGŁÓWEK */
     .contact-intro {
-        text-align: center;
-        max-width: 700px;
-        margin: 0 auto 40px auto;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(540px circle at var(--ct-mx) var(--ct-my), var(--ct-glow), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
+        border-left: 5px solid var(--accent-primary);
+        border-radius: 22px;
+        padding: 34px 38px;
+        margin-bottom: 24px;
+        box-shadow: var(--card-shadow);
+        animation: ctCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+        .contact-intro::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
+            animation: ctGridPan 18s linear infinite;
+            pointer-events: none;
+        }
+
+    .contact-intro-inner {
+        position: relative;
+        z-index: 2;
     }
 
     .section-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         color: var(--accent-primary);
         text-transform: uppercase;
-        letter-spacing: 1.5px;
+        letter-spacing: 1.3px;
         font-weight: 800;
-        display: block;
         margin-bottom: 10px;
+    }
+
+    .ct-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--accent-secondary);
+        transform: rotate(45deg);
+        animation: ctPulse 2s infinite ease-in-out;
     }
 
     .contact-intro h1 {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 2.5rem;
+        font-size: clamp(2rem, 4.6vw, 3rem);
         color: var(--text-main);
-        margin: 0 0 14px 0;
+        margin: 0 0 12px 0;
         font-weight: 900;
-        letter-spacing: -1px;
+        letter-spacing: -1.3px;
+        line-height: 1.06;
     }
+
+        .contact-intro h1 span {
+            background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
 
     .contact-intro p {
         color: var(--text-muted);
-        font-size: 0.95rem;
-        line-height: 1.6;
+        font-size: 0.98rem;
+        line-height: 1.68;
         margin: 0;
+        max-width: 72ch;
         font-family: 'Inter', sans-serif;
     }
 
+    /* UKŁAD DWUKOLUMNOWY */
     .contact-grid {
         display: grid;
-        grid-template-columns: 1fr;
-        max-width: 720px;
-        margin: 0 auto 60px auto;
+        grid-template-columns: minmax(270px, 0.9fr) minmax(0, 1.35fr);
+        gap: 22px;
+        align-items: start;
     }
 
-    .contact-card {
+    .contact-card, .contact-aside {
+        position: relative;
+        overflow: hidden;
         background: var(--card-bg);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 40px;
+        border-radius: 20px;
+        padding: 30px 32px;
         box-shadow: var(--card-shadow);
-        backdrop-filter: blur(12px);
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        animation: ctCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+        .contact-card::before, .contact-aside::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .contact-card::after, .contact-aside::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(300px circle at var(--ct-mx) var(--ct-my), var(--ct-glow), transparent 72%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        .contact-card:hover, .contact-aside:hover {
+            border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
+            box-shadow: 0 20px 38px -14px var(--ct-glow);
+        }
+
+            .contact-card:hover::after, .contact-aside:hover::after {
+                opacity: 1;
+            }
+
+        .contact-card > *, .contact-aside > * {
+            position: relative;
+            z-index: 2;
+        }
 
     .contact-category {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         color: var(--accent-primary);
         text-transform: uppercase;
         letter-spacing: 1px;
-        font-weight: 700;
+        font-weight: 800;
         margin-bottom: 6px;
     }
 
     .contact-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1.5rem;
+        font-size: 1.4rem;
         color: var(--text-main);
         margin: 0 0 8px 0;
-        font-weight: 800;
+        font-weight: 900;
         letter-spacing: -0.5px;
     }
 
     .contact-desc {
         color: var(--text-muted);
         font-size: 0.88rem;
-        line-height: 1.5;
-        margin: 0 0 25px 0;
+        line-height: 1.58;
+        margin: 0 0 22px 0;
         font-family: 'Inter', sans-serif;
+    }
+
+    /* KAFELKI SZYBKIEGO WYBORU DZIAŁU */
+    .dept-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dept-pill {
+        width: 100%;
+        text-align: left;
+        background: var(--ct-well);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 13px 15px;
+        cursor: pointer;
+        transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+        .dept-pill:hover {
+            transform: translateX(4px);
+            border-color: var(--accent-primary);
+        }
+
+        .dept-pill.is-active {
+            border-color: var(--accent-primary);
+            background: color-mix(in srgb, var(--accent-primary) 10%, var(--card-bg));
+            box-shadow: 0 8px 20px -12px var(--ct-glow);
+        }
+
+        .dept-pill strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .dept-pill.is-active strong {
+            color: var(--accent-primary);
+        }
+
+        .dept-pill span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+    .active-route-box {
+        margin-top: 18px;
+        padding: 13px 15px;
+        border-radius: 12px;
+        background: var(--ct-well);
+        border: 1px dashed var(--border-strong);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+    }
+
+        .active-route-box b {
+            display: block;
+            margin-top: 4px;
+            color: var(--accent-secondary);
+            font-size: 0.8rem;
+            word-break: break-all;
+        }
+
+    /* FORMULARZ */
+    .contact-form label {
+        display: block;
+        font-size: 0.75rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 7px;
+        color: var(--text-main);
     }
 
     .contact-form input[type="text"],
@@ -86,15 +297,21 @@ title: Kontakt
     .contact-form textarea,
     .contact-form select {
         width: 100%;
-        background: var(--bg-body);
+        background: var(--ct-well);
         color: var(--text-main);
-        border: 1px solid var(--border);
-        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
         padding: 12px 14px;
         font-family: 'Inter', sans-serif;
         font-size: 0.88rem;
         box-sizing: border-box;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .contact-form select {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 700;
     }
 
         .contact-form input[type="text"]:focus,
@@ -102,13 +319,21 @@ title: Kontakt
         .contact-form textarea:focus,
         .contact-form select:focus {
             outline: none;
+            background: var(--card-bg);
             border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 16%, transparent);
         }
 
     .contact-form textarea {
         resize: vertical;
-        min-height: 140px;
+        min-height: 150px;
+    }
+
+    .row-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
     }
 
     .btn-submit {
@@ -117,96 +342,180 @@ title: Kontakt
         justify-content: center;
         gap: 8px;
         width: 100%;
-        background: var(--accent-primary);
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
         color: #ffffff;
         border: none;
-        padding: 12px 20px;
-        border-radius: 8px;
+        padding: 13px 20px;
+        border-radius: 10px;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
         font-size: 0.8rem;
+        letter-spacing: 0.6px;
         text-transform: uppercase;
         cursor: pointer;
-        transition: opacity 0.2s ease, transform 0.1s ease;
-        box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        transition: transform 0.24s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.24s ease;
+        box-shadow: 0 10px 24px -10px var(--ct-glow);
     }
 
         .btn-submit:hover {
-            opacity: 0.92;
+            transform: translateY(-3px);
+            box-shadow: 0 16px 30px -10px var(--ct-glow);
         }
 
         .btn-submit:active {
             transform: scale(0.99);
         }
 
-    @media (max-width: 768px) {
-        .contact-card {
-            padding: 24px;
+    @media (max-width: 860px) {
+        .contact-shell {
+            padding: 8px 4px 18px;
         }
 
-        .contact-form .row-inputs {
-            grid-template-columns: 1fr !important;
+        .contact-intro {
+            padding: 24px 20px;
+            border-radius: 18px;
+        }
+
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .contact-card, .contact-aside {
+            padding: 22px 18px;
+            border-radius: 16px;
+        }
+
+        .row-inputs {
+            grid-template-columns: 1fr;
         }
     }
 </style>
 
-<div class="contact-intro">
-    <span class="section-tag">// CENTRUM KOMUNIKACJI</span>
-    <h1>Kanały Kontaktowe</h1>
-    <p>
-        Wybierz odpowiedni temat zgłoszenia z listy i wyślij wiadomość bezpośrednio do właściwego działu za pomocą poniższego formularza.
-    </p>
-</div>
-
-<div class="contact-grid">
-    <div class="contact-card">
-        <div>
-            <div class="contact-category">&gt;_ Formularz Zgłoszeniowy</div>
-            <h3 class="contact-title">Napisz do DevLabStudy</h3>
-            <p class="contact-desc">Wszystkie zapytania biznesowe, techniczne, prawne i społecznościowe obsługiwane są przez ten jeden panel.</p>
+<div class="contact-shell">
+    <div class="contact-intro" id="ctHero">
+        <div class="contact-intro-inner">
+            <span class="section-tag"><span class="ct-dot"></span> // CENTRUM KOMUNIKACJI</span>
+            <h1>Kanały <span>Kontaktowe</span></h1>
+            <p>
+                Wybierz odpowiedni temat zgłoszenia z listy i wyślij wiadomość bezpośrednio do właściwego działu za pomocą poniższego formularza.
+            </p>
         </div>
+    </div>
 
-        <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" id="contactForm">
-            <input type="hidden" name="access_key" value="df7bd377-380f-4c44-b323-35672c45dd0f">
-            <!-- Dynamiczne pola sterowane JavaScriptem w zależności od wybranego tematu -->
-            <input type="hidden" name="subject" id="formSubject" value="[Biznes] Nowa wiadomość z formularza DevLabStudy">
-            <input type="hidden" name="to_email" id="formToEmail" value="contact@devlabstudy.ovh">
+    <div class="contact-grid">
+        <aside class="contact-aside ct-fx">
+            <div class="contact-category">// SZYBKI ROUTING</div>
+            <h2 class="contact-title" style="font-size:1.15rem;">Wybierz dział</h2>
+            <p class="contact-desc" style="margin-bottom:16px;">Kliknięcie kafelka automatycznie ustawia temat i adresata w formularzu.</p>
 
-            <div style="margin-bottom: 16px;">
-                <label for="contactTopic" style="display: block; font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; margin-bottom: 6px; color: var(--text-main);">Wybierz temat zgłoszenia:</label>
-                <select id="contactTopic" class="ui-select" required>
-                    <option value="business" data-email="contact@devlabstudy.ovh" data-subject="[Biznes] Nowa wiadomość z formularza DevLabStudy">Współpraca &amp; Biznes (contact@devlabstudy.ovh)</option>
-                    <option value="tech" data-email="devlabstudy@devlabstudy.ovh" data-subject="[Portal/Tech] Zgłoszenie techniczne DevLabStudy">Portal &amp; Technikalia (devlabstudy@devlabstudy.ovh)</option>
-                    <option value="privacy" data-email="privacy@devlabstudy.ovh" data-subject="[RODO/Prywatność] Zapytanie prawno-prywatnościowe">Prywatność &amp; RODO (privacy@devlabstudy.ovh)</option>
-                    <option value="community" data-email="widzowie@devlabstudy.ovh" data-subject="[Społeczność] Wiadomość od widzów DevLabStudy">Widzowie &amp; Społeczność (widzowie@devlabstudy.ovh)</option>
-                </select>
+            <div class="dept-list" id="deptButtons">
+                <button type="button" class="dept-pill is-active" data-topic="business">
+                    <strong>Współpraca &amp; Biznes</strong>
+                    <span class="notranslate" translate="no">contact@devlabstudy.ovh</span>
+                </button>
+                <button type="button" class="dept-pill" data-topic="tech">
+                    <strong>Portal &amp; Technikalia</strong>
+                    <span class="notranslate" translate="no">devlabstudy@devlabstudy.ovh</span>
+                </button>
+                <button type="button" class="dept-pill" data-topic="privacy">
+                    <strong>Prywatność &amp; RODO</strong>
+                    <span class="notranslate" translate="no">privacy@devlabstudy.ovh</span>
+                </button>
+                <button type="button" class="dept-pill" data-topic="community">
+                    <strong>Widzowie &amp; Społeczność</strong>
+                    <span class="notranslate" translate="no">widzowie@devlabstudy.ovh</span>
+                </button>
             </div>
 
-            <div class="row-inputs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
-                <input type="text" name="name" required placeholder="Twoje Imię / Pseudonim">
-                <input type="email" name="email" required placeholder="Adres E-mail">
+            <div class="active-route-box">
+                // Aktywny cel routingowy:
+                <b id="activeTargetDisplay" class="notranslate" translate="no">contact@devlabstudy.ovh</b>
+            </div>
+        </aside>
+
+        <div class="contact-card ct-fx">
+            <div>
+                <div class="contact-category">&gt;_ Formularz Zgłoszeniowy</div>
+                <h3 class="contact-title">Napisz do <span class="notranslate" translate="no">DevLabStudy</span></h3>
+                <p class="contact-desc">Wszystkie zapytania biznesowe, techniczne, prawne i społecznościowe obsługiwane są przez ten jeden panel.</p>
             </div>
 
-            <div style="margin-bottom: 16px;">
-                <textarea name="message" required placeholder="Treść wiadomości..."></textarea>
-            </div>
+            <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" id="contactForm">
+                <input type="hidden" name="access_key" value="df7bd377-380f-4c44-b323-35672c45dd0f">
+                <input type="hidden" name="subject" id="formSubject" value="[Biznes] Nowa wiadomość z formularza DevLabStudy">
+                <input type="hidden" name="to_email" id="formToEmail" value="contact@devlabstudy.ovh">
 
-            <button type="submit" class="btn-submit">Wyślij wiadomość →</button>
-        </form>
+                <div style="margin-bottom: 16px;">
+                    <label for="contactTopic">Wybierz temat zgłoszenia:</label>
+                    <select id="contactTopic" class="ui-select" required>
+                        <option value="business" data-email="contact@devlabstudy.ovh" data-subject="[Biznes] Nowa wiadomość z formularza DevLabStudy">Współpraca &amp; Biznes (contact@devlabstudy.ovh)</option>
+                        <option value="tech" data-email="devlabstudy@devlabstudy.ovh" data-subject="[Portal/Tech] Zgłoszenie techniczne DevLabStudy">Portal &amp; Technikalia (devlabstudy@devlabstudy.ovh)</option>
+                        <option value="privacy" data-email="privacy@devlabstudy.ovh" data-subject="[RODO/Prywatność] Zapytanie prawno-prywatnościowe">Prywatność &amp; RODO (privacy@devlabstudy.ovh)</option>
+                        <option value="community" data-email="widzowie@devlabstudy.ovh" data-subject="[Społeczność] Wiadomość od widzów DevLabStudy">Widzowie &amp; Społeczność (widzowie@devlabstudy.ovh)</option>
+                    </select>
+                </div>
+
+                <div class="row-inputs">
+                    <input type="text" name="name" required placeholder="Twoje Imię / Pseudonim">
+                    <input type="email" name="email" required placeholder="Adres E-mail">
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <textarea name="message" required placeholder="Treść wiadomości..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Wyślij wiadomość →</button>
+            </form>
+        </div>
     </div>
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         const topicSelect = document.getElementById('contactTopic');
         const subjectInput = document.getElementById('formSubject');
         const emailInput = document.getElementById('formToEmail');
+        const targetDisplay = document.getElementById('activeTargetDisplay');
+        const deptPills = [].slice.call(document.querySelectorAll('.dept-pill'));
+        const hero = document.getElementById('ctHero');
+        const panels = [].slice.call(document.querySelectorAll('.ct-fx'));
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (hero && !reduced) {
+            hero.addEventListener('pointermove', function (e) {
+                const r = hero.getBoundingClientRect();
+                hero.style.setProperty('--ct-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+                hero.style.setProperty('--ct-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+            }, { passive: true });
+        }
+
+        panels.forEach(function (panel, idx) {
+            panel.style.animationDelay = (idx * 80) + 'ms';
+            panel.addEventListener('pointermove', function (e) {
+                const r = panel.getBoundingClientRect();
+                panel.style.setProperty('--ct-mx', (e.clientX - r.left) + 'px');
+                panel.style.setProperty('--ct-my', (e.clientY - r.top) + 'px');
+            }, { passive: true });
+        });
 
         function updateFormTarget() {
             const selectedOption = topicSelect.options[topicSelect.selectedIndex];
-            emailInput.value = selectedOption.getAttribute('data-email');
+            const email = selectedOption.getAttribute('data-email');
+            emailInput.value = email;
             subjectInput.value = selectedOption.getAttribute('data-subject');
+            if (targetDisplay) targetDisplay.textContent = email;
+
+            deptPills.forEach(function (pill) {
+                pill.classList.toggle('is-active', pill.getAttribute('data-topic') === topicSelect.value);
+            });
         }
+
+        deptPills.forEach(function (pill) {
+            pill.addEventListener('click', function () {
+                topicSelect.value = pill.getAttribute('data-topic');
+                updateFormTarget();
+            });
+        });
 
         topicSelect.addEventListener('change', updateFormTarget);
         updateFormTarget();
