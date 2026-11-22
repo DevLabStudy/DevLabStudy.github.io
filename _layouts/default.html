@@ -146,9 +146,7 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-body);
-            background-image:
-                radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent-primary) 13%, transparent) 0%, transparent 45%),
-                radial-gradient(circle at 88% 88%, color-mix(in srgb, var(--accent-secondary) 11%, transparent) 0%, transparent 45%);
+            background-image: radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent-primary) 13%, transparent) 0%, transparent 45%), radial-gradient(circle at 88% 88%, color-mix(in srgb, var(--accent-secondary) 11%, transparent) 0%, transparent 45%);
             color: var(--text-main);
             margin: 0;
             min-height: 100vh;
@@ -213,28 +211,48 @@
 
         /* ── KEYFRAMES ANIMACJI I ZSUWANIA ── */
         @keyframes pulsePing {
-            0% { transform: scale(1); opacity: 0.75; }
-            75%, 100% { transform: scale(2.15); opacity: 0; }
+            0% {
+                transform: scale(1);
+                opacity: 0.75;
+            }
+
+            75%, 100% {
+                transform: scale(2.15);
+                opacity: 0;
+            }
         }
 
         @keyframes floatGentle {
-            0%, 100% { transform: translate3d(0, 0, 0); }
-            50% { transform: translate3d(0, -5px, 0); }
+            0%, 100% {
+                transform: translate3d(0, 0, 0);
+            }
+
+            50% {
+                transform: translate3d(0, -5px, 0);
+            }
         }
 
         @keyframes popReveal {
-            0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.975); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 10px, 0) scale(0.975);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
         }
 
         @keyframes slideDownMenu {
             0% {
                 opacity: 0;
-                transform: translate3d(-50%, -10px, 0) scaleY(0.94);
+                transform: translate3d(-50%, -10px, 0) scale(0.97);
             }
+
             100% {
                 opacity: 1;
-                transform: translate3d(-50%, 0, 0) scaleY(1);
+                transform: translate3d(-50%, 0, 0) scale(1);
             }
         }
 
@@ -243,6 +261,7 @@
                 opacity: 0;
                 transform: translate3d(0, -14px, 0);
             }
+
             100% {
                 opacity: 1;
                 transform: translate3d(0, 0, 0);
@@ -252,8 +271,9 @@
         @keyframes itemSlideIn {
             0% {
                 opacity: 0;
-                transform: translate3d(-8px, 0, 0);
+                transform: translate3d(-10px, 0, 0);
             }
+
             100% {
                 opacity: 1;
                 transform: translate3d(0, 0, 0);
@@ -261,9 +281,17 @@
         }
 
         @keyframes barSweep {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
         }
 
         [data-anim] {
@@ -290,13 +318,16 @@
             .wa-rotating-bubble {
                 animation: none !important;
             }
+
             .wa-float-btn::before {
                 display: none !important;
             }
+
             [data-anim] {
                 opacity: 1 !important;
                 transform: none !important;
             }
+
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
@@ -330,10 +361,10 @@
             transition: top 0.26s var(--ease-drawer), padding 0.26s var(--ease-drawer);
         }
 
-        .topbar-wrap.is-scrolled {
-            top: 8px;
-            padding: 0 18px;
-        }
+            .topbar-wrap.is-scrolled {
+                top: 8px;
+                padding: 0 18px;
+            }
 
         .site-topbar {
             position: relative;
@@ -368,9 +399,9 @@
             transition: transform 0.24s var(--ease-spring);
         }
 
-        .brand-link:hover {
-            transform: translate3d(3px, 0, 0);
-        }
+            .brand-link:hover {
+                transform: translate3d(3px, 0, 0);
+            }
 
         .brand-badge {
             width: 30px;
@@ -398,9 +429,9 @@
             color: var(--text-main);
         }
 
-        .brand-text span {
-            color: var(--accent-primary);
-        }
+            .brand-text span {
+                color: var(--accent-primary);
+            }
 
         /* Tor z wędrującą bańką (#navBubble) */
         .header-nav {
@@ -421,37 +452,25 @@
             left: 0;
             width: 0;
             border-radius: 999px;
-            background: radial-gradient(
-                120% 140% at 30% 25%,
-                color-mix(in srgb, var(--accent-primary) 28%, var(--card-bg)),
-                color-mix(in srgb, var(--accent-secondary) 18%, var(--bg-body))
-            );
+            background: radial-gradient( 120% 140% at 30% 25%, color-mix(in srgb, var(--accent-primary) 28%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 18%, var(--bg-body)) );
             border: 1px solid color-mix(in srgb, var(--accent-primary) 50%, var(--border-strong));
-            box-shadow:
-                0 6px 18px -4px color-mix(in srgb, var(--accent-primary) 36%, transparent),
-                inset 0 1px 1px color-mix(in srgb, #ffffff 34%, transparent);
+            box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--accent-primary) 36%, transparent), inset 0 1px 1px color-mix(in srgb, #ffffff 34%, transparent);
             opacity: 0;
             pointer-events: none;
-            transition:
-                transform 0.38s var(--ease-spring),
-                width 0.38s var(--ease-spring),
-                opacity 0.2s ease,
-                border-color 0.2s ease,
-                box-shadow 0.2s ease;
+            transition: transform 0.38s var(--ease-spring), width 0.38s var(--ease-spring), opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
             z-index: 0;
         }
 
-        .nav-bubble.is-hovering {
-            border-color: color-mix(in srgb, var(--accent-secondary) 58%, var(--accent-primary));
-            box-shadow:
-                0 8px 22px -4px color-mix(in srgb, var(--accent-secondary) 40%, transparent),
-                inset 0 1px 1px color-mix(in srgb, #ffffff 38%, transparent);
-        }
+            .nav-bubble.is-hovering {
+                border-color: color-mix(in srgb, var(--accent-secondary) 58%, var(--accent-primary));
+                box-shadow: 0 8px 22px -4px color-mix(in srgb, var(--accent-secondary) 40%, transparent), inset 0 1px 1px color-mix(in srgb, #ffffff 38%, transparent);
+            }
 
         .nav-group {
             position: relative;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             z-index: 1;
         }
 
@@ -473,11 +492,11 @@
             transition: color 0.16s ease, transform 0.22s var(--ease-spring);
         }
 
-        .nav-trigger.is-active,
-        .nav-trigger.is-hovered {
-            color: var(--text-main);
-            font-weight: 800;
-        }
+            .nav-trigger.is-active,
+            .nav-trigger.is-hovered {
+                color: var(--text-main);
+                font-weight: 800;
+            }
 
         .nav-chevron {
             display: inline-flex;
@@ -493,86 +512,155 @@
             color: var(--accent-primary);
         }
 
-        /* Zsuwane menu rozwijane z kaskadowym wejściem pozycji */
+        /* Zsuwane menu rozwijane idealnie wyśrodkowane względem przycisku */
         .nav-dropdown {
             display: none;
             position: absolute;
-            top: calc(100% + 12px);
+            top: calc(100% + 14px);
             left: 50%;
+            margin-left: 0;
             transform: translate3d(-50%, 0, 0);
             transform-origin: top center;
-            min-width: 282px;
+            width: max-content;
+            min-width: 296px;
+            max-width: min(350px, calc(100vw - 32px));
             padding: 8px;
-            border-radius: 16px;
-            background: color-mix(in srgb, var(--card-bg) 98%, transparent);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            border-radius: 18px;
+            background: color-mix(in srgb, var(--card-bg) 97%, transparent);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
             border: 1px solid var(--border-strong);
-            box-shadow: 0 22px 48px -14px rgba(15, 23, 42, 0.38);
+            box-shadow: 0 24px 52px -12px rgba(15, 23, 42, 0.42), 0 0 0 1px color-mix(in srgb, var(--accent-primary) 12%, transparent);
             z-index: 1400;
             flex-direction: column;
-            gap: 2px;
+            gap: 3px;
         }
+
+            /* Niewidoczny mostek nad menu ułatwiający przejście kursorem */
+            .nav-dropdown::before {
+                content: "";
+                position: absolute;
+                top: -16px;
+                left: 0;
+                right: 0;
+                height: 16px;
+            }
 
         .nav-group.is-open > .nav-dropdown {
             display: flex;
             animation: slideDownMenu 0.26s var(--ease-spring) both;
         }
 
-        .nav-group.is-open > .nav-dropdown > a {
-            animation: itemSlideIn 0.26s var(--ease-drawer) both;
-        }
+            .nav-group.is-open > .nav-dropdown > a,
+            .nav-group.is-open > .nav-dropdown > .nav-dropdown-sep {
+                animation: itemSlideIn 0.26s var(--ease-drawer) both;
+            }
 
-        .nav-group.is-open > .nav-dropdown > a:nth-child(1) { animation-delay: 0.03s; }
-        .nav-group.is-open > .nav-dropdown > a:nth-child(2) { animation-delay: 0.06s; }
-        .nav-group.is-open > .nav-dropdown > a:nth-child(3) { animation-delay: 0.09s; }
-        .nav-group.is-open > .nav-dropdown > a:nth-child(4) { animation-delay: 0.12s; }
-        .nav-group.is-open > .nav-dropdown > a:nth-child(5) { animation-delay: 0.15s; }
-        .nav-group.is-open > .nav-dropdown > a:nth-child(6) { animation-delay: 0.18s; }
-        .nav-group.is-open > .nav-dropdown > a:nth-child(7) { animation-delay: 0.21s; }
-        .nav-group.is-open > .nav-dropdown > a:nth-child(8) { animation-delay: 0.24s; }
+            .nav-group.is-open > .nav-dropdown > *:nth-child(1) {
+                animation-delay: 0.02s;
+            }
+
+            .nav-group.is-open > .nav-dropdown > *:nth-child(2) {
+                animation-delay: 0.05s;
+            }
+
+            .nav-group.is-open > .nav-dropdown > *:nth-child(3) {
+                animation-delay: 0.08s;
+            }
+
+            .nav-group.is-open > .nav-dropdown > *:nth-child(4) {
+                animation-delay: 0.11s;
+            }
+
+            .nav-group.is-open > .nav-dropdown > *:nth-child(5) {
+                animation-delay: 0.14s;
+            }
+
+            .nav-group.is-open > .nav-dropdown > *:nth-child(6) {
+                animation-delay: 0.17s;
+            }
+
+            .nav-group.is-open > .nav-dropdown > *:nth-child(7) {
+                animation-delay: 0.20s;
+            }
+
+            .nav-group.is-open > .nav-dropdown > *:nth-child(8) {
+                animation-delay: 0.23s;
+            }
 
         .nav-dropdown a {
-            padding: 9px 12px;
-            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            padding: 10px 13px 10px 15px;
+            border-radius: 12px;
+            border: 1px solid transparent;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 12px;
             color: var(--text-main);
-            transition: background-color 0.16s ease, color 0.16s ease, transform 0.22s var(--ease-spring);
+            transition: background 0.22s var(--ease-smooth), border-color 0.22s ease, box-shadow 0.24s ease, color 0.18s ease, transform 0.26s var(--ease-spring);
         }
 
-        .nav-dropdown a .dd-title {
-            font-size: 0.82rem;
-            font-weight: 600;
-            display: block;
-        }
+            /* Pionowy pasek akcentu z lewej strony kafelka */
+            .nav-dropdown a::before {
+                content: "";
+                position: absolute;
+                left: 5px;
+                top: 22%;
+                bottom: 22%;
+                width: 3px;
+                border-radius: 99px;
+                background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+                opacity: 0;
+                transform: scaleY(0.2);
+                transition: opacity 0.2s ease, transform 0.28s var(--ease-spring);
+            }
 
-        .nav-dropdown a .dd-sub {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            display: block;
-            margin-top: 1px;
-        }
+            /* Subtelny błysk (sheen) przelatujący po kafelku przy najechaniu */
+            .nav-dropdown a::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient( 105deg, transparent 20%, color-mix(in srgb, var(--accent-primary) 16%, #ffffff 10%) 50%, transparent 80% );
+                transform: translateX(-110%);
+                transition: transform 0.55s var(--ease-drawer);
+                pointer-events: none;
+            }
 
-        .nav-dropdown a .dd-arr {
-            display: inline-flex;
-            align-items: center;
-            color: var(--text-muted);
-            transition: transform 0.22s var(--ease-spring), color 0.16s ease;
-        }
+            .nav-dropdown a .dd-title {
+                font-size: 0.82rem;
+                font-weight: 700;
+                display: block;
+                transition: color 0.18s ease, transform 0.24s var(--ease-spring);
+            }
 
-        .nav-dropdown a:hover .dd-arr {
-            transform: translate3d(4px, 0, 0);
-            color: var(--accent-primary);
-        }
+            .nav-dropdown a .dd-sub {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.65rem;
+                color: var(--text-muted);
+                display: block;
+                margin-top: 2px;
+                transition: color 0.18s ease;
+            }
+
+            .nav-dropdown a .dd-arr {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 24px;
+                height: 24px;
+                border-radius: 8px;
+                color: var(--text-muted);
+                background: transparent;
+                flex-shrink: 0;
+                transition: transform 0.26s var(--ease-spring), color 0.18s ease, background-color 0.2s ease;
+            }
 
         .nav-dropdown-sep {
             height: 1px;
             background: var(--border);
-            margin: 4px 6px;
+            margin: 4px 8px;
         }
 
         .header-controls {
@@ -600,20 +688,20 @@
             transition: transform 0.22s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
         }
 
-        .ctrl-btn:active {
-            transform: scale(0.95);
-        }
+            .ctrl-btn:active {
+                transform: scale(0.95);
+            }
 
-        .ctrl-btn svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-            transition: transform 0.34s var(--ease-spring);
-        }
+            .ctrl-btn svg {
+                width: 14px;
+                height: 14px;
+                flex-shrink: 0;
+                transition: transform 0.34s var(--ease-spring);
+            }
 
-        .ctrl-btn:hover svg {
-            transform: rotate(35deg);
-        }
+            .ctrl-btn:hover svg {
+                transform: rotate(35deg);
+            }
 
         .mobile-toggle {
             display: none;
@@ -630,34 +718,37 @@
             transition: transform 0.24s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease;
         }
 
-        .mobile-toggle svg {
-            width: 18px;
-            height: 18px;
-            stroke: currentColor;
-            transition: transform 0.28s var(--ease-spring);
-        }
+            .mobile-toggle svg {
+                width: 18px;
+                height: 18px;
+                stroke: currentColor;
+                transition: transform 0.28s var(--ease-spring);
+            }
 
         .topbar-wrap.menu-open .mobile-toggle {
             border-color: var(--accent-primary);
             background: color-mix(in srgb, var(--accent-primary) 12%, var(--card-bg));
         }
 
-        .topbar-wrap.menu-open .mobile-toggle svg {
-            transform: rotate(90deg) scale(1.05);
-        }
+            .topbar-wrap.menu-open .mobile-toggle svg {
+                transform: rotate(90deg) scale(1.05);
+            }
 
         @media (max-width: 1120px) {
             .topbar-wrap {
                 top: 8px;
                 padding: 0 12px;
             }
+
             .site-topbar {
                 border-radius: 16px;
                 padding: 6px 10px 6px 14px;
             }
+
             .mobile-toggle {
                 display: inline-flex;
             }
+
             .header-nav {
                 display: none;
                 position: absolute;
@@ -676,48 +767,81 @@
                 border: 1px solid var(--border-strong);
                 box-shadow: 0 22px 44px -12px rgba(15, 23, 42, 0.36);
             }
+
             .nav-bubble {
                 display: none !important;
             }
+
             .topbar-wrap.menu-open .header-nav {
                 display: flex;
                 animation: slideDownMobile 0.28s var(--ease-spring) both;
             }
-            .topbar-wrap.menu-open .header-nav > .nav-group {
-                animation: itemSlideIn 0.25s var(--ease-drawer) both;
-            }
-            .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(2) { animation-delay: 0.03s; }
-            .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(3) { animation-delay: 0.06s; }
-            .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(4) { animation-delay: 0.09s; }
-            .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(5) { animation-delay: 0.12s; }
-            .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(6) { animation-delay: 0.15s; }
-            .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(7) { animation-delay: 0.18s; }
-            .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(8) { animation-delay: 0.21s; }
+
+                .topbar-wrap.menu-open .header-nav > .nav-group {
+                    animation: itemSlideIn 0.25s var(--ease-drawer) both;
+                }
+
+                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(2) {
+                        animation-delay: 0.03s;
+                    }
+
+                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(3) {
+                        animation-delay: 0.06s;
+                    }
+
+                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(4) {
+                        animation-delay: 0.09s;
+                    }
+
+                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(5) {
+                        animation-delay: 0.12s;
+                    }
+
+                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(6) {
+                        animation-delay: 0.15s;
+                    }
+
+                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(7) {
+                        animation-delay: 0.18s;
+                    }
+
+                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(8) {
+                        animation-delay: 0.21s;
+                    }
 
             .nav-group {
                 flex-direction: column;
                 align-items: stretch;
             }
+
             .nav-trigger {
                 width: 100%;
                 justify-content: space-between;
                 padding: 10px 14px;
                 border-radius: 12px;
             }
-            .nav-trigger.is-active {
-                background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-                border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
-            }
+
+                .nav-trigger.is-active {
+                    background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+                    border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
+                }
+
             .nav-dropdown {
                 position: static;
                 transform: none;
                 min-width: 0;
+                max-width: none;
                 width: 100%;
                 margin-top: 4px;
                 margin-bottom: 4px;
                 box-shadow: none;
                 background: color-mix(in srgb, var(--bg-body) 82%, var(--card-bg));
             }
+
+                .nav-dropdown::before {
+                    display: none;
+                }
+
             .nav-group.is-open > .nav-dropdown {
                 animation: slideDownMobile 0.24s var(--ease-drawer) both;
             }
@@ -743,10 +867,10 @@
             transition: opacity 0.22s var(--ease-smooth);
         }
 
-        .settings-modal.is-open {
-            display: flex;
-            opacity: 1;
-        }
+            .settings-modal.is-open {
+                display: flex;
+                opacity: 1;
+            }
 
         .settings-modal-dialog {
             background: var(--card-bg);
@@ -773,19 +897,39 @@
         }
 
         .settings-modal.is-open .themes-grid > button:nth-child(2),
-        .settings-modal.is-open .languages-grid > button:nth-child(2) { animation-delay: 0.03s; }
+        .settings-modal.is-open .languages-grid > button:nth-child(2) {
+            animation-delay: 0.03s;
+        }
+
         .settings-modal.is-open .themes-grid > button:nth-child(3),
-        .settings-modal.is-open .languages-grid > button:nth-child(3) { animation-delay: 0.06s; }
+        .settings-modal.is-open .languages-grid > button:nth-child(3) {
+            animation-delay: 0.06s;
+        }
+
         .settings-modal.is-open .themes-grid > button:nth-child(4),
-        .settings-modal.is-open .languages-grid > button:nth-child(4) { animation-delay: 0.09s; }
+        .settings-modal.is-open .languages-grid > button:nth-child(4) {
+            animation-delay: 0.09s;
+        }
+
         .settings-modal.is-open .themes-grid > button:nth-child(5),
-        .settings-modal.is-open .languages-grid > button:nth-child(5) { animation-delay: 0.12s; }
+        .settings-modal.is-open .languages-grid > button:nth-child(5) {
+            animation-delay: 0.12s;
+        }
+
         .settings-modal.is-open .themes-grid > button:nth-child(6),
-        .settings-modal.is-open .languages-grid > button:nth-child(6) { animation-delay: 0.15s; }
+        .settings-modal.is-open .languages-grid > button:nth-child(6) {
+            animation-delay: 0.15s;
+        }
+
         .settings-modal.is-open .themes-grid > button:nth-child(7),
-        .settings-modal.is-open .languages-grid > button:nth-child(7) { animation-delay: 0.18s; }
+        .settings-modal.is-open .languages-grid > button:nth-child(7) {
+            animation-delay: 0.18s;
+        }
+
         .settings-modal.is-open .themes-grid > button:nth-child(8),
-        .settings-modal.is-open .languages-grid > button:nth-child(8) { animation-delay: 0.21s; }
+        .settings-modal.is-open .languages-grid > button:nth-child(8) {
+            animation-delay: 0.21s;
+        }
 
         .modal-header {
             padding: 18px 22px;
@@ -796,20 +940,20 @@
             background: color-mix(in srgb, var(--bg-body) 60%, var(--card-bg));
         }
 
-        .modal-header h3 {
-            margin: 0;
-            font-size: 0.95rem;
-            font-family: 'Inter', sans-serif;
-            font-weight: 800;
-            color: var(--text-main);
-        }
+            .modal-header h3 {
+                margin: 0;
+                font-size: 0.95rem;
+                font-family: 'Inter', sans-serif;
+                font-weight: 800;
+                color: var(--text-main);
+            }
 
-        .modal-header p {
-            margin: 3px 0 0 0;
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-        }
+            .modal-header p {
+                margin: 3px 0 0 0;
+                font-size: 0.72rem;
+                color: var(--text-muted);
+                font-family: 'JetBrains Mono', monospace;
+            }
 
         .modal-close-btn {
             background: transparent;
@@ -826,11 +970,11 @@
             transition: transform 0.22s var(--ease-spring), color 0.15s ease, border-color 0.15s ease;
         }
 
-        .modal-close-btn:hover {
-            transform: rotate(90deg);
-            color: var(--text-main);
-            border-color: var(--accent-primary);
-        }
+            .modal-close-btn:hover {
+                transform: rotate(90deg);
+                color: var(--text-main);
+                border-color: var(--accent-primary);
+            }
 
         .modal-body {
             padding: 20px;
@@ -850,10 +994,12 @@
             .languages-grid {
                 grid-template-columns: 1fr;
             }
+
             .settings-modal {
                 align-items: flex-end;
                 padding: 0;
             }
+
             .settings-modal-dialog {
                 border-bottom-left-radius: 0;
                 border-bottom-right-radius: 0;
@@ -877,10 +1023,10 @@
             transition: transform 0.22s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease;
         }
 
-        .theme-choice-card:active,
-        .lang-choice-card:active {
-            transform: scale(0.98);
-        }
+            .theme-choice-card:active,
+            .lang-choice-card:active {
+                transform: scale(0.98);
+            }
 
         .theme-card-left {
             display: flex;
@@ -1000,9 +1146,9 @@
             color: var(--text-main);
         }
 
-        .footer-brand-heading span {
-            color: var(--accent-secondary);
-        }
+            .footer-brand-heading span {
+                color: var(--accent-secondary);
+            }
 
         .footer-hero-strip p {
             margin: 0;
@@ -1039,11 +1185,11 @@
             transition: transform 0.24s var(--ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
         }
 
-        .soc-pill svg {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-        }
+            .soc-pill svg {
+                width: 16px;
+                height: 16px;
+                flex-shrink: 0;
+            }
 
         .footer-cta-row {
             display: flex;
@@ -1067,12 +1213,12 @@
             transition: transform 0.22s var(--ease-spring), box-shadow 0.2s ease, border-color 0.18s ease, color 0.18s ease;
         }
 
-        .f-btn.primary {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            color: #ffffff;
-            border-color: transparent;
-            box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent-primary) 50%, transparent);
-        }
+            .f-btn.primary {
+                background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+                color: #ffffff;
+                border-color: transparent;
+                box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent-primary) 50%, transparent);
+            }
 
         .footer-grid {
             display: grid;
@@ -1086,51 +1232,56 @@
             transition: background-color 0.22s ease;
         }
 
-        .f-section:hover {
-            background: color-mix(in srgb, var(--accent-primary) 3%, transparent);
-        }
+            .f-section:hover {
+                background: color-mix(in srgb, var(--accent-primary) 3%, transparent);
+            }
 
-        .f-section:last-child {
-            border-right: none;
-        }
+            .f-section:last-child {
+                border-right: none;
+            }
 
-        .f-section h3 {
-            margin: 0 0 8px 0;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.9px;
-            color: var(--accent-primary);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+            .f-section h3 {
+                margin: 0 0 8px 0;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.75rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.9px;
+                color: var(--accent-primary);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
 
-        .f-section h3::before {
-            content: "";
-            width: 7px;
-            height: 7px;
-            border-radius: 2px;
-            background: currentColor;
-            transform: rotate(45deg);
-            flex-shrink: 0;
-            transition: transform 0.25s var(--ease-spring);
-        }
+                .f-section h3::before {
+                    content: "";
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 2px;
+                    background: currentColor;
+                    transform: rotate(45deg);
+                    flex-shrink: 0;
+                    transition: transform 0.25s var(--ease-spring);
+                }
 
-        .f-section:hover h3::before {
-            transform: rotate(135deg) scale(1.2);
-        }
+            .f-section:hover h3::before {
+                transform: rotate(135deg) scale(1.2);
+            }
 
-        .f-section:nth-child(2) h3 { color: var(--accent-secondary); }
-        .f-section:nth-child(3) h3 { color: var(--accent-contrast); }
+            .f-section:nth-child(2) h3 {
+                color: var(--accent-secondary);
+            }
 
-        .f-section p {
-            margin: 0 0 14px 0;
-            font-size: 0.82rem;
-            line-height: 1.56;
-            color: var(--text-muted);
-        }
+            .f-section:nth-child(3) h3 {
+                color: var(--accent-contrast);
+            }
+
+            .f-section p {
+                margin: 0 0 14px 0;
+                font-size: 0.82rem;
+                line-height: 1.56;
+                color: var(--text-muted);
+            }
 
         .f-link-list {
             margin: 0;
@@ -1141,39 +1292,39 @@
             gap: 5px;
         }
 
-        .f-link-list li {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 5px 8px;
-            border-radius: 8px;
-            font-size: 0.84rem;
-            transition: background-color 0.16s ease, transform 0.2s var(--ease-spring);
-        }
+            .f-link-list li {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 5px 8px;
+                border-radius: 8px;
+                font-size: 0.84rem;
+                transition: background-color 0.16s ease, transform 0.2s var(--ease-spring);
+            }
 
-        .f-link-list li:hover {
-            background: color-mix(in srgb, var(--accent-primary) 7%, transparent);
-            transform: translate3d(3px, 0, 0);
-        }
+                .f-link-list li:hover {
+                    background: color-mix(in srgb, var(--accent-primary) 7%, transparent);
+                    transform: translate3d(3px, 0, 0);
+                }
 
-        .f-link-list li a {
-            color: var(--text-main);
-            font-weight: 600;
-            transition: transform 0.2s var(--ease-spring), color 0.16s ease;
-            display: inline-block;
-        }
+                .f-link-list li a {
+                    color: var(--text-main);
+                    font-weight: 600;
+                    transition: transform 0.2s var(--ease-spring), color 0.16s ease;
+                    display: inline-block;
+                }
 
-        .f-link-list li .f-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.63rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            padding: 2px 7px;
-            border-radius: 6px;
-            background: color-mix(in srgb, var(--text-main) 5%, transparent);
-            white-space: nowrap;
-        }
+                .f-link-list li .f-badge {
+                    font-family: 'JetBrains Mono', monospace;
+                    font-size: 0.63rem;
+                    font-weight: 700;
+                    color: var(--text-muted);
+                    padding: 2px 7px;
+                    border-radius: 6px;
+                    background: color-mix(in srgb, var(--text-main) 5%, transparent);
+                    white-space: nowrap;
+                }
 
         .footer-bottom-bar {
             padding: 15px 32px;
@@ -1194,12 +1345,12 @@
             color: var(--text-muted);
         }
 
-        .footer-legal-nav a {
-            color: var(--text-muted);
-            font-weight: 500;
-            transition: color 0.16s ease, transform 0.2s var(--ease-spring);
-            display: inline-block;
-        }
+            .footer-legal-nav a {
+                color: var(--text-muted);
+                font-weight: 500;
+                transition: color 0.16s ease, transform 0.2s var(--ease-spring);
+                display: inline-block;
+            }
 
         .footer-meta-info {
             display: flex;
@@ -1210,11 +1361,11 @@
             color: var(--text-muted);
         }
 
-        .footer-meta-info span,
-        .footer-meta-info a {
-            color: var(--text-main);
-            font-weight: 700;
-        }
+            .footer-meta-info span,
+            .footer-meta-info a {
+                color: var(--text-main);
+                font-weight: 700;
+            }
 
         /* BANER COOKIES + WHATSAPP */
         #cookieBanner {
@@ -1234,10 +1385,10 @@
             gap: 12px;
         }
 
-        #cookieBanner.is-visible {
-            display: flex;
-            animation: popReveal 0.3s var(--ease-spring) both;
-        }
+            #cookieBanner.is-visible {
+                display: flex;
+                animation: popReveal 0.3s var(--ease-spring) both;
+            }
 
         .cookie-actions {
             display: flex;
@@ -1273,25 +1424,25 @@
             transition: border-color 0.2s ease, transform 0.22s var(--ease-spring);
         }
 
-        .wa-rotating-bubble span:first-child {
-            color: var(--accent-primary);
-            display: block;
-            font-size: 0.64rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 2px;
-        }
+            .wa-rotating-bubble span:first-child {
+                color: var(--accent-primary);
+                display: block;
+                font-size: 0.64rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 2px;
+            }
 
         .wa-bubble-text {
             display: inline-block;
             transition: opacity 0.22s ease, transform 0.24s var(--ease-drawer);
         }
 
-        .wa-bubble-text.is-swapping {
-            opacity: 0;
-            transform: translate3d(0, -6px, 0);
-        }
+            .wa-bubble-text.is-swapping {
+                opacity: 0;
+                transform: translate3d(0, -6px, 0);
+            }
 
         .wa-float-btn {
             position: relative;
@@ -1310,26 +1461,26 @@
             transition: transform 0.26s var(--ease-spring), background-color 0.18s ease;
         }
 
-        .wa-float-btn:active {
-            transform: scale(0.92);
-        }
+            .wa-float-btn:active {
+                transform: scale(0.92);
+            }
 
-        .wa-float-btn::before {
-            content: "";
-            position: absolute;
-            inset: -4px;
-            border-radius: 50%;
-            border: 2px solid color-mix(in srgb, #16a34a 55%, transparent);
-            animation: pulsePing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-            pointer-events: none;
-        }
+            .wa-float-btn::before {
+                content: "";
+                position: absolute;
+                inset: -4px;
+                border-radius: 50%;
+                border: 2px solid color-mix(in srgb, #16a34a 55%, transparent);
+                animation: pulsePing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+                pointer-events: none;
+            }
 
-        .wa-float-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
-            transition: transform 0.26s var(--ease-spring);
-        }
+            .wa-float-btn svg {
+                width: 24px;
+                height: 24px;
+                fill: currentColor;
+                transition: transform 0.26s var(--ease-spring);
+            }
 
         .wa-chat-box {
             display: none;
@@ -1346,10 +1497,10 @@
             transform-origin: bottom right;
         }
 
-        .wa-chat-box.is-open {
-            display: flex;
-            animation: popReveal 0.28s var(--ease-spring) both;
-        }
+            .wa-chat-box.is-open {
+                display: flex;
+                animation: popReveal 0.28s var(--ease-spring) both;
+            }
 
         .wa-chat-header {
             background: var(--bg-body);
@@ -1360,7 +1511,9 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .wa-avatar-status { position: relative; }
+        .wa-avatar-status {
+            position: relative;
+        }
 
         .wa-avatar {
             width: 36px;
@@ -1400,7 +1553,9 @@
             margin: 0;
         }
 
-        .wa-chat-body { padding: 14px 15px; }
+        .wa-chat-body {
+            padding: 14px 15px;
+        }
 
         .wa-msg-bubble {
             background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
@@ -1435,11 +1590,43 @@
             .nav-group.is-open > .nav-trigger {
                 color: var(--text-main);
             }
+
+            /* Rozbudowana animacja kafelków w rozwijanym menu */
             .nav-dropdown a:hover {
-                background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
-                color: var(--accent-primary);
+                background: linear-gradient( 95deg, color-mix(in srgb, var(--accent-primary) 15%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 8%, var(--card-bg)) );
+                border-color: color-mix(in srgb, var(--accent-primary) 34%, transparent);
+                box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent-primary) 42%, transparent);
                 transform: translate3d(4px, 0, 0);
             }
+
+                .nav-dropdown a:hover::before {
+                    opacity: 1;
+                    transform: scaleY(1);
+                }
+
+                .nav-dropdown a:hover::after {
+                    transform: translateX(110%);
+                }
+
+                .nav-dropdown a:hover .dd-title {
+                    color: var(--accent-primary);
+                    transform: translate3d(2px, 0, 0);
+                }
+
+                .nav-dropdown a:hover .dd-sub {
+                    color: var(--text-main);
+                }
+
+                .nav-dropdown a:hover .dd-arr {
+                    transform: translate3d(3px, 0, 0) scale(1.06);
+                    color: var(--accent-primary);
+                    background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+                }
+
+            .nav-dropdown a:active {
+                transform: translate3d(2px, 0, 0) scale(0.99);
+            }
+
             .ctrl-btn:hover,
             .theme-choice-card:hover,
             .lang-choice-card:hover {
@@ -1447,24 +1634,29 @@
                 color: var(--accent-primary);
                 transform: translate3d(0, -2px, 0);
             }
+
             .f-btn:hover {
                 border-color: var(--accent-primary);
                 color: var(--accent-primary);
                 transform: translate3d(0, -2px, 0);
             }
+
             .f-btn.primary:hover {
                 color: #ffffff;
                 transform: translate3d(0, -2px, 0) scale(1.02);
                 box-shadow: 0 12px 24px -6px color-mix(in srgb, var(--accent-primary) 60%, transparent);
             }
+
             .f-link-list li a:hover {
                 color: var(--accent-primary);
                 transform: translate3d(4px, 0, 0);
             }
+
             .footer-legal-nav a:hover {
                 color: var(--accent-primary);
                 transform: translate3d(0, -1px, 0);
             }
+
             .soc-pill:hover {
                 background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
                 color: #ffffff;
@@ -1472,26 +1664,41 @@
                 transform: translate3d(0, -3px, 0) rotate(3deg);
                 box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--accent-primary) 50%, transparent);
             }
+
             .wa-rotating-bubble:hover {
                 border-color: var(--accent-primary);
                 transform: translate3d(0, -3px, 0);
             }
-            .wa-float-btn:hover { background-color: #166534; transform: scale(1.08); }
-            .wa-float-btn:hover svg { transform: rotate(-8deg) scale(1.06); }
-            .wa-start-btn:hover { background: #166534; transform: translate3d(0, -2px, 0); }
+
+            .wa-float-btn:hover {
+                background-color: #166534;
+                transform: scale(1.08);
+            }
+
+                .wa-float-btn:hover svg {
+                    transform: rotate(-8deg) scale(1.06);
+                }
+
+            .wa-start-btn:hover {
+                background: #166534;
+                transform: translate3d(0, -2px, 0);
+            }
         }
 
         @media (max-width: 1020px) {
             .footer-grid {
                 grid-template-columns: 1fr;
             }
+
             .f-section {
                 border-right: none;
                 border-bottom: 1px solid var(--border);
             }
-            .f-section:last-child {
-                border-bottom: none;
-            }
+
+                .f-section:last-child {
+                    border-bottom: none;
+                }
+
             .footer-right-cluster {
                 align-items: flex-start;
             }
@@ -1503,17 +1710,23 @@
                 padding: 0 12px;
                 margin-top: 18px;
             }
+
             .dashboard {
                 padding: 16px 12px;
                 border-radius: 16px;
                 background: var(--card-bg);
             }
+
             .footer-hero-strip,
             .f-section,
             .footer-bottom-bar {
                 padding: 18px;
             }
-            .wa-rotating-bubble { display: none; }
+
+            .wa-rotating-bubble {
+                display: none;
+            }
+
             #cookieBanner {
                 left: 10px;
                 right: 10px;
@@ -1521,12 +1734,14 @@
                 max-width: none;
                 padding: 12px 14px;
             }
+
             .cookie-actions {
                 justify-content: stretch;
             }
-            .cookie-actions button {
-                flex: 1 1 auto;
-            }
+
+                .cookie-actions button {
+                    flex: 1 1 auto;
+                }
         }
     </style>
 </head>
@@ -1568,30 +1783,31 @@
                             <div><span class="dd-title">HomeLab &amp; RACK</span><span class="dd-sub">VLAN, MikroTik, Cisco, Proxmox</span></div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/benchmarks" role="menuitem">
-                            <div><span class="dd-title">Testy &amp; Benchmarki</span><span class="dd-sub">Pomiary wydajności i stabilności</span></div>
-                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                        </a>
                         <a href="/linux" role="menuitem">
                             <div><span class="dd-title">Linux &amp; Serwery</span><span class="dd-sub">Administracja, powłoka, usługi</span></div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
+                        <a href="/benchmarks" role="menuitem">
+                            <div><span class="dd-title">Testy &amp; Benchmarki</span><span class="dd-sub">Pomiary wydajności i stabilności</span></div>
+                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                        </a>
+                        <div class="nav-dropdown-sep"></div>
                         <a href="/disk" role="menuitem">
-                            <div><span class="dd-title">Dyski &amp; Pamięć masowa</span><span class="dd-sub">Storage, NAS/DAS, partycje</span></div>
+                            <div><span class="dd-title">Dyski &amp; Formatowanie</span><span class="dd-sub">Narzędzia dyskowe, partycje, NAS/DAS</span></div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Projekty & CLI -->
-                <div class="nav-group" id="dropdownProjects">
-                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'narzedzia' or page.url contains 'script' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'phone' %}is-active{% endif %}" aria-expanded="false" aria-controls="projectsSubmenu">
-                        <span>Projekty &amp; CLI</span>
+                <!-- Narzędzia & CLI -->
+                <div class="nav-group" id="dropdownTools">
+                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'narzedzia' or page.url contains 'script' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'phone' %}is-active{% endif %}" aria-expanded="false" aria-controls="toolsSubmenu">
+                        <span>Narzędzia &amp; CLI</span>
                         <span class="nav-chevron" aria-hidden="true">
                             <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </span>
                     </button>
-                    <div class="nav-dropdown" id="projectsSubmenu" role="menu">
+                    <div class="nav-dropdown" id="toolsSubmenu" role="menu">
                         <a href="/narzedzia" role="menuitem">
                             <div><span class="dd-title">Katalog Narzędzi</span><span class="dd-sub">Wybrane skrypty i programy</span></div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
@@ -1616,10 +1832,10 @@
                     </div>
                 </div>
 
-                <!-- Usługi & Projekt -->
+                <!-- Usługi & O nas -->
                 <div class="nav-group" id="dropdownServices">
                     <button type="button" class="nav-trigger dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'orbit' or page.url contains 'sponsors' or page.url contains 'devlabstudy' or page.url contains 'tobiasz' or page.url contains 'updates' %}is-active{% endif %}" aria-expanded="false" aria-controls="servicesSubmenu">
-                        <span>Usługi &amp; Projekt</span>
+                        <span>Usługi &amp; O nas</span>
                         <span class="nav-chevron" aria-hidden="true">
                             <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </span>
@@ -1639,7 +1855,7 @@
                         </a>
                         <div class="nav-dropdown-sep"></div>
                         <a href="/devlabstudy/" role="menuitem">
-                            <div><span class="dd-title">O projekcie DevLabStudy</span><span class="dd-sub">Założenia i architektura</span></div>
+                            <div><span class="dd-title">O DevLabStudy</span><span class="dd-sub">Założenia i architektura</span></div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/tobiasz/" role="menuitem">
@@ -1651,7 +1867,7 @@
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/updates" role="menuitem">
-                            <div><span class="dd-title">Changelog</span><span class="dd-sub">Historia zmian projektu</span></div>
+                            <div><span class="dd-title">Changelog</span><span class="dd-sub">Historia zmian i nowości</span></div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                     </div>
@@ -1936,25 +2152,25 @@
                 <div class="footer-right-cluster">
                     <div class="social-dock" aria-label="Media społecznościowe">
                         <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="soc-pill" title="GitHub" aria-label="GitHub">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
                         </a>
                         <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" class="soc-pill" title="YouTube" aria-label="YouTube">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
                         </a>
                         <a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer" class="soc-pill" title="LinkedIn" aria-label="LinkedIn">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
                         </a>
                         <a href="https://www.facebook.com/devlabstudy" target="_blank" rel="noopener noreferrer" class="soc-pill" title="Facebook" aria-label="Facebook">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
                         </a>
                         <a href="https://www.instagram.com/devlabstudy/" target="_blank" rel="noopener noreferrer" class="soc-pill" title="Instagram" aria-label="Instagram">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
                         </a>
                         <a href="https://www.tiktok.com/@devlabstudy_official" target="_blank" rel="noopener noreferrer" class="soc-pill" title="TikTok" aria-label="TikTok">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg>
                         </a>
                         <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" class="soc-pill" title="Discord" aria-label="Discord">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" /></svg>
                         </a>
                     </div>
 
@@ -1974,15 +2190,15 @@
                     <p>Notatki techniczne, pomiary wydajności i przewodniki labowe.</p>
                     <ul class="f-link-list">
                         <li><a href="/homelab">HomeLab &amp; RACK</a><span class="f-badge">VLAN / PVE</span></li>
-                        <li><a href="/benchmarks">Testy &amp; Benchmarki</a><span class="f-badge">POMIARY</span></li>
                         <li><a href="/linux">Linux &amp; Serwery</a><span class="f-badge">SYSADMIN</span></li>
-                        <li><a href="/disk">Dyski &amp; Pamięć masowa</a><span class="f-badge">STORAGE</span></li>
+                        <li><a href="/benchmarks">Testy &amp; Benchmarki</a><span class="f-badge">POMIARY</span></li>
+                        <li><a href="/disk">Dyski &amp; Formatowanie</a><span class="f-badge">STORAGE</span></li>
                         <li><a href="/poradniki">Poradniki &amp; PDF</a><span class="f-badge">GUIDES</span></li>
                     </ul>
                 </div>
 
                 <div class="f-section">
-                    <h3>Projekty &amp; CLI</h3>
+                    <h3>Narzędzia &amp; CLI</h3>
                     <p>Skrypty, narzędzia wiersza poleceń i silniki automatyzacji.</p>
                     <ul class="f-link-list">
                         <li><a href="/narzedzia">Katalog Narzędzi</a><span class="f-badge">TOOLS</span></li>
@@ -1994,13 +2210,13 @@
                 </div>
 
                 <div class="f-section">
-                    <h3>Usługi &amp; Projekt</h3>
-                    <p>Rozwiązania webowe, panel zarządzania oraz informacje o projekcie.</p>
+                    <h3>Usługi &amp; O nas</h3>
+                    <p>Rozwiązania webowe, panel zarządzania oraz informacje o ekosystemie.</p>
                     <ul class="f-link-list">
                         <li><a href="/uslugi/">Oferta Usług &amp; WebCraft</a><span class="f-badge">OFERTA</span></li>
                         <li><a href="/orbit" class="notranslate" translate="no">Orbit</a><span class="f-badge">PANEL</span></li>
                         <li><a href="/blog">Dziennik &amp; Wpisy</a><span class="f-badge">BLOG</span></li>
-                        <li><a href="/devlabstudy/">O projekcie &amp; autorze</a><span class="f-badge">INFO</span></li>
+                        <li><a href="/devlabstudy/">O DevLabStudy &amp; autorze</a><span class="f-badge">INFO</span></li>
                         <li><a href="/updates">Changelog</a><span class="f-badge">ZMIANY</span></li>
                     </ul>
                 </div>
@@ -2022,7 +2238,7 @@
                 </div>
 
                 <div class="footer-meta-info notranslate" translate="no">
-                    <div>Updated: <span>22.11.2026</span></div>
+                    <div>Updated: <span>24.11.2026</span></div>
                     <div>Author: <a href="/tobiasz/">Tobiasz Kajzer</a></div>
                     <div>Project: <a href="/devlabstudy/">DevLabStudy</a></div>
                 </div>
@@ -2316,17 +2532,17 @@
             }
 
             if (btnAcceptAll) btnAcceptAll.addEventListener('click', () => {
-                try { localStorage.setItem('devlab_cookie_consent', 'all'); } catch (_) {}
+                try { localStorage.setItem('devlab_cookie_consent', 'all'); } catch (_) { }
                 updateGtagConsent(true);
                 hideCookieBanner();
             });
             if (btnRejectAll) btnRejectAll.addEventListener('click', () => {
-                try { localStorage.setItem('devlab_cookie_consent', 'rejected'); } catch (_) {}
+                try { localStorage.setItem('devlab_cookie_consent', 'rejected'); } catch (_) { }
                 updateGtagConsent(false);
                 hideCookieBanner();
             });
             if (btnAcceptNecessary) btnAcceptNecessary.addEventListener('click', () => {
-                try { localStorage.setItem('devlab_cookie_consent', 'necessary'); } catch (_) {}
+                try { localStorage.setItem('devlab_cookie_consent', 'necessary'); } catch (_) { }
                 updateGtagConsent(false);
                 hideCookieBanner();
             });
