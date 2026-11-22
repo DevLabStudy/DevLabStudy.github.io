@@ -1,0 +1,100 @@
+[
+  {
+    "title": "HomeLab & RACK (Proxmox VE, MikroTik, Cisco)",
+    "url": "/homelab",
+    "type": "STRONA",
+    "category": "Infrastruktura",
+    "desc": "Dokumentacja klastra Proxmox VE, szaf RACK 10\"/19\" oraz segmentacji VLAN."
+  },
+  {
+    "title": "Poradniki & Dokumentacja PDF (Serwer FTP na Debianie)",
+    "url": "/poradniki",
+    "type": "PORADNIK",
+    "category": "Linux",
+    "desc": "Poradniki techniczne oraz materiały PDF do pobrania i czytania."
+  },
+  {
+    "title": "DiskScript — Narzędzie dyskowe CLI w Rust",
+    "url": "https://github.com/DevLabStudy/DiskScript",
+    "type": "NARZĘDZIE",
+    "category": "Rust CLI",
+    "desc": "Inspekcja i automatyzacja operacji na dyskach i partycjach w Linuksie."
+  },
+  {
+    "title": "Pulse Lang — Język reguł w Rust",
+    "url": "/pulse",
+    "type": "PROJEKT",
+    "category": "Rust DSL",
+    "desc": "Autorski język dziedzinowy (DSL) do sortowania i filtrowania plików."
+  },
+  {
+    "title": "devlab-installer (dinstall)",
+    "url": "/dinstall",
+    "type": "PROJEKT",
+    "category": "Debian/PVE",
+    "desc": "Instalator pakietów i profili konfiguracyjnych dla Debiana i Proxmox VE."
+  },
+  {
+    "title": "ScriptCraft CLI",
+    "url": "/script",
+    "type": "PROJEKT",
+    "category": "Automatyzacja",
+    "desc": "Zestaw narzędzi i skryptów wiersza poleceń w Rust i Bash."
+  },
+  {
+    "title": "Testy & Benchmarki sprzętowe",
+    "url": "/benchmarks",
+    "type": "STRONA",
+    "category": "Hardware",
+    "desc": "Pomiary wydajności, temperatur i stabilności podzespołów z test bencha."
+  },
+  {
+    "title": "Linux & Administracja Serwerami",
+    "url": "/linux",
+    "type": "STRONA",
+    "category": "SysAdmin",
+    "desc": "Konfiguracja usług, powłoki, bezpieczeństwa i sieci w Linuksie."
+  },
+  {
+    "title": "Dyski & Pamięć masowa (NAS / DAS / Fygo OS)",
+    "url": "/disk",
+    "type": "STRONA",
+    "category": "Storage",
+    "desc": "Macierze dyskowe, partycjonowanie, kopie zapasowe i systemy plików."
+  },
+  {
+    "title": "Orbit — Panel zarządzania i monitoring",
+    "url": "/orbit",
+    "type": "PROJEKT",
+    "category": "Aplikacja",
+    "desc": "Panel zarządzania kontenerami, usługami i stanem środowiska."
+  },
+  {
+    "title": "WebCraft Studio — Tworzenie stron WWW",
+    "url": "/webcraft",
+    "type": "USŁUGA",
+    "category": "Web",
+    "desc": "Projektowanie i wdrażanie szybkich stron internetowych."
+  },
+  {
+    "title": "O autorze — Tobiasz Kajzer",
+    "url": "/tobiasz/",
+    "type": "INFO",
+    "category": "Profil",
+    "desc": "Kim jestem, historia labu DevLabStudy, certyfikaty oraz Media Kit."
+  },
+  {
+    "title": "Partnerzy i Współpraca",
+    "url": "/sponsors",
+    "type": "INFO",
+    "category": "Współpraca",
+    "desc": "Partnerzy projektu (Lanberg, Fygo OS) i możliwości współpracy testowej."
+  },
+  {
+    "title": "Blog i Dziennik Techniczny",
+    "url": "/blog",
+    "type": "BLOG",
+    "category": "Wpisy",
+    "desc": "Wszystkie wpisy, aktualizacje prac i notatki z labu."
+  }
+]
