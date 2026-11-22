@@ -29,8 +29,12 @@
     <link rel="icon" type="image/svg+xml" id="dynamicFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090d16'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='%232563eb' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='%232563eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/></svg>">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.webp">
 
-    <!-- Czcionki -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Czcionki (nieblokujące pierwsze renderowanie) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    </noscript>
 
     <!-- Style bazowe -->
     <link rel="stylesheet" href="{{ '/assets/css/tailwind.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -155,7 +159,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Wspólna klasa dla wszystkich ikon SVG */
         .svg-icon {
             display: inline-block;
             flex-shrink: 0;
@@ -265,16 +268,16 @@
 
         [data-anim] {
             opacity: 0;
-            transform: translate3d(0, 24px, 0);
-            transition: opacity 0.58s var(--ease-smooth), transform 0.65s var(--ease-drawer);
+            transform: translate3d(0, 22px, 0);
+            transition: opacity 0.52s var(--ease-smooth), transform 0.6s var(--ease-drawer);
         }
 
         [data-anim="scale"] {
-            transform: translate3d(0, 18px, 0) scale(0.972);
+            transform: translate3d(0, 16px, 0) scale(0.975);
         }
 
         [data-anim="slide-left"] {
-            transform: translate3d(-24px, 0, 0);
+            transform: translate3d(-22px, 0, 0);
         }
 
         [data-anim].is-inview {
@@ -385,7 +388,7 @@
         }
 
         .brand-link:hover .brand-badge {
-            transform: rotate(-6deg) scale(1.06);
+            transform: rotate(-8deg) scale(1.08);
         }
 
         .brand-text {
@@ -498,7 +501,7 @@
             left: 50%;
             transform: translate3d(-50%, 0, 0);
             transform-origin: top center;
-            min-width: 278px;
+            min-width: 282px;
             padding: 8px;
             border-radius: 16px;
             background: color-mix(in srgb, var(--card-bg) 98%, transparent);
@@ -1511,6 +1514,19 @@
                 padding: 18px;
             }
             .wa-rotating-bubble { display: none; }
+            #cookieBanner {
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+                max-width: none;
+                padding: 12px 14px;
+            }
+            .cookie-actions {
+                justify-content: stretch;
+            }
+            .cookie-actions button {
+                flex: 1 1 auto;
+            }
         }
     </style>
 </head>
@@ -1577,19 +1593,19 @@
                     </button>
                     <div class="nav-dropdown" id="projectsSubmenu" role="menu">
                         <a href="/narzedzia" role="menuitem">
-                            <div><span class="dd-title">Katalog Narzędzi</span><span class="dd-sub">Zestaw skryptów i utilów</span></div>
+                            <div><span class="dd-title">Katalog Narzędzi</span><span class="dd-sub">Wybrane skrypty i programy</span></div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/script" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">ScriptCraft CLI</span><span class="dd-sub">Automatyzacja i narzędzia bash/rust</span></div>
+                            <div><span class="dd-title notranslate" translate="no">ScriptCraft CLI</span><span class="dd-sub">Automatyzacja Rust / Bash</span></div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/dinstall" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">devlab-installer</span><span class="dd-sub">Instalator pakietów Debian/Proxmox</span></div>
+                            <div><span class="dd-title notranslate" translate="no">devlab-installer</span><span class="dd-sub">Instalator Debian / Proxmox</span></div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/pulse" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">DSL w Rust do sortowania plików</span></div>
+                            <div><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">DSL w Rust do reguł i plików</span></div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <div class="nav-dropdown-sep"></div>
@@ -1966,7 +1982,7 @@
                 </div>
 
                 <div class="f-section">
-                    <h3>Projekty &amp; Narzędzia CLI</h3>
+                    <h3>Projekty &amp; CLI</h3>
                     <p>Skrypty, narzędzia wiersza poleceń i silniki automatyzacji.</p>
                     <ul class="f-link-list">
                         <li><a href="/narzedzia">Katalog Narzędzi</a><span class="f-badge">TOOLS</span></li>
@@ -2033,6 +2049,8 @@
                 .map(btn => ({ btn, group: btn.closest('.nav-group') }))
                 .filter(entry => entry.group);
 
+            let lastBubbleX = null;
+
             function moveBubbleTo(targetEl, isHovering = false) {
                 if (!navCenter || !navBubble || window.innerWidth <= 1120) return;
                 if (!targetEl) {
@@ -2043,15 +2061,19 @@
                 const navRect = navCenter.getBoundingClientRect();
                 const elRect = targetEl.getBoundingClientRect();
                 const x = elRect.left - navRect.left - 4;
+                const distance = lastBubbleX !== null ? Math.abs(x - lastBubbleX) : 0;
+                const stretch = !prefersReduced && distance > 45 ? 1.07 : 1.03;
+                lastBubbleX = x;
+
                 navBubble.style.width = `${elRect.width}px`;
-                navBubble.style.transform = `translate3d(${x}px, 0, 0) scaleX(1.04)`;
+                navBubble.style.transform = `translate3d(${x}px, 0, 0) scaleX(${stretch})`;
                 navBubble.style.opacity = '1';
                 navBubble.classList.toggle('is-hovering', isHovering);
 
                 window.clearTimeout(navBubble._stretchTimer);
                 navBubble._stretchTimer = window.setTimeout(() => {
                     navBubble.style.transform = `translate3d(${x}px, 0, 0) scaleX(1)`;
-                }, 140);
+                }, 150);
             }
 
             function resetBubbleToActive() {
