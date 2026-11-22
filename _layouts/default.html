@@ -30,26 +30,16 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.webp">
 
     <!-- Czcionki -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    </noscript>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Style bazowe, system projektowy, motywy z assets/themes/ i i18n -->
-    <link rel="stylesheet" href="{{ '/assets/css/tailwind.min.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ '/assets/css/design-system.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
-    <link id="theme-stylesheet" rel="stylesheet" href="{{ '/assets/themes/dark-cyber.css' | relative_url }}?v={{ site.time | date: '%s' }}" data-version="{{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="{{ '/assets/css/tailwind.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-        <link rel="stylesheet" href="{{ '/assets/css/design-system.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-        <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-        <link rel="stylesheet" href="{{ '/assets/themes/dark-cyber.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-        <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    </noscript>
-    <!-- Natychmiastowe zastosowanie zapisanego motywu i języka (przed pierwszym malowaniem, bez zapytań sieciowych) -->
+    <link rel="stylesheet" href="{{ '/assets/css/tailwind.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ '/assets/css/design-system.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <link id="theme-stylesheet" rel="stylesheet" href="{{ '/assets/themes/dark-cyber.css' | relative_url }}?v={{ site.time | date: '%s' }}" data-version="{{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+    <!-- Natychmiastowe zastosowanie zapisanego motywu i języka -->
     <script>
         (function () {
             try {
@@ -121,14 +111,15 @@
         });
         window.addEventListener('load', () => setTimeout(loadAnalyticsScripts, 5500));
     </script>
+
     <style>
         :where(:root) {
             --bg-body: #f4f1ea;
-            --bg-nav: rgba(244, 241, 234, 0.92);
+            --bg-nav: rgba(244, 241, 234, 0.94);
             --text-main: #1c1917;
             --text-muted: #57534e;
-            --border: rgba(28, 25, 23, 0.22);
-            --border-strong: rgba(28, 25, 23, 0.35);
+            --border: rgba(28, 25, 23, 0.2);
+            --border-strong: rgba(28, 25, 23, 0.34);
             --accent-primary: #1d4ed8;
             --accent-secondary: #0f766e;
             --accent-contrast: #be123c;
@@ -153,7 +144,9 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-body);
-            background-image: radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent-primary) 10%, transparent) 0px, transparent 52%), radial-gradient(at 100% 100%, color-mix(in srgb, var(--accent-secondary) 8%, transparent) 0px, transparent 52%);
+            background-image:
+                radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent-primary) 10%, transparent) 0px, transparent 52%),
+                radial-gradient(at 100% 100%, color-mix(in srgb, var(--accent-secondary) 8%, transparent) 0px, transparent 52%);
             color: var(--text-main);
             margin: 0;
             min-height: 100vh;
@@ -164,7 +157,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* UŁATWIENIA DOSTĘPU (a11y) */
         .sr-only {
             position: absolute;
             width: 1px;
@@ -213,50 +205,9 @@
             text-decoration: none;
         }
 
-        /* PRZYCISKI PLATFORMOWE & ZAKUPOWE */
-        .btn-patreon, .btn-buymeacoffee, .btn-allegro, .btn-vinted, .btn-olx,
-        .dashboard a[href*="patreon.com"], .dashboard a[href*="buymeacoffee.com"],
-        .dashboard a[href*="allegro.pl"], .dashboard a[href*="allegrolokalnie.pl"],
-        .dashboard a[href*="vinted.pl"], .dashboard a[href*="olx.pl"] {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 0.72rem 1.15rem;
-            border-radius: 999px;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 800;
-            font-size: 0.74rem;
-            line-height: 1.2;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.45px;
-            transition: transform 0.16s var(--ease-spring), background-color 0.18s ease, color 0.18s ease;
-            will-change: transform;
-        }
-
-        .btn-patreon, .btn-vinted, .btn-olx,
-        .dashboard a[href*="patreon.com"], .dashboard a[href*="vinted.pl"], .dashboard a[href*="olx.pl"] {
-            background: color-mix(in srgb, var(--accent-primary) 12%, var(--card-bg));
-            border: 1px solid var(--accent-primary);
-            color: var(--text-main);
-        }
-
-        .btn-buymeacoffee, .btn-allegro,
-        .dashboard a[href*="buymeacoffee.com"], .dashboard a[href*="allegro.pl"], .dashboard a[href*="allegrolokalnie.pl"] {
-            background: color-mix(in srgb, var(--accent-secondary) 12%, var(--card-bg));
-            border: 1px solid var(--accent-secondary);
-            color: var(--text-main);
-        }
-        /* ANIMACJE LAYOUTU */
         @keyframes terminalBlink {
             0%, 50% { opacity: 1; }
             50.1%, 100% { opacity: 0; }
-        }
-
-        @keyframes dockSlideIn {
-            0% { opacity: 0; transform: translateY(-10px); }
-            100% { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes pulsePing {
@@ -265,24 +216,15 @@
         }
 
         @keyframes popReveal {
-            0% { opacity: 0; transform: translateY(10px); }
+            0% { opacity: 0; transform: translateY(8px); }
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes sheenSweep {
-            0% { transform: translateX(-140%) skewX(-20deg); }
-            45%, 100% { transform: translateX(260%) skewX(-20deg); }
-        }
-
-        @media (prefers-reduced-motion: reduce), (max-width: 900px) {
-            .nav-brand::after,
+        @media (prefers-reduced-motion: reduce) {
             .wa-float-btn::before {
                 animation: none !important;
                 display: none !important;
             }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
@@ -291,168 +233,287 @@
             }
         }
 
-        /* PŁYWAJĄCY DOCK NAWIGACYJNY */
-        .dock-shell {
+        /* NOWY GÓRNY PASEK — KOMPAKTOWY DOCK Z CZYSTYM PODMENU */
+        .top-bar-wrap {
             position: sticky;
             top: 10px;
-            z-index: 1000;
+            z-index: 1200;
             padding: 0 18px;
             width: 100%;
-            pointer-events: none;
-            animation: dockSlideIn 0.4s var(--ease-smooth) both;
         }
 
-        .navbar {
-            pointer-events: auto;
+        .topbar {
             max-width: 1520px;
             margin: 0 auto;
+            min-height: 58px;
+            padding: 7px 12px;
+            border-radius: 16px;
             background: var(--bg-nav);
             border: 1px solid var(--border-strong);
-            border-radius: 18px;
-            padding: 8px 14px;
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            align-items: center;
-            gap: 12px;
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.14);
-            transition: box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-
-        .navbar.is-scrolled {
-            box-shadow: 0 14px 32px -12px color-mix(in srgb, var(--accent-primary) 22%, rgba(15, 23, 42, 0.22));
-            border-color: color-mix(in srgb, var(--accent-primary) 38%, var(--border-strong));
-        }
-
-        .nav-brand {
+            box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
             position: relative;
-            overflow: hidden;
-            font-size: 0.94rem;
-            font-weight: 900;
-            color: #ffffff;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            letter-spacing: -0.3px;
-            text-transform: uppercase;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .topbar.is-scrolled {
+            border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border-strong));
+            box-shadow: 0 14px 32px -14px color-mix(in srgb, var(--accent-primary) 28%, rgba(15, 23, 42, 0.28));
+        }
+
+        .brand-mark {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 8px 13px;
-            border-radius: 13px;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
             font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+            font-weight: 900;
+            letter-spacing: -0.2px;
+            text-transform: uppercase;
+            white-space: nowrap;
             flex-shrink: 0;
-            transition: transform 0.2s var(--ease-spring);
         }
 
-        .nav-brand svg {
-            width: 16px;
-            height: 16px;
-            stroke: #ffffff;
+        .brand-mark svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
             flex-shrink: 0;
         }
+
         .terminal-cursor {
             display: inline-block;
             width: 6px;
             height: 12px;
-            background-color: #ffffff;
-            margin-left: 2px;
-            vertical-align: -2px;
+            background: #ffffff;
             border-radius: 1px;
+            margin-left: 1px;
+            vertical-align: -1px;
             animation: terminalBlink 1s infinite steps(1);
         }
 
-        .nav-center {
+        .topbar-nav {
             display: flex;
-            justify-content: center;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 4px;
+            justify-content: center;
+            gap: 3px;
+            flex: 1 1 auto;
             min-width: 0;
         }
 
-        .nav-right-group {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-shrink: 0;
-        }
-
-        .mobile-menu-toggle {
-            display: none;
-            background: var(--card-bg);
-            border: 1px solid var(--border-strong);
-            border-radius: 12px;
-            color: var(--text-main);
-            padding: 8px 10px;
-            cursor: pointer;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
-        }
-
-        .mobile-menu-toggle:active {
-            transform: scale(0.94);
-        }
-
-        .mobile-menu-toggle svg {
-            width: 19px;
-            height: 19px;
-            stroke: var(--accent-primary);
-        }
-
-        .nav-link-btn {
-            text-decoration: none;
-            color: var(--text-muted);
-            font-weight: 700;
-            font-size: 0.75rem;
-            font-family: 'JetBrains Mono', monospace;
-            transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--ease-spring);
-            padding: 7px 12px;
-            border-radius: 999px;
-            border: 1px solid transparent;
-            cursor: pointer;
+        .nav-item {
+            position: relative;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            white-space: nowrap;
-            will-change: transform;
         }
 
-        .nav-link-btn.active-page {
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 10px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            line-height: 1.2;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-link.is-active {
             color: var(--accent-primary);
             background: color-mix(in srgb, var(--accent-primary) 13%, transparent);
-            border-color: color-mix(in srgb, var(--accent-primary) 35%, transparent);
+            border-color: color-mix(in srgb, var(--accent-primary) 34%, transparent);
             font-weight: 800;
         }
 
-        .nav-controls {
+        .nav-caret {
+            font-size: 0.65rem;
+            transition: transform 0.16s ease;
+        }
+
+        .nav-item.is-open .nav-caret {
+            transform: rotate(180deg);
+        }
+
+        /* CZYSTE PODMENU ROZWIJANE (DESKTOP: PO KLIKNIĘCIU LUB FOCUS-WITHIN) */
+        .nav-submenu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 236px;
+            padding: 6px;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 18px 38px -12px rgba(15, 23, 42, 0.35);
+            z-index: 1400;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-item.is-open > .nav-submenu {
+            display: flex;
+            animation: popReveal 0.16s var(--ease-smooth) both;
+        }
+
+        .nav-submenu a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 11px;
+            border-radius: 9px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-submenu a span:last-child {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .nav-submenu-divider {
+            height: 1px;
+            margin: 4px 6px;
+            background: var(--border);
+        }
+
+        .topbar-actions {
             display: flex;
             align-items: center;
             gap: 6px;
+            flex-shrink: 0;
         }
 
-        .control-pill-btn {
-            background: color-mix(in srgb, var(--card-bg) 80%, transparent);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 5px 10px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 700;
+        .action-chip {
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--card-bg) 85%, var(--bg-body));
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.16s ease;
             white-space: nowrap;
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
         }
 
-        .control-pill-btn svg {
+        .action-chip svg {
             width: 14px;
             height: 14px;
             flex-shrink: 0;
         }
+
+        .burger-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: var(--card-bg);
+            color: var(--text-main);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .burger-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+        }
+
+        /* RESPONSIVE — TABLET / MOBILE DRAWER */
+        @media (max-width: 1120px) {
+            .top-bar-wrap {
+                top: 8px;
+                padding: 0 10px;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+                border-radius: 14px;
+                padding: 7px 10px;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: color-mix(in srgb, var(--card-bg) 97%, var(--bg-body));
+            }
+
+            .burger-btn {
+                display: inline-flex;
+            }
+
+            .topbar-nav {
+                display: none;
+                width: 100%;
+                flex: none;
+                order: 3;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+                margin-top: 6px;
+                padding-top: 10px;
+                border-top: 1px solid var(--border);
+            }
+
+            .topbar.menu-open .topbar-nav {
+                display: flex;
+                animation: popReveal 0.18s var(--ease-smooth) both;
+            }
+
+            .nav-item {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav-link {
+                width: 100%;
+                justify-content: space-between;
+                padding: 10px 12px;
+                font-size: 0.8rem;
+            }
+
+            .nav-submenu {
+                position: static;
+                top: auto;
+                left: auto;
+                min-width: 0;
+                width: 100%;
+                margin-top: 4px;
+                margin-bottom: 4px;
+                padding: 6px;
+                border-radius: 11px;
+                box-shadow: none;
+                background: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
+            }
+        }
+
         /* OKNA MODALNE (THEME & LANGUAGE) */
         body.modal-open {
             overflow: hidden;
@@ -535,7 +596,6 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.16s ease;
         }
 
         .modal-body {
@@ -543,15 +603,17 @@
             overflow-y: auto;
             max-height: calc(88vh - 80px);
         }
-        /* GRID MOTYWÓW */
-        .themes-grid {
+
+        .themes-grid,
+        .languages-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            gap: 10px;
         }
 
         @media (max-width: 600px) {
-            .themes-grid {
+            .themes-grid,
+            .languages-grid {
                 grid-template-columns: 1fr;
             }
             .settings-modal {
@@ -565,17 +627,17 @@
             }
         }
 
-        .theme-choice-card {
+        .theme-choice-card,
+        .lang-choice-card {
             background: color-mix(in srgb, var(--text-main) 3%, var(--card-bg));
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 12px 14px;
+            border-radius: 12px;
+            padding: 11px 14px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            transition: all 0.18s ease;
             text-align: left;
             width: 100%;
         }
@@ -603,14 +665,16 @@
             display: inline-block;
         }
 
-        .theme-title-text {
+        .theme-title-text,
+        .lang-name-native {
             font-weight: 700;
             font-size: 0.85rem;
             color: var(--text-main);
             display: block;
         }
 
-        .theme-desc-text {
+        .theme-desc-text,
+        .lang-name-en {
             font-size: 0.7rem;
             color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
@@ -620,33 +684,12 @@
         .theme-check-icon {
             opacity: 0;
             color: var(--accent-primary);
-            transition: opacity 0.18s ease;
             flex-shrink: 0;
         }
 
-        .theme-choice-card.active .theme-check-icon {
+        .theme-choice-card.active .theme-check-icon,
+        .lang-choice-card.active .theme-check-icon {
             opacity: 1;
-        }
-        /* GRID JĘZYKÓW */
-        .languages-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .lang-choice-card {
-            background: color-mix(in srgb, var(--text-main) 3%, var(--card-bg));
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            transition: all 0.18s ease;
-            text-align: left;
-            width: 100%;
         }
 
         .lang-flag-badge {
@@ -660,56 +703,6 @@
             border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
         }
 
-        .lang-name-native {
-            font-weight: 700;
-            font-size: 0.85rem;
-            color: var(--text-main);
-            display: block;
-        }
-
-        .lang-name-en {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-            display: block;
-        }
-
-        .dropdown {
-            position: relative;
-            display: inline-block;
-        }
-
-        .dropdown-content {
-            position: absolute;
-            left: 50%;
-            top: 100%;
-            padding-top: 10px;
-            min-width: 268px;
-            opacity: 0;
-            visibility: hidden;
-            transform: translate(-50%, -8px) scale(0.97);
-            transition: all 0.2s var(--ease-spring);
-            z-index: 1050;
-        }
-
-        .disabled-link {
-            color: var(--text-muted);
-            cursor: default;
-            position: relative;
-        }
-
-        .disabled-link .link-text {
-            transition: opacity 0.2s ease;
-        }
-
-        .disabled-link .beta-hover-text {
-            position: absolute;
-            left: 12px;
-            opacity: 0;
-            color: var(--accent-secondary);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-        }
         /* OBSZAR ROBOCZY */
         .workspace-outer {
             width: 100%;
@@ -728,25 +721,20 @@
             box-shadow: var(--card-shadow);
         }
 
-        /* STOPKA — COMMAND RAIL + MODULAR DOCK */
+        /* STOPKA */
         .dashboard-footer {
             width: 100%;
             max-width: 1520px;
             margin: 42px auto 26px;
             padding: 0 18px;
             font-family: 'JetBrains Mono', monospace;
-            content-visibility: auto;
-            contain-intrinsic-size: 520px;
         }
 
         .rail-footer-shell {
-            position: relative;
-            overflow: hidden;
             background: linear-gradient(165deg, color-mix(in srgb, var(--card-bg) 92%, var(--accent-primary) 8%), var(--card-bg));
             border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, var(--border-strong));
             border-radius: 22px;
             padding: 26px;
-            box-shadow: 0 18px 44px -20px color-mix(in srgb, var(--accent-primary) 20%, rgba(15, 23, 42, 0.18));
             display: flex;
             flex-direction: column;
             gap: 20px;
@@ -781,6 +769,7 @@
         .footer-brand-heading .accent-slash {
             color: var(--accent-secondary);
         }
+
         .footer-command-rail p {
             margin: 0;
             max-width: 68ch;
@@ -798,8 +787,6 @@
         }
 
         .footer-pill-btn {
-            position: relative;
-            overflow: hidden;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
             font-weight: 800;
@@ -811,9 +798,6 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            cursor: pointer;
-            transition: transform 0.16s var(--ease-spring), color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
-            will-change: transform;
         }
 
         .footer-pill-btn.primary-pill {
@@ -829,17 +813,13 @@
         }
 
         .footer-col {
-            position: relative;
-            overflow: hidden;
             background: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 20px;
-            transition: transform 0.22s var(--ease-spring), border-color 0.2s ease;
         }
 
         .footer-col h3 {
-            position: relative;
             color: var(--text-main);
             font-size: 0.76rem;
             text-transform: uppercase;
@@ -853,24 +833,11 @@
             justify-content: space-between;
         }
 
-        .footer-col h3::after {
-            content: "01";
-            font-size: 0.66rem;
-            color: var(--accent-primary);
-        }
-
-        .footer-col:nth-child(2) h3::after {
-            content: "02";
-            color: var(--accent-secondary);
-        }
-
-        .footer-col:nth-child(3) h3::after {
-            content: "03";
-            color: var(--accent-contrast);
-        }
+        .footer-col h3::after { content: "01"; font-size: 0.66rem; color: var(--accent-primary); }
+        .footer-col:nth-child(2) h3::after { content: "02"; color: var(--accent-secondary); }
+        .footer-col:nth-child(3) h3::after { content: "03"; color: var(--accent-contrast); }
 
         .footer-col p {
-            position: relative;
             color: var(--text-muted);
             font-size: 0.8rem;
             line-height: 1.6;
@@ -884,15 +851,8 @@
             list-style: none;
         }
 
-        .footer-col ul li {
-            margin: 6px 0;
-        }
-
-        .footer-col ul li a {
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.85rem;
-        }
+        .footer-col ul li { margin: 6px 0; }
+        .footer-col ul li a { color: var(--text-main); font-family: 'Inter', sans-serif; font-size: 0.85rem; }
 
         .social-icons-grid {
             display: flex;
@@ -911,8 +871,6 @@
             border: 1px solid var(--border);
             color: var(--text-muted);
             background: var(--card-bg);
-            cursor: pointer;
-            transition: transform 0.16s var(--ease-spring), color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
         }
 
         .social-icon-btn svg {
@@ -942,10 +900,7 @@
             align-items: center;
         }
 
-        .footer-sublinks-bar a {
-            color: var(--text-muted);
-            transition: color 0.16s ease;
-        }
+        .footer-sublinks-bar a { color: var(--text-muted); }
 
         .footer-meta-bar {
             display: flex;
@@ -962,7 +917,8 @@
             color: var(--text-main);
             font-weight: 700;
         }
-        /* BANER COOKIES */
+
+        /* BANER COOKIES + WHATSAPP */
         #cookieBanner {
             display: none;
             position: fixed;
@@ -975,7 +931,6 @@
             padding: 16px 18px;
             border-radius: 16px;
             z-index: 9999;
-            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.24);
             flex-direction: column;
             gap: 12px;
         }
@@ -987,7 +942,6 @@
             justify-content: flex-end;
         }
 
-        /* WHATSAPP WIDGET */
         .wa-widget-wrapper {
             position: fixed;
             bottom: 18px;
@@ -1007,7 +961,6 @@
             border-radius: 12px;
             font-size: 0.78rem;
             font-family: 'JetBrains Mono', monospace;
-            box-shadow: var(--card-shadow);
             max-width: 270px;
             text-align: right;
             cursor: pointer;
@@ -1033,7 +986,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 20px rgba(21, 128, 61, 0.36);
             cursor: pointer;
             border: none;
             flex-shrink: 0;
@@ -1054,6 +1006,7 @@
             height: 24px;
             fill: currentColor;
         }
+
         .wa-chat-box {
             display: none;
             position: absolute;
@@ -1063,7 +1016,6 @@
             background: var(--card-bg);
             border: 1px solid var(--border-strong);
             border-radius: 16px;
-            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
             overflow: hidden;
             flex-direction: column;
         }
@@ -1082,9 +1034,7 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .wa-avatar-status {
-            position: relative;
-        }
+        .wa-avatar-status { position: relative; }
 
         .wa-avatar {
             width: 36px;
@@ -1124,9 +1074,7 @@
             margin: 0;
         }
 
-        .wa-chat-body {
-            padding: 14px 15px;
-        }
+        .wa-chat-body { padding: 14px 15px; }
 
         .wa-msg-bubble {
             background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
@@ -1135,7 +1083,6 @@
             padding: 10px;
             border-radius: 9px;
             text-transform: uppercase;
-            transition: background-color 0.2s ease;
             font-size: 0.76rem;
             font-family: 'Inter', sans-serif;
         }
@@ -1148,7 +1095,6 @@
             padding: 10px;
             border-radius: 9px;
             text-transform: uppercase;
-            transition: background-color 0.2s ease;
             font-family: 'JetBrains Mono', monospace;
             font-weight: 800;
             font-size: 0.76rem;
@@ -1156,439 +1102,131 @@
             text-decoration: none;
             margin-top: 10px;
         }
-        /* RESPONSYWNOŚĆ — URZĄDZENIA MOBILNE */
-        @media (max-width: 1180px) {
-            .dock-shell {
-                padding: 0 10px;
-                top: 8px;
-            }
 
-            .navbar {
-                grid-template-columns: 1fr auto;
-                border-radius: 16px;
-                padding: 8px 10px;
-                gap: 8px;
-                backdrop-filter: none;
-                -webkit-backdrop-filter: none;
-                background: color-mix(in srgb, var(--card-bg) 96%, var(--bg-body));
+        @media (hover: hover) and (pointer: fine) {
+            .nav-link:hover,
+            .nav-item.is-open > .nav-link {
+                color: var(--text-main);
+                background: color-mix(in srgb, var(--text-main) 6%, transparent);
             }
-
-            .nav-brand {
-                font-size: 0.84rem;
-                padding: 7px 10px;
-                border-radius: 11px;
-                gap: 5px;
+            .nav-submenu a:hover {
+                background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
+                color: var(--accent-primary);
             }
-
-            .nav-controls {
-                padding: 3px 4px;
-                gap: 4px;
-                border-radius: 11px;
+            .action-chip:hover,
+            .theme-choice-card:hover,
+            .lang-choice-card:hover,
+            .footer-pill-btn:hover {
+                border-color: var(--accent-primary);
+                color: var(--accent-primary);
             }
-
-            .mobile-menu-toggle {
-                display: flex;
-                padding: 7px 9px;
-                border-radius: 11px;
+            .social-icon-btn:hover {
+                background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+                color: #ffffff;
+                border-color: transparent;
             }
+            .wa-float-btn:hover { background-color: #166534; }
+            .wa-start-btn:hover { background: #166534; }
+        }
 
-            .nav-center {
-                grid-column: 1 / -1;
-                display: none;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 4px;
-                margin-top: 6px;
-                padding-top: 10px;
-                border-top: 1px solid var(--border);
-            }
-
-            .nav-center.mobile-active {
-                display: flex;
-                animation: popReveal 0.2s var(--ease-smooth) both;
-            }
-
-            .nav-link-btn {
-                justify-content: space-between;
-                padding: 10px 13px;
-                border-radius: 11px;
-                width: 100%;
-                font-size: 0.82rem;
-            }
-
-            .dropdown {
-                width: 100%;
-            }
-
-            .dropdown-content {
-                position: static;
-                display: none;
-                opacity: 1;
-                visibility: visible;
-                transform: none;
-                padding-top: 4px;
-                padding-left: 10px;
-                min-width: 0;
-            }
-
-            .dropdown.mobile-open .dropdown-content {
-                display: block;
-            }
-
+        @media (max-width: 1120px) {
             .workspace-outer,
             .dashboard-footer {
                 padding: 0 10px;
                 margin-top: 12px;
             }
-
             .dashboard {
                 padding: 16px 12px;
                 border-radius: 16px;
                 background: var(--card-bg);
             }
-
-            .dashboard-footer {
-                margin-top: 28px;
-                margin-bottom: 84px;
-                content-visibility: visible;
-            }
-
-            .rail-footer-shell {
-                padding: 14px;
-                border-radius: 18px;
-                gap: 14px;
-            }
-
-            .footer-command-rail {
-                padding: 16px;
-                border-radius: 14px;
-                gap: 14px;
-            }
-
             .footer-command-rail,
             .footer-grid {
                 grid-template-columns: 1fr;
             }
-
-            .footer-col {
-                padding: 16px;
-                border-radius: 14px;
-            }
-
-            .footer-quick-actions {
-                justify-content: stretch;
-            }
-
-            .footer-quick-actions .footer-pill-btn {
-                flex: 1 1 calc(50% - 6px);
-                justify-content: center;
-            }
-
-            .footer-bottom-strip {
-                padding: 14px;
-                border-radius: 14px;
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            #cookieBanner {
-                right: 10px;
-                left: 10px;
-                bottom: 12px;
-                max-width: none;
-                padding: 14px 15px;
-                border-radius: 14px;
-            }
-
-            .cookie-actions {
-                justify-content: stretch;
-            }
-
-            .cookie-actions button {
-                flex: 1 1 auto;
-            }
-
-            .wa-widget-wrapper {
-                bottom: 14px;
-                right: 14px;
-            }
-
-            .wa-rotating-bubble {
-                display: none;
-            }
+            .wa-rotating-bubble { display: none; }
         }
-        /* Hover wyłącznie dla urządzeń z precyzyjnym wskaźnikiem (mysz / trackpad) */
-        @media (hover: hover) and (pointer: fine) {
-            .nav-brand::after {
-                animation: sheenSweep 6s ease-in-out infinite;
-            }
-
-            .nav-brand:hover {
-                transform: scale(1.02);
-            }
-
-            .nav-link-btn:hover,
-            .dropdown:hover > .nav-link-btn {
-                color: var(--text-main);
-                background: color-mix(in srgb, var(--text-main) 6%, transparent);
-                transform: translate3d(0, -1px, 0);
-            }
-
-            .control-pill-btn:hover {
-                border-color: var(--accent-primary);
-                color: var(--accent-primary);
-                background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
-                transform: translate3d(0, -1px, 0);
-            }
-
-            .btn-patreon:hover,
-            .btn-vinted:hover,
-            .btn-olx:hover,
-            .dashboard a[href*="patreon.com"]:hover,
-            .dashboard a[href*="vinted.pl"]:hover,
-            .dashboard a[href*="olx.pl"]:hover {
-                background: var(--accent-primary);
-                color: #ffffff;
-                transform: translate3d(0, -2px, 0);
-            }
-
-            .btn-buymeacoffee:hover,
-            .btn-allegro:hover,
-            .dashboard a[href*="buymeacoffee.com"]:hover,
-            .dashboard a[href*="allegro.pl"]:hover,
-            .dashboard a[href*="allegrolokalnie.pl"]:hover {
-                background: var(--accent-secondary);
-                color: #ffffff;
-                transform: translate3d(0, -2px, 0);
-            }
-
-            .theme-choice-card:hover {
-                border-color: var(--accent-primary);
-                background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
-                transform: translate3d(0, -2px, 0);
-            }
-
-            .lang-choice-card:hover {
-                border-color: var(--accent-primary);
-                background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
-                transform: translate3d(0, -2px, 0);
-            }
-
-            @media (min-width: 1181px) {
-                .dropdown:hover .dropdown-content,
-                .dropdown:focus-within .dropdown-content {
-                    opacity: 1;
-                    visibility: visible;
-                    transform: translate(-50%, 0) scale(1);
-                }
-            }
-
-            .disabled-link:hover .link-text {
-                opacity: 0;
-            }
-
-            .disabled-link:hover .beta-hover-text {
-                opacity: 1;
-            }
-
-            .footer-pill-btn:hover {
-                transform: translate3d(0, -2px, 0);
-                border-color: var(--accent-primary);
-                color: var(--accent-primary);
-            }
-
-            .footer-pill-btn.primary-pill:hover {
-                color: #ffffff;
-            }
-
-            .footer-col:hover {
-                transform: translateY(-2px);
-                border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
-            }
-
-            .social-icon-btn:hover {
-                background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-                color: #ffffff;
-                border-color: transparent;
-                transform: translate3d(0, -2px, 0);
-            }
-
-            .footer-sublinks-bar a:hover {
-                color: var(--accent-primary);
-            }
-
-            .footer-meta-bar a:hover {
-                color: var(--accent-primary);
-            }
-
-            .wa-float-btn:hover {
-                transform: scale(1.06);
-                background-color: #166534;
-            }
-
-            .wa-msg-bubble:hover {
-                background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
-            }
-
-            .wa-start-btn:hover {
-                background: #166534;
-            }
-        }
-            .lang-choice-card:hover {
-                border-color: var(--accent-primary);
-                background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
-                transform: translate3d(0, -2px, 0);
-            }
-
-            @media (min-width: 1181px) {
-                .dropdown:hover .dropdown-content,
-                .dropdown:focus-within .dropdown-content {
-                    opacity: 1;
-                    visibility: visible;
-                    transform: translate(-50%, 0) scale(1);
-                }
-            }
-
-            .disabled-link:hover .link-text {
-                opacity: 0;
-            }
-
-            .disabled-link:hover .beta-hover-text {
-                opacity: 1;
-            }
-
-            .footer-pill-btn:hover {
-                transform: translate3d(0, -2px, 0);
-                border-color: var(--accent-primary);
-                color: var(--accent-primary);
-            }
-
-            .footer-pill-btn.primary-pill:hover {
-                color: #ffffff;
-            }
-
-            .footer-col:hover {
-                transform: translateY(-2px);
-                border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
-            }
-
-            .social-icon-btn:hover {
-                background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-                color: #ffffff;
-                border-color: transparent;
-                transform: translate3d(0, -2px, 0);
-            }
-
-            .footer-sublinks-bar a:hover {
-                color: var(--accent-primary);
-            }
-
-            .footer-meta-bar a:hover {
-                color: var(--accent-primary);
-            }
-
-            .wa-float-btn:hover {
-                transform: scale(1.06);
-                background-color: #166534;
-            }
-
-            .wa-msg-bubble:hover {
-                background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
-            }
-
-            .wa-start-btn:hover {
-                background: #166534;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .btn-patreon:hover,
-            .btn-vinted:hover,
-            .btn-olx:hover,
-            .btn-buymeacoffee:hover,
-            .btn-allegro:hover,
-            .nav-link-btn:hover,
-            .control-pill-btn:hover,
-            .theme-choice-card:hover,
-            .lang-choice-card:hover,
-            .footer-pill-btn:hover,
-            .footer-col:hover,
-            .social-icon-btn:hover,
-            .wa-float-btn:hover,
-            .nav-brand:hover {
-                transform: none !important;
-                box-shadow: none !important;
-            }
-        }
-
     </style>
 </head>
 <body id="top">
-    <!-- Pomiń nawigację dla czytników ekranu -->
     <a href="#main-content" class="skip-to-content sr-only">Przejdź do treści głównej</a>
 
-    <!-- Płynący dock nawigacyjny -->
-    <header class="dock-shell" id="siteHeader">
-        <nav class="navbar" id="mainNavbar" aria-label="Główna nawigacja">
-            <a href="/" class="nav-brand notranslate" translate="no" aria-label="DevLabStudy Strona Główna">
+    <!-- Nowy górny pasek -->
+    <div class="top-bar-wrap" id="siteHeader">
+        <header class="topbar" id="mainNavbar" role="banner">
+            <a href="/" class="brand-mark notranslate" translate="no" aria-label="DevLabStudy Strona Główna">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="4 17 10 11 4 5"></polyline>
                     <line x1="12" y1="19" x2="20" y2="19"></line>
                 </svg>
-                DEVLABSTUDY<span class="terminal-cursor"></span>
+                <span>DEVLABSTUDY</span><span class="terminal-cursor"></span>
             </a>
-    <div class="nav-center" id="navCenter">
-        <a href="/" class="nav-link-btn {% if page.url == '/' %}active-page{% endif %}">Hub</a>
-        <a href="/blog" class="nav-link-btn {% if page.url contains 'blog' or page.url contains 'newsy' %}active-page{% endif %}">Blog</a>
-        <a href="/poradniki" class="nav-link-btn {% if page.url contains 'poradniki' %}active-page{% endif %}">Poradniki</a>
-        <a href="/linux" class="nav-link-btn {% if page.url contains 'linux' or page.url contains 'terminal' %}active-page{% endif %}">Linux</a>
-        <a href="/narzedzia" class="nav-link-btn {% if page.url contains 'narzedzia' %}active-page{% endif %}">Narzędzia</a>
-        <a href="/homelab" class="nav-link-btn {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}active-page{% endif %}">HomeLab</a>
 
-        <div class="dropdown" id="dropdownServices">
-            <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}" aria-haspopup="true">Usługi ▼</a>
-            <div class="dropdown-content">
-                <div class="dropdown-links-wrapper">
-                    <a href="/webcraft"><span class="dropdown-item-title"><span class="notranslate" translate="no">WebCraft</span> Studio</span><span>↗</span></a>
-                    <a href="/script"><span class="dropdown-item-title"><span class="notranslate" translate="no">ScriptCraft</span> CLI</span><span>↗</span></a>
-                    <a href="/orbit"><span class="dropdown-item-title"><span class="notranslate" translate="no">Orbit</span> Dashboard</span><span>↗</span></a>
-                    <a href="/sponsors"><span class="dropdown-item-title">Partnerzy</span><span>↗</span></a>
+            <nav class="topbar-nav" id="navCenter" aria-label="Główna nawigacja">
+                <div class="nav-item">
+                    <a href="/" class="nav-link {% if page.url == '/' %}is-active{% endif %}">Hub</a>
                 </div>
+                <div class="nav-item">
+                    <a href="/blog" class="nav-link {% if page.url contains 'blog' or page.url contains 'newsy' %}is-active{% endif %}">Blog</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/poradniki" class="nav-link {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/linux" class="nav-link {% if page.url contains 'linux' or page.url contains 'terminal' %}is-active{% endif %}">Linux</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/narzedzia" class="nav-link {% if page.url contains 'narzedzia' %}is-active{% endif %}">Narzędzia</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/homelab" class="nav-link {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}is-active{% endif %}">HomeLab</a>
+                </div>
+
+                <div class="nav-item" id="dropdownServices">
+                    <button type="button" class="nav-link dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' or page.url contains 'orbit' or page.url contains 'sponsors' %}is-active{% endif %}" aria-expanded="false" aria-controls="servicesSubmenu">
+                        <span>Usługi</span>
+                        <span class="nav-caret" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="nav-submenu" id="servicesSubmenu" role="menu">
+                        <a href="/uslugi/" role="menuitem"><span>Wszystkie usługi</span><span>↗</span></a>
+                        <div class="nav-submenu-divider"></div>
+                        <a href="/webcraft" role="menuitem"><span class="notranslate" translate="no">WebCraft Studio</span><span>↗</span></a>
+                        <a href="/script" role="menuitem"><span class="notranslate" translate="no">ScriptCraft CLI</span><span>↗</span></a>
+                        <a href="/orbit" role="menuitem"><span class="notranslate" translate="no">Orbit Dashboard</span><span>↗</span></a>
+                        <a href="/sponsors" role="menuitem"><span>Partnerzy</span><span>↗</span></a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="/benchmarks" class="nav-link {% if page.url contains 'benchmarks' %}is-active{% endif %}">Testy</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/kontakt" class="nav-link {% if page.url contains 'kontakt' %}is-active{% endif %}">Kontakt</a>
+                </div>
+            </nav>
+
+            <div class="topbar-actions notranslate" translate="no">
+                <button type="button" id="themeTriggerBtn" class="action-chip" aria-haspopup="dialog" aria-expanded="false" aria-controls="themeModal" title="Wybierz motyw kolorystyczny">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                    <span id="activeThemeLabel">Motyw</span>
+                </button>
+                <button type="button" id="langTriggerBtn" class="action-chip" aria-haspopup="dialog" aria-expanded="false" aria-controls="langModal" title="Wybierz język strony">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <span id="activeLangLabel">PL</span>
+                </button>
+                <button type="button" class="burger-btn" id="mobileMenuBtn" aria-label="Przełącz menu nawigacyjne" aria-expanded="false" aria-controls="navCenter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
             </div>
-        </div>
-
-        <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Testy</a>
-        <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
+        </header>
     </div>
-
-    <div class="nav-right-group">
-        <div class="nav-controls notranslate" translate="no">
-            <button type="button" id="themeTriggerBtn" class="control-pill-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="themeModal" title="Wybierz motyw kolorystyczny">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
-                <span id="activeThemeLabel">Motyw</span>
-            </button>
-            <button type="button" id="langTriggerBtn" class="control-pill-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="langModal" title="Wybierz język strony">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                <span id="activeLangLabel">PL</span>
-            </button>
-        </div>
-
-        <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Przełącz menu nawigacyjne" aria-expanded="false" aria-controls="navCenter">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
-    </div>
-</nav>
-</header>
 
     <!-- Modal wyboru motywu kolorystycznego -->
     <div id="themeModal" class="settings-modal notranslate" translate="no" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle" aria-hidden="true">
         <div class="settings-modal-dialog">
             <div class="modal-header">
                 <div>
-                    <h3 id="themeModalTitle">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
-                        Palety Kolorystyczne
-                    </h3>
+                    <h3 id="themeModalTitle">Palety Kolorystyczne</h3>
                     <p>// Wybierz estetykę interfejsu DevLabStudy</p>
                 </div>
                 <button type="button" class="modal-close-btn" data-close-modal aria-label="Zamknij okno">✕</button>
@@ -1639,6 +1277,7 @@
                         </div>
                         <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </button>
+
                     <button type="button" class="theme-choice-card" data-set-theme="studio-clean" role="radio" aria-checked="false">
                         <div class="theme-card-left">
                             <div class="palette-swatch" style="background:#f8fafc;">
@@ -1719,15 +1358,13 @@
             </div>
         </div>
     </div>
+
     <!-- Modal wyboru języka -->
     <div id="langModal" class="settings-modal notranslate" translate="no" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" aria-hidden="true">
         <div class="settings-modal-dialog">
             <div class="modal-header">
                 <div>
-                    <h3 id="langModalTitle">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                        Wybór Języka // Language
-                    </h3>
+                    <h3 id="langModalTitle">Wybór Języka // Language</h3>
                     <p>// Wybierz język tłumaczenia (Google Translate Engine)</p>
                 </div>
                 <button type="button" class="modal-close-btn" data-close-modal aria-label="Zamknij okno">✕</button>
@@ -1735,95 +1372,42 @@
             <div class="modal-body">
                 <div class="languages-grid" role="radiogroup" aria-label="Dostępne języki">
                     <button type="button" class="lang-choice-card" data-set-lang="pl" role="radio" aria-checked="false">
-                        <div class="theme-card-left">
-                            <span class="lang-flag-badge">PL</span>
-                            <div>
-                                <span class="lang-name-native">Polski</span>
-                                <span class="lang-name-en">Język oryginalny</span>
-                            </div>
-                        </div>
+                        <div class="theme-card-left"><span class="lang-flag-badge">PL</span><div><span class="lang-name-native">Polski</span><span class="lang-name-en">Język oryginalny</span></div></div>
                         <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </button>
-
                     <button type="button" class="lang-choice-card" data-set-lang="en" role="radio" aria-checked="false">
-                        <div class="theme-card-left">
-                            <span class="lang-flag-badge">EN</span>
-                            <div>
-                                <span class="lang-name-native">English</span>
-                                <span class="lang-name-en">International</span>
-                            </div>
-                        </div>
+                        <div class="theme-card-left"><span class="lang-flag-badge">EN</span><div><span class="lang-name-native">English</span><span class="lang-name-en">International</span></div></div>
                         <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </button>
-
                     <button type="button" class="lang-choice-card" data-set-lang="de" role="radio" aria-checked="false">
-                        <div class="theme-card-left">
-                            <span class="lang-flag-badge">DE</span>
-                            <div>
-                                <span class="lang-name-native">Deutsch</span>
-                                <span class="lang-name-en">German</span>
-                            </div>
-                        </div>
+                        <div class="theme-card-left"><span class="lang-flag-badge">DE</span><div><span class="lang-name-native">Deutsch</span><span class="lang-name-en">German</span></div></div>
                         <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </button>
-
                     <button type="button" class="lang-choice-card" data-set-lang="fr" role="radio" aria-checked="false">
-                        <div class="theme-card-left">
-                            <span class="lang-flag-badge">FR</span>
-                            <div>
-                                <span class="lang-name-native">Français</span>
-                                <span class="lang-name-en">French</span>
-                            </div>
-                        </div>
+                        <div class="theme-card-left"><span class="lang-flag-badge">FR</span><div><span class="lang-name-native">Français</span><span class="lang-name-en">French</span></div></div>
                         <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </button>
                     <button type="button" class="lang-choice-card" data-set-lang="es" role="radio" aria-checked="false">
-                        <div class="theme-card-left">
-                            <span class="lang-flag-badge">ES</span>
-                            <div>
-                                <span class="lang-name-native">Español</span>
-                                <span class="lang-name-en">Spanish</span>
-                            </div>
-                        </div>
+                        <div class="theme-card-left"><span class="lang-flag-badge">ES</span><div><span class="lang-name-native">Español</span><span class="lang-name-en">Spanish</span></div></div>
                         <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </button>
-
                     <button type="button" class="lang-choice-card" data-set-lang="it" role="radio" aria-checked="false">
-                        <div class="theme-card-left">
-                            <span class="lang-flag-badge">IT</span>
-                            <div>
-                                <span class="lang-name-native">Italiano</span>
-                                <span class="lang-name-en">Italian</span>
-                            </div>
-                        </div>
+                        <div class="theme-card-left"><span class="lang-flag-badge">IT</span><div><span class="lang-name-native">Italiano</span><span class="lang-name-en">Italian</span></div></div>
                         <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </button>
-
                     <button type="button" class="lang-choice-card" data-set-lang="cs" role="radio" aria-checked="false">
-                        <div class="theme-card-left">
-                            <span class="lang-flag-badge">CS</span>
-                            <div>
-                                <span class="lang-name-native">Čeština</span>
-                                <span class="lang-name-en">Czech</span>
-                            </div>
-                        </div>
+                        <div class="theme-card-left"><span class="lang-flag-badge">CS</span><div><span class="lang-name-native">Čeština</span><span class="lang-name-en">Czech</span></div></div>
                         <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </button>
-
                     <button type="button" class="lang-choice-card" data-set-lang="uk" role="radio" aria-checked="false">
-                        <div class="theme-card-left">
-                            <span class="lang-flag-badge">UK</span>
-                            <div>
-                                <span class="lang-name-native">Українська</span>
-                                <span class="lang-name-en">Ukrainian</span>
-                            </div>
-                        </div>
+                        <div class="theme-card-left"><span class="lang-flag-badge">UK</span><div><span class="lang-name-native">Українська</span><span class="lang-name-en">Ukrainian</span></div></div>
                         <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </button>
                 </div>
             </div>
         </div>
     </div>
+
     <div class="workspace-outer">
         <main class="dashboard" id="main-content" role="main" tabindex="-1">
             {{ content }}
@@ -1876,7 +1460,8 @@
             <button type="button" id="btnAcceptAll" style="background: var(--accent-primary); color: #ffffff; border: none; padding: 9px 16px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.72rem; cursor: pointer; text-transform: uppercase;">Akceptuj wszystkie</button>
         </div>
     </div>
-    <!-- Command rail + modularny dock stopki -->
+
+    <!-- Stopka -->
     <footer class="dashboard-footer" id="mainFooter" role="contentinfo">
         <div class="rail-footer-shell">
             <div class="footer-command-rail" id="footerCommandRail">
@@ -1899,7 +1484,7 @@
             </div>
 
             <div class="footer-grid">
-                <div class="footer-col fx-spotlight">
+                <div class="footer-col">
                     <h3>Nawigacja &amp; Baza</h3>
                     <ul>
                         <li><a href="/">Strona Główna (Hub)</a></li>
@@ -1912,7 +1497,7 @@
                     </ul>
                 </div>
 
-                <div class="footer-col fx-spotlight">
+                <div class="footer-col">
                     <h3>Usługi &amp; Projekty</h3>
                     <ul>
                         <li><a href="/webcraft">Tworzenie stron – <span class="notranslate" translate="no">WebCraft</span> Studio</a></li>
@@ -1922,7 +1507,7 @@
                     </ul>
                 </div>
 
-                <div class="footer-col fx-spotlight">
+                <div class="footer-col">
                     <h3>Społeczność &amp; Kanały</h3>
                     <p>Śledź kanały techniczne, repozytoria i relacje z testów:</p>
                     <div class="social-icons-grid">
@@ -1936,6 +1521,7 @@
                     </div>
                 </div>
             </div>
+
             <div class="footer-bottom-strip">
                 <div class="footer-sublinks-bar">
                     <a href="/sitemap.xml">Sitemap XML</a>
@@ -1966,80 +1552,74 @@
     <script>
         window.addEventListener('DOMContentLoaded', () => {
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const topbar = document.getElementById('mainNavbar');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navCenter = document.getElementById('navCenter');
+            const dropdownServices = document.getElementById('dropdownServices');
+            const servicesBtn = dropdownServices ? dropdownServices.querySelector('.dropbtn') : null;
 
-            const mainNavbar = document.getElementById('mainNavbar');
+            function closeServicesMenu() {
+                if (!dropdownServices) return;
+                dropdownServices.classList.remove('is-open');
+                if (servicesBtn) servicesBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            function closeMobileMenu() {
+                if (!topbar || !navCenter) return;
+                topbar.classList.remove('menu-open');
+                if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                closeServicesMenu();
+            }
+
             let isScrolled = false;
             window.addEventListener('scroll', () => {
-                const shouldBeScrolled = window.scrollY > 10;
-                if (shouldBeScrolled !== isScrolled) {
-                    isScrolled = shouldBeScrolled;
-                    if (mainNavbar) mainNavbar.classList.toggle('is-scrolled', isScrolled);
+                const nextScrolled = window.scrollY > 10;
+                if (nextScrolled !== isScrolled) {
+                    isScrolled = nextScrolled;
+                    if (topbar) topbar.classList.toggle('is-scrolled', isScrolled);
                 }
             }, { passive: true });
 
-            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            const navCenter = document.getElementById('navCenter');
-            if (mobileMenuBtn && navCenter) {
+            if (mobileMenuBtn && topbar) {
                 mobileMenuBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const isOpen = navCenter.classList.toggle('mobile-active');
-                    mobileMenuBtn.setAttribute('aria-expanded', isOpen);
-                });
-                document.addEventListener('click', (e) => {
-                    if (window.innerWidth <= 1180 && navCenter.classList.contains('mobile-active') && !mainNavbar.contains(e.target)) {
-                        navCenter.classList.remove('mobile-active');
-                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-                    }
+                    const willOpen = !topbar.classList.contains('menu-open');
+                    topbar.classList.toggle('menu-open', willOpen);
+                    mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+                    if (!willOpen) closeServicesMenu();
                 });
             }
 
-            const dropdowns = document.querySelectorAll('.dropdown');
-            dropdowns.forEach(drop => {
-                const dropBtn = drop.querySelector('.dropbtn');
-                if (dropBtn) {
-                    dropBtn.addEventListener('click', (e) => {
-                        if (window.innerWidth <= 1180) {
-                            e.preventDefault();
-                            dropdowns.forEach(other => { if (other !== drop) other.classList.remove('mobile-open'); });
-                            const isOpen = drop.classList.toggle('mobile-open');
-                            dropBtn.setAttribute('aria-expanded', isOpen);
-                        }
-                    });
+            if (servicesBtn && dropdownServices) {
+                servicesBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const willOpen = !dropdownServices.classList.contains('is-open');
+                    dropdownServices.classList.toggle('is-open', willOpen);
+                    servicesBtn.setAttribute('aria-expanded', String(willOpen));
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (topbar && !topbar.contains(e.target)) {
+                    closeMobileMenu();
+                } else if (dropdownServices && !dropdownServices.contains(e.target)) {
+                    closeServicesMenu();
                 }
             });
 
-            const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-            if (hasFinePointer && !prefersReduced) {
-                let spotlightRaf = null;
-                let activeSpotlightEl = null;
-                let sMouseX = 0, sMouseY = 0;
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeMobileMenu();
+                }
+            });
 
-                document.addEventListener('pointerover', (e) => {
-                    const el = e.target.closest('.fx-spotlight, .footer-command-rail');
-                    if (el) activeSpotlightEl = el;
-                }, { passive: true });
-
-                document.addEventListener('pointerout', (e) => {
-                    const el = e.target.closest('.fx-spotlight, .footer-command-rail');
-                    if (el && el === activeSpotlightEl) activeSpotlightEl = null;
-                }, { passive: true });
-
-                window.addEventListener('pointermove', (e) => {
-                    if (!activeSpotlightEl) return;
-                    sMouseX = e.clientX;
-                    sMouseY = e.clientY;
-                    if (!spotlightRaf) {
-                        spotlightRaf = requestAnimationFrame(() => {
-                            spotlightRaf = null;
-                            if (activeSpotlightEl) {
-                                const r = activeSpotlightEl.getBoundingClientRect();
-                                activeSpotlightEl.style.setProperty('--fx', (sMouseX - r.left).toFixed(1) + 'px');
-                                activeSpotlightEl.style.setProperty('--fy', (sMouseY - r.top).toFixed(1) + 'px');
-                            }
-                        });
-                    }
-                }, { passive: true });
-            }
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 1120 && topbar && topbar.classList.contains('menu-open')) {
+                    topbar.classList.remove('menu-open');
+                    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            }, { passive: true });
 
             const scrollTopBtn = document.getElementById('scrollTopBtn');
             if (scrollTopBtn) {
@@ -2058,8 +1638,8 @@
                 const toggleWaChat = (e) => {
                     e.stopPropagation();
                     const isOpen = waChatBox.classList.toggle('is-open');
-                    waToggleBtn.setAttribute('aria-expanded', isOpen);
-                    waChatBox.setAttribute('aria-hidden', !isOpen);
+                    waToggleBtn.setAttribute('aria-expanded', String(isOpen));
+                    waChatBox.setAttribute('aria-hidden', String(!isOpen));
                     if (waBubble) waBubble.style.display = isOpen ? 'none' : '';
                 };
                 waToggleBtn.addEventListener('click', toggleWaChat);
@@ -2073,7 +1653,8 @@
                     }
                 });
             }
-            if (waBubbleText && window.innerWidth > 1180) {
+
+            if (waBubbleText && window.innerWidth > 1120) {
                 const waMessages = [
                     'Masz pytanie do dokumentacji homelabu?',
                     'Szukasz narzędzi CLI w Rust lub Bashu?',

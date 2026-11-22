@@ -1,12 +1,12 @@
 :root, [data-theme="nord-aurora"] {
-    --bg-body: #0b0f19;
-    --bg-nav: rgba(11, 15, 25, 0.88);
-    --text-main: #f3f4f6;
-    --text-muted: #94a3b8;
-    --border: rgba(148, 163, 184, 0.16);
-    --accent-primary: #2dd4bf;
-    --accent-secondary: #818cf8;
-    --accent-contrast: #fb7185;
-    --card-bg: rgba(17, 24, 39, 0.85);
-    --card-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.55);
+    --bg-body: #0d0e11;
+    --bg-nav: rgba(13, 14, 17, 0.88);
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --border: rgba(161, 161, 170, 0.16);
+    --accent-primary: #f97316;
+    --accent-secondary: #38bdf8;
+    --accent-contrast: #eab308;
+    --card-bg: rgba(22, 24, 29, 0.86);
+    --card-shadow: 0 14px 34px -6px rgba(0, 0, 0, 0.62);
 }

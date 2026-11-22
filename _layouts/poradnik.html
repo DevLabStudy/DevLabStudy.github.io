@@ -13,14 +13,14 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
       "@graph": [
         {
           "@type": "Article",
-          "@id": "{{ site.url }}{{ page.url }}",
-          "url": "{{ site.url }}{{ page.url }}",
-          "name": "{{ page.title }}",
-          "description": "{{ page.description | default: 'Poradnik DevLabStudy' }}",
+          "@id": {{ site.url | append: page.url | jsonify }},
+          "url": {{ site.url | append: page.url | jsonify }},
+          "name": {{ page.title | jsonify }},
+          "description": {{ page.description | default: 'Poradnik DevLabStudy' | jsonify }},
           "author": {
             "@id": "https://www.devlabstudy.ovh/#tobiasz-kajzer"
           },
-          "image": "{{ site.url }}/assets/images/social-preview.webp",
+          "image": {{ site.url | append: '/assets/images/social-preview.webp' | jsonify }},
           "inLanguage": "pl-PL"
         },
         {
@@ -40,36 +40,369 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
     }
 </script>
 
+<style>
+    .guide-page {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 28px;
+        align-items: start;
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+    .guide-main-col {
+        min-width: 0;
+    }
+
+    .guide-header {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, var(--border));
+        background: radial-gradient(
+            420px circle at var(--gh-mx, 50%) var(--gh-my, 20%),
+            color-mix(in srgb, var(--accent-primary) 13%, transparent),
+            transparent 70%
+        ), var(--card-bg);
+        padding: 28px;
+        margin-bottom: 22px;
+        box-shadow: var(--card-shadow);
+    }
+
+    .guide-header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+
+    .guide-header-tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--accent-secondary);
+        letter-spacing: 0.6px;
+    }
+
+    .guide-category-badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-decoration: none;
+        color: var(--accent-primary);
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
+        background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
+        transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .guide-category-badge:hover {
+        transform: translateX(3px);
+        background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        border-color: var(--accent-primary);
+    }
+
+    .guide-title {
+        margin: 0;
+        font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+        font-weight: 900;
+        line-height: 1.18;
+        color: var(--text-main);
+        overflow-wrap: break-word;
+    }
+
+    .pdf-download-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        padding: 16px 20px;
+        border-radius: 14px;
+        border: 1px solid color-mix(in srgb, var(--accent-secondary) 32%, var(--border));
+        background: color-mix(in srgb, var(--bg-body) 75%, var(--card-bg));
+    }
+
+    .pdf-info h4 {
+        margin: 0 0 4px 0;
+        font-size: 0.96rem;
+        font-weight: 800;
+        color: var(--text-main);
+    }
+
+    .pdf-info p {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+    }
+
+    .btn-download-pdf {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+        white-space: nowrap;
+    }
+
+    .btn-download-pdf:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -8px color-mix(in srgb, var(--accent-primary) 55%, transparent);
+    }
+
+    .btn-download-pdf svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        flex-shrink: 0;
+    }
+
+    .guide-markdown-body {
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        padding: 28px;
+        box-shadow: var(--card-shadow);
+        color: var(--text-main);
+        line-height: 1.72;
+        overflow-wrap: break-word;
+    }
+
+    .guide-markdown-body img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 18px auto;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        cursor: zoom-in;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .guide-markdown-body img:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent-primary);
+        box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--accent-primary) 35%, transparent);
+    }
+
+    .guide-table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        margin: 18px 0;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+    }
+
+    .guide-table-scroll table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .guide-sidebar {
+        position: sticky;
+        top: 84px;
+        min-width: 0;
+    }
+
+    .support-widget-card {
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        padding: 22px;
+        box-shadow: var(--card-shadow);
+    }
+
+    .support-widget-card h3 {
+        margin: 0 0 10px 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: var(--text-main);
+    }
+
+    .support-widget-card p {
+        margin: 0 0 16px 0;
+        font-size: 0.86rem;
+        line-height: 1.58;
+        color: var(--text-muted);
+    }
+
+    .btn-patreon,
+    .btn-buymeacoffee {
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        font-weight: 800;
+        padding: 11px 14px;
+        border-radius: 10px;
+        margin-top: 10px;
+        transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-patreon {
+        background: #ff424d;
+        color: #ffffff;
+    }
+
+    .btn-buymeacoffee {
+        background: #ffdd00;
+        color: #111827;
+    }
+
+    .btn-patreon:hover,
+    .btn-buymeacoffee:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+    }
+
+    /* LIGHTBOX MODAL */
+    .image-modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(9, 13, 22, 0.86);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .image-modal-overlay.is-open {
+        display: flex;
+        opacity: 1;
+    }
+
+    .image-modal-box {
+        position: relative;
+        max-width: min(92vw, 1280px);
+        max-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .image-modal-content {
+        max-width: 100%;
+        max-height: 88vh;
+        width: auto;
+        height: auto;
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        object-fit: contain;
+    }
+
+    .image-modal-close {
+        position: fixed;
+        top: 20px;
+        right: 24px;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(15, 23, 42, 0.8);
+        color: #ffffff;
+        font-size: 1.35rem;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .image-modal-close:hover {
+        transform: scale(1.06);
+        background: rgba(30, 41, 59, 0.95);
+    }
+
+    @media (max-width: 1024px) {
+        .guide-page {
+            grid-template-columns: 1fr;
+        }
+
+        .guide-sidebar {
+            position: static;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .guide-header,
+        .guide-markdown-body,
+        .support-widget-card {
+            padding: 18px;
+            border-radius: 16px;
+        }
+
+        .btn-download-pdf {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>
+
 <!-- GŁÓWNA TREŚĆ PORADNIKA -->
 <article class="guide-page">
-
-    <!-- Nagłówek artykułu -->
-    <header class="guide-header">
-        <div class="guide-header-top">
-            <div class="guide-header-tag">// Baza Wiedzy <span class="notranslate" translate="no">DevLabStudy</span></div>
-            <a href="{{ '/poradniki' | relative_url }}" class="guide-category-badge" title="Zobacz wszystkie poradniki w bazie">{{ page.category | upcase | default: 'PORADNIK' }} &rarr;</a>
-        </div>
-        <h1 class="guide-title">{{ page.title }}</h1>
-
-        {% if page.pdf_url %}
-        <!-- Box pobierania PDF -->
-        <div class="pdf-download-banner">
-            <div class="pdf-info">
-                <h4>Wolisz czytać offline?</h4>
-                <p>Pobierz kompletną, sformatowaną instrukcję krok po kroku w formacie <span class="notranslate" translate="no">PDF</span>.</p>
+    <div class="guide-main-col">
+        <!-- Nagłówek artykułu -->
+        <header class="guide-header" id="guideHeaderCard">
+            <div class="guide-header-top">
+                <div class="guide-header-tag">// Baza Wiedzy <span class="notranslate" translate="no">DevLabStudy</span></div>
+                <a href="{{ '/poradniki' | relative_url }}" class="guide-category-badge" title="Zobacz wszystkie poradniki w bazie">
+                    {{ page.category | default: 'PORADNIK' | upcase }} &rarr;
+                </a>
             </div>
-            <a href="{{ page.pdf_url }}" class="btn-download-pdf" download>
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Pobierz <span class="notranslate" translate="no">PDF</span>
-            </a>
-        </div>
-        {% endif %}
+            <h1 class="guide-title">{{ page.title }}</h1>
+
+            {% if page.pdf_url %}
+            <!-- Box pobierania PDF -->
+            <div class="pdf-download-banner">
+                <div class="pdf-info">
+                    <h4>Wolisz czytać offline?</h4>
+                    <p>Pobierz kompletną, sformatowaną instrukcję krok po kroku w formacie <span class="notranslate" translate="no">PDF</span>.</p>
+                </div>
+                <a href="{{ page.pdf_url | relative_url }}" class="btn-download-pdf" download>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Pobierz <span class="notranslate" translate="no">PDF</span>
+                </a>
+            </div>
+            {% endif %}
+        </header>
 
         <!-- Treść właściwa artykułu -->
         <div class="guide-markdown-body" id="guideContentBody">
             {{ content }}
         </div>
-    </header>
+    </div>
 
     <!-- Prawa kolumna: Panel wsparcia -->
     <aside class="guide-sidebar">
@@ -86,32 +419,37 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
             </a>
         </div>
     </aside>
-
 </article>
 
 <!-- MODAL LIGHTBOX DO POWIĘKSZANIA ZDJĘĆ -->
-<div class="image-modal-overlay" id="imageModal">
-    <img class="image-modal-content" id="modalImage" alt="Powiększony zrzut ekranu">
+<div class="image-modal-overlay" id="imageModal" role="dialog" aria-modal="true" aria-label="Podgląd grafiki poradnika" hidden>
+    <button type="button" class="image-modal-close" id="closeImageModal" aria-label="Zamknij podgląd grafiki">&times;</button>
+    <div class="image-modal-box">
+        <img class="image-modal-content" id="modalImage" alt="Powiększony zrzut ekranu">
+    </div>
 </div>
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var articleCard = document.getElementById('gdArticleCard');
-        if (articleCard && !reduced) {
-            articleCard.addEventListener('pointermove', function (e) {
-                var r = articleCard.getBoundingClientRect();
-                articleCard.style.setProperty('--gd-mx', (e.clientX - r.left) + 'px');
-                articleCard.style.setProperty('--gd-my', (e.clientY - r.top) + 'px');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        // Subtelna poświata kursora w nagłówku poradnika
+        const headerCard = document.getElementById('guideHeaderCard');
+        if (headerCard && !reduced && hasFinePointer) {
+            headerCard.addEventListener('pointermove', (e) => {
+                const r = headerCard.getBoundingClientRect();
+                headerCard.style.setProperty('--gh-mx', `${e.clientX - r.left}px`);
+                headerCard.style.setProperty('--gh-my', `${e.clientY - r.top}px`);
             }, { passive: true });
         }
 
         const container = document.getElementById('guideContentBody');
         if (!container) return;
 
-        // Automatyczne opakowanie każdej tabeli w responsywny kontener przewijania
-        container.querySelectorAll('table').forEach(table => {
-            if (!table.parentElement.classList.contains('guide-table-scroll')) {
+        // Opakowanie każdej tabeli w responsywny kontener przewijania
+        container.querySelectorAll('table').forEach((table) => {
+            if (!table.parentElement || !table.parentElement.classList.contains('guide-table-scroll')) {
                 const wrapper = document.createElement('div');
                 wrapper.className = 'guide-table-scroll';
                 table.parentNode.insertBefore(wrapper, table);
@@ -119,30 +457,63 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
             }
         });
 
+        // Poprawa grafik w treści (lazy loading + async decode jeśli brak)
+        container.querySelectorAll('img').forEach((img, index) => {
+            if (!img.hasAttribute('loading') && index > 0) {
+                img.setAttribute('loading', 'lazy');
+            }
+            if (!img.hasAttribute('decoding')) {
+                img.setAttribute('decoding', 'async');
+            }
+        });
+
         // Obsługa powiększania zdjęć (LightBox po kliknięciu)
         const modal = document.getElementById('imageModal');
         const modalImg = document.getElementById('modalImage');
+        const closeBtn = document.getElementById('closeImageModal');
 
-        container.querySelectorAll('img').forEach(img => {
-            img.addEventListener('click', () => {
-                modal.classList.add('active');
-                modalImg.src = img.src;
-                modalImg.alt = img.alt || 'Zrzut ekranu poradnika';
+        if (!modal || !modalImg) return;
+
+        const openModal = (img) => {
+            modalImg.src = img.currentSrc || img.src;
+            modalImg.alt = img.alt || 'Zrzut ekranu poradnika';
+            modal.hidden = false;
+            requestAnimationFrame(() => {
+                modal.classList.add('is-open');
             });
+        };
+
+        const closeModal = () => {
+            modal.classList.remove('is-open');
+            window.setTimeout(() => {
+                if (!modal.classList.contains('is-open')) {
+                    modal.hidden = true;
+                    modalImg.removeAttribute('src');
+                }
+            }, 180);
+        };
+
+        container.querySelectorAll('img').forEach((img) => {
+            img.addEventListener('click', () => openModal(img));
         });
 
-        // Zamknięcie modala po kliknięciu na tło lub powiększony obrazek
-        modal.addEventListener('click', () => {
-            modal.classList.remove('active');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeModal();
+            });
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target.classList.contains('image-modal-box')) {
+                closeModal();
+            }
         });
 
-        // Zamknięcie modala klawiszem Esc
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                modal.classList.remove('active');
+            if (e.key === 'Escape' && !modal.hidden) {
+                closeModal();
             }
         });
     });
 </script>
-
-</article>
