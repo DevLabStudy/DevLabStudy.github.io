@@ -115,7 +115,7 @@
     <style>
         :where(:root) {
             --bg-body: #f4f1ea;
-            --bg-nav: rgba(244, 241, 234, 0.84);
+            --bg-nav: rgba(244, 241, 234, 0.86);
             --text-main: #1c1917;
             --text-muted: #57534e;
             --border: rgba(28, 25, 23, 0.14);
@@ -142,8 +142,8 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-body);
             background-image:
-                radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent-primary) 13%, transparent) 0%, transparent 45%),
-                radial-gradient(circle at 88% 88%, color-mix(in srgb, var(--accent-secondary) 11%, transparent) 0%, transparent 45%);
+                radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent-primary) 12%, transparent) 0%, transparent 45%),
+                radial-gradient(circle at 88% 88%, color-mix(in srgb, var(--accent-secondary) 10%, transparent) 0%, transparent 45%);
             color: var(--text-main);
             margin: 0;
             min-height: 100vh;
@@ -257,7 +257,6 @@
             }
         }
 
-        /* Cienka linia postępu przewijania na samej krawędzi ekranu */
         .top-progress-line {
             position: fixed;
             top: 0;
@@ -273,51 +272,43 @@
             pointer-events: none;
         }
 
-        /* ── PŁYWAJĄCY DOK NAWIGACYJNY (FLOATING PILL DOCK) ── */
-        .floating-dock-shell {
+        /* ── NOWOCZESNY GÓRNY PANEL Z BAŃKĄ PODĄŻAJĄCĄ PO POZYCJACH MENU ── */
+        .topbar-wrap {
             position: sticky;
-            top: 14px;
+            top: 12px;
             z-index: 1200;
             width: 100%;
-            padding: 0 24px;
-            pointer-events: none;
-            transition: top 0.24s var(--ease-smooth), padding 0.24s var(--ease-smooth);
+            padding: 0 22px;
+            transition: top 0.22s var(--ease-smooth), padding 0.22s var(--ease-smooth);
         }
 
-        .floating-dock-shell.is-scrolled {
-            top: 10px;
+        .topbar-wrap.is-scrolled {
+            top: 8px;
             padding: 0 18px;
         }
 
-        .floating-dock {
-            pointer-events: auto;
+        .site-topbar {
             position: relative;
-            max-width: 1240px;
-            min-height: 56px;
+            max-width: 1520px;
+            min-height: 58px;
             margin: 0 auto;
-            padding: 6px 10px 6px 16px;
-            border-radius: 999px;
-            background: color-mix(in srgb, var(--bg-nav) 90%, var(--card-bg));
-            backdrop-filter: blur(22px) saturate(165%);
-            -webkit-backdrop-filter: blur(22px) saturate(165%);
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border-strong));
-            box-shadow:
-                0 18px 42px -14px rgba(15, 23, 42, 0.34),
-                0 4px 12px -4px rgba(15, 23, 42, 0.14),
-                inset 0 1px 0 color-mix(in srgb, #ffffff 28%, transparent);
+            padding: 6px 12px 6px 16px;
+            border-radius: 18px;
+            background: color-mix(in srgb, var(--bg-nav) 88%, var(--card-bg));
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.28);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            transition: max-width 0.28s var(--ease-smooth), box-shadow 0.24s ease, border-color 0.24s ease, background-color 0.24s ease;
+            gap: 14px;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
         }
 
-        .floating-dock-shell.is-scrolled .floating-dock {
-            max-width: 1320px;
-            border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border-strong));
-            box-shadow:
-                0 22px 48px -12px rgba(15, 23, 42, 0.42),
-                0 6px 16px -4px color-mix(in srgb, var(--accent-primary) 22%, transparent);
+        .topbar-wrap.is-scrolled .site-topbar {
+            border-color: color-mix(in srgb, var(--accent-primary) 36%, var(--border-strong));
+            box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.36);
         }
 
         .brand-link {
@@ -336,24 +327,19 @@
         .brand-badge {
             width: 30px;
             height: 30px;
-            border-radius: 999px;
+            border-radius: 9px;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 0.78rem;
-            box-shadow: 0 5px 14px -3px color-mix(in srgb, var(--accent-primary) 55%, transparent);
-            transition: transform 0.26s var(--ease-spring);
-        }
-
-        .brand-link:hover .brand-badge {
-            transform: rotate(-8deg) scale(1.06);
+            font-size: 0.76rem;
+            box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--accent-primary) 45%, transparent);
         }
 
         .brand-text {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 900;
             letter-spacing: -0.3px;
             color: var(--text-main);
@@ -363,32 +349,50 @@
             color: var(--accent-primary);
         }
 
-        /* Płynny suwak aktywnego elementu w doku */
+        /* Tor z wędrującą bańką (#navBubble) */
         .header-nav {
             position: relative;
             display: flex;
             align-items: center;
             gap: 2px;
-            padding: 3px;
+            padding: 4px;
             border-radius: 999px;
-            background: color-mix(in srgb, var(--bg-body) 65%, transparent);
-            border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+            background: color-mix(in srgb, var(--bg-body) 72%, var(--card-bg));
+            border: 1px solid var(--border);
         }
 
-        .nav-active-glider {
+        .nav-bubble {
             position: absolute;
-            top: 3px;
-            bottom: 3px;
+            top: 4px;
+            bottom: 4px;
             left: 0;
             width: 0;
             border-radius: 999px;
-            background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 18%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 14%, var(--card-bg)));
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 34%, transparent);
-            box-shadow: 0 3px 10px -4px color-mix(in srgb, var(--accent-primary) 38%, transparent);
+            background: radial-gradient(
+                120% 140% at 30% 25%,
+                color-mix(in srgb, var(--accent-primary) 26%, var(--card-bg)),
+                color-mix(in srgb, var(--accent-secondary) 16%, var(--bg-body))
+            );
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 48%, var(--border-strong));
+            box-shadow:
+                0 6px 18px -4px color-mix(in srgb, var(--accent-primary) 34%, transparent),
+                inset 0 1px 1px color-mix(in srgb, #ffffff 32%, transparent);
             opacity: 0;
             pointer-events: none;
-            transition: transform 0.34s var(--ease-spring), width 0.34s var(--ease-spring), opacity 0.2s ease;
+            transition:
+                transform 0.36s var(--ease-spring),
+                width 0.36s var(--ease-spring),
+                opacity 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
             z-index: 0;
+        }
+
+        .nav-bubble.is-hovering {
+            border-color: color-mix(in srgb, var(--accent-secondary) 55%, var(--accent-primary));
+            box-shadow:
+                0 8px 22px -4px color-mix(in srgb, var(--accent-secondary) 38%, transparent),
+                inset 0 1px 1px color-mix(in srgb, #ffffff 38%, transparent);
         }
 
         .nav-group {
@@ -400,36 +404,32 @@
 
         .nav-trigger {
             position: relative;
-            padding: 6px 13px;
+            padding: 7px 14px;
             border-radius: 999px;
             display: inline-flex;
             align-items: center;
             gap: 5px;
             background: transparent;
-            border: 1px solid transparent;
+            border: none;
             color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.71rem;
+            font-size: 0.72rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
             transition: color 0.16s ease, transform 0.2s var(--ease-spring);
         }
 
-        .nav-trigger.is-active {
+        .nav-trigger.is-active,
+        .nav-trigger.is-hovered {
             color: var(--text-main);
             font-weight: 800;
         }
 
-        .nav-trigger.no-glider.is-active {
-            background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
-            border-color: color-mix(in srgb, var(--accent-primary) 30%, transparent);
-        }
-
         .nav-chevron {
             font-size: 0.58rem;
-            opacity: 0.75;
-            transition: transform 0.24s var(--ease-spring);
+            opacity: 0.72;
+            transition: transform 0.22s var(--ease-spring);
         }
 
         .nav-group.is-open .nav-chevron {
@@ -444,12 +444,12 @@
             transform: translateX(-50%);
             min-width: 274px;
             padding: 8px;
-            border-radius: 18px;
-            background: color-mix(in srgb, var(--card-bg) 97%, transparent);
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--card-bg) 98%, transparent);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--border-strong);
-            box-shadow: 0 24px 48px -14px rgba(15, 23, 42, 0.42);
+            box-shadow: 0 22px 48px -14px rgba(15, 23, 42, 0.38);
             z-index: 1400;
             flex-direction: column;
             gap: 2px;
@@ -462,7 +462,7 @@
 
         .nav-dropdown a {
             padding: 9px 12px;
-            border-radius: 11px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -506,7 +506,7 @@
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             flex-shrink: 0;
         }
 
@@ -516,9 +516,9 @@
             gap: 6px;
             height: 34px;
             padding: 0 12px;
-            border-radius: 999px;
+            border-radius: 11px;
             border: 1px solid var(--border-strong);
-            background: color-mix(in srgb, var(--card-bg) 88%, transparent);
+            background: var(--card-bg);
             color: var(--text-main);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.7rem;
@@ -540,14 +540,14 @@
         }
 
         .ctrl-btn:hover svg {
-            transform: rotate(25deg);
+            transform: rotate(24deg);
         }
 
         .mobile-toggle {
             display: none;
             width: 36px;
             height: 36px;
-            border-radius: 999px;
+            border-radius: 11px;
             border: 1px solid var(--border-strong);
             background: var(--card-bg);
             color: var(--text-main);
@@ -564,18 +564,18 @@
             transition: transform 0.24s var(--ease-spring);
         }
 
-        .floating-dock-shell.menu-open .mobile-toggle svg {
+        .topbar-wrap.menu-open .mobile-toggle svg {
             transform: rotate(90deg);
         }
 
         @media (max-width: 1120px) {
-            .floating-dock-shell {
-                top: 10px;
-                padding: 0 14px;
+            .topbar-wrap {
+                top: 8px;
+                padding: 0 12px;
             }
-            .floating-dock {
-                border-radius: 26px;
-                padding: 8px 12px 8px 14px;
+            .site-topbar {
+                border-radius: 16px;
+                padding: 6px 10px 6px 14px;
             }
             .mobile-toggle {
                 display: inline-flex;
@@ -586,7 +586,7 @@
                 top: calc(100% + 10px);
                 left: 0;
                 right: 0;
-                border-radius: 22px;
+                border-radius: 18px;
                 flex-direction: column;
                 align-items: stretch;
                 padding: 12px;
@@ -595,12 +595,12 @@
                 backdrop-filter: blur(20px);
                 -webkit-backdrop-filter: blur(20px);
                 border: 1px solid var(--border-strong);
-                box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.38);
+                box-shadow: 0 22px 44px -12px rgba(15, 23, 42, 0.36);
             }
-            .nav-active-glider {
+            .nav-bubble {
                 display: none !important;
             }
-            .floating-dock-shell.menu-open .header-nav {
+            .topbar-wrap.menu-open .header-nav {
                 display: flex;
                 animation: popReveal 0.22s var(--ease-spring) both;
             }
@@ -615,8 +615,8 @@
                 border-radius: 12px;
             }
             .nav-trigger.is-active {
-                background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
-                border-color: color-mix(in srgb, var(--accent-primary) 28%, transparent);
+                background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+                border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
             }
             .nav-dropdown {
                 position: static;
@@ -844,14 +844,14 @@
         .dashboard {
             width: 100%;
             padding: 32px;
-            background: color-mix(in srgb, var(--card-bg) 78%, transparent);
+            background: color-mix(in srgb, var(--card-bg) 82%, transparent);
             border: 1px solid var(--border);
             border-radius: 22px;
             box-shadow: var(--card-shadow);
             animation: popReveal 0.45s var(--ease-smooth) both;
         }
 
-        /* ── NOWA STOPKA: CZYSTY UKŁAD BEZ POWTÓRZEŃ SOCIAL MEDIÓW ── */
+        /* ── STOPKA ── */
         .site-footer {
             width: 100%;
             max-width: 1520px;
@@ -1312,7 +1312,6 @@
             .nav-trigger:hover,
             .nav-group.is-open > .nav-trigger {
                 color: var(--text-main);
-                transform: translateY(-1px);
             }
             .nav-dropdown a:hover {
                 background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
@@ -1399,16 +1398,16 @@
     <div class="top-progress-line" id="topProgressLine" aria-hidden="true"></div>
     <a href="#main-content" class="skip-to-content sr-only">Przejdź do treści głównej</a>
 
-    <!-- PŁYWAJĄCY DOK NAWIGACYJNY -->
-    <div class="floating-dock-shell" id="floatingDockShell">
-        <header class="floating-dock" id="mainNavbar" role="banner">
+    <!-- NOWOCZESNY GÓRNY PANEL Z BAŃKĄ PODĄŻAJĄCĄ PO POZYCJACH MENU -->
+    <div class="topbar-wrap" id="topbarWrap">
+        <header class="site-topbar" id="mainNavbar" role="banner">
             <a href="/" class="brand-link notranslate" translate="no" aria-label="DevLabStudy Strona Główna">
                 <span class="brand-badge">DL</span>
                 <span class="brand-text">DEVLAB<span>STUDY</span></span>
             </a>
 
             <nav class="header-nav" id="navCenter" aria-label="Główna nawigacja">
-                <span class="nav-active-glider" id="navGlider" aria-hidden="true"></span>
+                <span class="nav-bubble" id="navBubble" aria-hidden="true"></span>
 
                 <div class="nav-group">
                     <a href="/" class="nav-trigger {% if page.url == '/' %}is-active{% endif %}">Hub</a>
@@ -1777,7 +1776,7 @@
         </div>
     </div>
 
-    <!-- STOPKA: BEZ POWTÓRZEŃ LINKÓW SOCIAL MEDIÓW -->
+    <!-- STOPKA -->
     <footer class="site-footer" id="mainFooter" role="contentinfo" data-anim="scale">
         <div class="footer-card">
             <div class="footer-hero-strip">
@@ -1890,34 +1889,66 @@
     <script>
         window.addEventListener('DOMContentLoaded', () => {
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const dockShell = document.getElementById('floatingDockShell');
+            const topbarWrap = document.getElementById('topbarWrap');
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
             const navCenter = document.getElementById('navCenter');
-            const navGlider = document.getElementById('navGlider');
+            const navBubble = document.getElementById('navBubble');
             const progressLine = document.getElementById('topProgressLine');
 
+            const triggers = Array.from(document.querySelectorAll('#navCenter .nav-trigger'));
             const dropdowns = Array.from(document.querySelectorAll('.nav-group .dropbtn'))
                 .map(btn => ({ btn, group: btn.closest('.nav-group') }))
                 .filter(entry => entry.group);
 
-            function syncNavGlider() {
-                if (!navCenter || !navGlider || window.innerWidth <= 1120) return;
-                const activeTrigger = navCenter.querySelector('.nav-trigger.is-active');
-                if (!activeTrigger) {
-                    navGlider.style.opacity = '0';
+            function moveBubbleTo(targetEl, isHovering = false) {
+                if (!navCenter || !navBubble || window.innerWidth <= 1120) return;
+                if (!targetEl) {
+                    navBubble.style.opacity = '0';
+                    navBubble.classList.remove('is-hovering');
                     return;
                 }
                 const navRect = navCenter.getBoundingClientRect();
-                const trigRect = activeTrigger.getBoundingClientRect();
-                const offsetX = trigRect.left - navRect.left - 3;
-                navGlider.style.width = `${trigRect.width}px`;
-                navGlider.style.transform = `translate3d(${offsetX}px, 0, 0)`;
-                navGlider.style.opacity = '1';
+                const elRect = targetEl.getBoundingClientRect();
+                const x = elRect.left - navRect.left - 4;
+                navBubble.style.width = `${elRect.width}px`;
+                navBubble.style.transform = `translate3d(${x}px, 0, 0)`;
+                navBubble.style.opacity = '1';
+                navBubble.classList.toggle('is-hovering', isHovering);
             }
 
-            syncNavGlider();
+            function resetBubbleToActive() {
+                const activeTrigger = navCenter ? navCenter.querySelector('.nav-trigger.is-active') : null;
+                moveBubbleTo(activeTrigger, false);
+            }
+
+            if (navCenter && navBubble) {
+                triggers.forEach(trig => {
+                    trig.addEventListener('pointerenter', () => {
+                        if (window.innerWidth <= 1120) return;
+                        triggers.forEach(t => t.classList.remove('is-hovered'));
+                        trig.classList.add('is-hovered');
+                        moveBubbleTo(trig, true);
+                    });
+                    trig.addEventListener('focus', () => {
+                        if (window.innerWidth <= 1120) return;
+                        moveBubbleTo(trig, true);
+                    });
+                });
+
+                navCenter.addEventListener('pointerleave', () => {
+                    triggers.forEach(t => t.classList.remove('is-hovered'));
+                    const openBtn = navCenter.querySelector('.nav-group.is-open > .nav-trigger');
+                    if (openBtn) {
+                        moveBubbleTo(openBtn, true);
+                    } else {
+                        resetBubbleToActive();
+                    }
+                });
+            }
+
+            resetBubbleToActive();
             if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(syncNavGlider);
+                document.fonts.ready.then(resetBubbleToActive);
             }
 
             function closeAllDropdowns(exceptGroup = null) {
@@ -1930,10 +1961,11 @@
             }
 
             function closeMobileMenu() {
-                if (!dockShell) return;
-                dockShell.classList.remove('menu-open');
+                if (!topbarWrap) return;
+                topbarWrap.classList.remove('menu-open');
                 if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
                 closeAllDropdowns();
+                resetBubbleToActive();
             }
 
             let isScrolled = false;
@@ -1942,11 +1974,11 @@
             function onScrollFrame() {
                 rafScroll = null;
                 const y = window.scrollY;
-                const nextScrolled = y > 24;
+                const nextScrolled = y > 20;
                 if (nextScrolled !== isScrolled) {
                     isScrolled = nextScrolled;
-                    if (dockShell) dockShell.classList.toggle('is-scrolled', isScrolled);
-                    requestAnimationFrame(syncNavGlider);
+                    if (topbarWrap) topbarWrap.classList.toggle('is-scrolled', isScrolled);
+                    requestAnimationFrame(resetBubbleToActive);
                 }
 
                 if (progressLine) {
@@ -1979,11 +2011,11 @@
                 animTargets.forEach(el => observer.observe(el));
             }
 
-            if (mobileMenuBtn && dockShell) {
+            if (mobileMenuBtn && topbarWrap) {
                 mobileMenuBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const willOpen = !dockShell.classList.contains('menu-open');
-                    dockShell.classList.toggle('menu-open', willOpen);
+                    const willOpen = !topbarWrap.classList.contains('menu-open');
+                    topbarWrap.classList.toggle('menu-open', willOpen);
                     mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
                     if (!willOpen) closeAllDropdowns();
                 });
@@ -1997,16 +2029,22 @@
                     closeAllDropdowns(willOpen ? group : null);
                     group.classList.toggle('is-open', willOpen);
                     btn.setAttribute('aria-expanded', String(willOpen));
+                    if (willOpen && window.innerWidth > 1120) {
+                        moveBubbleTo(btn, true);
+                    } else if (window.innerWidth > 1120) {
+                        resetBubbleToActive();
+                    }
                 });
             });
 
             document.addEventListener('click', (e) => {
-                if (dockShell && !dockShell.contains(e.target)) {
+                if (topbarWrap && !topbarWrap.contains(e.target)) {
                     closeMobileMenu();
                 } else {
                     const clickedGroup = dropdowns.find(({ group }) => group.contains(e.target));
                     if (!clickedGroup) {
                         closeAllDropdowns();
+                        resetBubbleToActive();
                     }
                 }
             });
@@ -2018,11 +2056,11 @@
             });
 
             window.addEventListener('resize', () => {
-                if (window.innerWidth > 1120 && dockShell && dockShell.classList.contains('menu-open')) {
-                    dockShell.classList.remove('menu-open');
+                if (window.innerWidth > 1120 && topbarWrap && topbarWrap.classList.contains('menu-open')) {
+                    topbarWrap.classList.remove('menu-open');
                     if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
                 }
-                syncNavGlider();
+                resetBubbleToActive();
             }, { passive: true });
 
             const scrollTopBtn = document.getElementById('scrollTopBtn');

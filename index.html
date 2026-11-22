@@ -48,26 +48,17 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     }
 
     :root {
-        --r-xl: 26px;
-        --r-lg: 20px;
-        --r-md: 12px;
-        --mx: 50%;
-        --my: 24%;
-        --glow-a: color-mix(in srgb, var(--accent-primary) 22%, transparent);
-        --glow-b: color-mix(in srgb, var(--accent-secondary) 18%, transparent);
-        --surface-well: color-mix(in srgb, var(--bg-body) 84%, var(--card-bg));
+        --rad-shell: 24px;
+        --rad-panel: 18px;
+        --rad-item: 11px;
+        --well-bg: color-mix(in srgb, var(--bg-body) 86%, var(--card-bg));
+        --ease-snap: cubic-bezier(0.22, 1.25, 0.36, 1);
         --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-        --ease-bounce: cubic-bezier(0.22, 1.35, 0.36, 1);
     }
 
-    @keyframes fadeUp {
-        0% { opacity: 0; transform: translate3d(0, 18px, 0); }
-        100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-
-    @keyframes pulseDot {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(1.35); opacity: 0.55; }
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -77,1373 +68,1064 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
     }
 
-    .ui-icon {
-        width: 18px;
-        height: 18px;
-        flex-shrink: 0;
-        display: inline-block;
-        vertical-align: middle;
+    /* GÓRNY PASEK ROBOCZY STRONY */
+    .hub-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 24px;
+        margin-bottom: 20px;
+        border-radius: var(--rad-shell);
+        background: var(--well-bg);
+        border: 1px solid var(--border-strong);
+        animation: slideIn 0.35s var(--ease-out) both;
     }
 
-    .ui-icon-sm {
-        width: 15px;
-        height: 15px;
-        flex-shrink: 0;
-        display: inline-block;
-        vertical-align: middle;
+    .hub-title-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
     }
 
-    .section-eyebrow {
+    .hub-path {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         font-weight: 800;
-        letter-spacing: 1.1px;
-        text-transform: uppercase;
-        color: var(--accent-primary);
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
+        color: var(--accent-secondary);
+        letter-spacing: 0.6px;
     }
 
-    .section-eyebrow.teal { color: var(--accent-secondary); }
-    .section-eyebrow.rose { color: var(--accent-contrast); }
-
-    .section-header {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin-bottom: 20px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .section-header h2 {
-        margin: 4px 0 0 0;
+    .hub-h1 {
+        margin: 0;
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.24rem, 2.2vw, 1.7rem);
+        font-size: clamp(1.55rem, 3.2vw, 2.35rem);
         font-weight: 900;
-        letter-spacing: -0.4px;
+        letter-spacing: -0.9px;
+        line-height: 1.1;
         color: var(--text-main);
     }
 
-    .section-header p {
-        margin: 0;
-        font-size: 0.88rem;
+    .hub-h1 span {
+        color: var(--accent-primary);
+    }
+
+    .hub-subtitle {
+        margin: 2px 0 0 0;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        max-width: 68ch;
+    }
+
+    .hub-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: var(--rad-item);
+        background: var(--card-bg);
+        border: 1px solid var(--border-strong);
+        min-width: 220px;
+    }
+
+    .search-box input {
+        border: none;
+        background: transparent;
+        color: var(--text-main);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        width: 100%;
+        outline: none;
+    }
+
+    .search-box input::placeholder {
         color: var(--text-muted);
     }
 
-    .pill-link {
+    .btn-pill {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.73rem;
         font-weight: 800;
-        color: var(--accent-primary);
+        padding: 9px 14px;
+        border-radius: var(--rad-item);
+        border: 1px solid var(--border-strong);
+        background: var(--card-bg);
+        color: var(--text-main);
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 7px 14px;
-        border-radius: 999px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
-        background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
-        transition: transform 0.2s var(--ease-bounce), background-color 0.16s ease, border-color 0.16s ease;
-        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 0.18s var(--ease-snap), border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
     }
 
-    .pill-link:hover {
-        transform: translate3d(3px, 0, 0);
-        background: color-mix(in srgb, var(--accent-primary) 17%, transparent);
+    .btn-pill:hover {
+        transform: translateY(-2px);
         border-color: var(--accent-primary);
+        color: var(--accent-primary);
     }
 
-    /* 1. HERO W STYLU EDITORIAL + INSPEKTOR ŚRODOWISKA */
-    .editorial-hero {
+    .btn-pill.primary {
+        background: var(--accent-primary);
+        border-color: var(--accent-primary);
+        color: #ffffff;
+    }
+
+    .btn-pill.primary:hover {
+        color: #ffffff;
+        filter: brightness(1.07);
+    }
+
+    /* SZYBKA NAWIGACJA PO SEKCJACH */
+    .section-jumper {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px;
+        margin-bottom: 26px;
+        border-radius: var(--rad-panel);
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+    }
+
+    .jumper-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .jumper-link {
+        padding: 6px 11px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--text-muted);
+        font-weight: 700;
+        border: 1px solid transparent;
+        transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .jumper-link:hover {
+        color: var(--text-main);
+        background: var(--well-bg);
+        border-color: var(--border);
+    }
+
+    .jumper-status {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text-muted);
+    }
+
+    .jumper-status strong {
+        color: var(--accent-secondary);
+    }
+
+    /* SEKCJA 1: INTERAKTYWNY EKSPLORATOR LABU I PROJEKTÓW */
+    .explorer-block {
+        margin-bottom: 36px;
+    }
+
+    .block-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .block-head h2 {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .block-tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--accent-primary) 13%, transparent);
+        color: var(--accent-primary);
+    }
+
+    .block-tag.teal {
+        background: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
+        color: var(--accent-secondary);
+    }
+
+    .block-tag.rose {
+        background: color-mix(in srgb, var(--accent-contrast) 14%, transparent);
+        color: var(--accent-contrast);
+    }
+
+    .explorer-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(350px, 1fr);
-        gap: 24px;
+        grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+        gap: 18px;
         align-items: stretch;
-        margin-bottom: 20px;
-        animation: fadeUp 0.42s var(--ease-out) both;
     }
 
-    .hero-statement-card {
-        position: relative;
-        overflow: hidden;
-        border-radius: var(--r-xl);
+    .tree-nav {
+        border-radius: var(--rad-panel);
         border: 1px solid var(--border-strong);
-        background:
-            radial-gradient(620px circle at var(--mx) var(--my), var(--glow-a), transparent 62%),
-            linear-gradient(150deg, color-mix(in srgb, var(--card-bg) 92%, var(--accent-primary) 8%), var(--card-bg));
-        padding: 36px 38px;
-        box-shadow: var(--card-shadow);
+        background: var(--well-bg);
+        padding: 12px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: 22px;
+        gap: 6px;
     }
 
-    .hero-kicker {
+    .tree-item {
+        width: 100%;
+        text-align: left;
+        padding: 12px 14px;
+        border-radius: var(--rad-item);
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-main);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.18s var(--ease-snap);
+    }
+
+    .tree-item:hover {
+        background: var(--card-bg);
+        border-color: var(--border);
+        transform: translateX(3px);
+    }
+
+    .tree-item.is-selected {
+        background: var(--card-bg);
+        border-color: var(--accent-primary);
+        box-shadow: 0 8px 20px -12px var(--text-main);
+    }
+
+    .tree-item.is-hidden {
+        display: none;
+    }
+
+    .tree-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
+        font-size: 0.84rem;
         font-weight: 800;
-        letter-spacing: 0.8px;
-        color: var(--accent-secondary);
         display: block;
     }
 
-    .hero-h1 {
-        margin: 10px 0 14px 0;
+    .tree-meta {
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(2.15rem, 4.5vw, 3.75rem);
-        font-weight: 900;
-        line-height: 1.04;
-        letter-spacing: -1.4px;
-        color: var(--text-main);
-    }
-
-    .hero-h1 .accent-bar {
-        display: inline-block;
-        color: var(--accent-primary);
-    }
-
-    .hero-lead {
-        margin: 0;
-        font-size: 1rem;
-        line-height: 1.7;
+        font-size: 0.67rem;
         color: var(--text-muted);
-        max-width: 60ch;
+        display: block;
+        margin-top: 2px;
     }
 
-    .hero-lead strong {
-        color: var(--text-main);
-        font-weight: 700;
-    }
-
-    .hero-cta-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .action-btn {
+    .tree-arrow {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
+        font-size: 0.8rem;
+        color: var(--accent-primary);
         font-weight: 800;
-        padding: 11px 18px;
-        border-radius: var(--r-md);
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        text-decoration: none;
-        border: 1px solid transparent;
-        cursor: pointer;
-        transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s ease, border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
     }
 
-    .action-btn.solid {
-        background: var(--accent-primary);
-        color: #ffffff;
-        box-shadow: 0 10px 22px -6px var(--glow-a);
-    }
-
-    .action-btn.solid:hover {
-        transform: translate3d(0, -2px, 0);
-        filter: brightness(1.06);
-    }
-
-    .action-btn.outline {
-        background: var(--surface-well);
-        color: var(--text-main);
-        border-color: var(--border-strong);
-    }
-
-    .action-btn.outline:hover {
-        transform: translate3d(0, -2px, 0);
-        border-color: var(--accent-primary);
-        color: var(--accent-primary);
-    }
-
-    .hero-bottom-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding-top: 14px;
-        border-top: 1px solid var(--border);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        color: var(--text-muted);
-    }
-
-    .social-strip {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .icon-link-btn {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
+    .detail-pane {
+        border-radius: var(--rad-panel);
         border: 1px solid var(--border-strong);
-        background: var(--surface-well);
-        color: var(--text-main);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
-        transition: transform 0.2s var(--ease-bounce), border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .icon-link-btn:hover {
-        transform: translate3d(0, -2px, 0);
-        border-color: var(--accent-primary);
-        color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 10%, var(--surface-well));
-    }
-
-    /* PRAWY PANEL HERO: INSPEKTOR ŚRODOWISKA */
-    .system-inspector {
-        border-radius: var(--r-xl);
-        border: 1px solid var(--border-strong);
-        background: var(--surface-well);
-        padding: 24px;
+        background: var(--card-bg);
+        padding: 24px 26px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 16px;
+        gap: 18px;
         box-shadow: var(--card-shadow);
     }
 
-    .inspector-top {
+    .detail-top {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .detail-name {
+        margin: 4px 0 0 0;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.73rem;
-        font-weight: 800;
+        font-size: 1.35rem;
+        font-weight: 900;
+        color: var(--text-main);
     }
 
-    .live-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
-        color: var(--accent-secondary);
-        border: 1px solid color-mix(in srgb, var(--accent-secondary) 32%, transparent);
+    .detail-desc {
+        margin: 0;
+        font-size: 0.94rem;
+        line-height: 1.65;
+        color: var(--text-muted);
     }
 
-    .live-badge i {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--accent-secondary);
-        display: inline-block;
-        animation: pulseDot 2s infinite ease-in-out;
-    }
-
-    .inspector-tabs {
+    .specs-two {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-        background: var(--card-bg);
-        padding: 5px;
-        border-radius: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .spec-box {
+        padding: 12px 14px;
+        border-radius: var(--rad-item);
+        background: var(--well-bg);
         border: 1px solid var(--border);
     }
 
-    .ins-tab {
+    .spec-box small {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        display: block;
+        text-transform: uppercase;
+    }
+
+    .spec-box strong {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: var(--text-main);
+        display: block;
+        margin-top: 3px;
+    }
+
+    .cmd-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: var(--rad-item);
+        background: var(--well-bg);
+        border: 1px dashed var(--border-strong);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+    }
+
+    .cmd-bar code {
+        color: var(--accent-primary);
+        font-weight: 700;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .copy-mini {
+        padding: 5px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border-strong);
+        background: var(--card-bg);
+        color: var(--text-main);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 800;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .copy-mini:hover {
+        border-color: var(--accent-primary);
+        color: var(--accent-primary);
+    }
+
+    /* SEKCJA 2: DZIENNIK / WPISY (Z PRZEŁĄCZNIKIEM WIDOKU KARTY / KOMPAKT) */
+    .journal-block {
+        margin-bottom: 36px;
+    }
+
+    .journal-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .chip-btn {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.7rem;
         font-weight: 800;
-        padding: 8px 10px;
-        border-radius: 9px;
-        border: none;
-        background: transparent;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
         color: var(--text-muted);
         cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s var(--ease-bounce);
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .ins-tab.is-active {
-        background: var(--accent-primary);
+    .chip-btn.is-active {
+        background: var(--accent-secondary);
+        border-color: var(--accent-secondary);
         color: #ffffff;
     }
 
-    .spec-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+    .posts-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
     }
 
-    .spec-row {
+    .posts-container.is-compact {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .entry-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 18px 20px;
+        border-radius: var(--rad-panel);
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        text-decoration: none;
+        transition: transform 0.2s var(--ease-snap), border-color 0.16s ease;
+    }
+
+    .entry-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent-primary);
+    }
+
+    .posts-container.is-compact .entry-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 12px 16px;
+        border-radius: var(--rad-item);
+    }
+
+    .posts-container.is-compact .entry-excerpt {
+        display: none;
+    }
+
+    .entry-card.is-hidden {
+        display: none;
+    }
+
+    .entry-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+    }
+
+    .entry-title {
+        margin: 0;
+        font-size: 0.98rem;
+        font-weight: 800;
+        color: var(--text-main);
+    }
+
+    .entry-excerpt {
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.55;
+        color: var(--text-muted);
+    }
+
+    /* SEKCJA 3: KANAŁY, PARTNERZY, GIEŁDA I WSPÓŁPRACA */
+    .bottom-matrix {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .panel-box {
+        border-radius: var(--rad-panel);
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+    }
+
+    .panel-box h3 {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem;
+        font-weight: 900;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .yt-card-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
         padding: 12px 14px;
-        border-radius: 12px;
-        background: var(--card-bg);
+        border-radius: var(--rad-item);
+        background: var(--well-bg);
         border: 1px solid var(--border);
-        font-size: 0.84rem;
-    }
-
-    .spec-label {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.73rem;
-        font-weight: 700;
-        color: var(--text-muted);
-    }
-
-    .spec-value {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
-        font-weight: 800;
-        color: var(--text-main);
-        text-align: right;
-    }
-
-    .inspector-foot {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding-top: 12px;
-        border-top: 1px dashed var(--border);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.71rem;
-        color: var(--text-muted);
-    }
-
-    /* 2. PASEK KOTWICOWY */
-    .anchor-ribbon {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        padding: 10px 16px;
-        margin-bottom: 42px;
-        border-radius: 16px;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        box-shadow: var(--card-shadow);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-    }
-
-    .anchor-links {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .anchor-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 12px;
-        border-radius: 9px;
         text-decoration: none;
-        color: var(--text-muted);
-        font-weight: 800;
-        background: var(--surface-well);
-        border: 1px solid var(--border);
-        transition: color 0.16s ease, border-color 0.16s ease, transform 0.18s var(--ease-bounce);
     }
 
-    .anchor-chip:hover {
-        color: var(--accent-primary);
-        border-color: var(--accent-primary);
-        transform: translate3d(0, -2px, 0);
-    }
-
-    /* 3. DWUKOLUMNOWA MATRYCA MODUŁÓW */
-    .matrix-section {
-        margin-bottom: 48px;
-    }
-
-    .matrix-filter-bar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 18px;
-    }
-
-    .filter-tab {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        padding: 7px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--border-strong);
-        background: var(--card-bg);
-        color: var(--text-muted);
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: transform 0.18s var(--ease-bounce), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-    }
-
-    .filter-tab:hover {
-        transform: translate3d(0, -2px, 0);
-        border-color: var(--accent-primary);
-        color: var(--text-main);
-    }
-
-    .filter-tab.is-active {
-        background: var(--accent-primary);
-        border-color: var(--accent-primary);
-        color: #ffffff;
-    }
-
-    .bento-two-col {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-    }
-
-    .module-card {
-        border-radius: var(--r-lg);
-        border: 1px solid var(--border);
-        background: var(--card-bg);
-        padding: 22px 24px;
-        box-shadow: var(--card-shadow);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 16px;
-        transition: transform 0.22s var(--ease-bounce), border-color 0.18s ease, box-shadow 0.22s ease;
-    }
-
-    .module-card:hover {
-        transform: translate3d(0, -4px, 0);
-        border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border));
-        box-shadow: 0 18px 36px -14px var(--glow-a);
-    }
-
-    .module-card.is-hidden {
-        display: none;
-    }
-
-    .module-top {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 12px;
-    }
-
-    .module-identity {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .icon-box {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: color-mix(in srgb, var(--accent-primary) 12%, var(--surface-well));
-        color: var(--accent-primary);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
-        flex-shrink: 0;
-    }
-
-    .icon-box.teal {
-        background: color-mix(in srgb, var(--accent-secondary) 12%, var(--surface-well));
-        color: var(--accent-secondary);
-        border-color: color-mix(in srgb, var(--accent-secondary) 28%, transparent);
-    }
-
-    .icon-box.rose {
-        background: color-mix(in srgb, var(--accent-contrast) 12%, var(--surface-well));
-        color: var(--accent-contrast);
-        border-color: color-mix(in srgb, var(--accent-contrast) 28%, transparent);
-    }
-
-    .module-name {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 1.06rem;
-        font-weight: 900;
-        color: var(--text-main);
-        margin: 0;
-    }
-
-    .module-sub {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.69rem;
-        font-weight: 700;
-        color: var(--text-muted);
-        margin-top: 2px;
-    }
-
-    .tag-pill {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.66rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
-        color: var(--accent-primary);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
-        white-space: nowrap;
-    }
-
-    .tag-pill.teal {
-        background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
-        color: var(--accent-secondary);
-        border-color: color-mix(in srgb, var(--accent-secondary) 26%, transparent);
-    }
-
-    .tag-pill.rose {
-        background: color-mix(in srgb, var(--accent-contrast) 12%, transparent);
-        color: var(--accent-contrast);
-        border-color: color-mix(in srgb, var(--accent-contrast) 26%, transparent);
-    }
-
-    .module-desc {
-        margin: 12px 0 0 0;
-        font-size: 0.9rem;
-        line-height: 1.62;
-        color: var(--text-muted);
-    }
-
-    /* 4. PANEL BOCZNY PO LEWEJ, DZIENNIK PO PRAWEJ */
-    .split-editorial {
-        display: grid;
-        grid-template-columns: minmax(310px, 0.88fr) minmax(0, 1.42fr);
-        gap: 24px;
-        align-items: start;
-        margin-bottom: 48px;
-    }
-
-    .left-rail {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        position: sticky;
-        top: 88px;
-    }
-
-    .rail-card {
-        border-radius: var(--r-lg);
-        border: 1px solid var(--border);
-        background: var(--card-bg);
-        padding: 20px 22px;
-        box-shadow: var(--card-shadow);
-    }
-
-    .rail-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding-bottom: 10px;
-        margin-bottom: 14px;
-        border-bottom: 1px solid var(--border);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
-        font-weight: 800;
-        color: var(--text-main);
-    }
-
-    .yt-banner-link {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 14px 16px;
-        border-radius: 14px;
-        text-decoration: none;
-        background: var(--surface-well);
-        border: 1px solid var(--border);
-        transition: transform 0.2s var(--ease-bounce), border-color 0.16s ease;
-    }
-
-    .yt-banner-link:hover {
-        transform: translate3d(0, -2px, 0);
+    .yt-card-row:hover {
         border-color: var(--accent-contrast);
     }
 
-    .yt-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #ef4444;
-        display: inline-block;
-        margin-right: 7px;
-        animation: pulseDot 1.9s infinite ease-in-out;
-    }
-
-    .partner-item {
-        padding: 12px 0;
+    .partner-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 0;
         border-bottom: 1px dashed var(--border);
     }
 
-    .partner-item:last-child {
+    .partner-row:last-of-type {
         border-bottom: none;
-        padding-bottom: 0;
     }
 
-    .code-copy-btn {
+    .promo-btn {
         width: 100%;
-        margin-top: 8px;
         padding: 8px 12px;
-        border-radius: 10px;
-        border: 1px dashed color-mix(in srgb, var(--accent-primary) 45%, transparent);
+        border-radius: 9px;
+        border: 1px dashed var(--accent-primary);
         background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
         color: var(--text-main);
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.73rem;
+        font-size: 0.72rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
-        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--ease-bounce);
     }
 
-    .code-copy-btn:hover {
-        background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
-        border-color: var(--accent-primary);
-        transform: translate3d(0, -1px, 0);
-    }
-
-    .market-grid {
+    .chips-wrap {
         display: flex;
         flex-wrap: wrap;
         gap: 7px;
     }
 
-    .market-chip {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.7rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        text-decoration: none;
-        padding: 6px 12px;
-        border-radius: 999px;
-        color: #ffffff;
-        background: var(--accent-primary);
-        transition: transform 0.2s var(--ease-bounce), filter 0.16s ease;
-    }
-
-    .market-chip:hover {
-        transform: translate3d(0, -2px, 0);
-        filter: brightness(1.08);
-    }
-
-    .market-chip:nth-child(2) { background: var(--accent-secondary); }
-    .market-chip:nth-child(3) { background: color-mix(in srgb, var(--accent-primary) 72%, var(--accent-secondary)); }
-    .market-chip:nth-child(4) { background: var(--accent-contrast); }
-    .market-chip:nth-child(5) { background: color-mix(in srgb, var(--accent-secondary) 72%, var(--text-main)); }
-
-    .featured-post {
-        display: block;
-        text-decoration: none;
-        border-radius: var(--r-xl);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 34%, var(--border));
-        border-left: 4px solid var(--accent-secondary);
-        background: linear-gradient(150deg, color-mix(in srgb, var(--accent-secondary) 8%, var(--card-bg)), var(--card-bg));
-        padding: 24px 26px;
-        box-shadow: var(--card-shadow);
-        margin-bottom: 16px;
-        transition: transform 0.2s var(--ease-bounce), border-color 0.16s ease;
-    }
-
-    .featured-post:hover {
-        transform: translate3d(0, -3px, 0);
-        border-color: var(--accent-secondary);
-    }
-
-    .post-meta {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-bottom: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.73rem;
-        color: var(--text-muted);
-    }
-
-    .featured-post h3 {
-        margin: 0 0 8px 0;
-        font-size: clamp(1.2rem, 2vw, 1.46rem);
-        font-weight: 900;
-        color: var(--text-main);
-    }
-
-    .featured-post p {
-        margin: 0;
-        font-size: 0.9rem;
-        line-height: 1.62;
-        color: var(--text-muted);
-    }
-
-    .cat-bar {
+    .collab-bar {
         display: flex;
         flex-wrap: wrap;
-        gap: 7px;
-        margin-bottom: 14px;
-    }
-
-    .cat-btn {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.71rem;
-        font-weight: 800;
-        padding: 6px 12px;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-        background: var(--card-bg);
-        color: var(--text-muted);
-        cursor: pointer;
-        transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-    }
-
-    .cat-btn.active {
-        background: var(--accent-primary);
-        border-color: var(--accent-primary);
-        color: #ffffff;
-    }
-
-    .posts-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .post-row {
-        display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        text-decoration: none;
-        padding: 14px 18px;
-        border-radius: 14px;
-        border: 1px solid var(--border);
-        background: var(--card-bg);
-        transition: transform 0.2s var(--ease-bounce), border-color 0.16s ease;
+        gap: 18px;
+        padding: 22px 26px;
+        border-radius: var(--rad-shell);
+        background: var(--well-bg);
+        border: 1px solid var(--border-strong);
+        border-left: 5px solid var(--accent-secondary);
     }
 
-    .post-row:hover {
-        transform: translate3d(3px, 0, 0);
-        border-color: var(--accent-primary);
-    }
-
-    .post-row.is-hidden {
-        display: none;
-    }
-
-    .post-row-left {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        min-width: 0;
-    }
-
-    .post-row-title {
-        font-weight: 700;
-        font-size: 0.92rem;
-        color: var(--text-main);
-    }
-
-    /* 5. KIERUNKI ROZWOJU + BANER WSPÓŁPRACY */
-    .roadmap-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        margin-bottom: 32px;
-    }
-
-    .roadmap-card {
-        border-radius: var(--r-lg);
-        border: 1px solid var(--border);
-        background: var(--card-bg);
-        padding: 22px 24px;
-        box-shadow: var(--card-shadow);
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .roadmap-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-family: 'JetBrains Mono', monospace;
-    }
-
-    .roadmap-step {
-        font-size: 1.5rem;
-        font-weight: 900;
-        color: color-mix(in srgb, var(--accent-primary) 42%, transparent);
-    }
-
-    .partner-banner {
-        border-radius: var(--r-xl);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, var(--border));
-        border-left: 5px solid var(--accent-primary);
-        background: linear-gradient(125deg, color-mix(in srgb, var(--accent-primary) 10%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 8%, var(--card-bg)));
-        padding: 26px 30px;
-        box-shadow: var(--card-shadow);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-
-    @media (max-width: 1120px) {
-        .editorial-hero,
-        .split-editorial {
+    @media (max-width: 1040px) {
+        .explorer-layout,
+        .bottom-matrix {
             grid-template-columns: 1fr;
         }
-        .left-rail {
-            position: static;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        }
     }
 
-    @media (max-width: 820px) {
-        .hero-statement-card,
-        .system-inspector {
-            padding: 22px 18px;
-        }
-        .bento-two-col,
-        .roadmap-grid {
+    @media (max-width: 760px) {
+        .posts-container,
+        .specs-two {
             grid-template-columns: 1fr;
         }
-        .post-row {
-            flex-direction: column;
-            align-items: flex-start;
+        .hub-header {
+            padding: 16px;
         }
     }
 </style>
 
-<!-- 1. HERO W STYLU EDITORIAL + INSPEKTOR ŚRODOWISKA -->
-<section class="editorial-hero" id="topHero">
-    <div class="hero-statement-card">
-        <div>
-            <span class="hero-kicker">// PROJEKTY, SIECI I INFRASTRUKTURA Z REALNEGO LABU</span>
-            <h1 class="hero-h1">
-                <span class="notranslate">DEVLAB</span><span class="accent-bar">STUDY_</span>
-            </h1>
-            <p class="hero-lead">
-                Nazywam się <strong>Tobiasz Kajzer</strong>. Tworzę narzędzia CLI i silniki reguł w <strong>Rust</strong>, rozwijam wirtualizację na <strong>Proxmox VE</strong>, konfiguruję sieci <strong>VLAN / MikroTik / Cisco</strong> i testuję sprzęt w działającym środowisku RACK.
-            </p>
-        </div>
-
-        <div class="hero-cta-row">
-            <a href="/blog" class="action-btn solid">Artykuły i Lab</a>
-            <a href="/narzedzia" class="action-btn outline">Narzędzia w Rust</a>
-            <a href="#partnerBanner" class="action-btn outline">Współpraca</a>
-        </div>
-
-        <div class="hero-bottom-meta">
-            <span>Cieszyn · Szafy RACK 19" &amp; 10" · Proxmox VE</span>
-            <div class="social-strip" aria-label="Szybkie kanały zewnętrzne">
-                <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="icon-link-btn" title="GitHub" aria-label="GitHub">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                </a>
-                <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" class="icon-link-btn" title="YouTube" aria-label="YouTube">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer" class="icon-link-btn" title="LinkedIn" aria-label="LinkedIn">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-                <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" class="icon-link-btn" title="Discord" aria-label="Discord">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-                </a>
-            </div>
-        </div>
+<!-- NAGŁÓWEK ROBOCZY -->
+<header class="hub-header" id="topHub">
+    <div class="hub-title-wrap">
+        <span class="hub-path notranslate">DEVLABSTUDY://ROOT/CIERZYN-LAB</span>
+        <h1 class="hub-h1">Tobiasz Kajzer <span>— Lab &amp; Rust</span></h1>
+        <p class="hub-subtitle">
+            Praktyczny dziennik i zestaw narzędzi z realnego środowiska: klaster Proxmox VE, sieci MikroTik/Cisco/VLAN, narzędzia CLI w Rust (<strong>DiskScript</strong>, <strong>Pulse Lang</strong>, <strong>dinstall</strong>) oraz testy sprzętu.
+        </p>
     </div>
 
-    <aside class="system-inspector" aria-label="Inspektor środowiska">
-        <div>
-            <div class="inspector-top">
-                <span class="notranslate">SYS // INSPECTOR</span>
-                <span class="live-badge"><i></i> LAB ACTIVE</span>
-            </div>
+    <div class="hub-toolbar">
+        <label class="search-box" aria-label="Szukaj modułu lub wpisu">
+            <span style="font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--accent-primary); font-weight:800;">/</span>
+            <input type="search" id="hubSearchInput" placeholder="Szukaj (Rust, VLAN, PVE...)" autocomplete="off">
+        </label>
+        <a href="/blog" class="btn-pill">Wszystkie wpisy</a>
+        <a href="#collabSection" class="btn-pill primary">Współpraca</a>
+    </div>
+</header>
 
-            <div class="inspector-tabs" id="inspectorTabs" role="tablist">
-                <button type="button" class="ins-tab is-active" data-view="cluster" role="tab" aria-selected="true">Węzły</button>
-                <button type="button" class="ins-tab" data-view="network" role="tab" aria-selected="false">Sieć</button>
-                <button type="button" class="ins-tab" data-view="rust" role="tab" aria-selected="false">Rust</button>
-            </div>
-        </div>
-
-        <div class="spec-list" id="inspectorList">
-            <div class="spec-row">
-                <span class="spec-label">Hypervisor</span>
-                <span class="spec-value">Proxmox VE · 3 węzły</span>
-            </div>
-            <div class="spec-row">
-                <span class="spec-label">Mikrokomputery</span>
-                <span class="spec-value">Intel NUC · Futro S520 · HP</span>
-            </div>
-            <div class="spec-row">
-                <span class="spec-label">Pamięć &amp; Backup</span>
-                <span class="spec-value">NAS / Fygo OS · Migawki</span>
-            </div>
-        </div>
-
-        <div class="inspector-foot">
-            <span id="inspectorFootLeft">RACK 19" + 10" · Cieszyn</span>
-            <a href="/homelab" style="color: var(--accent-primary); font-weight: 800; text-decoration: none;">Szczegóły →</a>
-        </div>
-    </aside>
-</section>
-
-<!-- 2. PASEK KOTWICOWY -->
-<nav class="anchor-ribbon" aria-label="Szybkie przejście do sekcji">
-    <span style="color: var(--text-muted); font-weight: 700;">SKRÓTY SEKCJI:</span>
-    <div class="anchor-links">
-        <a href="#projectsMatrix" class="anchor-chip">Projekty &amp; Lab</a>
-        <a href="#journalSplit" class="anchor-chip">Dziennik i Kanały</a>
-        <a href="#roadmapSection" class="anchor-chip">Kierunki Rozwoju</a>
-        <a href="#partnerBanner" class="anchor-chip">Współpraca</a>
+<!-- PASEK NAWIGACJI SEKCJI I STATUSU -->
+<nav class="section-jumper" aria-label="Nawigacja po stronie głównej">
+    <div class="jumper-list">
+        <a href="#explorerSection" class="jumper-link">01. Eksplorator Labu &amp; CLI</a>
+        <a href="#journalSection" class="jumper-link">02. Ostatnie Wpisy</a>
+        <a href="#channelsSection" class="jumper-link">03. Kanały &amp; Partnerzy</a>
+        <a href="#collabSection" class="jumper-link">04. Współpraca</a>
+    </div>
+    <div class="jumper-status notranslate">
+        <span>YT: <strong id="ytSubCount" data-fallback="{{ site.youtube.subscribers_fallback | default: 45 }}">{{ site.youtube.subscribers_fallback | default: 45 }}</strong>+</span>
+        <span id="ytSourceBadge" style="font-size:0.65rem; opacity:0.8;">45+ BASE</span>
     </div>
 </nav>
 
-<!-- 3. DWUKOLUMNOWA MATRYCA PROJEKTÓW I INFRASTRUKTURY -->
-<section class="matrix-section" id="projectsMatrix">
-    <div class="section-header">
-        <div>
-            <span class="section-eyebrow teal">KATALOG MODUŁÓW</span>
-            <h2>Projekty, Narzędzia i Infrastruktura</h2>
-        </div>
-        <p>Wybierz kategorię, aby zawęzić widok modułów</p>
+<!-- 01. INTERAKTYWNY EKSPLORATOR LABU I NARZĘDZI -->
+<section class="explorer-block" id="explorerSection">
+    <div class="block-head">
+        <h2>01. Eksplorator Środowiska i Projektów <span class="block-tag">INTERAKTYWNY</span></h2>
+        <span style="font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--text-muted);">Kliknij gałąź, aby podejrzeć parametry i komendę</span>
     </div>
 
-    <div class="matrix-filter-bar" id="matrixFilterBar" role="group" aria-label="Filtruj moduły">
-        <button type="button" class="filter-tab is-active" data-filter="all">Wszystkie (6)</button>
-        <button type="button" class="filter-tab" data-filter="code">Rust &amp; CLI (3)</button>
-        <button type="button" class="filter-tab" data-filter="infra">Sieć, Lab &amp; Usługi (3)</button>
-    </div>
-
-    <div class="bento-two-col" id="bentoCardsGrid">
-        <article class="module-card" data-cat="code">
-            <div>
-                <div class="module-top">
-                    <div class="module-identity">
-                        <span class="icon-box" aria-hidden="true">
-                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>
-                        </span>
-                        <div>
-                            <h3 class="module-name notranslate">DiskScript</h3>
-                            <div class="module-sub">RUST · LINUX STORAGE CLI</div>
-                        </div>
-                    </div>
-                    <span class="tag-pill">Open Source</span>
-                </div>
-                <p class="module-desc">Narzędzie wiersza poleceń w Rust wspierające bezpieczną inspekcję, obsługę dysków i automatyzację zadań pamięci masowej na Linuksie.</p>
-            </div>
-            <div><a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer" class="pill-link">Repozytorium GitHub →</a></div>
-        </article>
-
-        <article class="module-card" data-cat="code">
-            <div>
-                <div class="module-top">
-                    <div class="module-identity">
-                        <span class="icon-box teal" aria-hidden="true">
-                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                        </span>
-                        <div>
-                            <h3 class="module-name notranslate">Pulse Lang</h3>
-                            <div class="module-sub">RUST · DSL &amp; SORTING ENGINE</div>
-                        </div>
-                    </div>
-                    <span class="tag-pill teal">W Rozwoju</span>
-                </div>
-                <p class="module-desc">Własny silnik i język reguł w Rust tworzony pod kątem elastycznego sortowania, filtrowania oraz porządkowania plików.</p>
-            </div>
-            <div><a href="/pulse" class="pill-link">Dokumentacja Pulse →</a></div>
-        </article>
-
-        <article class="module-card" data-cat="code">
-            <div>
-                <div class="module-top">
-                    <div class="module-identity">
-                        <span class="icon-box" aria-hidden="true">
-                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                        </span>
-                        <div>
-                            <h3 class="module-name notranslate">dinstall</h3>
-                            <div class="module-sub">DEVLAB-INSTALLER · DEBIAN CLI</div>
-                        </div>
-                    </div>
-                    <span class="tag-pill">Debian / PVE</span>
-                </div>
-                <p class="module-desc">Narzędzie instalacyjne upraszczające konfigurację środowisk systemowych, pakietów i powtarzalnych wdrożeń w labie.</p>
-            </div>
-            <div><a href="/dinstall" class="pill-link">Zobacz dinstall →</a></div>
-        </article>
-
-        <article class="module-card" data-cat="infra">
-            <div>
-                <div class="module-top">
-                    <div class="module-identity">
-                        <span class="icon-box teal" aria-hidden="true">
-                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                        </span>
-                        <div>
-                            <h3 class="module-name notranslate">Homelab &amp; Cluster</h3>
-                            <div class="module-sub">PROXMOX VE · MIKROTIK · LANBERG</div>
-                        </div>
-                    </div>
-                    <span class="tag-pill teal">Infrastruktura</span>
-                </div>
-                <p class="module-desc">Wieloskładnikowe środowisko RACK z wirtualizacją Proxmox VE, podziałem na sieci VLAN, filtrowaniem DNS i dostępem VPN.</p>
-            </div>
-            <div><a href="/homelab" class="pill-link">Architektura labu →</a></div>
-        </article>
-
-        <article class="module-card" data-cat="infra">
-            <div>
-                <div class="module-top">
-                    <div class="module-identity">
-                        <span class="icon-box" aria-hidden="true">
-                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                        </span>
-                        <div>
-                            <h3 class="module-name notranslate">Orbit &amp; WebCraft</h3>
-                            <div class="module-sub">PANEL · WEB ENGINEERING</div>
-                        </div>
-                    </div>
-                    <span class="tag-pill">Usługi</span>
-                </div>
-                <p class="module-desc">Panel zarządzania, witryny internetowe oraz usługi techniczne rozwijane w ramach ekosystemu DevLabStudy.</p>
-            </div>
-            <div><a href="/orbit" class="pill-link">Przejdź do Orbit →</a></div>
-        </article>
-
-        <article class="module-card" data-cat="infra">
-            <div>
-                <div class="module-top">
-                    <div class="module-identity">
-                        <span class="icon-box rose" aria-hidden="true">
-                            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
-                        </span>
-                        <div>
-                            <h3 class="module-name notranslate">Bench &amp; Hardware</h3>
-                            <div class="module-sub">TEST BENCH · BENCHMARKING · RACK</div>
-                        </div>
-                    </div>
-                    <span class="tag-pill rose">Hardware</span>
-                </div>
-                <p class="module-desc">Otwarty test bench oraz pomiary wydajności i stabilności podzespołów, przełączników i stacji roboczych w działającym labie.</p>
-            </div>
-            <div><a href="/benchmarks" class="pill-link">Testy i benchmarki →</a></div>
-        </article>
-    </div>
-</section>
-
-<!-- 4. PANEL BOCZNY PO LEWEJ, DZIENNIK PO PRAWEJ -->
-<section class="split-editorial" id="journalSplit">
-    <aside class="left-rail">
-        <div class="rail-card">
-            <div class="rail-head">
-                <span>YOUTUBE HUB</span>
-                <span class="section-eyebrow teal" style="font-size: 0.66rem;" id="ytSourceBadge">45+ BASE</span>
-            </div>
-
-            <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" class="yt-banner-link" aria-label="Kanał YouTube DevLabStudy">
+    <div class="explorer-layout">
+        <div class="tree-nav" id="treeNav" role="listbox" aria-label="Lista modułów i projektów">
+            <button type="button" class="tree-item is-selected" data-node="proxmox" data-search="proxmox ve rack węzły klaster nuc futro nas" role="option" aria-selected="true">
                 <div>
-                    <div style="font-weight: 800; color: var(--text-main); font-size: 0.94rem; display: flex; align-items: center;" class="notranslate">
-                        <span class="yt-dot" aria-hidden="true"></span> DevLabStudy
-                    </div>
-                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--text-muted);">@YouTube · Buildy, Sieci, Rust</div>
+                    <span class="tree-title notranslate">Proxmox VE &amp; RACK</span>
+                    <span class="tree-meta">Wirtualizacja · 19" + 10" · Storage</span>
                 </div>
-                <div style="text-align: right; font-family: 'JetBrains Mono', monospace;">
-                    <div style="font-size: 1.25rem; font-weight: 900; color: var(--text-main);" class="notranslate">
-                        <span id="ytSubCount" data-fallback="{{ site.youtube.subscribers_fallback | default: 45 }}">{{ site.youtube.subscribers_fallback | default: 45 }}</span><span style="color: var(--accent-contrast);">+</span>
-                    </div>
-                    <div style="font-size: 0.66rem; font-weight: 800; color: var(--accent-primary);">SUBÓW</div>
+                <span class="tree-arrow">→</span>
+            </button>
+
+            <button type="button" class="tree-item" data-node="network" data-search="mikrotik cisco vlan lanberg sieć vpn" role="option" aria-selected="false">
+                <div>
+                    <span class="tree-title notranslate">Sieci VLAN &amp; MikroTik</span>
+                    <span class="tree-meta">MikroTik · Cisco · Lanberg PoE+</span>
                 </div>
-            </a>
+                <span class="tree-arrow">→</span>
+            </button>
+
+            <button type="button" class="tree-item" data-node="diskscript" data-search="diskscript rust dyski linux cli" role="option" aria-selected="false">
+                <div>
+                    <span class="tree-title notranslate">DiskScript</span>
+                    <span class="tree-meta">Rust CLI · Obsługa dysków Linux</span>
+                </div>
+                <span class="tree-arrow">→</span>
+            </button>
+
+            <button type="button" class="tree-item" data-node="pulse" data-search="pulse lang rust dsl pliki sortowanie" role="option" aria-selected="false">
+                <div>
+                    <span class="tree-title notranslate">Pulse Lang</span>
+                    <span class="tree-meta">Rust DSL · Silnik reguł i plików</span>
+                </div>
+                <span class="tree-arrow">→</span>
+            </button>
+
+            <button type="button" class="tree-item" data-node="dinstall" data-search="dinstall devlab-installer debian pve pakiety" role="option" aria-selected="false">
+                <div>
+                    <span class="tree-title notranslate">dinstall</span>
+                    <span class="tree-meta">CLI Installer · Debian &amp; Proxmox</span>
+                </div>
+                <span class="tree-arrow">→</span>
+            </button>
+
+            <button type="button" class="tree-item" data-node="orbit" data-search="orbit webcraft bench testy benchmarki usługi" role="option" aria-selected="false">
+                <div>
+                    <span class="tree-title notranslate">Orbit · WebCraft · Bench</span>
+                    <span class="tree-meta">Panel · WWW · Testy sprzętowe</span>
+                </div>
+                <span class="tree-arrow">→</span>
+            </button>
         </div>
 
-        <div class="rail-card">
-            <div class="rail-head">
-                <span>PARTNERZY</span>
-                <a href="/sponsors" class="pill-link" style="padding: 3px 9px; font-size: 0.66rem;">Wszyscy →</a>
-            </div>
-
-            <div class="partner-item">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <div>
-                        <div style="font-family:'JetBrains Mono', monospace; font-weight:800; font-size:0.88rem; color:var(--text-main);" class="notranslate">LANBERG</div>
-                        <div style="font-size:0.75rem; color:var(--text-muted);">Szafy RACK, okablowanie i sieci</div>
-                    </div>
-                    <a href="https://lanberg.eu" target="_blank" rel="noopener noreferrer" class="pill-link notranslate" style="padding:4px 9px; font-size:0.67rem;">lanberg.eu ↗</a>
-                </div>
-            </div>
-
-            <div class="partner-item">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <div>
-                        <div style="font-family:'JetBrains Mono', monospace; font-weight:800; font-size:0.88rem; color:var(--text-main);" class="notranslate">FYGO OS</div>
-                        <div style="font-size:0.75rem; color:var(--text-muted);">System pamięci masowej i NAS</div>
-                    </div>
-                    <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener noreferrer" class="pill-link notranslate" style="padding:4px 9px; font-size:0.67rem;">fygonas.com ↗</a>
-                </div>
-                <button type="button" class="code-copy-btn" onclick="copyPromoCode(this, '6Y4MFZ')" title="Kliknij, aby skopiować kod rabatowy -10%">
-                    <span>KOD -10%:</span>
-                    <span class="notranslate" style="font-weight: 900; color: var(--accent-primary);">6Y4MFZ</span>
-                </button>
-            </div>
-        </div>
-
-        <div class="rail-card">
-            <div class="rail-head">
-                <span>GIEŁDA &amp; WSPARCIE</span>
-            </div>
-            <p style="margin: 0 0 12px 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
-                Sprzęt z testów i wyprzedaży oraz wsparcie rozwoju projektu:
-            </p>
-            <div class="market-grid notranslate">
-                <a href="https://www.vinted.pl/member/306118036" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="market-chip">Vinted</a>
-                <a href="https://allegrolokalnie.pl/uzytkownik/Client:137881965" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="market-chip">Allegro</a>
-                <a href="https://www.buymeacoffee.com/DevLabStudy" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="market-chip">Coffee</a>
-                <a href="https://www.patreon.com/DevStudyLab" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="market-chip">Patreon</a>
-                <a href="https://www.olx.pl/oferty/uzytkownik/2MCZlk/" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="market-chip">OLX</a>
-            </div>
-        </div>
-    </aside>
-
-    <div>
-        <div class="section-header">
+        <div class="detail-pane" id="detailPane" aria-live="polite">
             <div>
-                <span class="section-eyebrow rose">FIELD LOGS</span>
-                <h2>Dziennik Systemowy</h2>
-            </div>
-            <a href="/blog" class="pill-link">Wszystkie wpisy →</a>
-        </div>
-
-        {% assign all_posts = site.posts | sort: 'date' | reverse %}
-        {% assign first = all_posts | first %}
-        {% if first %}
-        <a href="{{ first.url | relative_url }}" class="featured-post">
-            <div class="post-meta">
-                <span class="tag-pill">[{{ first.category | default: "LOG" | upcase }}]</span>
-                <span>{{ first.date | date: "%Y.%m.%d" }}</span>
-                <span>// WPIS WYRÓŻNIONY</span>
-            </div>
-            <h3>{{ first.title }}</h3>
-            <p>{{ first.excerpt | strip_html | strip_newlines | truncate: 230 }}</p>
-        </a>
-        {% endif %}
-
-        <div class="cat-bar" id="catBar" role="group" aria-label="Filtruj wpisy po kategorii"></div>
-
-        <div class="posts-stack" id="postsStack">
-            {% for post in all_posts limit:5 offset:1 %}
-            <a href="{{ post.url | relative_url }}" class="post-row" data-cat="{{ post.category | default: 'LOG' | upcase }}" title="{{ post.title }}">
-                <div class="post-row-left">
-                    <span class="tag-pill teal">[{{ post.category | default: "LOG" | upcase }}]</span>
-                    <span class="post-row-title">{{ post.title }}</span>
+                <div class="detail-top">
+                    <div>
+                        <span class="block-tag teal" id="detailBadge">INFRASTRUKTURA</span>
+                        <h3 class="detail-name notranslate" id="detailTitle">Proxmox VE &amp; RACK</h3>
+                    </div>
+                    <a href="/homelab" class="btn-pill" id="detailLink">Otwórz sekcję →</a>
                 </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); flex-shrink: 0;">{{ post.date | date: "%Y.%m.%d" }}</span>
-            </a>
-            {% endfor %}
+                <p class="detail-desc" id="detailDesc" style="margin-top:14px;">
+                    Wieloskładnikowy homelab oparty na węzłach wirtualizacji Proxmox VE, mikrokomputerach oraz pamięci masowej z migawkami i kopiami zapasowymi w szafach RACK 19" i 10".
+                </p>
+            </div>
+
+            <div class="specs-two" id="detailSpecs">
+                <div class="spec-box"><small>Hypervisor</small><strong>Proxmox VE Cluster</strong></div>
+                <div class="spec-box"><small>Węzły</small><strong>Intel NUC · Futro S520 · HP</strong></div>
+                <div class="spec-box"><small>Pamięć &amp; OS</small><strong>NAS / Fygo OS · Migawki</strong></div>
+                <div class="spec-box"><small>Obudowy</small><strong>RACK 19" + 10" (Lanberg)</strong></div>
+            </div>
+
+            <div class="cmd-bar">
+                <code id="detailCmd">pvesh get /cluster/status</code>
+                <button type="button" class="copy-mini" id="copyDetailCmdBtn">Kopiuj</button>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- 5. KIERUNKI ROZWOJU + BANER WSPÓŁPRACY -->
-<section id="roadmapSection">
-    <div class="section-header">
+<!-- 02. OSTATNIE WPISY Z DZIENNIKA -->
+<section class="journal-block" id="journalSection">
+    <div class="block-head">
+        <h2>02. Dziennik Systemowy i Notatki <span class="block-tag rose">LOGI</span></h2>
+        <a href="/blog" class="btn-pill">Archiwum wpisów →</a>
+    </div>
+
+    <div class="journal-controls">
+        <div class="filter-pills" id="entryFilterPills" role="group" aria-label="Filtruj wpisy"></div>
+        <button type="button" class="btn-pill" id="toggleViewModeBtn" aria-pressed="false">Widok: Karty</button>
+    </div>
+
+    {% assign recent_posts = site.posts | sort: 'date' | reverse | limit: 6 %}
+    <div class="posts-container" id="postsContainer">
+        {% for post in recent_posts %}
+        <a href="{{ post.url | relative_url }}"
+           class="entry-card"
+           data-cat="{{ post.category | default: 'LOG' | upcase }}"
+           data-search="{{ post.title | downcase }} {{ post.category | downcase }}">
+            <div>
+                <div class="entry-meta">
+                    <span class="block-tag">[{{ post.category | default: "LOG" | upcase }}]</span>
+                    <span>{{ post.date | date: "%Y.%m.%d" }}</span>
+                </div>
+                <h3 class="entry-title" style="margin-top:8px;">{{ post.title }}</h3>
+            </div>
+            <p class="entry-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 170 }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- 03. KANAŁY, PARTNERZY I GIEŁDA -->
+<section class="bottom-matrix" id="channelsSection">
+    <div class="panel-box">
         <div>
-            <span class="section-eyebrow teal">NEXT ITERATIONS</span>
-            <h2>Kierunki Rozwoju</h2>
+            <h3><span>Kanał YouTube</span><span class="block-tag rose">WIDEO</span></h3>
+            <p style="margin:8px 0 12px 0; font-size:0.84rem; color:var(--text-muted);">
+                Materiały z budowy labu, konfiguracji sieci, testów sprzętu i projektów w Rust.
+            </p>
+            <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" class="yt-card-row">
+                <div>
+                    <div style="font-weight:800; font-size:0.9rem; color:var(--text-main);" class="notranslate">DevLabStudy</div>
+                    <div style="font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--text-muted);">@YouTube · Lab, Sieci, Rust</div>
+                </div>
+                <span class="btn-pill primary" style="padding:6px 11px;">Otwórz ↗</span>
+            </a>
         </div>
-        <p>Najbliższe cele programistyczne, sieciowe i sprzętowe</p>
-    </div>
-
-    <div class="roadmap-grid">
-        <div class="roadmap-card">
-            <div class="roadmap-top">
-                <span class="section-eyebrow">RUST &amp; NARZĘDZIA</span>
-                <span class="roadmap-step">01</span>
-            </div>
-            <div style="font-weight: 700; font-size: 0.94rem; line-height: 1.55; color: var(--text-main);">
-                Rozwój <span class="notranslate">DiskScript</span>, silnika reguł <span class="notranslate">Pulse Lang</span> oraz automatyzacji <span class="notranslate">dinstall</span>.
-            </div>
-        </div>
-
-        <div class="roadmap-card">
-            <div class="roadmap-top">
-                <span class="section-eyebrow teal">SIEĆ &amp; INFRASTRUKTURA</span>
-                <span class="roadmap-step">02</span>
-            </div>
-            <div style="font-weight: 700; font-size: 0.94rem; line-height: 1.55; color: var(--text-main);">
-                Dalsza segmentacja VLAN, polityki firewalla oraz rozbudowa węzłów i szaf RACK w homelabie.
-            </div>
-        </div>
-
-        <div class="roadmap-card">
-            <div class="roadmap-top">
-                <span class="section-eyebrow rose">SPRZĘT &amp; KONTENT</span>
-                <span class="roadmap-step">03</span>
-            </div>
-            <div style="font-weight: 700; font-size: 0.94rem; line-height: 1.55; color: var(--text-main);">
-                Testy podzespołów serwerowych, stacji roboczych i materiałów wideo z realnych wdrożeń.
-            </div>
+        <div class="chips-wrap notranslate">
+            <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="btn-pill">GitHub</a>
+            <a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer" class="btn-pill">LinkedIn</a>
+            <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" class="btn-pill">Discord</a>
         </div>
     </div>
 
-    <div class="partner-banner" id="partnerBanner">
-        <div style="max-width: 64ch;">
-            <span class="section-eyebrow" style="margin-bottom: 6px;">// WSPÓŁPRACA &amp; TESTY SPRZĘTOWE</span>
-            <h2 style="margin: 0 0 6px 0; font-size: clamp(1.15rem, 2.2vw, 1.38rem); font-weight: 900; color: var(--text-main);">
-                Testy sprzętu sieciowego, serwerowego i oprogramowania w realnym labie
-            </h2>
-            <p style="margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--text-muted);">
-                Praktyczne testy w działającym środowisku RACK, Proxmox VE i VLAN — kontakt: <strong>Tobiasz Kajzer</strong>.
+    <div class="panel-box">
+        <div>
+            <h3><span>Partnerzy</span><a href="/sponsors" class="btn-pill" style="padding:4px 9px; font-size:0.66rem;">Wszyscy →</a></h3>
+            <div class="partner-row">
+                <div>
+                    <div style="font-family:'JetBrains Mono', monospace; font-weight:800; font-size:0.86rem; color:var(--text-main);" class="notranslate">LANBERG</div>
+                    <div style="font-size:0.76rem; color:var(--text-muted);">Szafy RACK, okablowanie i sieci</div>
+                </div>
+                <a href="https://lanberg.eu" target="_blank" rel="noopener noreferrer" class="btn-pill notranslate" style="padding:5px 10px; font-size:0.68rem;">lanberg.eu ↗</a>
+            </div>
+            <div class="partner-row">
+                <div>
+                    <div style="font-family:'JetBrains Mono', monospace; font-weight:800; font-size:0.86rem; color:var(--text-main);" class="notranslate">FYGO OS</div>
+                    <div style="font-size:0.76rem; color:var(--text-muted);">System pamięci masowej i NAS</div>
+                </div>
+                <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener noreferrer" class="btn-pill notranslate" style="padding:5px 10px; font-size:0.68rem;">fygonas.com ↗</a>
+            </div>
+        </div>
+        <button type="button" class="promo-btn" onclick="copyPromoCode(this, '6Y4MFZ')" title="Kliknij, aby skopiować kod rabatowy -10%">
+            <span>KOD RABATOWY -10% (FYGO):</span>
+            <span class="notranslate" style="font-weight:900; color:var(--accent-primary);">6Y4MFZ</span>
+        </button>
+    </div>
+
+    <div class="panel-box">
+        <div>
+            <h3><span>Giełda &amp; Wsparcie</span><span class="block-tag teal">HUB</span></h3>
+            <p style="margin:8px 0 12px 0; font-size:0.84rem; color:var(--text-muted);">
+                Sprzęt z testów i wyprzedaży oraz kanały wspierania rozwoju projektów i labu.
             </p>
         </div>
-        <div class="btn-group">
-            <a href="/sponsors" class="action-btn solid">Zostań Partnerem</a>
-            <a href="/assets/downloads/media-kit.pdf" target="_blank" rel="noopener noreferrer" class="action-btn outline">Media Kit (PDF) ↗</a>
-            <a href="/kontakt" class="action-btn outline">Kontakt</a>
+        <div class="chips-wrap notranslate">
+            <a href="https://www.vinted.pl/member/306118036" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn-pill">Vinted</a>
+            <a href="https://allegrolokalnie.pl/uzytkownik/Client:137881965" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn-pill">Allegro</a>
+            <a href="https://www.olx.pl/oferty/uzytkownik/2MCZlk/" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn-pill">OLX</a>
+            <a href="https://www.buymeacoffee.com/DevLabStudy" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn-pill">Buy Me a Coffee</a>
+            <a href="https://www.patreon.com/DevStudyLab" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn-pill">Patreon</a>
         </div>
+    </div>
+</section>
+
+<!-- 04. WSPÓŁPRACA -->
+<section class="collab-bar" id="collabSection">
+    <div style="max-width:64ch;">
+        <span class="block-tag" style="margin-bottom:6px; display:inline-block;">WSPÓŁPRACA I TESTY SPRZĘTOWE</span>
+        <h2 style="margin:0 0 6px 0; font-family:'JetBrains Mono', monospace; font-size:1.18rem; font-weight:900; color:var(--text-main);">
+            Praktyczne testy sprzętu sieciowego, serwerowego i narzędzi IT
+        </h2>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+            Weryfikacja w działającym środowisku RACK, Proxmox VE oraz sieciach VLAN — <strong>Tobiasz Kajzer</strong>.
+        </p>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a href="/sponsors" class="btn-pill primary">Zostań Partnerem</a>
+        <a href="/assets/downloads/media-kit.pdf" target="_blank" rel="noopener noreferrer" class="btn-pill">Media Kit (PDF) ↗</a>
+        <a href="/kontakt" class="btn-pill">Kontakt</a>
     </div>
 </section>
 
 <script>
-    var REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* POŚWIATA KURSORA W HERO */
+    /* EKSPLORATOR MODUŁÓW I PROJEKTÓW */
     (function () {
-        var hero = document.getElementById('topHero');
-        if (!hero || REDUCED_MOTION || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-        hero.addEventListener('pointermove', function (e) {
-            var r = hero.getBoundingClientRect();
-            var mx = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
-            var my = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
-            hero.style.setProperty('--mx', mx.toFixed(1) + '%');
-            hero.style.setProperty('--my', my.toFixed(1) + '%');
-        }, { passive: true });
-    })();
-
-    /* INSPEKTOR ŚRODOWISKA W HERO */
-    (function () {
-        var tabsEl = document.getElementById('inspectorTabs');
-        var listEl = document.getElementById('inspectorList');
-        var footLeft = document.getElementById('inspectorFootLeft');
-        if (!tabsEl || !listEl) return;
-
-        var views = {
-            cluster: {
-                foot: 'RACK 19" + 10" · Cieszyn',
-                rows: [
-                    ['Hypervisor', 'Proxmox VE · 3 węzły'],
-                    ['Mikrokomputery', 'Intel NUC · Futro S520 · HP'],
-                    ['Pamięć & Backup', 'NAS / Fygo OS · Migawki']
-                ]
+        var nodes = {
+            proxmox: {
+                badge: 'INFRASTRUKTURA',
+                badgeClass: 'block-tag teal',
+                title: 'Proxmox VE & RACK',
+                link: '/homelab',
+                desc: 'Wieloskładnikowy homelab oparty na węzłach wirtualizacji Proxmox VE, mikrokomputerach oraz pamięci masowej z migawkami i kopiami zapasowymi w szafach RACK 19" i 10".',
+                specs: [
+                    ['Hypervisor', 'Proxmox VE Cluster'],
+                    ['Węzły', 'Intel NUC · Futro S520 · HP'],
+                    ['Pamięć & OS', 'NAS / Fygo OS · Migawki'],
+                    ['Obudowy', 'RACK 19" + 10" (Lanberg)']
+                ],
+                cmd: 'pvesh get /cluster/status'
             },
             network: {
-                foot: '802.1Q VLAN · L2/L3 Lab',
-                rows: [
-                    ['Routing & L2', 'MikroTik hEX gr3 · Cisco'],
+                badge: 'SIEĆ L2/L3',
+                badgeClass: 'block-tag',
+                title: 'Sieci VLAN & MikroTik',
+                link: '/homelab',
+                desc: 'Segmentacja ruchu na sieci VLAN (Main, IoT, Guest), routing, polityki firewalla, przełączniki PoE+ oraz zdalny dostęp przez VPN w realnym środowisku sieciowym.',
+                specs: [
+                    ['Router & L2', 'MikroTik hEX gr3 · Cisco'],
                     ['Przełączniki', 'Lanberg PoE+ · KeepLink 2.5G'],
-                    ['Segmentacja', 'Main · IoT · Guest + VPN']
-                ]
+                    ['Segmentacja', '802.1Q VLAN · Firewall'],
+                    ['Zdalny dostęp', 'VPN do środowiska labowego']
+                ],
+                cmd: '/interface vlan print detail'
             },
-            rust: {
-                foot: 'Open Source & Narzędzia CLI',
-                rows: [
-                    ['Dyski Linux', 'DiskScript (Rust CLI)'],
-                    ['Reguły plików', 'Pulse Lang (Rust DSL)'],
-                    ['Wdrożenia', 'dinstall (Debian / PVE)']
-                ]
+            diskscript: {
+                badge: 'RUST CLI',
+                badgeClass: 'block-tag',
+                title: 'DiskScript',
+                link: 'https://github.com/DevLabStudy/DiskScript',
+                external: true,
+                desc: 'Narzędzie wiersza poleceń napisane w Rust do inspekcji, obsługi i automatyzacji zadań związanych z dyskami oraz pamięciami masowymi w systemach Linux.',
+                specs: [
+                    ['Język', 'Rust (CLI)'],
+                    ['System', 'Linux Storage / Dyski'],
+                    ['Zastosowanie', 'Inspekcja i automatyzacja'],
+                    ['Licencja / Kod', 'GitHub · DevLabStudy']
+                ],
+                cmd: 'cargo run --release -- --help'
+            },
+            pulse: {
+                badge: 'RUST DSL',
+                badgeClass: 'block-tag teal',
+                title: 'Pulse Lang',
+                link: '/pulse',
+                desc: 'Autorski język reguł i silnik w Rust rozwijany z myślą o czytelnym definiowaniu zasad sortowania, filtrowania i porządkowania plików.',
+                specs: [
+                    ['Język', 'Rust (Custom DSL)'],
+                    ['Status', 'Aktywny rozwój'],
+                    ['Domena', 'Reguły i sortowanie plików'],
+                    ['Dokumentacja', 'Sekcja /pulse na portalu']
+                ],
+                cmd: 'pulse run rules.pulse --dry-run'
+            },
+            dinstall: {
+                badge: 'DEBIAN / PVE',
+                badgeClass: 'block-tag',
+                title: 'dinstall',
+                link: '/dinstall',
+                desc: 'Narzędzie instalacyjne upraszczające konfigurację środowisk systemowych, pakietów oraz powtarzalnych wdrożeń na Debianie i węzłach Proxmox VE.',
+                specs: [
+                    ['Nazwa', 'devlab-installer (dinstall)'],
+                    ['Platformy', 'Debian · Proxmox VE'],
+                    ['Cel', 'Szybkie wdrożenia CLI'],
+                    ['Dokumentacja', 'Sekcja /dinstall na portalu']
+                ],
+                cmd: 'dinstall --list-profiles'
+            },
+            orbit: {
+                badge: 'PANEL & BENCH',
+                badgeClass: 'block-tag rose',
+                title: 'Orbit · WebCraft · Bench',
+                link: '/orbit',
+                desc: 'Ekosystem obejmujący panel zarządzania Orbit, projekty webowe WebCraft oraz otwarty test bench do pomiarów wydajności i stabilności podzespołów.',
+                specs: [
+                    ['Panel', 'Orbit'],
+                    ['Strony WWW', 'WebCraft'],
+                    ['Hardware', 'Test Bench & Benchmarki'],
+                    ['Zakres', 'Sprzęt, sieć i aplikacje']
+                ],
+                cmd: 'systemctl status orbit.service'
             }
         };
 
-        var btns = tabsEl.querySelectorAll('.ins-tab');
-        btns.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                btns.forEach(function (b) {
-                    b.classList.remove('is-active');
-                    b.setAttribute('aria-selected', 'false');
-                });
-                btn.classList.add('is-active');
-                btn.setAttribute('aria-selected', 'true');
+        var items = Array.from(document.querySelectorAll('#treeNav .tree-item'));
+        var badgeEl = document.getElementById('detailBadge');
+        var titleEl = document.getElementById('detailTitle');
+        var descEl = document.getElementById('detailDesc');
+        var specsEl = document.getElementById('detailSpecs');
+        var linkEl = document.getElementById('detailLink');
+        var cmdEl = document.getElementById('detailCmd');
+        var copyBtn = document.getElementById('copyDetailCmdBtn');
 
-                var v = views[btn.getAttribute('data-view')] || views.cluster;
-                listEl.innerHTML = v.rows.map(function (r) {
-                    return '<div class="spec-row"><span class="spec-label">' + r[0] + '</span><span class="spec-value">' + r[1] + '</span></div>';
+        function selectNode(key) {
+            var data = nodes[key] || nodes.proxmox;
+            items.forEach(function (btn) {
+                var active = btn.getAttribute('data-node') === key;
+                btn.classList.toggle('is-selected', active);
+                btn.setAttribute('aria-selected', String(active));
+            });
+            if (badgeEl) {
+                badgeEl.className = data.badgeClass;
+                badgeEl.textContent = data.badge;
+            }
+            if (titleEl) titleEl.textContent = data.title;
+            if (descEl) descEl.textContent = data.desc;
+            if (linkEl) {
+                linkEl.href = data.link;
+                if (data.external) {
+                    linkEl.target = '_blank';
+                    linkEl.rel = 'noopener noreferrer';
+                    linkEl.textContent = 'Repozytorium GitHub ↗';
+                } else {
+                    linkEl.removeAttribute('target');
+                    linkEl.removeAttribute('rel');
+                    linkEl.textContent = 'Otwórz sekcję →';
+                }
+            }
+            if (specsEl) {
+                specsEl.innerHTML = data.specs.map(function (s) {
+                    return '<div class="spec-box"><small>' + s[0] + '</small><strong>' + s[1] + '</strong></div>';
                 }).join('');
-                if (footLeft) footLeft.textContent = v.foot;
+            }
+            if (cmdEl) cmdEl.textContent = data.cmd;
+        }
+
+        items.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                selectNode(btn.getAttribute('data-node'));
             });
         });
+
+        if (copyBtn && cmdEl) {
+            copyBtn.addEventListener('click', function () {
+                var text = cmdEl.textContent || '';
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text);
+                }
+                var prev = copyBtn.textContent;
+                copyBtn.textContent = '✓ Skopiowano';
+                setTimeout(function () { copyBtn.textContent = prev; }, 1600);
+            });
+        }
     })();
 
-    /* FILTROWANIE MODUŁÓW W MATRYCY */
+    /* FILTRY KATEGORII WPISÓW + PRZEŁĄCZNIK WIDOKU + WYSZUKIWARKA */
     (function () {
-        var bar = document.getElementById('matrixFilterBar');
-        var cards = Array.from(document.querySelectorAll('#bentoCardsGrid .module-card'));
-        if (!bar || !cards.length) return;
+        var pillsWrap = document.getElementById('entryFilterPills');
+        var container = document.getElementById('postsContainer');
+        var toggleBtn = document.getElementById('toggleViewModeBtn');
+        var searchInput = document.getElementById('hubSearchInput');
+        var treeItems = Array.from(document.querySelectorAll('#treeNav .tree-item'));
+        var cards = Array.from(document.querySelectorAll('#postsContainer .entry-card'));
 
-        var btns = bar.querySelectorAll('.filter-tab');
-        btns.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                btns.forEach(function (b) { b.classList.remove('is-active'); });
-                btn.classList.add('is-active');
-                var cat = btn.getAttribute('data-filter');
-                cards.forEach(function (c) {
-                    var show = cat === 'all' || c.getAttribute('data-cat') === cat;
-                    c.classList.toggle('is-hidden', !show);
-                });
+        var activeCat = 'WSZYSTKIE';
+        var query = '';
+
+        function applyFilters() {
+            var q = query.trim().toLowerCase();
+
+            treeItems.forEach(function (item) {
+                var hay = (item.getAttribute('data-search') || '') + ' ' + item.textContent.toLowerCase();
+                var match = !q || hay.indexOf(q) !== -1;
+                item.classList.toggle('is-hidden', !match);
             });
-        });
-    })();
 
-    /* FILTROWANIE KATEGORII W DZIENNIKU */
-    (function () {
-        var strip = document.getElementById('catBar');
-        var rows = Array.from(document.querySelectorAll('#postsStack .post-row'));
-        if (!strip || !rows.length) return;
-
-        var cats = [];
-        rows.forEach(function (r) {
-            var c = r.getAttribute('data-cat');
-            if (c && cats.indexOf(c) === -1) cats.push(c);
-        });
-        if (cats.length < 2) return;
-
-        ['WSZYSTKIE'].concat(cats).forEach(function (key, idx) {
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'cat-btn' + (idx === 0 ? ' active' : '');
-            btn.textContent = key;
-            btn.addEventListener('click', function () {
-                strip.querySelectorAll('.cat-btn').forEach(function (b) { b.classList.remove('active'); });
-                btn.classList.add('active');
-                rows.forEach(function (r) {
-                    var match = key === 'WSZYSTKIE' || r.getAttribute('data-cat') === key;
-                    r.classList.toggle('is-hidden', !match);
-                });
+            cards.forEach(function (card) {
+                var cat = card.getAttribute('data-cat') || 'LOG';
+                var hay = (card.getAttribute('data-search') || '') + ' ' + card.textContent.toLowerCase();
+                var catOk = activeCat === 'WSZYSTKIE' || cat === activeCat;
+                var qOk = !q || hay.indexOf(q) !== -1;
+                card.classList.toggle('is-hidden', !(catOk && qOk));
             });
-            strip.appendChild(btn);
-        });
+        }
+
+        if (pillsWrap && cards.length) {
+            var cats = [];
+            cards.forEach(function (c) {
+                var cat = c.getAttribute('data-cat');
+                if (cat && cats.indexOf(cat) === -1) cats.push(cat);
+            });
+            if (cats.length >= 2) {
+                ['WSZYSTKIE'].concat(cats).forEach(function (key, idx) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'chip-btn' + (idx === 0 ? ' is-active' : '');
+                    btn.textContent = key;
+                    btn.addEventListener('click', function () {
+                        activeCat = key;
+                        pillsWrap.querySelectorAll('.chip-btn').forEach(function (b) { b.classList.remove('is-active'); });
+                        btn.classList.add('is-active');
+                        applyFilters();
+                    });
+                    pillsWrap.appendChild(btn);
+                });
+            }
+        }
+
+        if (toggleBtn && container) {
+            toggleBtn.addEventListener('click', function () {
+                var compact = container.classList.toggle('is-compact');
+                toggleBtn.setAttribute('aria-pressed', String(compact));
+                toggleBtn.textContent = compact ? 'Widok: Lista' : 'Widok: Karty';
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                query = searchInput.value || '';
+                applyFilters();
+            });
+        }
     })();
 
     /* LICZNIK SUBSKRYBENTÓW YOUTUBE */
