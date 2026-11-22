@@ -1,100 +1,122 @@
 [
   {
-    "title": "HomeLab & RACK (Proxmox VE, MikroTik, Cisco)",
+    "title": "HomeLab i RACK (Proxmox VE, MikroTik, Cisco)",
     "url": "/homelab",
     "type": "STRONA",
     "category": "Infrastruktura",
-    "desc": "Dokumentacja klastra Proxmox VE, szaf RACK 10\"/19\" oraz segmentacji VLAN."
+    "keywords": ["homelab", "proxmox", "pve", "rack", "szafa", "klaster", "mikrotik", "cisco", "vlan", "sieci", "lanberg"],
+    "desc": "Dokumentacja klastra Proxmox VE, szaf RACK 10\" i 19\" oraz segmentacji VLAN."
   },
   {
-    "title": "Poradniki & Dokumentacja PDF (Serwer FTP na Debianie)",
+    "title": "Sieci VLAN i MikroTik",
+    "url": "/homelab",
+    "type": "STRONA",
+    "category": "Sieci",
+    "keywords": ["vlan", "802.1q", "mikrotik", "hex", "routing", "firewall", "dhcp", "goście", "iot", "switch", "przełącznik"],
+    "desc": "Segmentacja ruchu w VLAN-ach, routing i reguły firewall na MikroTiku oraz przełącznikach Cisco, D-Link i Lanberg."
+  },
+  {
+    "title": "Poradniki i dokumentacja PDF",
     "url": "/poradniki",
     "type": "PORADNIK",
     "category": "Linux",
-    "desc": "Poradniki techniczne oraz materiały PDF do pobrania i czytania."
+    "keywords": ["poradnik", "pdf", "instrukcja", "ftp", "vsftpd", "debian", "windows", "serwer", "pobierz"],
+    "desc": "Poradniki krok po kroku, w tym serwer FTP na Debianie i połączenie z Windows 11, do czytania i pobrania w PDF."
   },
   {
-    "title": "DiskScript — Narzędzie dyskowe CLI w Rust",
+    "title": "DiskScript: narzędzie dyskowe CLI w Rust",
     "url": "https://github.com/DevLabStudy/DiskScript",
     "type": "NARZĘDZIE",
     "category": "Rust CLI",
-    "desc": "Inspekcja i automatyzacja operacji na dyskach i partycjach w Linuksie."
+    "keywords": ["diskscript", "rust", "dysk", "dyski", "partycje", "cli", "linux", "storage", "github"],
+    "desc": "Narzędzie wiersza poleceń w Rust do inspekcji dysków i partycji oraz automatyzacji operacji na dyskach w Linuksie."
   },
   {
-    "title": "Pulse Lang — Język reguł w Rust",
+    "title": "Pulse Lang: język dziedzinowy w Rust",
     "url": "/pulse",
     "type": "PROJEKT",
     "category": "Rust DSL",
-    "desc": "Autorski język dziedzinowy (DSL) do sortowania i filtrowania plików."
+    "keywords": ["pulse", "lang", "dsl", "rust", "język", "jezyk", "domain"],
+    "desc": "Autorski język dziedzinowy (DSL) napisany w Rust. Szczegóły i dokumentacja w sekcji projektu."
   },
   {
-    "title": "devlab-installer (dinstall)",
+    "title": "dinstall: CLI do instalacji Debian i Proxmox VE",
     "url": "/dinstall",
     "type": "PROJEKT",
-    "category": "Debian/PVE",
-    "desc": "Instalator pakietów i profili konfiguracyjnych dla Debiana i Proxmox VE."
+    "category": "Debian i PVE",
+    "keywords": ["dinstall", "installer", "instalator", "debian", "proxmox", "pve", "cli", "pakiety", "wdrożenie"],
+    "desc": "Narzędzie do powtarzalnych instalacji i konfiguracji na Debianie oraz węzłach Proxmox VE."
   },
   {
     "title": "ScriptCraft CLI",
     "url": "/script",
     "type": "PROJEKT",
     "category": "Automatyzacja",
-    "desc": "Zestaw narzędzi i skryptów wiersza poleceń w Rust i Bash."
+    "keywords": ["scriptcraft", "cli", "skrypt", "skrypty", "bash", "rust", "automatyzacja"],
+    "desc": "Zestaw narzędzi i skryptów wiersza poleceń do automatyzacji w Rust i Bashu."
   },
   {
-    "title": "Testy & Benchmarki sprzętowe",
+    "title": "Testy i benchmarki sprzętu",
     "url": "/benchmarks",
     "type": "STRONA",
-    "category": "Hardware",
-    "desc": "Pomiary wydajności, temperatur i stabilności podzespołów z test bencha."
+    "category": "Sprzęt",
+    "keywords": ["benchmark", "benchmarki", "testy", "wydajność", "test", "pomiary", "procesor", "karta graficzna", "gpu", "cpu", "dysk"],
+    "desc": "Pomiary wydajności i stabilności podzespołów oraz opis metody testów."
   },
   {
-    "title": "Linux & Administracja Serwerami",
+    "title": "Linux i administracja serwerami",
     "url": "/linux",
     "type": "STRONA",
     "category": "SysAdmin",
+    "keywords": ["linux", "debian", "serwer", "administracja", "sysadmin", "usługi", "systemd", "terminal", "powłoka", "bash"],
     "desc": "Konfiguracja usług, powłoki, bezpieczeństwa i sieci w Linuksie."
   },
   {
-    "title": "Dyski & Pamięć masowa (NAS / DAS / Fygo OS)",
+    "title": "Dyski i pamięć masowa (NAS, FygoOS)",
     "url": "/disk",
     "type": "STRONA",
     "category": "Storage",
-    "desc": "Macierze dyskowe, partycjonowanie, kopie zapasowe i systemy plików."
+    "keywords": ["dysk", "dyski", "nas", "fygoos", "fygo", "storage", "partycje", "kopie zapasowe", "backup", "zfs", "raid"],
+    "desc": "Pamięć masowa w homelabie, partycjonowanie, kopie zapasowe i systemy plików."
   },
   {
-    "title": "Orbit — Panel zarządzania i monitoring",
+    "title": "Orbit: panel zarządzania i monitoringu",
     "url": "/orbit",
     "type": "PROJEKT",
     "category": "Aplikacja",
-    "desc": "Panel zarządzania kontenerami, usługami i stanem środowiska."
+    "keywords": ["orbit", "panel", "dashboard", "monitoring", "aplikacja", "android", "pc"],
+    "desc": "Panel do zarządzania i monitoringu, w wersji na PC. Wersja mobilna jest w przygotowaniu."
   },
   {
-    "title": "WebCraft Studio — Tworzenie stron WWW",
+    "title": "WebCraft Studio: strony WWW",
     "url": "/webcraft",
     "type": "USŁUGA",
     "category": "Web",
-    "desc": "Projektowanie i wdrażanie szybkich stron internetowych."
+    "keywords": ["webcraft", "strony", "www", "web", "strona", "wizytówka", "portfolio", "saas", "abonament"],
+    "desc": "Projektowanie i wdrażanie stron wizytówkowych, portfolio i aplikacji webowych."
   },
   {
-    "title": "O autorze — Tobiasz Kajzer",
+    "title": "O autorze: Tobiasz Kajzer",
     "url": "/tobiasz/",
     "type": "INFO",
     "category": "Profil",
-    "desc": "Kim jestem, historia labu DevLabStudy, certyfikaty oraz Media Kit."
+    "keywords": ["tobiasz", "kajzer", "autor", "o mnie", "kim jestem", "media kit", "kontakt"],
+    "desc": "Kim jestem, czym zajmuje się DevLabStudy i gdzie znajdziesz materiały do współpracy."
   },
   {
-    "title": "Partnerzy i Współpraca",
+    "title": "Partnerzy i współpraca",
     "url": "/sponsors",
     "type": "INFO",
     "category": "Współpraca",
-    "desc": "Partnerzy projektu (Lanberg, Fygo OS) i możliwości współpracy testowej."
+    "keywords": ["partnerzy", "sponsorzy", "współpraca", "wspolpraca", "lanberg", "fygoos", "tapelark", "kod rabatowy", "afiliacja"],
+    "desc": "Partnerzy projektu (Lanberg, FygoOS, Tapelark) oraz zasady współpracy testowej."
   },
   {
-    "title": "Blog i Dziennik Techniczny",
+    "title": "Blog i dziennik techniczny",
     "url": "/blog",
     "type": "BLOG",
     "category": "Wpisy",
-    "desc": "Wszystkie wpisy, aktualizacje prac i notatki z labu."
+    "keywords": ["blog", "wpisy", "dziennik", "notatki", "newsy", "aktualności", "log"],
+    "desc": "Wszystkie wpisy, aktualizacje prac i notatki z laboratorium."
   }
 ]
