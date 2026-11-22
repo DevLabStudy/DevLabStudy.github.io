@@ -25,7 +25,7 @@
     <meta name="twitter:description" content="{{ page.description | default: 'Dokumentuję rozbudowę środowiska homelab (Cisco, MikroTik, Proxmox VE), konfigurację sieci LAN/VLAN oraz zarządzanie pamięcią masową.' }}" />
     <meta name="twitter:image" content="{{ site.url }}/assets/images/social-preview.webp" />
 
-    <!-- Dynamiczny SVG Favicon -->
+    <!-- Dynamiczny SVG favicon (kolor akcentu aktualizowany przez assets/js/theme-lang.js) -->
     <link rel="icon" type="image/svg+xml" id="dynamicFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090d16'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='%232563eb' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='%232563eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/></svg>">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.webp">
 
@@ -36,23 +36,33 @@
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     </noscript>
 
-    <!-- Style bazowe, motywów i i18n -->
+    <!-- Style bazowe, system projektowy, motywy z assets/themes/ i i18n -->
     <link rel="stylesheet" href="{{ '/assets/css/tailwind.min.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
-    <link id="theme-stylesheet" rel="stylesheet" href="{{ '/assets/themes/light-tech.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ '/assets/css/design-system.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
+    <link id="theme-stylesheet" rel="stylesheet" href="{{ '/assets/themes/dark-cyber.css' | relative_url }}?v={{ site.time | date: '%s' }}" data-version="{{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}?v={{ site.time | date: '%s' }}" media="print" onload="this.media='all'">
     <noscript>
         <link rel="stylesheet" href="{{ '/assets/css/tailwind.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-        <link rel="stylesheet" href="{{ '/assets/themes/light-tech.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+        <link rel="stylesheet" href="{{ '/assets/css/design-system.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+        <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+        <link rel="stylesheet" href="{{ '/assets/themes/dark-cyber.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+        <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     </noscript>
-
-    <!-- Natychmiastowe zastosowanie zapisanego motywu -->
+    <!-- Natychmiastowe zastosowanie zapisanego motywu i języka (przed pierwszym malowaniem, bez zapytań sieciowych) -->
     <script>
         (function () {
-            const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
-            const link = document.getElementById('theme-stylesheet');
-            if (link) {
-                link.href = `{{ "/assets/themes/" | relative_url }}${savedTheme}.css?v={{ site.time | date: '%s' }}`;
-            }
+            try {
+                const savedTheme = localStorage.getItem('devlab_theme') || 'dark-cyber';
+                const link = document.getElementById('theme-stylesheet');
+                if (link) {
+                    link.href = `{{ "/assets/themes/" | relative_url }}${savedTheme}.css?v={{ site.time | date: '%s' }}`;
+                }
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                const supportedLangs = ['pl', 'en', 'de', 'fr', 'es', 'it', 'cs', 'uk'];
+                const savedLang = localStorage.getItem('devlab_lang') || 'pl';
+                document.documentElement.lang = supportedLangs.includes(savedLang) ? savedLang : 'pl';
+            } catch (_) {}
         })();
     </script>
 
@@ -111,20 +121,19 @@
         });
         window.addEventListener('load', () => setTimeout(loadAnalyticsScripts, 5500));
     </script>
-
     <style>
         :where(:root) {
-            --bg-body: #f1f5f9;
-            --bg-nav: rgba(255, 255, 255, 0.92);
-            --text-main: #090d16;
-            --text-muted: #334155;
-            --border: rgba(15, 23, 42, 0.12);
-            --border-strong: rgba(15, 23, 42, 0.22);
-            --accent-primary: #2563eb;
-            --accent-secondary: #0d9488;
-            --accent-contrast: #e11d48;
-            --card-bg: #ffffff;
-            --card-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.12);
+            --bg-body: #f4f1ea;
+            --bg-nav: rgba(244, 241, 234, 0.92);
+            --text-main: #1c1917;
+            --text-muted: #57534e;
+            --border: rgba(28, 25, 23, 0.22);
+            --border-strong: rgba(28, 25, 23, 0.35);
+            --accent-primary: #1d4ed8;
+            --accent-secondary: #0f766e;
+            --accent-contrast: #be123c;
+            --card-bg: #fcfbfa;
+            --card-shadow: 0 4px 16px -2px rgba(28, 25, 23, 0.08), 0 1px 3px rgba(28, 25, 23, 0.05);
             --fx: 50%;
             --fy: 50%;
             --ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
@@ -195,71 +204,6 @@
             outline-offset: 2px;
         }
 
-        /* ANIMACJE LAYOUTU */
-        @keyframes terminalBlink {
-            0%, 50% { opacity: 1; }
-            50.1%, 100% { opacity: 0; }
-        }
-
-        @keyframes dockSlideIn {
-            0% {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes pulsePing {
-            0% {
-                transform: scale(1);
-                opacity: 0.7;
-            }
-            75%, 100% {
-                transform: scale(2.05);
-                opacity: 0;
-            }
-        }
-
-        @keyframes popReveal {
-            0% {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes sheenSweep {
-            0% {
-                transform: translateX(-140%) skewX(-20deg);
-            }
-            45%, 100% {
-                transform: translateX(260%) skewX(-20deg);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce), (max-width: 900px) {
-            .nav-brand::after,
-            .wa-float-btn::before {
-                animation: none !important;
-                display: none !important;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-
         .notranslate, [translate="no"] {
             translate: none;
         }
@@ -278,56 +222,74 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 0.72rem 1.15rem !important;
-            border-radius: 999px !important;
-            font-family: 'JetBrains Mono', monospace !important;
-            font-weight: 800 !important;
-            font-size: 0.74rem !important;
-            line-height: 1.2 !important;
-            text-decoration: none !important;
+            padding: 0.72rem 1.15rem;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.74rem;
+            line-height: 1.2;
+            text-decoration: none;
             text-transform: uppercase;
             letter-spacing: 0.45px;
-            transition: transform 0.16s var(--ease-spring), background-color 0.18s ease, color 0.18s ease !important;
+            transition: transform 0.16s var(--ease-spring), background-color 0.18s ease, color 0.18s ease;
             will-change: transform;
         }
 
         .btn-patreon, .btn-vinted, .btn-olx,
         .dashboard a[href*="patreon.com"], .dashboard a[href*="vinted.pl"], .dashboard a[href*="olx.pl"] {
-            background: color-mix(in srgb, var(--accent-primary) 12%, var(--card-bg)) !important;
-            border: 1px solid var(--accent-primary) !important;
-            color: var(--text-main) !important;
+            background: color-mix(in srgb, var(--accent-primary) 12%, var(--card-bg));
+            border: 1px solid var(--accent-primary);
+            color: var(--text-main);
         }
-
-            .btn-patreon:hover, .btn-vinted:hover, .btn-olx:hover,
-            .dashboard a[href*="patreon.com"]:hover, .dashboard a[href*="vinted.pl"]:hover, .dashboard a[href*="olx.pl"]:hover {
-                background: var(--accent-primary) !important;
-                color: #ffffff !important;
-                transform: translate3d(0, -2px, 0);
-            }
-
-            .btn-patreon:active, .btn-vinted:active, .btn-olx:active,
-            .dashboard a[href*="patreon.com"]:active, .dashboard a[href*="vinted.pl"]:active, .dashboard a[href*="olx.pl"]:active {
-                transform: translate3d(0, 1px, 0) scale(0.97);
-            }
 
         .btn-buymeacoffee, .btn-allegro,
         .dashboard a[href*="buymeacoffee.com"], .dashboard a[href*="allegro.pl"], .dashboard a[href*="allegrolokalnie.pl"] {
-            background: color-mix(in srgb, var(--accent-secondary) 12%, var(--card-bg)) !important;
-            border: 1px solid var(--accent-secondary) !important;
-            color: var(--text-main) !important;
+            background: color-mix(in srgb, var(--accent-secondary) 12%, var(--card-bg));
+            border: 1px solid var(--accent-secondary);
+            color: var(--text-main);
+        }
+        /* ANIMACJE LAYOUTU */
+        @keyframes terminalBlink {
+            0%, 50% { opacity: 1; }
+            50.1%, 100% { opacity: 0; }
         }
 
-            .btn-buymeacoffee:hover, .btn-allegro:hover,
-            .dashboard a[href*="buymeacoffee.com"]:hover, .dashboard a[href*="allegro.pl"]:hover, .dashboard a[href*="allegrolokalnie.pl"]:hover {
-                background: var(--accent-secondary) !important;
-                color: #ffffff !important;
-                transform: translate3d(0, -2px, 0);
-            }
+        @keyframes dockSlideIn {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
 
-            .btn-buymeacoffee:active, .btn-allegro:active,
-            .dashboard a[href*="buymeacoffee.com"]:active, .dashboard a[href*="allegro.pl"]:active, .dashboard a[href*="allegrolokalnie.pl"]:active {
-                transform: translate3d(0, 1px, 0) scale(0.97);
+        @keyframes pulsePing {
+            0% { transform: scale(1); opacity: 0.7; }
+            75%, 100% { transform: scale(2.05); opacity: 0; }
+        }
+
+        @keyframes popReveal {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes sheenSweep {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            45%, 100% { transform: translateX(260%) skewX(-20deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce), (max-width: 900px) {
+            .nav-brand::after,
+            .wa-float-btn::before {
+                animation: none !important;
+                display: none !important;
             }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
 
         /* PŁYWAJĄCY DOCK NAWIGACYJNY */
         .dock-shell {
@@ -358,10 +320,10 @@
             transition: box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
-            .navbar.is-scrolled {
-                box-shadow: 0 14px 32px -12px color-mix(in srgb, var(--accent-primary) 22%, rgba(15, 23, 42, 0.22));
-                border-color: color-mix(in srgb, var(--accent-primary) 38%, var(--border-strong));
-            }
+        .navbar.is-scrolled {
+            box-shadow: 0 14px 32px -12px color-mix(in srgb, var(--accent-primary) 22%, rgba(15, 23, 42, 0.22));
+            border-color: color-mix(in srgb, var(--accent-primary) 38%, var(--border-strong));
+        }
 
         .nav-brand {
             position: relative;
@@ -382,28 +344,12 @@
             transition: transform 0.2s var(--ease-spring);
         }
 
-            .nav-brand::after {
-                content: "";
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                width: 45%;
-                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-                animation: sheenSweep 6s ease-in-out infinite;
-                pointer-events: none;
-            }
-
-            .nav-brand:hover {
-                transform: scale(1.02);
-            }
-
-            .nav-brand svg {
-                width: 16px;
-                height: 16px;
-                stroke: #ffffff;
-                flex-shrink: 0;
-            }
-
+        .nav-brand svg {
+            width: 16px;
+            height: 16px;
+            stroke: #ffffff;
+            flex-shrink: 0;
+        }
         .terminal-cursor {
             display: inline-block;
             width: 6px;
@@ -444,15 +390,15 @@
             transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
         }
 
-            .mobile-menu-toggle:active {
-                transform: scale(0.94);
-            }
+        .mobile-menu-toggle:active {
+            transform: scale(0.94);
+        }
 
-            .mobile-menu-toggle svg {
-                width: 19px;
-                height: 19px;
-                stroke: var(--accent-primary);
-            }
+        .mobile-menu-toggle svg {
+            width: 19px;
+            height: 19px;
+            stroke: var(--accent-primary);
+        }
 
         .nav-link-btn {
             text-decoration: none;
@@ -472,51 +418,261 @@
             will-change: transform;
         }
 
-            .nav-link-btn:hover, .dropdown:hover > .nav-link-btn {
-                color: var(--text-main);
-                background: color-mix(in srgb, var(--text-main) 6%, transparent);
-                transform: translate3d(0, -1px, 0);
-            }
-
-            .nav-link-btn:active {
-                transform: scale(0.96);
-            }
-
-            .nav-link-btn.active-page {
-                color: var(--accent-primary);
-                background: color-mix(in srgb, var(--accent-primary) 13%, transparent);
-                border-color: color-mix(in srgb, var(--accent-primary) 35%, transparent);
-                font-weight: 800;
-            }
+        .nav-link-btn.active-page {
+            color: var(--accent-primary);
+            background: color-mix(in srgb, var(--accent-primary) 13%, transparent);
+            border-color: color-mix(in srgb, var(--accent-primary) 35%, transparent);
+            font-weight: 800;
+        }
 
         .nav-controls {
             display: flex;
             align-items: center;
-            gap: 5px;
-            background: color-mix(in srgb, var(--text-main) 4%, transparent);
-            padding: 4px 6px;
-            border-radius: 13px;
-            border: 1px solid var(--border);
+            gap: 6px;
         }
 
-        .ui-select {
-            background: var(--card-bg);
+        .control-pill-btn {
+            background: color-mix(in srgb, var(--card-bg) 80%, transparent);
             color: var(--text-main);
             border: 1px solid var(--border);
-            border-radius: 9px;
-            padding: 5px 7px;
+            border-radius: 999px;
+            padding: 5px 10px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             cursor: pointer;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: all 0.16s ease;
+            white-space: nowrap;
         }
 
-            .ui-select:hover, .ui-select:focus {
-                border-color: var(--accent-primary);
-                box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 20%, transparent);
+        .control-pill-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+        /* OKNA MODALNE (THEME & LANGUAGE) */
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .settings-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            transition: opacity 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        .settings-modal.is-open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .settings-modal-dialog {
+            background: var(--card-bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            width: 100%;
+            max-width: 660px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0.96) translate3d(0, 10px, 0);
+            transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        .settings-modal.is-open .settings-modal-dialog {
+            transform: scale(1) translate3d(0, 0, 0);
+        }
+
+        .modal-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: color-mix(in srgb, var(--bg-body) 60%, var(--card-bg));
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-header p {
+            margin: 3px 0 0 0;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .modal-close-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: calc(88vh - 80px);
+        }
+        /* GRID MOTYWÓW */
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .themes-grid {
+                grid-template-columns: 1fr;
             }
+            .settings-modal {
+                align-items: flex-end;
+                padding: 0;
+            }
+            .settings-modal-dialog {
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+                max-height: 85vh;
+            }
+        }
+
+        .theme-choice-card {
+            background: color-mix(in srgb, var(--text-main) 3%, var(--card-bg));
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.18s ease;
+            text-align: left;
+            width: 100%;
+        }
+
+        .theme-card-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .palette-swatch {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-body);
+        }
+
+        .swatch-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .theme-title-text {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            display: block;
+        }
+
+        .theme-desc-text {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            display: block;
+        }
+
+        .theme-check-icon {
+            opacity: 0;
+            color: var(--accent-primary);
+            transition: opacity 0.18s ease;
+            flex-shrink: 0;
+        }
+
+        .theme-choice-card.active .theme-check-icon {
+            opacity: 1;
+        }
+        /* GRID JĘZYKÓW */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .lang-choice-card {
+            background: color-mix(in srgb, var(--text-main) 3%, var(--card-bg));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: all 0.18s ease;
+            text-align: left;
+            width: 100%;
+        }
+
+        .lang-flag-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+            color: var(--accent-primary);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        }
+
+        .lang-name-native {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            display: block;
+        }
+
+        .lang-name-en {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            display: block;
+        }
 
         .dropdown {
             position: relative;
@@ -536,86 +692,25 @@
             z-index: 1050;
         }
 
-        @media (min-width: 1181px) {
-            .dropdown:hover .dropdown-content,
-            .dropdown:focus-within .dropdown-content {
-                opacity: 1;
-                visibility: visible;
-                transform: translate(-50%, 0) scale(1);
-            }
-        }
-
-        .dropdown-links-wrapper {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-strong);
-            border-radius: 16px;
-            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.2);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            padding: 6px;
-            gap: 2px;
-        }
-
-        .dropdown-content a, .dropdown-content .disabled-link {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            color: var(--text-main);
-            padding: 9px 12px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            transition: background-color 0.16s ease, color 0.16s ease, transform 0.18s var(--ease-spring);
-        }
-
-            .dropdown-content a:hover {
-                color: var(--accent-primary);
-                background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-                transform: translateX(3px);
-            }
-
-        .badge-work {
-            font-size: 0.58rem;
-            background: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
-            color: var(--accent-secondary);
-            padding: 2px 6px;
-            border-radius: 999px;
-            border: 1px solid color-mix(in srgb, var(--accent-secondary) 30%, transparent);
-            font-family: 'JetBrains Mono', monospace;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
         .disabled-link {
             color: var(--text-muted);
             cursor: default;
             position: relative;
         }
 
-            .disabled-link .link-text {
-                transition: opacity 0.2s ease;
-            }
+        .disabled-link .link-text {
+            transition: opacity 0.2s ease;
+        }
 
-            .disabled-link .beta-hover-text {
-                position: absolute;
-                left: 12px;
-                opacity: 0;
-                color: var(--accent-secondary);
-                font-family: 'JetBrains Mono', monospace;
-                font-size: 0.7rem;
-            }
-
-            .disabled-link:hover .link-text {
-                opacity: 0;
-            }
-
-            .disabled-link:hover .beta-hover-text {
-                opacity: 1;
-            }
-
-        /* OBSZAR ROBOCZY W RAMIE WORKSPACE */
+        .disabled-link .beta-hover-text {
+            position: absolute;
+            left: 12px;
+            opacity: 0;
+            color: var(--accent-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+        }
+        /* OBSZAR ROBOCZY */
         .workspace-outer {
             width: 100%;
             max-width: 1520px;
@@ -683,10 +778,9 @@
             flex-wrap: wrap;
         }
 
-            .footer-brand-heading .accent-slash {
-                color: var(--accent-secondary);
-            }
-
+        .footer-brand-heading .accent-slash {
+            color: var(--accent-secondary);
+        }
         .footer-command-rail p {
             margin: 0;
             max-width: 68ch;
@@ -722,25 +816,11 @@
             will-change: transform;
         }
 
-            .footer-pill-btn:hover {
-                transform: translate3d(0, -2px, 0);
-                border-color: var(--accent-primary);
-                color: var(--accent-primary);
-            }
-
-            .footer-pill-btn:active {
-                transform: translate3d(0, 1px, 0) scale(0.97);
-            }
-
-            .footer-pill-btn.primary-pill {
-                background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-                color: #ffffff;
-                border-color: transparent;
-            }
-
-                .footer-pill-btn.primary-pill:hover {
-                    color: #ffffff;
-                }
+        .footer-pill-btn.primary-pill {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
+            border-color: transparent;
+        }
 
         .footer-grid {
             display: grid;
@@ -758,120 +838,88 @@
             transition: transform 0.22s var(--ease-spring), border-color 0.2s ease;
         }
 
-            .footer-col:hover {
-                transform: translateY(-2px);
-                border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
-            }
+        .footer-col h3 {
+            position: relative;
+            color: var(--text-main);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            margin: 0 0 14px;
+            letter-spacing: 0.9px;
+            font-weight: 800;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
 
-            .footer-col h3 {
-                position: relative;
-                color: var(--text-main);
-                font-size: 0.76rem;
-                text-transform: uppercase;
-                margin: 0 0 14px;
-                letter-spacing: 0.9px;
-                font-weight: 800;
-                padding-bottom: 10px;
-                border-bottom: 1px solid var(--border);
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-            }
+        .footer-col h3::after {
+            content: "01";
+            font-size: 0.66rem;
+            color: var(--accent-primary);
+        }
 
-                .footer-col h3::after {
-                    content: "01";
-                    font-size: 0.66rem;
-                    color: var(--accent-primary);
-                }
+        .footer-col:nth-child(2) h3::after {
+            content: "02";
+            color: var(--accent-secondary);
+        }
 
-            .footer-col:nth-child(2) h3::after {
-                content: "02";
-                color: var(--accent-secondary);
-            }
+        .footer-col:nth-child(3) h3::after {
+            content: "03";
+            color: var(--accent-contrast);
+        }
 
-            .footer-col:nth-child(3) h3::after {
-                content: "03";
-                color: var(--accent-contrast);
-            }
+        .footer-col p {
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.6;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
 
-            .footer-col p {
-                position: relative;
-                color: var(--text-muted);
-                font-size: 0.8rem;
-                line-height: 1.6;
-                margin: 0;
-                font-family: 'Inter', sans-serif;
-            }
+        .footer-col ul {
+            margin: 14px 0 0 0;
+            padding: 0;
+            list-style: none;
+        }
 
-            .footer-col ul {
-                position: relative;
-                list-style: none;
-                padding: 0;
-                margin: 0;
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-            }
+        .footer-col ul li {
+            margin: 6px 0;
+        }
 
-                .footer-col ul a {
-                    color: var(--text-muted);
-                    font-size: 0.82rem;
-                    transition: color 0.16s ease, transform 0.2s var(--ease-spring);
-                    font-family: 'Inter', sans-serif;
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 7px;
-                }
-
-                    .footer-col ul a::before {
-                        content: "›";
-                        color: var(--accent-primary);
-                        font-weight: 900;
-                    }
-
-                    .footer-col ul a:hover {
-                        color: var(--accent-primary);
-                        transform: translateX(4px);
-                    }
+        .footer-col ul li a {
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+        }
 
         .social-icons-grid {
-            position: relative;
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 14px;
+            gap: 10px;
+            margin-top: 10px;
         }
 
         .social-icon-btn {
-            width: 38px;
-            height: 38px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-strong);
-            border-radius: 12px;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-main);
-            transition: transform 0.16s var(--ease-spring), background-color 0.16s ease, color 0.16s ease;
-            will-change: transform;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            background: var(--card-bg);
+            cursor: pointer;
+            transition: transform 0.16s var(--ease-spring), color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
         }
 
-            .social-icon-btn svg {
-                width: 15px;
-                height: 15px;
-                fill: currentColor;
-            }
-
-            .social-icon-btn:hover {
-                background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-                color: #ffffff;
-                border-color: transparent;
-                transform: translate3d(0, -2px, 0);
-            }
-
-            .social-icon-btn:active {
-                transform: scale(0.92);
-            }
+        .social-icon-btn svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+        }
 
         .footer-bottom-strip {
             display: flex;
@@ -894,14 +942,10 @@
             align-items: center;
         }
 
-            .footer-sublinks-bar a {
-                color: var(--text-muted);
-                transition: color 0.16s ease;
-            }
-
-                .footer-sublinks-bar a:hover {
-                    color: var(--accent-primary);
-                }
+        .footer-sublinks-bar a {
+            color: var(--text-muted);
+            transition: color 0.16s ease;
+        }
 
         .footer-meta-bar {
             display: flex;
@@ -913,15 +957,11 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-            .footer-meta-bar span, .footer-meta-bar a {
-                color: var(--text-main);
-                font-weight: 700;
-            }
-
-                .footer-meta-bar a:hover {
-                    color: var(--accent-primary);
-                }
-
+        .footer-meta-bar span,
+        .footer-meta-bar a {
+            color: var(--text-main);
+            font-weight: 700;
+        }
         /* BANER COOKIES */
         #cookieBanner {
             display: none;
@@ -973,15 +1013,15 @@
             cursor: pointer;
         }
 
-            .wa-rotating-bubble span:first-child {
-                color: var(--accent-primary);
-                display: block;
-                font-size: 0.64rem;
-                font-weight: 800;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                margin-bottom: 2px;
-            }
+        .wa-rotating-bubble span:first-child {
+            color: var(--accent-primary);
+            display: block;
+            font-size: 0.64rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
 
         .wa-float-btn {
             position: relative;
@@ -995,32 +1035,25 @@
             justify-content: center;
             box-shadow: 0 8px 20px rgba(21, 128, 61, 0.36);
             cursor: pointer;
-            transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
             border: none;
             flex-shrink: 0;
         }
 
-            .wa-float-btn::before {
-                content: "";
-                position: absolute;
-                inset: -4px;
-                border-radius: 50%;
-                border: 2px solid color-mix(in srgb, #16a34a 50%, transparent);
-                animation: pulsePing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-                pointer-events: none;
-            }
+        .wa-float-btn::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid color-mix(in srgb, #16a34a 50%, transparent);
+            animation: pulsePing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+            pointer-events: none;
+        }
 
-            .wa-float-btn:hover {
-                transform: scale(1.06);
-                background-color: #166534;
-            }
-
-            .wa-float-btn svg {
-                width: 24px;
-                height: 24px;
-                fill: currentColor;
-            }
-
+        .wa-float-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
         .wa-chat-box {
             display: none;
             position: absolute;
@@ -1035,10 +1068,10 @@
             flex-direction: column;
         }
 
-            .wa-chat-box.is-open {
-                display: flex;
-                animation: popReveal 0.22s var(--ease-smooth) both;
-            }
+        .wa-chat-box.is-open {
+            display: flex;
+            animation: popReveal 0.22s var(--ease-smooth) both;
+        }
 
         .wa-chat-header {
             background: var(--bg-body);
@@ -1097,36 +1130,33 @@
 
         .wa-msg-bubble {
             background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent);
             color: var(--text-main);
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 0.82rem;
-            line-height: 1.45;
-            margin-bottom: 12px;
-        }
-
-        .wa-start-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: #15803d;
-            color: #ffffff;
-            font-weight: 800;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
             padding: 10px;
             border-radius: 9px;
             text-transform: uppercase;
             transition: background-color 0.2s ease;
+            font-size: 0.76rem;
+            font-family: 'Inter', sans-serif;
         }
 
-            .wa-start-btn:hover {
-                background: #166534;
-            }
-
-        /* RESPANSYWNOŚĆ DLA URZĄDZEŃ MOBILNYCH */
+        .wa-start-btn {
+            display: block;
+            background: #15803d;
+            color: #ffffff;
+            border: none;
+            padding: 10px;
+            border-radius: 9px;
+            text-transform: uppercase;
+            transition: background-color 0.2s ease;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.76rem;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        /* RESPONSYWNOŚĆ — URZĄDZENIA MOBILNE */
         @media (max-width: 1180px) {
             .dock-shell {
                 padding: 0 10px;
@@ -1156,12 +1186,6 @@
                 border-radius: 11px;
             }
 
-            .ui-select {
-                padding: 5px 5px;
-                font-size: 0.66rem;
-                border-radius: 8px;
-            }
-
             .mobile-menu-toggle {
                 display: flex;
                 padding: 7px 9px;
@@ -1179,10 +1203,10 @@
                 border-top: 1px solid var(--border);
             }
 
-                .nav-center.mobile-active {
-                    display: flex;
-                    animation: popReveal 0.2s var(--ease-smooth) both;
-                }
+            .nav-center.mobile-active {
+                display: flex;
+                animation: popReveal 0.2s var(--ease-smooth) both;
+            }
 
             .nav-link-btn {
                 justify-content: space-between;
@@ -1211,7 +1235,8 @@
                 display: block;
             }
 
-            .workspace-outer, .dashboard-footer {
+            .workspace-outer,
+            .dashboard-footer {
                 padding: 0 10px;
                 margin-top: 12px;
             }
@@ -1240,7 +1265,8 @@
                 gap: 14px;
             }
 
-            .footer-command-rail, .footer-grid {
+            .footer-command-rail,
+            .footer-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1253,10 +1279,10 @@
                 justify-content: stretch;
             }
 
-                .footer-quick-actions .footer-pill-btn {
-                    flex: 1 1 calc(50% - 6px);
-                    justify-content: center;
-                }
+            .footer-quick-actions .footer-pill-btn {
+                flex: 1 1 calc(50% - 6px);
+                justify-content: center;
+            }
 
             .footer-bottom-strip {
                 padding: 14px;
@@ -1278,9 +1304,9 @@
                 justify-content: stretch;
             }
 
-                .cookie-actions button {
-                    flex: 1 1 auto;
-                }
+            .cookie-actions button {
+                flex: 1 1 auto;
+            }
 
             .wa-widget-wrapper {
                 bottom: 14px;
@@ -1291,13 +1317,217 @@
                 display: none;
             }
         }
+        /* Hover wyłącznie dla urządzeń z precyzyjnym wskaźnikiem (mysz / trackpad) */
+        @media (hover: hover) and (pointer: fine) {
+            .nav-brand::after {
+                animation: sheenSweep 6s ease-in-out infinite;
+            }
+
+            .nav-brand:hover {
+                transform: scale(1.02);
+            }
+
+            .nav-link-btn:hover,
+            .dropdown:hover > .nav-link-btn {
+                color: var(--text-main);
+                background: color-mix(in srgb, var(--text-main) 6%, transparent);
+                transform: translate3d(0, -1px, 0);
+            }
+
+            .control-pill-btn:hover {
+                border-color: var(--accent-primary);
+                color: var(--accent-primary);
+                background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
+                transform: translate3d(0, -1px, 0);
+            }
+
+            .btn-patreon:hover,
+            .btn-vinted:hover,
+            .btn-olx:hover,
+            .dashboard a[href*="patreon.com"]:hover,
+            .dashboard a[href*="vinted.pl"]:hover,
+            .dashboard a[href*="olx.pl"]:hover {
+                background: var(--accent-primary);
+                color: #ffffff;
+                transform: translate3d(0, -2px, 0);
+            }
+
+            .btn-buymeacoffee:hover,
+            .btn-allegro:hover,
+            .dashboard a[href*="buymeacoffee.com"]:hover,
+            .dashboard a[href*="allegro.pl"]:hover,
+            .dashboard a[href*="allegrolokalnie.pl"]:hover {
+                background: var(--accent-secondary);
+                color: #ffffff;
+                transform: translate3d(0, -2px, 0);
+            }
+
+            .theme-choice-card:hover {
+                border-color: var(--accent-primary);
+                background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
+                transform: translate3d(0, -2px, 0);
+            }
+
+            .lang-choice-card:hover {
+                border-color: var(--accent-primary);
+                background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
+                transform: translate3d(0, -2px, 0);
+            }
+
+            @media (min-width: 1181px) {
+                .dropdown:hover .dropdown-content,
+                .dropdown:focus-within .dropdown-content {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translate(-50%, 0) scale(1);
+                }
+            }
+
+            .disabled-link:hover .link-text {
+                opacity: 0;
+            }
+
+            .disabled-link:hover .beta-hover-text {
+                opacity: 1;
+            }
+
+            .footer-pill-btn:hover {
+                transform: translate3d(0, -2px, 0);
+                border-color: var(--accent-primary);
+                color: var(--accent-primary);
+            }
+
+            .footer-pill-btn.primary-pill:hover {
+                color: #ffffff;
+            }
+
+            .footer-col:hover {
+                transform: translateY(-2px);
+                border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
+            }
+
+            .social-icon-btn:hover {
+                background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+                color: #ffffff;
+                border-color: transparent;
+                transform: translate3d(0, -2px, 0);
+            }
+
+            .footer-sublinks-bar a:hover {
+                color: var(--accent-primary);
+            }
+
+            .footer-meta-bar a:hover {
+                color: var(--accent-primary);
+            }
+
+            .wa-float-btn:hover {
+                transform: scale(1.06);
+                background-color: #166534;
+            }
+
+            .wa-msg-bubble:hover {
+                background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+            }
+
+            .wa-start-btn:hover {
+                background: #166534;
+            }
+        }
+            .lang-choice-card:hover {
+                border-color: var(--accent-primary);
+                background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
+                transform: translate3d(0, -2px, 0);
+            }
+
+            @media (min-width: 1181px) {
+                .dropdown:hover .dropdown-content,
+                .dropdown:focus-within .dropdown-content {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translate(-50%, 0) scale(1);
+                }
+            }
+
+            .disabled-link:hover .link-text {
+                opacity: 0;
+            }
+
+            .disabled-link:hover .beta-hover-text {
+                opacity: 1;
+            }
+
+            .footer-pill-btn:hover {
+                transform: translate3d(0, -2px, 0);
+                border-color: var(--accent-primary);
+                color: var(--accent-primary);
+            }
+
+            .footer-pill-btn.primary-pill:hover {
+                color: #ffffff;
+            }
+
+            .footer-col:hover {
+                transform: translateY(-2px);
+                border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
+            }
+
+            .social-icon-btn:hover {
+                background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+                color: #ffffff;
+                border-color: transparent;
+                transform: translate3d(0, -2px, 0);
+            }
+
+            .footer-sublinks-bar a:hover {
+                color: var(--accent-primary);
+            }
+
+            .footer-meta-bar a:hover {
+                color: var(--accent-primary);
+            }
+
+            .wa-float-btn:hover {
+                transform: scale(1.06);
+                background-color: #166534;
+            }
+
+            .wa-msg-bubble:hover {
+                background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+            }
+
+            .wa-start-btn:hover {
+                background: #166534;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn-patreon:hover,
+            .btn-vinted:hover,
+            .btn-olx:hover,
+            .btn-buymeacoffee:hover,
+            .btn-allegro:hover,
+            .nav-link-btn:hover,
+            .control-pill-btn:hover,
+            .theme-choice-card:hover,
+            .lang-choice-card:hover,
+            .footer-pill-btn:hover,
+            .footer-col:hover,
+            .social-icon-btn:hover,
+            .wa-float-btn:hover,
+            .nav-brand:hover {
+                transform: none !important;
+                box-shadow: none !important;
+            }
+        }
+
     </style>
 </head>
 <body id="top">
-    <!-- Pomiń nawigację dla dostępności czytników ekranu -->
+    <!-- Pomiń nawigację dla czytników ekranu -->
     <a href="#main-content" class="skip-to-content sr-only">Przejdź do treści głównej</a>
 
-    <!-- PŁYWAJĄCY DOCK NAWIGACYJNY -->
+    <!-- Płynący dock nawigacyjny -->
     <header class="dock-shell" id="siteHeader">
         <nav class="navbar" id="mainNavbar" aria-label="Główna nawigacja">
             <a href="/" class="nav-brand notranslate" translate="no" aria-label="DevLabStudy Strona Główna">
@@ -1307,91 +1537,300 @@
                 </svg>
                 DEVLABSTUDY<span class="terminal-cursor"></span>
             </a>
+    <div class="nav-center" id="navCenter">
+        <a href="/" class="nav-link-btn {% if page.url == '/' %}active-page{% endif %}">Hub</a>
+        <a href="/blog" class="nav-link-btn {% if page.url contains 'blog' or page.url contains 'newsy' %}active-page{% endif %}">Blog</a>
+        <a href="/poradniki" class="nav-link-btn {% if page.url contains 'poradniki' %}active-page{% endif %}">Poradniki</a>
+        <a href="/linux" class="nav-link-btn {% if page.url contains 'linux' or page.url contains 'terminal' %}active-page{% endif %}">Linux</a>
+        <a href="/narzedzia" class="nav-link-btn {% if page.url contains 'narzedzia' %}active-page{% endif %}">Narzędzia</a>
+        <a href="/homelab" class="nav-link-btn {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}active-page{% endif %}">HomeLab</a>
 
-            <div class="nav-center" id="navCenter">
-                <a href="/" class="nav-link-btn {% if page.url == '/' %}active-page{% endif %}">Hub</a>
-                <a href="/blog" class="nav-link-btn {% if page.url contains 'blog' or page.url contains 'newsy' %}active-page{% endif %}">Blog</a>
-                <a href="/poradniki" class="nav-link-btn {% if page.url contains 'poradniki' %}active-page{% endif %}">Poradniki</a>
-                <a href="/linux" class="nav-link-btn {% if page.url contains 'linux' or page.url contains 'terminal' %}active-page{% endif %}">Linux</a>
-                <a href="/narzedzia" class="nav-link-btn {% if page.url contains 'narzedzia' %}active-page{% endif %}">Narzędzia</a>
-                <a href="/homelab" class="nav-link-btn {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}active-page{% endif %}">HomeLab</a>
-
-                <div class="dropdown" id="dropdownServices">
-                    <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}" aria-haspopup="true">Usługi ▾</a>
-                    <div class="dropdown-content">
-                        <div class="dropdown-links-wrapper">
-                            <a href="/webcraft"><span class="dropdown-item-title"><span class="notranslate" translate="no">WebCraft</span> Studio</span><span>↗</span></a>
-                            <a href="/script"><span class="dropdown-item-title"><span class="notranslate" translate="no">ScriptCraft</span> CLI</span><span>↗</span></a>
-                        </div>
-                    </div>
+        <div class="dropdown" id="dropdownServices">
+            <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}" aria-haspopup="true">Usługi ▼</a>
+            <div class="dropdown-content">
+                <div class="dropdown-links-wrapper">
+                    <a href="/webcraft"><span class="dropdown-item-title"><span class="notranslate" translate="no">WebCraft</span> Studio</span><span>↗</span></a>
+                    <a href="/script"><span class="dropdown-item-title"><span class="notranslate" translate="no">ScriptCraft</span> CLI</span><span>↗</span></a>
+                    <a href="/orbit"><span class="dropdown-item-title"><span class="notranslate" translate="no">Orbit</span> Dashboard</span><span>↗</span></a>
+                    <a href="/sponsors"><span class="dropdown-item-title">Partnerzy</span><span>↗</span></a>
                 </div>
-
-                <a href="/sponsors" class="nav-link-btn {% if page.url contains 'sponsors' %}active-page{% endif %}">Partnerzy</a>
-
-                <div class="dropdown" id="dropdownApps">
-                    <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}" aria-haspopup="true">Aplikacje ▾</a>
-                    <div class="dropdown-content">
-                        <div class="dropdown-links-wrapper">
-                            <a href="/orbit"><span class="dropdown-item-title"><span class="notranslate" translate="no">Orbit</span> Dashboard</span><span>↗</span></a>
-                            <div class="disabled-link">
-                                <span class="link-text">Homelab Control Center</span>
-                                <span class="beta-hover-text">[ Awaiting Certificate ]</span>
-                                <span class="badge-work">In Work</span>
-                            </div>
-                            <a href="/dinstall"><span class="dropdown-item-title"><span class="notranslate" translate="no">dinstall</span> CLI</span><span>↗</span></a>
-                            <a href="/pulse"><span class="dropdown-item-title"><span class="notranslate" translate="no">Pulse</span> Lang (DSL)</span><span>↗</span></a>
-                            <a href="/disk"><span class="dropdown-item-title"><span class="notranslate" translate="no">DiskScript</span></span><span>↗</span></a>
-                            <div class="disabled-link">
-                                <span class="link-text">Garmin Watch Face</span>
-                                <span class="beta-hover-text">[ Watch Face Tests ]</span>
-                                <span class="badge-work">In Work</span>
-                            </div>
-                            <a href="/phone"><span class="dropdown-item-title">Mobile App</span><span>↗</span></a>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Testy</a>
-                <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
             </div>
+        </div>
 
-            <div class="nav-right-group">
-                <div class="nav-controls notranslate" translate="no">
-                    <select id="themeSelector" class="ui-select" aria-label="Wybierz motyw">
-                        <option value="light-tech">Light Tech</option>
-                        <option value="dark-cyber">Dark Cyber</option>
-                        <option value="amber-gold">Amber Gold</option>
-                        <option value="crimson-oled">Crimson OLED</option>
-                        <option value="matrix">Matrix</option>
-                        <option value="retro-paper">Retro Paper</option>
-                    </select>
+        <a href="/benchmarks" class="nav-link-btn {% if page.url contains 'benchmarks' %}active-page{% endif %}">Testy</a>
+        <a href="/kontakt" class="nav-link-btn {% if page.url contains 'kontakt' %}active-page{% endif %}">Kontakt</a>
+    </div>
 
-                    <select id="langSelector" class="ui-select" aria-label="Wybierz język">
-                        <option value="pl">PL</option>
-                        <option value="en">EN</option>
-                        <option value="fr">FR</option>
-                        <option value="de">DE</option>
-                        <option value="es">ES</option>
-                        <option value="it">IT</option>
-                        <option value="cs">CS</option>
-                        <option value="uk">UK</option>
-                    </select>
+    <div class="nav-right-group">
+        <div class="nav-controls notranslate" translate="no">
+            <button type="button" id="themeTriggerBtn" class="control-pill-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="themeModal" title="Wybierz motyw kolorystyczny">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                <span id="activeThemeLabel">Motyw</span>
+            </button>
+            <button type="button" id="langTriggerBtn" class="control-pill-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="langModal" title="Wybierz język strony">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                <span id="activeLangLabel">PL</span>
+            </button>
+        </div>
+
+        <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Przełącz menu nawigacyjne" aria-expanded="false" aria-controls="navCenter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+    </div>
+</nav>
+</header>
+
+    <!-- Modal wyboru motywu kolorystycznego -->
+    <div id="themeModal" class="settings-modal notranslate" translate="no" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle" aria-hidden="true">
+        <div class="settings-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h3 id="themeModalTitle">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                        Palety Kolorystyczne
+                    </h3>
+                    <p>// Wybierz estetykę interfejsu DevLabStudy</p>
                 </div>
-
-                <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Przełącz menu nawigacyjne" aria-expanded="false" aria-controls="navCenter">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                </button>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Zamknij okno">✕</button>
             </div>
-        </nav>
-    </header>
+            <div class="modal-body">
+                <div class="themes-grid" role="radiogroup" aria-label="Dostępne motywy kolorystyczne">
+                    <button type="button" class="theme-choice-card" data-set-theme="dark-cyber" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <div class="palette-swatch" style="background:#090d16;">
+                                <span class="swatch-dot" style="background:#090d16; border:1px solid rgba(255,255,255,0.2);"></span>
+                                <span class="swatch-dot" style="background:#00d2ff;"></span>
+                                <span class="swatch-dot" style="background:#10b981;"></span>
+                            </div>
+                            <div>
+                                <span class="theme-title-text">Dark Cyber</span>
+                                <span class="theme-desc-text">Ciemny • Cyjan &amp; Szmaragd</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
 
+                    <button type="button" class="theme-choice-card" data-set-theme="light-tech" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <div class="palette-swatch" style="background:#ffffff;">
+                                <span class="swatch-dot" style="background:#ffffff; border:1px solid #cbd5e1;"></span>
+                                <span class="swatch-dot" style="background:#1d4ed8;"></span>
+                                <span class="swatch-dot" style="background:#0f766e;"></span>
+                            </div>
+                            <div>
+                                <span class="theme-title-text">Light Tech</span>
+                                <span class="theme-desc-text">Jasny • Kobalt &amp; Zieleń Morska</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="theme-choice-card" data-set-theme="nord-aurora" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <div class="palette-swatch" style="background:#0b0f19;">
+                                <span class="swatch-dot" style="background:#0b0f19; border:1px solid rgba(255,255,255,0.2);"></span>
+                                <span class="swatch-dot" style="background:#2dd4bf;"></span>
+                                <span class="swatch-dot" style="background:#818cf8;"></span>
+                            </div>
+                            <div>
+                                <span class="theme-title-text">Nord Aurora</span>
+                                <span class="theme-desc-text">Ciemny • Polarny Turkus &amp; Fiolet</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                    <button type="button" class="theme-choice-card" data-set-theme="studio-clean" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <div class="palette-swatch" style="background:#f8fafc;">
+                                <span class="swatch-dot" style="background:#ffffff; border:1px solid #cbd5e1;"></span>
+                                <span class="swatch-dot" style="background:#2563eb;"></span>
+                                <span class="swatch-dot" style="background:#059669;"></span>
+                                <span class="swatch-dot" style="background:#e11d48;"></span>
+                            </div>
+                            <div>
+                                <span class="theme-title-text">Studio Clean</span>
+                                <span class="theme-desc-text">Jasny • Czysty Kobalt &amp; Biel</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="theme-choice-card" data-set-theme="amber-gold" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <div class="palette-swatch" style="background:#120e06;">
+                                <span class="swatch-dot" style="background:#120e06; border:1px solid rgba(245,158,11,0.3);"></span>
+                                <span class="swatch-dot" style="background:#f59e0b;"></span>
+                                <span class="swatch-dot" style="background:#d97706;"></span>
+                            </div>
+                            <div>
+                                <span class="theme-title-text">Amber Gold</span>
+                                <span class="theme-desc-text">Ciemny • Złoty Bursztyn CRT</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="theme-choice-card" data-set-theme="crimson-oled" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <div class="palette-swatch" style="background:#000000;">
+                                <span class="swatch-dot" style="background:#000000; border:1px solid rgba(244,63,94,0.25);"></span>
+                                <span class="swatch-dot" style="background:#f43f5e;"></span>
+                                <span class="swatch-dot" style="background:#38bdf8;"></span>
+                                <span class="swatch-dot" style="background:#facc15;"></span>
+                            </div>
+                            <div>
+                                <span class="theme-title-text">Crimson OLED</span>
+                                <span class="theme-desc-text">Ciemny • Czerwień &amp; Błękit OLED</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="theme-choice-card" data-set-theme="matrix" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <div class="palette-swatch" style="background:#051408;">
+                                <span class="swatch-dot" style="background:#051408; border:1px solid rgba(34,197,94,0.3);"></span>
+                                <span class="swatch-dot" style="background:#22c55e;"></span>
+                                <span class="swatch-dot" style="background:#15803d;"></span>
+                            </div>
+                            <div>
+                                <span class="theme-title-text">Matrix</span>
+                                <span class="theme-desc-text">Ciemny • Zielony Fosfor Terminala</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="theme-choice-card" data-set-theme="retro-paper" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <div class="palette-swatch" style="background:#faf6ee;">
+                                <span class="swatch-dot" style="background:#faf6ee; border:1px solid #d6cbb8;"></span>
+                                <span class="swatch-dot" style="background:#b45309;"></span>
+                                <span class="swatch-dot" style="background:#78350f;"></span>
+                            </div>
+                            <div>
+                                <span class="theme-title-text">Retro Paper</span>
+                                <span class="theme-desc-text">Jasny • Klasyczny Pergamin &amp; Sepia</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal wyboru języka -->
+    <div id="langModal" class="settings-modal notranslate" translate="no" role="dialog" aria-modal="true" aria-labelledby="langModalTitle" aria-hidden="true">
+        <div class="settings-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h3 id="langModalTitle">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        Wybór Języka // Language
+                    </h3>
+                    <p>// Wybierz język tłumaczenia (Google Translate Engine)</p>
+                </div>
+                <button type="button" class="modal-close-btn" data-close-modal aria-label="Zamknij okno">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="languages-grid" role="radiogroup" aria-label="Dostępne języki">
+                    <button type="button" class="lang-choice-card" data-set-lang="pl" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <span class="lang-flag-badge">PL</span>
+                            <div>
+                                <span class="lang-name-native">Polski</span>
+                                <span class="lang-name-en">Język oryginalny</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="lang-choice-card" data-set-lang="en" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <span class="lang-flag-badge">EN</span>
+                            <div>
+                                <span class="lang-name-native">English</span>
+                                <span class="lang-name-en">International</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="lang-choice-card" data-set-lang="de" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <span class="lang-flag-badge">DE</span>
+                            <div>
+                                <span class="lang-name-native">Deutsch</span>
+                                <span class="lang-name-en">German</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="lang-choice-card" data-set-lang="fr" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <span class="lang-flag-badge">FR</span>
+                            <div>
+                                <span class="lang-name-native">Français</span>
+                                <span class="lang-name-en">French</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                    <button type="button" class="lang-choice-card" data-set-lang="es" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <span class="lang-flag-badge">ES</span>
+                            <div>
+                                <span class="lang-name-native">Español</span>
+                                <span class="lang-name-en">Spanish</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="lang-choice-card" data-set-lang="it" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <span class="lang-flag-badge">IT</span>
+                            <div>
+                                <span class="lang-name-native">Italiano</span>
+                                <span class="lang-name-en">Italian</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="lang-choice-card" data-set-lang="cs" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <span class="lang-flag-badge">CS</span>
+                            <div>
+                                <span class="lang-name-native">Čeština</span>
+                                <span class="lang-name-en">Czech</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+
+                    <button type="button" class="lang-choice-card" data-set-lang="uk" role="radio" aria-checked="false">
+                        <div class="theme-card-left">
+                            <span class="lang-flag-badge">UK</span>
+                            <div>
+                                <span class="lang-name-native">Українська</span>
+                                <span class="lang-name-en">Ukrainian</span>
+                            </div>
+                        </div>
+                        <svg class="theme-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="workspace-outer">
         <main class="dashboard" id="main-content" role="main" tabindex="-1">
             {{ content }}
         </main>
     </div>
 
-    <!-- WHATSAPP WIDGET -->
+    <!-- Widget WhatsApp -->
     <div class="wa-widget-wrapper">
         <div class="wa-rotating-bubble" id="waBubble">
             <span class="notranslate" translate="no">// DevLabStudy Hub</span>
@@ -1423,7 +1862,7 @@
         </button>
     </div>
 
-    <!-- BANER COOKIES -->
+    <!-- Baner cookies -->
     <div id="cookieBanner" role="dialog" aria-live="polite" aria-labelledby="cookieBannerTitle" aria-label="Ustawienia plików cookies">
         <div>
             <div id="cookieBannerTitle" style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 6px; font-weight: 800;">// Prywatność &amp; Pliki Cookies</div>
@@ -1437,13 +1876,12 @@
             <button type="button" id="btnAcceptAll" style="background: var(--accent-primary); color: #ffffff; border: none; padding: 9px 16px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.72rem; cursor: pointer; text-transform: uppercase;">Akceptuj wszystkie</button>
         </div>
     </div>
-
-    <!-- COMMAND RAIL + MODULAR DOCK FOOTER -->
+    <!-- Command rail + modularny dock stopki -->
     <footer class="dashboard-footer" id="mainFooter" role="contentinfo">
         <div class="rail-footer-shell">
             <div class="footer-command-rail" id="footerCommandRail">
                 <div>
-                    <div style="font-size:0.7rem; font-weight:800; color:var(--accent-primary); text-transform:uppercase; letter-spacing:1px;">// EKOSYSTEM, SIEĆ I INŻYNIERIA</div>
+                    <div style="font-size:0.7rem; font-weight:800; color:var(--accent-primary); text-transform:uppercase; letter-spacing:1px;">// Ekosystem, sieć i inżynieria</div>
                     <h2 class="footer-brand-heading notranslate" translate="no">
                         <span>DevLabStudy</span><span class="accent-slash">//</span><span>Tobiasz Kajzer</span>
                     </h2>
@@ -1498,7 +1936,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="footer-bottom-strip">
                 <div class="footer-sublinks-bar">
                     <a href="/sitemap.xml">Sitemap XML</a>
@@ -1523,52 +1960,12 @@
 
     <div id="google_translate_element" style="display:none;"></div>
 
+    <script defer src="{{ '/assets/js/theme-lang.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/js/smart-links.js' | relative_url }}"></script>
-
     <script>
         window.addEventListener('DOMContentLoaded', () => {
-            const isMobileViewport = window.innerWidth <= 900;
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const themeSelector = document.getElementById('themeSelector');
-            const themeLink = document.getElementById('theme-stylesheet');
-            const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
-            const themeVersion = '{{ site.time | date: "%s" }}';
-
-            const themeAccentMap = {
-                'light-tech': '#2563eb',
-                'dark-cyber': '#38bdf8',
-                'amber-gold': '#f59e0b',
-                'crimson-oled': '#ef4444',
-                'matrix': '#22c55e',
-                'retro-paper': '#b45309'
-            };
-
-            function updateDynamicFavicon(themeName) {
-                const accent = themeAccentMap[themeName] || '#2563eb';
-                const link = document.getElementById('dynamicFavicon');
-                if (!link) return;
-                const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090d16'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='${accent}' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='${accent}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/></svg>`;
-                link.type = 'image/svg+xml';
-                link.href = 'data:image/svg+xml;base64,' + btoa(svgIcon);
-            }
-
-            if (themeSelector) {
-                if (Array.from(themeSelector.options).some(o => o.value === savedTheme)) {
-                    themeSelector.value = savedTheme;
-                }
-                if (savedTheme !== 'light-tech') updateDynamicFavicon(savedTheme);
-                themeSelector.addEventListener('change', (e) => {
-                    const newTheme = e.target.value;
-                    if (themeLink) {
-                        themeLink.href = `{{ "/assets/themes/" | relative_url }}${newTheme}.css?v=${themeVersion}`;
-                    }
-                    try {
-                        localStorage.setItem('devlab_theme', newTheme);
-                    } catch (_) {}
-                    updateDynamicFavicon(newTheme);
-                });
-            }
 
             const mainNavbar = document.getElementById('mainNavbar');
             let isScrolled = false;
@@ -1676,7 +2073,6 @@
                     }
                 });
             }
-
             if (waBubbleText && window.innerWidth > 1180) {
                 const waMessages = [
                     'Masz pytanie do dokumentacji homelabu?',

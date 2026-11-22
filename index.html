@@ -598,21 +598,25 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         overflow-wrap: break-word;
     }
 
-    /* 3. TOPOLOGIA RACK & LAB */
+    /* 3. TOPOLOGIA — BENTO GRID */
     .topology-stage {
         margin-bottom: 54px;
     }
 
-    .topo-layout {
+    /* BENTO GRID: 1 large (2-col) + 2 small tiles */
+    .topo-bento {
         display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.9fr);
-        gap: 20px;
-        align-items: stretch;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: 16px;
     }
 
-    .topo-rack {
+    .topo-bento-main {
+        grid-column: 1 / 2;
+        grid-row: 1 / 3;
         border-radius: var(--radius-xl);
         border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
+        border-left: 4px solid var(--accent-primary);
         background: linear-gradient(160deg, var(--panel-glass), var(--card-bg));
         padding: 22px;
         box-shadow: var(--card-shadow);
@@ -620,6 +624,42 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         flex-direction: column;
         gap: 12px;
         min-width: 0;
+    }
+
+    .topo-bento-side {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent-secondary);
+        background: var(--card-bg);
+        padding: 20px;
+        box-shadow: var(--card-shadow);
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .topo-bento-side.alt {
+        border-left-color: var(--accent-contrast);
+    }
+
+    .topo-bento-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.65rem;
+        font-weight: 900;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--accent-secondary);
+        margin-bottom: 2px;
+    }
+
+    .topo-bento-side.alt .topo-bento-label { color: var(--accent-contrast); }
+
+    /* SVG diagram */
+    .topo-svg-diagram {
+        width: 100%;
+        max-width: 480px;
+        margin: 8px auto 4px;
     }
 
     .topo-layer {
@@ -657,6 +697,26 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         .topo-layer.is-active {
             background: linear-gradient(90deg, color-mix(in srgb, var(--accent-primary) 14%, var(--well-bg)), var(--well-bg));
         }
+
+    /* Keep old topo-layout for inspector side-panel (now inside bento main) */
+    .topo-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.9fr);
+        gap: 20px;
+        align-items: stretch;
+    }
+
+    .topo-rack {
+        border-radius: var(--radius-xl);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
+        background: linear-gradient(160deg, var(--panel-glass), var(--card-bg));
+        padding: 22px;
+        box-shadow: var(--card-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+    }
 
     .topo-u {
         font-family: 'JetBrains Mono', monospace;

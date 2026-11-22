@@ -1,0 +1,12 @@
+:root, [data-theme="nord-aurora"] {
+    --bg-body: #0b0f19;
+    --bg-nav: rgba(11, 15, 25, 0.88);
+    --text-main: #f3f4f6;
+    --text-muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.16);
+    --accent-primary: #2dd4bf;
+    --accent-secondary: #818cf8;
+    --accent-contrast: #fb7185;
+    --card-bg: rgba(17, 24, 39, 0.85);
+    --card-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.55);
+}
