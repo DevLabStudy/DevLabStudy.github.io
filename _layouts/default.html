@@ -115,18 +115,18 @@
     <style>
         :where(:root) {
             --bg-body: #f4f1ea;
-            --bg-nav: rgba(244, 241, 234, 0.92);
+            --bg-nav: rgba(244, 241, 234, 0.84);
             --text-main: #1c1917;
             --text-muted: #57534e;
-            --border: rgba(28, 25, 23, 0.16);
-            --border-strong: rgba(28, 25, 23, 0.28);
+            --border: rgba(28, 25, 23, 0.14);
+            --border-strong: rgba(28, 25, 23, 0.26);
             --accent-primary: #1d4ed8;
             --accent-secondary: #0f766e;
             --accent-contrast: #be123c;
             --card-bg: #fcfbfa;
-            --card-shadow: 0 4px 16px -2px rgba(28, 25, 23, 0.08), 0 1px 3px rgba(28, 25, 23, 0.05);
-            --ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
-            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --card-shadow: 0 6px 22px -6px rgba(28, 25, 23, 0.08), 0 2px 6px rgba(28, 25, 23, 0.04);
+            --ease-spring: cubic-bezier(0.22, 1.38, 0.36, 1);
+            --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         *, *::before, *::after {
@@ -142,14 +142,14 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-body);
             background-image:
-                radial-gradient(at 0% 0%, color-mix(in srgb, var(--accent-primary) 10%, transparent) 0px, transparent 52%),
-                radial-gradient(at 100% 100%, color-mix(in srgb, var(--accent-secondary) 8%, transparent) 0px, transparent 52%);
+                radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent-primary) 13%, transparent) 0%, transparent 45%),
+                radial-gradient(circle at 88% 88%, color-mix(in srgb, var(--accent-secondary) 11%, transparent) 0%, transparent 45%);
             color: var(--text-main);
             margin: 0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: background-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth);
+            transition: background-color 0.25s var(--ease-smooth), color 0.25s var(--ease-smooth);
             text-rendering: optimizeLegibility;
             -webkit-font-smoothing: antialiased;
         }
@@ -200,20 +200,55 @@
             text-decoration: none;
         }
 
+        /* ── KEYFRAMES ANIMACJI ── */
         @keyframes pulsePing {
-            0% { transform: scale(1); opacity: 0.7; }
-            75%, 100% { transform: scale(2.05); opacity: 0; }
+            0% { transform: scale(1); opacity: 0.75; }
+            75%, 100% { transform: scale(2.15); opacity: 0; }
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
         }
 
         @keyframes popReveal {
-            0% { opacity: 0; transform: translateY(6px); }
-            100% { opacity: 1; transform: translateY(0); }
+            0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.97); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes barSweep {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Scroll-reveal dla sekcji i elementów */
+        [data-anim] {
+            opacity: 0;
+            transform: translate3d(0, 22px, 0);
+            transition: opacity 0.55s var(--ease-smooth), transform 0.6s var(--ease-smooth);
+        }
+
+        [data-anim="scale"] {
+            transform: translate3d(0, 16px, 0) scale(0.975);
+        }
+
+        [data-anim].is-inview {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .wa-float-btn::before {
+            .wa-float-btn::before,
+            .wa-rotating-bubble {
                 animation: none !important;
+            }
+            .wa-float-btn::before {
                 display: none !important;
+            }
+            [data-anim] {
+                opacity: 1 !important;
+                transform: none !important;
             }
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -223,33 +258,67 @@
             }
         }
 
-        /* ── NOWY PASEK GÓRNY: DOKOWANY, CZYSTY, PEŁNOSZEROKOŚCIOWY ── */
-        .site-header {
-            position: sticky;
+        /* Pasek postępu na samej górze */
+        .top-progress-line {
+            position: fixed;
             top: 0;
-            z-index: 1200;
+            left: 0;
             width: 100%;
-            background: color-mix(in srgb, var(--bg-nav) 90%, var(--card-bg));
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            height: 3px;
+            z-index: 1500;
+            transform-origin: 0% 50%;
+            transform: scaleX(0);
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-contrast));
+            background-size: 200% 200%;
+            animation: barSweep 6s ease infinite;
+            pointer-events: none;
         }
 
-        .site-header.is-scrolled {
-            border-bottom-color: color-mix(in srgb, var(--accent-primary) 36%, var(--border-strong));
-            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.22);
+        /* ── NOWY PANEL GÓRNY: PŁYWAJĄCY DOK Z PŁYNNYM GLIDEREM ── */
+        .floating-dock-wrap {
+            position: sticky;
+            top: 14px;
+            z-index: 1200;
+            padding: 0 22px;
+            transition: padding 0.28s var(--ease-smooth), top 0.28s var(--ease-smooth);
+        }
+
+        .floating-dock-wrap.is-docked {
+            top: 0;
+            padding: 0;
+        }
+
+        .site-header {
+            max-width: 1520px;
+            margin: 0 auto;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--bg-nav) 88%, var(--card-bg));
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, var(--border-strong));
+            box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.24);
+            transition: border-radius 0.28s var(--ease-smooth), max-width 0.28s var(--ease-smooth), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .floating-dock-wrap.is-docked .site-header {
+            max-width: 100%;
+            border-radius: 0;
+            border-left: none;
+            border-right: none;
+            border-top: none;
+            border-bottom-color: color-mix(in srgb, var(--accent-primary) 34%, var(--border-strong));
+            box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.28);
         }
 
         .header-inner {
             max-width: 1520px;
             margin: 0 auto;
-            height: 62px;
-            padding: 0 22px;
+            height: 58px;
+            padding: 0 14px 0 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
+            gap: 14px;
         }
 
         .brand-link {
@@ -258,12 +327,17 @@
             gap: 10px;
             flex-shrink: 0;
             font-family: 'JetBrains Mono', monospace;
+            transition: transform 0.2s var(--ease-spring);
+        }
+
+        .brand-link:hover {
+            transform: translate3d(2px, 0, 0);
         }
 
         .brand-badge {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             color: #ffffff;
             display: inline-flex;
@@ -271,6 +345,12 @@
             justify-content: center;
             font-weight: 900;
             font-size: 0.85rem;
+            box-shadow: 0 4px 12px -3px color-mix(in srgb, var(--accent-primary) 55%, transparent);
+            transition: transform 0.25s var(--ease-spring);
+        }
+
+        .brand-link:hover .brand-badge {
+            transform: rotate(-6deg) scale(1.06);
         }
 
         .brand-text {
@@ -284,48 +364,71 @@
             color: var(--accent-primary);
         }
 
+        /* Nawigacja z ruchomą kapsułą (gliderem) */
         .header-nav {
+            position: relative;
             display: flex;
             align-items: center;
             gap: 2px;
-            height: 100%;
+            padding: 4px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--bg-body) 65%, transparent);
+            border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+        }
+
+        .nav-glider {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 0;
+            width: 0;
+            border-radius: 999px;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 18%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 14%, var(--card-bg)));
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 34%, transparent);
+            box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--accent-primary) 35%, transparent);
+            pointer-events: none;
+            opacity: 0;
+            transition: transform 0.32s var(--ease-spring), width 0.32s var(--ease-spring), opacity 0.2s ease;
+            z-index: 0;
+        }
+
+        .nav-glider.is-ready {
+            opacity: 1;
         }
 
         .nav-group {
             position: relative;
-            height: 100%;
             display: inline-flex;
             align-items: center;
+            z-index: 1;
         }
 
         .nav-trigger {
-            height: 100%;
-            padding: 0 13px;
+            padding: 7px 14px;
+            border-radius: 999px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             background: transparent;
             border: none;
-            border-bottom: 2px solid transparent;
             color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-            transition: color 0.15s ease, border-color 0.15s ease;
+            transition: color 0.18s ease, transform 0.2s var(--ease-spring);
         }
 
         .nav-trigger.is-active {
             color: var(--text-main);
-            border-bottom-color: var(--accent-primary);
             font-weight: 800;
         }
 
         .nav-chevron {
             font-size: 0.62rem;
             opacity: 0.75;
-            transition: transform 0.16s ease;
+            transition: transform 0.24s var(--ease-spring);
         }
 
         .nav-group.is-open .nav-chevron {
@@ -335,14 +438,16 @@
         .nav-dropdown {
             display: none;
             position: absolute;
-            top: calc(100% + 2px);
+            top: calc(100% + 10px);
             left: 0;
-            min-width: 268px;
+            min-width: 274px;
             padding: 8px;
-            border-radius: 12px;
-            background: var(--card-bg);
+            border-radius: 16px;
+            background: color-mix(in srgb, var(--card-bg) 96%, transparent);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-strong);
-            box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.32);
+            box-shadow: 0 22px 44px -14px rgba(15, 23, 42, 0.36);
             z-index: 1400;
             flex-direction: column;
             gap: 2px;
@@ -350,18 +455,18 @@
 
         .nav-group.is-open > .nav-dropdown {
             display: flex;
-            animation: popReveal 0.15s var(--ease-smooth) both;
+            animation: popReveal 0.2s var(--ease-spring) both;
         }
 
         .nav-dropdown a {
-            padding: 8px 11px;
-            border-radius: 8px;
+            padding: 9px 12px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             color: var(--text-main);
-            transition: background-color 0.14s ease, color 0.14s ease;
+            transition: background-color 0.16s ease, color 0.16s ease, transform 0.2s var(--ease-spring);
         }
 
         .nav-dropdown a .dd-title {
@@ -382,6 +487,12 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.74rem;
             color: var(--text-muted);
+            transition: transform 0.2s var(--ease-spring);
+        }
+
+        .nav-dropdown a:hover .dd-arr {
+            transform: translate3d(3px, 0, 0);
+            color: var(--accent-primary);
         }
 
         .nav-dropdown-sep {
@@ -393,7 +504,7 @@
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             flex-shrink: 0;
         }
 
@@ -402,47 +513,68 @@
             align-items: center;
             gap: 6px;
             height: 34px;
-            padding: 0 11px;
-            border-radius: 9px;
+            padding: 0 12px;
+            border-radius: 999px;
             border: 1px solid var(--border);
-            background: transparent;
+            background: color-mix(in srgb, var(--card-bg) 80%, transparent);
             color: var(--text-main);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-            transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+            transition: transform 0.2s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .ctrl-btn:active {
+            transform: scale(0.95);
         }
 
         .ctrl-btn svg {
             width: 14px;
             height: 14px;
             flex-shrink: 0;
+            transition: transform 0.3s var(--ease-spring);
+        }
+
+        .ctrl-btn:hover svg {
+            transform: rotate(25deg);
         }
 
         .mobile-toggle {
             display: none;
             width: 36px;
             height: 36px;
-            border-radius: 9px;
+            border-radius: 999px;
             border: 1px solid var(--border-strong);
-            background: transparent;
+            background: var(--card-bg);
             color: var(--text-main);
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            transition: transform 0.2s var(--ease-spring), border-color 0.18s ease;
         }
 
         .mobile-toggle svg {
             width: 18px;
             height: 18px;
             stroke: currentColor;
+            transition: transform 0.24s var(--ease-spring);
         }
 
-        @media (max-width: 1080px) {
-            .header-inner {
-                padding: 0 14px;
+        .floating-dock-wrap.menu-open .mobile-toggle svg {
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 1120px) {
+            .nav-glider {
+                display: none;
+            }
+            .floating-dock-wrap {
+                padding: 10px 14px 0;
+            }
+            .floating-dock-wrap.is-docked {
+                padding: 0;
             }
             .mobile-toggle {
                 display: inline-flex;
@@ -450,34 +582,33 @@
             .header-nav {
                 display: none;
                 position: absolute;
-                top: 100%;
+                top: calc(100% + 8px);
                 left: 0;
                 right: 0;
-                height: auto;
+                border-radius: 20px;
                 flex-direction: column;
                 align-items: stretch;
-                padding: 12px 14px 18px;
+                padding: 12px;
                 gap: 4px;
-                background: var(--card-bg);
-                border-bottom: 1px solid var(--border-strong);
-                box-shadow: 0 18px 32px -12px rgba(15, 23, 42, 0.28);
+                background: color-mix(in srgb, var(--card-bg) 97%, transparent);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border: 1px solid var(--border-strong);
+                box-shadow: 0 22px 42px -12px rgba(15, 23, 42, 0.34);
             }
-            .site-header.menu-open .header-nav {
+            .floating-dock-wrap.menu-open .header-nav {
                 display: flex;
-                animation: popReveal 0.16s var(--ease-smooth) both;
+                animation: popReveal 0.22s var(--ease-spring) both;
             }
             .nav-group {
-                height: auto;
                 flex-direction: column;
                 align-items: stretch;
             }
             .nav-trigger {
-                height: auto;
                 width: 100%;
                 justify-content: space-between;
-                padding: 10px 12px;
-                border-bottom: none;
-                border-radius: 8px;
+                padding: 10px 14px;
+                border-radius: 12px;
             }
             .nav-dropdown {
                 position: static;
@@ -507,7 +638,7 @@
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             opacity: 0;
-            transition: opacity 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+            transition: opacity 0.22s var(--ease-smooth);
         }
 
         .settings-modal.is-open {
@@ -518,16 +649,16 @@
         .settings-modal-dialog {
             background: var(--card-bg);
             border: 1px solid var(--border-strong);
-            border-radius: 18px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            border-radius: 20px;
+            box-shadow: 0 26px 64px rgba(0, 0, 0, 0.48);
             width: 100%;
             max-width: 660px;
             max-height: 88vh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            transform: scale(0.96) translate3d(0, 10px, 0);
-            transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+            transform: scale(0.95) translate3d(0, 14px, 0);
+            transition: transform 0.28s var(--ease-spring);
         }
 
         .settings-modal.is-open .settings-modal-dialog {
@@ -569,6 +700,13 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            transition: transform 0.2s var(--ease-spring), color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .modal-close-btn:hover {
+            transform: rotate(90deg);
+            color: var(--text-main);
+            border-color: var(--accent-primary);
         }
 
         .modal-body {
@@ -613,6 +751,12 @@
             gap: 12px;
             text-align: left;
             width: 100%;
+            transition: transform 0.2s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .theme-choice-card:active,
+        .lang-choice-card:active {
+            transform: scale(0.98);
         }
 
         .theme-card-left {
@@ -656,13 +800,16 @@
 
         .theme-check-icon {
             opacity: 0;
+            transform: scale(0.6);
             color: var(--accent-primary);
             flex-shrink: 0;
+            transition: opacity 0.2s ease, transform 0.25s var(--ease-spring);
         }
 
         .theme-choice-card.active .theme-check-icon,
         .lang-choice-card.active .theme-check-icon {
             opacity: 1;
+            transform: scale(1);
         }
 
         .lang-flag-badge {
@@ -680,7 +827,7 @@
         .workspace-outer {
             width: 100%;
             max-width: 1520px;
-            margin: 24px auto 0;
+            margin: 22px auto 0;
             padding: 0 22px;
             flex: 1;
         }
@@ -688,13 +835,14 @@
         .dashboard {
             width: 100%;
             padding: 32px;
-            background: color-mix(in srgb, var(--card-bg) 76%, transparent);
+            background: color-mix(in srgb, var(--card-bg) 78%, transparent);
             border: 1px solid var(--border);
-            border-radius: 20px;
+            border-radius: 22px;
             box-shadow: var(--card-shadow);
+            animation: popReveal 0.45s var(--ease-smooth) both;
         }
 
-        /* ── DOPRACOWANA STOPKA: CZYSTA HIERARCHIA I 4 KOLUMNY ── */
+        /* ── STOPKA: BEZ DUBLOWANIA, Z ANIMACJAMI ── */
         .site-footer {
             width: 100%;
             max-width: 1520px;
@@ -705,14 +853,14 @@
         .footer-box {
             background: var(--card-bg);
             border: 1px solid var(--border-strong);
-            border-radius: 20px;
+            border-radius: 22px;
             overflow: hidden;
             box-shadow: var(--card-shadow);
         }
 
         .footer-top-band {
             padding: 26px 30px;
-            background: linear-gradient(125deg, color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 6%, var(--card-bg)));
+            background: linear-gradient(125deg, color-mix(in srgb, var(--accent-primary) 9%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 7%, var(--card-bg)));
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -741,30 +889,26 @@
             color: var(--text-muted);
         }
 
-        .footer-cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
         .f-btn {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             font-weight: 800;
-            padding: 9px 14px;
-            border-radius: 10px;
+            padding: 10px 16px;
+            border-radius: 11px;
             border: 1px solid var(--border-strong);
             background: var(--card-bg);
             color: var(--text-main);
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease, border-color 0.18s ease, color 0.18s ease;
         }
 
         .f-btn.accent {
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             color: #ffffff;
             border-color: transparent;
+            box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent-primary) 50%, transparent);
         }
 
         .footer-cols {
@@ -778,6 +922,11 @@
             border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
+            transition: background-color 0.22s ease;
+        }
+
+        .f-col:hover {
+            background: color-mix(in srgb, var(--accent-primary) 3%, transparent);
         }
 
         .f-col:last-child {
@@ -824,6 +973,8 @@
         .f-col ul li a {
             color: var(--text-main);
             font-weight: 500;
+            transition: transform 0.2s var(--ease-spring), color 0.16s ease;
+            display: inline-block;
         }
 
         .f-col ul li .meta-tag {
@@ -844,13 +995,14 @@
         .soc-btn {
             width: 34px;
             height: 34px;
-            border-radius: 9px;
+            border-radius: 10px;
             border: 1px solid var(--border);
             background: color-mix(in srgb, var(--bg-body) 75%, var(--card-bg));
             color: var(--text-muted);
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            transition: transform 0.22s var(--ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
         }
 
         .soc-btn svg {
@@ -879,6 +1031,8 @@
 
         .footer-legal-links a {
             color: var(--text-muted);
+            transition: color 0.16s ease, transform 0.2s var(--ease-spring);
+            display: inline-block;
         }
 
         .footer-credits {
@@ -908,9 +1062,15 @@
             border-left: 5px solid var(--accent-primary);
             padding: 16px 18px;
             border-radius: 16px;
+            box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.35);
             z-index: 9999;
             flex-direction: column;
             gap: 12px;
+        }
+
+        #cookieBanner.is-visible {
+            display: flex;
+            animation: popReveal 0.28s var(--ease-spring) both;
         }
 
         .cookie-actions {
@@ -937,11 +1097,14 @@
             color: var(--text-main);
             padding: 10px 14px;
             border-radius: 12px;
+            box-shadow: var(--card-shadow);
             font-size: 0.78rem;
             font-family: 'JetBrains Mono', monospace;
             max-width: 270px;
             text-align: right;
             cursor: pointer;
+            animation: floatGentle 4.2s ease-in-out infinite;
+            transition: border-color 0.2s ease, transform 0.2s var(--ease-spring);
         }
 
         .wa-rotating-bubble span:first-child {
@@ -954,6 +1117,16 @@
             margin-bottom: 2px;
         }
 
+        .wa-bubble-text {
+            display: inline-block;
+            transition: opacity 0.22s ease, transform 0.22s var(--ease-smooth);
+        }
+
+        .wa-bubble-text.is-swapping {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
+
         .wa-float-btn {
             position: relative;
             width: 50px;
@@ -961,12 +1134,18 @@
             background-color: #15803d;
             color: #ffffff;
             border-radius: 50%;
+            box-shadow: 0 10px 24px -6px rgba(21, 128, 61, 0.55);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             border: none;
             flex-shrink: 0;
+            transition: transform 0.24s var(--ease-spring), background-color 0.18s ease;
+        }
+
+        .wa-float-btn:active {
+            transform: scale(0.92);
         }
 
         .wa-float-btn::before {
@@ -974,7 +1153,7 @@
             position: absolute;
             inset: -4px;
             border-radius: 50%;
-            border: 2px solid color-mix(in srgb, #16a34a 50%, transparent);
+            border: 2px solid color-mix(in srgb, #16a34a 55%, transparent);
             animation: pulsePing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
             pointer-events: none;
         }
@@ -994,13 +1173,14 @@
             background: var(--card-bg);
             border: 1px solid var(--border-strong);
             border-radius: 16px;
+            box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.38);
             overflow: hidden;
             flex-direction: column;
         }
 
         .wa-chat-box.is-open {
             display: flex;
-            animation: popReveal 0.22s var(--ease-smooth) both;
+            animation: popReveal 0.24s var(--ease-spring) both;
         }
 
         .wa-chat-header {
@@ -1079,35 +1259,58 @@
             text-align: center;
             text-decoration: none;
             margin-top: 10px;
+            transition: transform 0.2s var(--ease-spring), background-color 0.16s ease;
         }
 
         @media (hover: hover) and (pointer: fine) {
             .nav-trigger:hover,
             .nav-group.is-open > .nav-trigger {
                 color: var(--text-main);
+                transform: translateY(-1px);
             }
             .nav-dropdown a:hover {
-                background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
+                background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
                 color: var(--accent-primary);
+                transform: translateX(3px);
             }
             .ctrl-btn:hover,
             .theme-choice-card:hover,
-            .lang-choice-card:hover,
+            .lang-choice-card:hover {
+                border-color: var(--accent-primary);
+                color: var(--accent-primary);
+                transform: translateY(-2px);
+            }
             .f-btn:hover {
                 border-color: var(--accent-primary);
                 color: var(--accent-primary);
+                transform: translateY(-2px);
             }
-            .f-col ul li a:hover,
+            .f-btn.accent:hover {
+                color: #ffffff;
+                transform: translateY(-2px) scale(1.02);
+                box-shadow: 0 12px 24px -6px color-mix(in srgb, var(--accent-primary) 60%, transparent);
+            }
+            .f-col ul li a:hover {
+                color: var(--accent-primary);
+                transform: translateX(4px);
+            }
             .footer-legal-links a:hover {
                 color: var(--accent-primary);
+                transform: translateY(-1px);
             }
             .soc-btn:hover {
                 background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
                 color: #ffffff;
                 border-color: transparent;
+                transform: translateY(-3px) rotate(3deg);
+                box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--accent-primary) 50%, transparent);
             }
-            .wa-float-btn:hover { background-color: #166534; }
-            .wa-start-btn:hover { background: #166534; }
+            .wa-rotating-bubble:hover {
+                border-color: var(--accent-primary);
+                transform: translateY(-2px);
+            }
+            .wa-float-btn:hover { background-color: #166534; transform: scale(1.08); }
+            .wa-start-btn:hover { background: #166534; transform: translateY(-1px); }
         }
 
         @media (max-width: 1180px) {
@@ -1154,143 +1357,148 @@
     </style>
 </head>
 <body id="top">
+    <div class="top-progress-line" id="topProgressLine" aria-hidden="true"></div>
     <a href="#main-content" class="skip-to-content sr-only">Przejdź do treści głównej</a>
 
-    <!-- DOKOWANY PASEK GÓRNY -->
-    <header class="site-header" id="mainNavbar" role="banner">
-        <div class="header-inner">
-            <a href="/" class="brand-link notranslate" translate="no" aria-label="DevLabStudy Strona Główna">
-                <span class="brand-badge">DL</span>
-                <span class="brand-text">DEVLAB<span>STUDY</span></span>
-            </a>
+    <!-- PŁYWAJĄCY PANEL GÓRNY DOKUJĄCY SIĘ PRZY PRZEWIJANIU -->
+    <div class="floating-dock-wrap" id="dockWrap">
+        <header class="site-header" id="mainNavbar" role="banner">
+            <div class="header-inner">
+                <a href="/" class="brand-link notranslate" translate="no" aria-label="DevLabStudy Strona Główna">
+                    <span class="brand-badge">DL</span>
+                    <span class="brand-text">DEVLAB<span>STUDY</span></span>
+                </a>
 
-            <nav class="header-nav" id="navCenter" aria-label="Główna nawigacja">
-                <div class="nav-group">
-                    <a href="/" class="nav-trigger {% if page.url == '/' %}is-active{% endif %}">Hub</a>
-                </div>
-                <div class="nav-group">
-                    <a href="/blog" class="nav-trigger {% if page.url contains 'blog' or page.url contains 'newsy' %}is-active{% endif %}">Blog</a>
-                </div>
-                <div class="nav-group">
-                    <a href="/poradniki" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
-                </div>
+                <nav class="header-nav" id="navCenter" aria-label="Główna nawigacja">
+                    <span class="nav-glider" id="navGlider" aria-hidden="true"></span>
 
-                <!-- Infrastruktura -->
-                <div class="nav-group" id="dropdownInfra">
-                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'homelab' or page.url contains 'benchmarks' or page.url contains 'linux' or page.url contains 'disk' %}is-active{% endif %}" aria-expanded="false" aria-controls="infraSubmenu">
-                        <span>Infrastruktura</span>
-                        <span class="nav-chevron" aria-hidden="true">▾</span>
-                    </button>
-                    <div class="nav-dropdown" id="infraSubmenu" role="menu">
-                        <a href="/homelab" role="menuitem">
-                            <div><span class="dd-title">HomeLab &amp; RACK</span><span class="dd-sub">VLAN, MikroTik, Cisco, Proxmox</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/benchmarks" role="menuitem">
-                            <div><span class="dd-title">Testy &amp; Benchmarki</span><span class="dd-sub">Pomiary wydajności i stabilności</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/linux" role="menuitem">
-                            <div><span class="dd-title">Linux &amp; Serwery</span><span class="dd-sub">Administracja, powłoka, usługi</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/disk" role="menuitem">
-                            <div><span class="dd-title">Dyski &amp; Pamięć masowa</span><span class="dd-sub">Storage, NAS/DAS, partycje</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
+                    <div class="nav-group">
+                        <a href="/" class="nav-trigger {% if page.url == '/' %}is-active{% endif %}">Hub</a>
                     </div>
-                </div>
-
-                <!-- Projekty CLI & Narzędzia (bez PC aplikacji i Garmin) -->
-                <div class="nav-group" id="dropdownProjects">
-                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'narzedzia' or page.url contains 'script' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'phone' %}is-active{% endif %}" aria-expanded="false" aria-controls="projectsSubmenu">
-                        <span>Projekty &amp; CLI</span>
-                        <span class="nav-chevron" aria-hidden="true">▾</span>
-                    </button>
-                    <div class="nav-dropdown" id="projectsSubmenu" role="menu">
-                        <a href="/narzedzia" role="menuitem">
-                            <div><span class="dd-title">Katalog Narzędzi</span><span class="dd-sub">Zestaw skryptów i utilów</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/script" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">ScriptCraft CLI</span><span class="dd-sub">Automatyzacja i narzędzia bash/rust</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/dinstall" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">devlab-installer</span><span class="dd-sub">Instalator pakietów Debian/Proxmox</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/pulse" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">DSL w Rust do sortowania plików</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <div class="nav-dropdown-sep"></div>
-                        <a href="/phone" role="menuitem">
-                            <div><span class="dd-title">Mobile &amp; Telefonia</span><span class="dd-sub">Testy i konfiguracje mobilne</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
+                    <div class="nav-group">
+                        <a href="/blog" class="nav-trigger {% if page.url contains 'blog' or page.url contains 'newsy' %}is-active{% endif %}">Blog</a>
                     </div>
-                </div>
-
-                <!-- Usługi & Projekt -->
-                <div class="nav-group" id="dropdownServices">
-                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'orbit' or page.url contains 'sponsors' or page.url contains 'devlabstudy' or page.url contains 'tobiasz' or page.url contains 'updates' %}is-active{% endif %}" aria-expanded="false" aria-controls="servicesSubmenu">
-                        <span>Usługi &amp; Projekt</span>
-                        <span class="nav-chevron" aria-hidden="true">▾</span>
-                    </button>
-                    <div class="nav-dropdown" id="servicesSubmenu" role="menu">
-                        <a href="/uslugi/" role="menuitem">
-                            <div><span class="dd-title">Oferta Usług</span><span class="dd-sub">Przegląd usług i konfiguracji</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/webcraft" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">WebCraft Studio</span><span class="dd-sub">Projektowanie i budowa stron WWW</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/orbit" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">Orbit</span><span class="dd-sub">Panel zarządzania i monitoring</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <div class="nav-dropdown-sep"></div>
-                        <a href="/devlabstudy/" role="menuitem">
-                            <div><span class="dd-title">O projekcie DevLabStudy</span><span class="dd-sub">Założenia i architektura</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/tobiasz/" role="menuitem">
-                            <div><span class="dd-title">O autorze</span><span class="dd-sub">Tobiasz Kajzer</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/sponsors" role="menuitem">
-                            <div><span class="dd-title">Partnerzy</span><span class="dd-sub">Współprace i wsparcie</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
-                        <a href="/updates" role="menuitem">
-                            <div><span class="dd-title">Changelog</span><span class="dd-sub">Historia zmian projektu</span></div>
-                            <span class="dd-arr">→</span>
-                        </a>
+                    <div class="nav-group">
+                        <a href="/poradniki" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
                     </div>
-                </div>
 
-                <div class="nav-group">
-                    <a href="/kontakt" class="nav-trigger {% if page.url contains 'kontakt' %}is-active{% endif %}">Kontakt</a>
-                </div>
-            </nav>
+                    <!-- Infrastruktura -->
+                    <div class="nav-group" id="dropdownInfra">
+                        <button type="button" class="nav-trigger dropbtn {% if page.url contains 'homelab' or page.url contains 'benchmarks' or page.url contains 'linux' or page.url contains 'disk' %}is-active{% endif %}" aria-expanded="false" aria-controls="infraSubmenu">
+                            <span>Infrastruktura</span>
+                            <span class="nav-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown" id="infraSubmenu" role="menu">
+                            <a href="/homelab" role="menuitem">
+                                <div><span class="dd-title">HomeLab &amp; RACK</span><span class="dd-sub">VLAN, MikroTik, Cisco, Proxmox</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/benchmarks" role="menuitem">
+                                <div><span class="dd-title">Testy &amp; Benchmarki</span><span class="dd-sub">Pomiary wydajności i stabilności</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/linux" role="menuitem">
+                                <div><span class="dd-title">Linux &amp; Serwery</span><span class="dd-sub">Administracja, powłoka, usługi</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/disk" role="menuitem">
+                                <div><span class="dd-title">Dyski &amp; Pamięć masowa</span><span class="dd-sub">Storage, NAS/DAS, partycje</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                        </div>
+                    </div>
 
-            <div class="header-controls notranslate" translate="no">
-                <button type="button" id="themeTriggerBtn" class="ctrl-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="themeModal" title="Wybierz motyw kolorystyczny">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
-                    <span id="activeThemeLabel">Motyw</span>
-                </button>
-                <button type="button" id="langTriggerBtn" class="ctrl-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="langModal" title="Wybierz język strony">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                    <span id="activeLangLabel">PL</span>
-                </button>
-                <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Przełącz menu nawigacyjne" aria-expanded="false" aria-controls="navCenter">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                </button>
+                    <!-- Projekty CLI & Narzędzia (bez PC aplikacji i Garmin) -->
+                    <div class="nav-group" id="dropdownProjects">
+                        <button type="button" class="nav-trigger dropbtn {% if page.url contains 'narzedzia' or page.url contains 'script' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'phone' %}is-active{% endif %}" aria-expanded="false" aria-controls="projectsSubmenu">
+                            <span>Projekty &amp; CLI</span>
+                            <span class="nav-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown" id="projectsSubmenu" role="menu">
+                            <a href="/narzedzia" role="menuitem">
+                                <div><span class="dd-title">Katalog Narzędzi</span><span class="dd-sub">Zestaw skryptów i utilów</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/script" role="menuitem">
+                                <div><span class="dd-title notranslate" translate="no">ScriptCraft CLI</span><span class="dd-sub">Automatyzacja i narzędzia bash/rust</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/dinstall" role="menuitem">
+                                <div><span class="dd-title notranslate" translate="no">devlab-installer</span><span class="dd-sub">Instalator pakietów Debian/Proxmox</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/pulse" role="menuitem">
+                                <div><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">DSL w Rust do sortowania plików</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <div class="nav-dropdown-sep"></div>
+                            <a href="/phone" role="menuitem">
+                                <div><span class="dd-title">Mobile &amp; Telefonia</span><span class="dd-sub">Testy i konfiguracje mobilne</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Usługi & Projekt -->
+                    <div class="nav-group" id="dropdownServices">
+                        <button type="button" class="nav-trigger dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'orbit' or page.url contains 'sponsors' or page.url contains 'devlabstudy' or page.url contains 'tobiasz' or page.url contains 'updates' %}is-active{% endif %}" aria-expanded="false" aria-controls="servicesSubmenu">
+                            <span>Usługi &amp; Projekt</span>
+                            <span class="nav-chevron" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="nav-dropdown" id="servicesSubmenu" role="menu">
+                            <a href="/uslugi/" role="menuitem">
+                                <div><span class="dd-title">Oferta Usług</span><span class="dd-sub">Przegląd usług i konfiguracji</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/webcraft" role="menuitem">
+                                <div><span class="dd-title notranslate" translate="no">WebCraft Studio</span><span class="dd-sub">Projektowanie i budowa stron WWW</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/orbit" role="menuitem">
+                                <div><span class="dd-title notranslate" translate="no">Orbit</span><span class="dd-sub">Panel zarządzania i monitoring</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <div class="nav-dropdown-sep"></div>
+                            <a href="/devlabstudy/" role="menuitem">
+                                <div><span class="dd-title">O projekcie DevLabStudy</span><span class="dd-sub">Założenia i architektura</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/tobiasz/" role="menuitem">
+                                <div><span class="dd-title">O autorze</span><span class="dd-sub">Tobiasz Kajzer</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/sponsors" role="menuitem">
+                                <div><span class="dd-title">Partnerzy</span><span class="dd-sub">Współprace i wsparcie</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                            <a href="/updates" role="menuitem">
+                                <div><span class="dd-title">Changelog</span><span class="dd-sub">Historia zmian projektu</span></div>
+                                <span class="dd-arr">→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="nav-group">
+                        <a href="/kontakt" class="nav-trigger {% if page.url contains 'kontakt' %}is-active{% endif %}">Kontakt</a>
+                    </div>
+                </nav>
+
+                <div class="header-controls notranslate" translate="no">
+                    <button type="button" id="themeTriggerBtn" class="ctrl-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="themeModal" title="Wybierz motyw kolorystyczny">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                        <span id="activeThemeLabel">Motyw</span>
+                    </button>
+                    <button type="button" id="langTriggerBtn" class="ctrl-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="langModal" title="Wybierz język strony">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        <span id="activeLangLabel">PL</span>
+                    </button>
+                    <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Przełącz menu nawigacyjne" aria-expanded="false" aria-controls="navCenter">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                </div>
             </div>
-        </div>
-    </header>
+        </header>
+    </div>
 
     <!-- Modal wyboru motywu kolorystycznego -->
     <div id="themeModal" class="settings-modal notranslate" translate="no" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle" aria-hidden="true">
@@ -1489,7 +1697,7 @@
     <div class="wa-widget-wrapper">
         <div class="wa-rotating-bubble" id="waBubble">
             <span class="notranslate" translate="no">// DevLabStudy Hub</span>
-            <span id="waBubbleText">Masz pytanie do dokumentacji homelabu?</span>
+            <span class="wa-bubble-text" id="waBubbleText">Masz pytanie do dokumentacji homelabu?</span>
         </div>
         <div class="wa-chat-box" id="waChatBox" role="dialog" aria-label="Szybki czat WhatsApp" aria-hidden="true">
             <div class="wa-chat-header">
@@ -1532,35 +1740,28 @@
         </div>
     </div>
 
-    <!-- DOPRACOWANA STOPKA -->
-    <footer class="site-footer" id="mainFooter" role="contentinfo">
+    <!-- STOPKA: BEZ POWIELANIA LINKÓW Z GÓRNEGO PASKA -->
+    <footer class="site-footer" id="mainFooter" role="contentinfo" data-anim="scale">
         <div class="footer-box">
             <div class="footer-top-band">
                 <div>
                     <h2 class="footer-brand-title notranslate" translate="no">DevLabStudy <span>//</span> Tobiasz Kajzer</h2>
                     <p>
-                        Inżynieria systemów, wirtualizacja Proxmox VE, sieci VLAN/MikroTik/Cisco oraz narzędzia CLI i języki reguł w Rust. Dokumentacja, testy i materiały praktyczne w jednym miejscu.
+                        Inżynieria systemów, wirtualizacja Proxmox VE, sieci VLAN/MikroTik/Cisco oraz narzędzia CLI i języki reguł w Rust. Praktyczne notatki, testy i materiały z działającego środowiska.
                     </p>
                 </div>
-                <div class="footer-cta-row">
-                    <a href="/" class="f-btn">Hub</a>
-                    <a href="/tobiasz/" class="f-btn notranslate" translate="no">O autorze</a>
-                    <a href="/devlabstudy/" class="f-btn">O projekcie</a>
-                    <a href="/assets/downloads/media-kit.pdf" target="_blank" rel="noopener noreferrer" class="f-btn">Media Kit (PDF) ↗</a>
-                    <a href="/kontakt" class="f-btn accent">Kontakt →</a>
-                </div>
+                <a href="/assets/downloads/media-kit.pdf" target="_blank" rel="noopener noreferrer" class="f-btn accent">Media Kit (PDF) ↗</a>
             </div>
 
             <div class="footer-cols">
                 <div class="f-col">
                     <h3>Infrastruktura &amp; Wiedza</h3>
-                    <p>Notatki techniczne, testy wydajnościowe i przewodniki po środowisku labowym.</p>
+                    <p>Notatki techniczne, pomiary wydajności i przewodniki labowe.</p>
                     <ul>
                         <li><a href="/homelab">HomeLab &amp; RACK</a><span class="meta-tag">VLAN / PVE</span></li>
                         <li><a href="/benchmarks">Testy &amp; Benchmarki</a><span class="meta-tag">POMIARY</span></li>
                         <li><a href="/linux">Linux &amp; Serwery</a><span class="meta-tag">SYSADMIN</span></li>
                         <li><a href="/disk">Dyski &amp; Pamięć masowa</a><span class="meta-tag">STORAGE</span></li>
-                        <li><a href="/blog">Blog Techniczny</a><span class="meta-tag">WPISY</span></li>
                         <li><a href="/poradniki">Poradniki &amp; PDF</a><span class="meta-tag">GUIDES</span></li>
                     </ul>
                 </div>
@@ -1578,27 +1779,27 @@
                 </div>
 
                 <div class="f-col">
-                    <h3>Usługi &amp; Ekosystem</h3>
-                    <p>Rozwiązania webowe, zarządzanie środowiskiem oraz współprace.</p>
+                    <h3>Usługi &amp; Projekt</h3>
+                    <p>Rozwiązania webowe, zarządzanie środowiskiem oraz informacje.</p>
                     <ul>
                         <li><a href="/uslugi/">Oferta Usług</a><span class="meta-tag">OFERTA</span></li>
                         <li><a href="/webcraft" class="notranslate" translate="no">WebCraft Studio</a><span class="meta-tag">STRONY WWW</span></li>
                         <li><a href="/orbit" class="notranslate" translate="no">Orbit</a><span class="meta-tag">PANEL</span></li>
-                        <li><a href="/sponsors">Partnerzy</a><span class="meta-tag">SPONSORZY</span></li>
                         <li><a href="/devlabstudy/">O projekcie</a><span class="meta-tag">INFO</span></li>
                         <li><a href="/tobiasz/" class="notranslate" translate="no">O autorze</a><span class="meta-tag">PROFIL</span></li>
+                        <li><a href="/sponsors">Partnerzy</a><span class="meta-tag">SPONSORZY</span></li>
                         <li><a href="/updates">Changelog</a><span class="meta-tag">ZMIANY</span></li>
                     </ul>
                 </div>
 
                 <div class="f-col">
-                    <h3>Kontakt &amp; Kanały</h3>
-                    <p>Bezpośredni kontakt, formularz zgłoszeń oraz profile w sieci.</p>
+                    <h3>Kanały &amp; Społeczność</h3>
+                    <p>Repozytoria, materiały wideo oraz szybkie kanały kontaktu.</p>
                     <ul>
-                        <li><a href="/kontakt">Formularz Kontaktowy</a><span class="meta-tag">WIADOMOŚĆ</span></li>
                         <li><a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer">GitHub</a><span class="meta-tag">REPO ↗</span></li>
                         <li><a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer">YouTube</a><span class="meta-tag">KANAŁ ↗</span></li>
                         <li><a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="meta-tag">PROFIL ↗</span></li>
+                        <li><a href="/blog">Archiwum wpisów</a><span class="meta-tag">BLOG</span></li>
                     </ul>
                     <div class="social-row">
                         <a href="https://www.facebook.com/devlabstudy" target="_blank" rel="noopener noreferrer" class="soc-btn" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a>
@@ -1615,8 +1816,6 @@
             <div class="footer-base">
                 <div class="footer-legal-links">
                     <a href="/sitemap.xml">Sitemap XML</a>
-                    <a href="/poradniki">Instrukcje PDF</a>
-                    <a href="/updates">Changelog</a>
                     <a href="/polityka-prywatnosci">Polityka prywatności</a>
                     <a href="/regulamin.html">Regulamin</a>
                     <a href="/cookies.md" download="cookies.md">Cookies Policy (.md)</a>
@@ -1641,11 +1840,47 @@
     <script>
         window.addEventListener('DOMContentLoaded', () => {
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const header = document.getElementById('mainNavbar');
+            const dockWrap = document.getElementById('dockWrap');
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navCenter = document.getElementById('navCenter');
+            const navGlider = document.getElementById('navGlider');
+            const progressLine = document.getElementById('topProgressLine');
+
             const dropdowns = Array.from(document.querySelectorAll('.nav-group .dropbtn'))
                 .map(btn => ({ btn, group: btn.closest('.nav-group') }))
                 .filter(entry => entry.group);
+
+            /* Ślizgająca się kapsuła (glider) pod aktywnym lub najechanym elementem nawigacji */
+            function moveGliderTo(targetEl) {
+                if (!navCenter || !navGlider || window.innerWidth <= 1120) return;
+                if (!targetEl) {
+                    navGlider.style.opacity = '0';
+                    return;
+                }
+                const navRect = navCenter.getBoundingClientRect();
+                const elRect = targetEl.getBoundingClientRect();
+                const left = elRect.left - navRect.left;
+                navGlider.style.width = `${elRect.width}px`;
+                navGlider.style.transform = `translate3d(${left}px, 0, 0)`;
+                navGlider.classList.add('is-ready');
+                navGlider.style.opacity = '1';
+            }
+
+            function syncActiveGlider() {
+                const activeTrigger = navCenter ? navCenter.querySelector('.nav-trigger.is-active') : null;
+                moveGliderTo(activeTrigger);
+            }
+
+            if (navCenter) {
+                const triggers = navCenter.querySelectorAll('.nav-trigger');
+                triggers.forEach(tr => {
+                    tr.addEventListener('mouseenter', () => moveGliderTo(tr));
+                    tr.addEventListener('focus', () => moveGliderTo(tr));
+                });
+                navCenter.addEventListener('mouseleave', syncActiveGlider);
+                syncActiveGlider();
+                setTimeout(syncActiveGlider, 120);
+            }
 
             function closeAllDropdowns(exceptGroup = null) {
                 dropdowns.forEach(({ btn, group }) => {
@@ -1657,26 +1892,61 @@
             }
 
             function closeMobileMenu() {
-                if (!header) return;
-                header.classList.remove('menu-open');
+                if (!dockWrap) return;
+                dockWrap.classList.remove('menu-open');
                 if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
                 closeAllDropdowns();
             }
 
-            let isScrolled = false;
+            /* Dokowanie pływającego paska + pasek postępu przewijania */
+            let isDocked = false;
+            let rafScroll = null;
+
+            function onScrollFrame() {
+                rafScroll = null;
+                const y = window.scrollY;
+                const nextDocked = y > 24;
+                if (nextDocked !== isDocked) {
+                    isDocked = nextDocked;
+                    if (dockWrap) dockWrap.classList.toggle('is-docked', isDocked);
+                }
+
+                if (progressLine) {
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+                    progressLine.style.transform = `scaleX(${ratio})`;
+                }
+            }
+
             window.addEventListener('scroll', () => {
-                const nextScrolled = window.scrollY > 8;
-                if (nextScrolled !== isScrolled) {
-                    isScrolled = nextScrolled;
-                    if (header) header.classList.toggle('is-scrolled', isScrolled);
+                if (!rafScroll) {
+                    rafScroll = window.requestAnimationFrame(onScrollFrame);
                 }
             }, { passive: true });
+            onScrollFrame();
 
-            if (mobileMenuBtn && header) {
+            /* Animacje wejścia przy przewijaniu (IntersectionObserver) */
+            const animTargets = document.querySelectorAll('[data-anim]');
+            if (prefersReduced || !('IntersectionObserver' in window)) {
+                animTargets.forEach(el => el.classList.add('is-inview'));
+            } else {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-inview');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+                animTargets.forEach(el => observer.observe(el));
+            }
+
+            if (mobileMenuBtn && dockWrap) {
                 mobileMenuBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const willOpen = !header.classList.contains('menu-open');
-                    header.classList.toggle('menu-open', willOpen);
+                    const willOpen = !dockWrap.classList.contains('menu-open');
+                    dockWrap.classList.toggle('menu-open', willOpen);
                     mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
                     if (!willOpen) closeAllDropdowns();
                 });
@@ -1690,11 +1960,12 @@
                     closeAllDropdowns(willOpen ? group : null);
                     group.classList.toggle('is-open', willOpen);
                     btn.setAttribute('aria-expanded', String(willOpen));
+                    if (willOpen) moveGliderTo(btn);
                 });
             });
 
             document.addEventListener('click', (e) => {
-                if (header && !header.contains(e.target)) {
+                if (dockWrap && !dockWrap.contains(e.target)) {
                     closeMobileMenu();
                 } else {
                     const clickedGroup = dropdowns.find(({ group }) => group.contains(e.target));
@@ -1711,8 +1982,9 @@
             });
 
             window.addEventListener('resize', () => {
-                if (window.innerWidth > 1080 && header && header.classList.contains('menu-open')) {
-                    header.classList.remove('menu-open');
+                syncActiveGlider();
+                if (window.innerWidth > 1120 && dockWrap && dockWrap.classList.contains('menu-open')) {
+                    dockWrap.classList.remove('menu-open');
                     if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
                 }
             }, { passive: true });
@@ -1750,7 +2022,7 @@
                 });
             }
 
-            if (waBubbleText && window.innerWidth > 1080) {
+            if (waBubbleText && window.innerWidth > 1120) {
                 const waMessages = [
                     'Masz pytanie do dokumentacji homelabu?',
                     'Szukasz narzędzi CLI w Rust lub Bashu?',
@@ -1760,7 +2032,11 @@
                 setInterval(() => {
                     if (waChatBox && waChatBox.classList.contains('is-open')) return;
                     waIdx = (waIdx + 1) % waMessages.length;
-                    waBubbleText.textContent = waMessages[waIdx];
+                    waBubbleText.classList.add('is-swapping');
+                    setTimeout(() => {
+                        waBubbleText.textContent = waMessages[waIdx];
+                        waBubbleText.classList.remove('is-swapping');
+                    }, 190);
                 }, 6000);
             }
 
@@ -1769,6 +2045,22 @@
             const btnRejectAll = document.getElementById('btnRejectAll');
             const btnAcceptNecessary = document.getElementById('btnAcceptNecessary');
             const openSettingsLink = document.getElementById('openCookieSettings');
+
+            function showCookieBanner() {
+                if (!cookieBanner) return;
+                cookieBanner.style.display = 'flex';
+                requestAnimationFrame(() => cookieBanner.classList.add('is-visible'));
+            }
+
+            function hideCookieBanner() {
+                if (!cookieBanner) return;
+                cookieBanner.classList.remove('is-visible');
+                setTimeout(() => {
+                    if (!cookieBanner.classList.contains('is-visible')) {
+                        cookieBanner.style.display = 'none';
+                    }
+                }, 220);
+            }
 
             function updateGtagConsent(analyticsGranted) {
                 if (typeof gtag === 'function') {
@@ -1784,7 +2076,7 @@
 
             const currentConsent = localStorage.getItem('devlab_cookie_consent');
             if (!currentConsent) {
-                setTimeout(() => { if (cookieBanner) cookieBanner.style.display = 'flex'; }, 200);
+                setTimeout(showCookieBanner, 220);
             } else {
                 updateGtagConsent(currentConsent === 'all');
             }
@@ -1792,21 +2084,21 @@
             if (btnAcceptAll) btnAcceptAll.addEventListener('click', () => {
                 try { localStorage.setItem('devlab_cookie_consent', 'all'); } catch (_) {}
                 updateGtagConsent(true);
-                if (cookieBanner) cookieBanner.style.display = 'none';
+                hideCookieBanner();
             });
             if (btnRejectAll) btnRejectAll.addEventListener('click', () => {
                 try { localStorage.setItem('devlab_cookie_consent', 'rejected'); } catch (_) {}
                 updateGtagConsent(false);
-                if (cookieBanner) cookieBanner.style.display = 'none';
+                hideCookieBanner();
             });
             if (btnAcceptNecessary) btnAcceptNecessary.addEventListener('click', () => {
                 try { localStorage.setItem('devlab_cookie_consent', 'necessary'); } catch (_) {}
                 updateGtagConsent(false);
-                if (cookieBanner) cookieBanner.style.display = 'none';
+                hideCookieBanner();
             });
             if (openSettingsLink) openSettingsLink.addEventListener('click', (e) => {
                 e.preventDefault();
-                if (cookieBanner) cookieBanner.style.display = 'flex';
+                showCookieBanner();
             });
         });
     </script>
