@@ -117,7 +117,7 @@
             --bg-body: #f1f5f9;
             --bg-nav: rgba(255, 255, 255, 0.92);
             --text-main: #090d16;
-            --text-muted: #475569;
+            --text-muted: #334155;
             --border: rgba(15, 23, 42, 0.12);
             --border-strong: rgba(15, 23, 42, 0.22);
             --accent-primary: #2563eb;
@@ -129,6 +129,7 @@
             --fy: 50%;
             --ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
             --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 36%, transparent);
         }
 
         *, *::before, *::after {
@@ -150,17 +151,54 @@
             display: flex;
             flex-direction: column;
             transition: background-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth);
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* UŁATWIENIA DOSTĘPU (a11y) */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        .skip-to-content:focus {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            z-index: 10000;
+            width: auto;
+            height: auto;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            color: var(--accent-primary);
+            border: 2px solid var(--accent-primary);
+            border-radius: 12px;
+            clip: auto;
+            white-space: normal;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 800;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.3);
+            text-decoration: none;
+            outline: none;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
         }
 
         /* ANIMACJE LAYOUTU */
         @keyframes terminalBlink {
-            0%, 50% {
-                opacity: 1;
-            }
-
-            50.1%, 100% {
-                opacity: 0;
-            }
+            0%, 50% { opacity: 1; }
+            50.1%, 100% { opacity: 0; }
         }
 
         @keyframes dockSlideIn {
@@ -168,7 +206,6 @@
                 opacity: 0;
                 transform: translateY(-10px);
             }
-
             100% {
                 opacity: 1;
                 transform: translateY(0);
@@ -180,7 +217,6 @@
                 transform: scale(1);
                 opacity: 0.7;
             }
-
             75%, 100% {
                 transform: scale(2.05);
                 opacity: 0;
@@ -192,7 +228,6 @@
                 opacity: 0;
                 transform: translateY(10px);
             }
-
             100% {
                 opacity: 1;
                 transform: translateY(0);
@@ -203,7 +238,6 @@
             0% {
                 transform: translateX(-140%) skewX(-20deg);
             }
-
             45%, 100% {
                 transform: translateX(260%) skewX(-20deg);
             }
@@ -222,6 +256,7 @@
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
             }
         }
 
@@ -395,7 +430,7 @@
             cursor: pointer;
             align-items: center;
             justify-content: center;
-            transition: transform 0.18s var(--ease-spring), border-color 0.2s ease;
+            transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
         }
 
             .mobile-menu-toggle:active {
@@ -414,7 +449,7 @@
             font-weight: 700;
             font-size: 0.75rem;
             font-family: 'JetBrains Mono', monospace;
-            transition: all 0.18s var(--ease-spring);
+            transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-spring);
             padding: 7px 12px;
             border-radius: 999px;
             border: 1px solid transparent;
@@ -458,11 +493,12 @@
             font-weight: 700;
             cursor: pointer;
             outline: none;
-            transition: border-color 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
             .ui-select:hover, .ui-select:focus {
                 border-color: var(--accent-primary);
+                box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 20%, transparent);
             }
 
         .dropdown {
@@ -1063,6 +1099,7 @@
                 background: #166534;
             }
 
+        /* RESPANSYWNOŚĆ DLA URZĄDZEŃ MOBILNYCH */
         @media (max-width: 1180px) {
             .dock-shell {
                 padding: 0 10px;
@@ -1229,12 +1266,14 @@
         }
     </style>
 </head>
-<body>
+<body id="top">
+    <!-- Pomiń nawigację dla dostępności czytników ekranu -->
+    <a href="#main-content" class="skip-to-content sr-only">Przejdź do treści głównej</a>
 
     <!-- PŁYWAJĄCY DOCK NAWIGACYJNY -->
-    <div class="dock-shell">
+    <header class="dock-shell" id="siteHeader">
         <nav class="navbar" id="mainNavbar" aria-label="Główna nawigacja">
-            <a href="/" class="nav-brand notranslate" translate="no">
+            <a href="/" class="nav-brand notranslate" translate="no" aria-label="DevLabStudy Strona Główna">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="4 17 10 11 4 5"></polyline>
                     <line x1="12" y1="19" x2="20" y2="19"></line>
@@ -1251,7 +1290,7 @@
                 <a href="/homelab" class="nav-link-btn {% if page.url == '/homelab' or page.url == '/homelab/' or page.url contains '/hardware/' %}active-page{% endif %}">HomeLab</a>
 
                 <div class="dropdown" id="dropdownServices">
-                    <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}">Usługi ▾</a>
+                    <a href="/uslugi/" class="nav-link-btn dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'szablony' or page.url contains 'script' %}active-page{% endif %}" aria-haspopup="true">Usługi ▾</a>
                     <div class="dropdown-content">
                         <div class="dropdown-links-wrapper">
                             <a href="/webcraft"><span class="dropdown-item-title"><span class="notranslate" translate="no">WebCraft</span> Studio</span><span>↗</span></a>
@@ -1263,7 +1302,7 @@
                 <a href="/sponsors" class="nav-link-btn {% if page.url contains 'sponsors' %}active-page{% endif %}">Partnerzy</a>
 
                 <div class="dropdown" id="dropdownApps">
-                    <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}">Aplikacje ▾</a>
+                    <a href="/apps/" class="nav-link-btn dropbtn {% if page.url contains 'orbit' or page.url contains 'homelab-cc' or page.url contains 'phone' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'garmin' or page.url contains 'apps' %}active-page{% endif %}" aria-haspopup="true">Aplikacje ▾</a>
                     <div class="dropdown-content">
                         <div class="dropdown-links-wrapper">
                             <a href="/orbit"><span class="dropdown-item-title"><span class="notranslate" translate="no">Orbit</span> Dashboard</span><span>↗</span></a>
@@ -1312,15 +1351,15 @@
                     </select>
                 </div>
 
-                <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Menu nawigacyjne" aria-expanded="false">
+                <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Przełącz menu nawigacyjne" aria-expanded="false" aria-controls="navCenter">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
             </div>
         </nav>
-    </div>
+    </header>
 
     <div class="workspace-outer">
-        <main class="dashboard">
+        <main class="dashboard" id="main-content" role="main" tabindex="-1">
             {{ content }}
         </main>
     </div>
@@ -1331,7 +1370,7 @@
             <span class="notranslate" translate="no">// DevLabStudy Hub</span>
             <span id="waBubbleText">Masz pytanie do dokumentacji homelabu?</span>
         </div>
-        <div class="wa-chat-box" id="waChatBox">
+        <div class="wa-chat-box" id="waChatBox" role="dialog" aria-label="Szybki czat WhatsApp" aria-hidden="true">
             <div class="wa-chat-header">
                 <div class="wa-avatar-status">
                     <div class="wa-avatar notranslate" translate="no">DL</div>
@@ -1358,22 +1397,22 @@
     </div>
 
     <!-- BANER COOKIES -->
-    <div id="cookieBanner" role="dialog" aria-live="polite" aria-label="Ustawienia plików cookies">
+    <div id="cookieBanner" role="dialog" aria-live="polite" aria-labelledby="cookieBannerTitle" aria-label="Ustawienia plików cookies">
         <div>
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 6px; font-weight: 800;">// Prywatność &amp; Pliki Cookies</div>
+            <div id="cookieBannerTitle" style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 6px; font-weight: 800;">// Prywatność &amp; Pliki Cookies</div>
             <p style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; margin: 0; font-family: 'Inter', sans-serif;">
                 Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics i Microsoft Clarity. Poznaj szczegóły w naszej <a href="/polityka-prywatnosci" style="color: var(--accent-primary); text-decoration: underline;">Polityce Prywatności</a>.
             </p>
         </div>
         <div class="cookie-actions">
-            <button id="btnAcceptNecessary" style="background: color-mix(in srgb, var(--text-main) 5%, transparent); color: var(--text-main); border: 1px solid var(--border-strong); padding: 8px 12px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700; cursor: pointer;">Wymagane tylko</button>
-            <button id="btnRejectAll" style="background: color-mix(in srgb, var(--accent-contrast) 8%, transparent); color: var(--accent-contrast); border: 1px solid color-mix(in srgb, var(--accent-contrast) 28%, transparent); padding: 8px 12px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700; cursor: pointer;">Odrzuć opcjonalne</button>
-            <button id="btnAcceptAll" style="background: var(--accent-primary); color: #ffffff; border: none; padding: 9px 16px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.72rem; cursor: pointer; text-transform: uppercase;">Akceptuj wszystkie</button>
+            <button type="button" id="btnAcceptNecessary" style="background: color-mix(in srgb, var(--text-main) 5%, transparent); color: var(--text-main); border: 1px solid var(--border-strong); padding: 8px 12px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700; cursor: pointer;">Wymagane tylko</button>
+            <button type="button" id="btnRejectAll" style="background: color-mix(in srgb, var(--accent-contrast) 8%, transparent); color: var(--accent-contrast); border: 1px solid color-mix(in srgb, var(--accent-contrast) 28%, transparent); padding: 8px 12px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700; cursor: pointer;">Odrzuć opcjonalne</button>
+            <button type="button" id="btnAcceptAll" style="background: var(--accent-primary); color: #ffffff; border: none; padding: 9px 16px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.72rem; cursor: pointer; text-transform: uppercase;">Akceptuj wszystkie</button>
         </div>
     </div>
 
     <!-- COMMAND RAIL + MODULAR DOCK FOOTER -->
-    <footer class="dashboard-footer" id="mainFooter">
+    <footer class="dashboard-footer" id="mainFooter" role="contentinfo">
         <div class="rail-footer-shell">
             <div class="footer-command-rail" id="footerCommandRail">
                 <div>
@@ -1447,7 +1486,7 @@
                 </div>
 
                 <div class="footer-meta-bar notranslate" translate="no">
-                    <div>Updated: <span>November 20, 2026</span></div>
+                    <div>Updated: <span>November 22, 2026</span></div>
                     <div>Editor: <a href="/tobiasz/" class="notranslate" translate="no">Tobiasz Kajzer</a></div>
                     <div>Admin: <a href="/devlabstudy/" class="notranslate" translate="no">DevLabStudy</a></div>
                 </div>
@@ -1461,197 +1500,13 @@
     <script defer src="{{ '/assets/js/smart-links.js' | relative_url }}"></script>
 
     <script>
-        const SUPPORTED_LANGS = ['pl', 'en', 'fr', 'de', 'es', 'it', 'cs', 'uk'];
-        let pendingTargetLang = null;
-
-        function setHtmlLang(lang) {
-            document.documentElement.lang = SUPPORTED_LANGS.includes(lang) ? lang : 'pl';
-        }
-
-        function applyGoogTransCookie(lang) {
-            const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : 'pl';
-            const domains = [null];
-            if (location.hostname && location.hostname !== 'localhost') {
-                domains.push(location.hostname);
-                domains.push(`.${location.hostname}`);
-            }
-
-            if (safeLang === 'pl') {
-                domains.forEach(domain => {
-                    const domainPart = domain ? `; domain=${domain}` : '';
-                    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domainPart}`;
-                });
-                return;
-            }
-
-            const value = `/pl/${safeLang}`;
-            domains.forEach(domain => {
-                const domainPart = domain ? `; domain=${domain}` : '';
-                document.cookie = `googtrans=${value}; path=/${domainPart}`;
-            });
-        }
-
-        function triggerGoogTransSelect(lang) {
-            const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : 'pl';
-            const gtCombo = document.querySelector('.goog-te-combo');
-            if (!gtCombo) return false;
-
-            const hasOption = Array.from(gtCombo.options || []).some(opt => opt.value === safeLang);
-            if (!hasOption && safeLang !== 'pl') return false;
-
-            if (gtCombo.value !== safeLang) {
-                gtCombo.value = safeLang;
-                gtCombo.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-            return true;
-        }
-
-        function applyLanguageSelection(lang, options = {}) {
-            const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : 'pl';
-            const shouldReloadIfNeeded = Boolean(options.reloadIfNeeded);
-
-            pendingTargetLang = safeLang;
-            setHtmlLang(safeLang);
-            localStorage.setItem('devlab_lang', safeLang);
-            applyGoogTransCookie(safeLang);
-
-            const selector = document.getElementById('langSelector');
-            if (selector && selector.value !== safeLang) {
-                selector.value = safeLang;
-            }
-
-            if (safeLang === 'pl') {
-                if (triggerGoogTransSelect('pl')) {
-                    pendingTargetLang = null;
-                    if (shouldReloadIfNeeded && document.body.classList.contains('translated-ltr')) {
-                        location.reload();
-                    }
-                } else if (shouldReloadIfNeeded) {
-                    location.reload();
-                }
-                return;
-            }
-
-            loadGoogleTranslateScript();
-
-            if (triggerGoogTransSelect(safeLang)) {
-                pendingTargetLang = null;
-                return;
-            }
-
-            let attempts = 0;
-            const maxAttempts = 40;
-            const timer = setInterval(() => {
-                attempts++;
-                if (triggerGoogTransSelect(safeLang)) {
-                    pendingTargetLang = null;
-                    clearInterval(timer);
-                } else if (attempts >= maxAttempts) {
-                    clearInterval(timer);
-                    if (shouldReloadIfNeeded) {
-                        location.reload();
-                    }
-                }
-            }, 150);
-        }
-
-        window.googleTranslateElementInit = function googleTranslateElementInit() {
-            if (!window.google || !window.google.translate || !window.google.translate.TranslateElement) return;
-            if (window.gtWidgetInitialized) {
-                if (pendingTargetLang) triggerGoogTransSelect(pendingTargetLang);
-                return;
-            }
-            window.gtWidgetInitialized = true;
-
-            new window.google.translate.TranslateElement({
-                pageLanguage: 'pl',
-                includedLanguages: SUPPORTED_LANGS.join(','),
-                autoDisplay: false
-            }, 'google_translate_element');
-
-            if (pendingTargetLang) {
-                setTimeout(() => {
-                    if (triggerGoogTransSelect(pendingTargetLang)) pendingTargetLang = null;
-                }, 100);
-            }
-        };
-
-        function loadGoogleTranslateScript() {
-            if (window.gtScriptLoaded) {
-                if (window.google && window.google.translate && !window.gtWidgetInitialized) {
-                    window.googleTranslateElementInit();
-                }
-                return;
-            }
-            window.gtScriptLoaded = true;
-
-            const s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-            s.onerror = () => { window.gtScriptLoaded = false; };
-            document.body.appendChild(s);
-        }
-
         window.addEventListener('DOMContentLoaded', () => {
             const isMobileViewport = window.innerWidth <= 900;
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const themeSelector = document.getElementById('themeSelector');
-            const langSelector = document.getElementById('langSelector');
             const themeLink = document.getElementById('theme-stylesheet');
             const savedTheme = localStorage.getItem('devlab_theme') || 'light-tech';
             const themeVersion = '{{ site.time | date: "%s" }}';
-
-            const storedLang = localStorage.getItem('devlab_lang');
-            const isBot = Boolean(navigator.webdriver)
-                || !navigator.languages
-                || navigator.languages.length === 0
-                || /bot|crawl|spider|lighthouse|pagespeed|gtmetrix|headless|ptst/i.test(navigator.userAgent);
-
-            function getTimeZone() {
-                try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; }
-            }
-
-            function detectVisitorLang() {
-                const browserLangs = navigator.languages && navigator.languages.length
-                    ? navigator.languages
-                    : [navigator.language || navigator.userLanguage || ''];
-                const normalizedBrowserLangs = browserLangs.map(l => (l || '').toLowerCase().split('-')[0]).filter(Boolean);
-                const tz = getTimeZone();
-                for (const code of normalizedBrowserLangs) {
-                    if (SUPPORTED_LANGS.includes(code)) {
-                        if (code === 'en' && tz === 'Europe/Paris' && !normalizedBrowserLangs.includes('fr')) return 'fr';
-                        if (code === 'en' && tz === 'Europe/Warsaw' && !normalizedBrowserLangs.includes('pl')) return 'pl';
-                        return code;
-                    }
-                }
-                if (tz === 'Europe/Warsaw') return 'pl';
-                if (tz === 'Europe/Paris') return 'fr';
-                if (tz === 'Europe/Prague') return 'cs';
-                return 'en';
-            }
-
-            let activeLang = storedLang && SUPPORTED_LANGS.includes(storedLang) ? storedLang : null;
-            if (!activeLang && !isBot) {
-                activeLang = detectVisitorLang();
-                localStorage.setItem('devlab_lang', activeLang);
-                applyGoogTransCookie(activeLang);
-            }
-            activeLang = activeLang || 'pl';
-            pendingTargetLang = activeLang;
-            setHtmlLang(activeLang);
-
-            if (langSelector && Array.from(langSelector.options).some(o => o.value === activeLang)) {
-                langSelector.value = activeLang;
-            }
-            if (activeLang !== 'pl' || document.cookie.includes('googtrans=')) {
-                loadGoogleTranslateScript();
-            }
-            if (langSelector) {
-                langSelector.addEventListener('focus', loadGoogleTranslateScript, { once: true });
-                langSelector.addEventListener('change', (e) => {
-                    applyLanguageSelection(e.target.value || 'pl', { reloadIfNeeded: true });
-                });
-            }
 
             const themeAccentMap = {
                 'light-tech': '#2563eb',
@@ -1666,7 +1521,7 @@
                 const accent = themeAccentMap[themeName] || '#2563eb';
                 const link = document.getElementById('dynamicFavicon');
                 if (!link) return;
-                const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='#090d16'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='${accent}' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='${accent}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='#ffffff' stroke-width='3' stroke-linecap='round'/></svg>`;
+                const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090d16'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='${accent}' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='${accent}' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/></svg>`;
                 link.type = 'image/svg+xml';
                 link.href = 'data:image/svg+xml;base64,' + btoa(svgIcon);
             }
@@ -1681,7 +1536,9 @@
                     if (themeLink) {
                         themeLink.href = `{{ "/assets/themes/" | relative_url }}${newTheme}.css?v=${themeVersion}`;
                     }
-                    localStorage.setItem('devlab_theme', newTheme);
+                    try {
+                        localStorage.setItem('devlab_theme', newTheme);
+                    } catch (_) {}
                     updateDynamicFavicon(newTheme);
                 });
             }
@@ -1692,7 +1549,7 @@
                 const shouldBeScrolled = window.scrollY > 10;
                 if (shouldBeScrolled !== isScrolled) {
                     isScrolled = shouldBeScrolled;
-                    mainNavbar.classList.toggle('is-scrolled', isScrolled);
+                    if (mainNavbar) mainNavbar.classList.toggle('is-scrolled', isScrolled);
                 }
             }, { passive: true });
 
@@ -1715,13 +1572,16 @@
             const dropdowns = document.querySelectorAll('.dropdown');
             dropdowns.forEach(drop => {
                 const dropBtn = drop.querySelector('.dropbtn');
-                dropBtn.addEventListener('click', (e) => {
-                    if (window.innerWidth <= 1180) {
-                        e.preventDefault();
-                        dropdowns.forEach(other => { if (other !== drop) other.classList.remove('mobile-open'); });
-                        drop.classList.toggle('mobile-open');
-                    }
-                });
+                if (dropBtn) {
+                    dropBtn.addEventListener('click', (e) => {
+                        if (window.innerWidth <= 1180) {
+                            e.preventDefault();
+                            dropdowns.forEach(other => { if (other !== drop) other.classList.remove('mobile-open'); });
+                            const isOpen = drop.classList.toggle('mobile-open');
+                            dropBtn.setAttribute('aria-expanded', isOpen);
+                        }
+                    });
+                }
             });
 
             if (!isMobileViewport && !prefersReduced) {
@@ -1738,7 +1598,7 @@
             if (scrollTopBtn) {
                 scrollTopBtn.addEventListener('click', (e) => {
                     e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
                 });
             }
 
@@ -1752,6 +1612,7 @@
                     e.stopPropagation();
                     const isOpen = waChatBox.classList.toggle('is-open');
                     waToggleBtn.setAttribute('aria-expanded', isOpen);
+                    waChatBox.setAttribute('aria-hidden', !isOpen);
                     if (waBubble) waBubble.style.display = isOpen ? 'none' : '';
                 };
                 waToggleBtn.addEventListener('click', toggleWaChat);
@@ -1760,6 +1621,7 @@
                     if (waChatBox.classList.contains('is-open') && !waChatBox.contains(e.target) && e.target !== waToggleBtn) {
                         waChatBox.classList.remove('is-open');
                         waToggleBtn.setAttribute('aria-expanded', 'false');
+                        waChatBox.setAttribute('aria-hidden', 'true');
                         if (waBubble) waBubble.style.display = '';
                     }
                 });
@@ -1805,17 +1667,17 @@
             }
 
             if (btnAcceptAll) btnAcceptAll.addEventListener('click', () => {
-                localStorage.setItem('devlab_cookie_consent', 'all');
+                try { localStorage.setItem('devlab_cookie_consent', 'all'); } catch (_) {}
                 updateGtagConsent(true);
                 if (cookieBanner) cookieBanner.style.display = 'none';
             });
             if (btnRejectAll) btnRejectAll.addEventListener('click', () => {
-                localStorage.setItem('devlab_cookie_consent', 'rejected');
+                try { localStorage.setItem('devlab_cookie_consent', 'rejected'); } catch (_) {}
                 updateGtagConsent(false);
                 if (cookieBanner) cookieBanner.style.display = 'none';
             });
             if (btnAcceptNecessary) btnAcceptNecessary.addEventListener('click', () => {
-                localStorage.setItem('devlab_cookie_consent', 'necessary');
+                try { localStorage.setItem('devlab_cookie_consent', 'necessary'); } catch (_) {}
                 updateGtagConsent(false);
                 if (cookieBanner) cookieBanner.style.display = 'none';
             });
