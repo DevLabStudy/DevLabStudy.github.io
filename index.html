@@ -6,7 +6,6 @@ author: "Tobiasz Kajzer"
 keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, Pulse Lang, dinstall, MikroTik, VLAN, sieci komputerowe"
 ---
 
-<!-- DANE STRUKTURALNE SEO DLA GOOGLE -->
 <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -31,14 +30,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
           "url": "https://www.devlabstudy.ovh/",
           "name": "DevLabStudy — Tobiasz Kajzer",
           "description": "Inżynieria oprogramowania, automatyzacja, sieci korporacyjne i klaster homelab Proxmox VE.",
-          "author": {
-            "@id": "https://www.devlabstudy.ovh/#tobiasz-kajzer"
-          },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://www.devlabstudy.ovh/?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-          },
+          "author": { "@id": "https://www.devlabstudy.ovh/#tobiasz-kajzer" },
           "inLanguage": "pl-PL"
         }
       ]
@@ -48,23 +40,23 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 <style>
     .dashboard {
         max-width: 1520px !important;
-        box-sizing: border-box;
         width: 100%;
+        box-sizing: border-box;
     }
 
     :root {
-        --rad-shell: 24px;
-        --rad-panel: 18px;
-        --rad-item: 11px;
-        --well-bg: color-mix(in srgb, var(--bg-body) 86%, var(--card-bg));
-        --ease-snap: cubic-bezier(0.22, 1.25, 0.36, 1);
-        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --r-lg: 22px;
+        --r-md: 16px;
+        --r-sm: 10px;
+        --gap: 16px;
+        --well: color-mix(in srgb, var(--bg-body) 86%, var(--card-bg));
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes slideIn {
+    @keyframes fadeUp {
         from {
             opacity: 0;
-            transform: translateY(12px);
+            transform: translateY(10px);
         }
 
         to {
@@ -73,178 +65,194 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
     }
 
-    @keyframes pulseDot {
-        0%, 100% {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        50% {
-            transform: scale(1.35);
-            opacity: 0.55;
-        }
-    }
-
-    @keyframes shimmerSweep {
-        0% {
-            transform: translateX(-140%) skewX(-18deg);
-        }
-
-        100% {
-            transform: translateX(260%) skewX(-18deg);
-        }
-    }
-
-    .reveal-on-scroll {
-        opacity: 0;
-        transform: translateY(14px);
-        transition: opacity 0.45s var(--ease-out), transform 0.5s var(--ease-out);
-        will-change: transform, opacity;
-    }
-
-        .reveal-on-scroll.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-        }
-
-        .reveal-on-scroll {
-            opacity: 1 !important;
-            transform: none !important;
-        }
-    }
-
-    /* GÓRNY PASEK ROBOCZY STRONY */
-    .hub-header {
-        position: relative;
-        overflow: visible;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 24px 26px;
-        margin-bottom: 18px;
-        border-radius: var(--rad-shell);
-        background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 15%), color-mix(in srgb, var(--accent-primary) 13%, transparent), transparent 60%), var(--well-bg);
-        border: 1px solid var(--border-strong);
-        box-shadow: var(--card-shadow);
-        animation: slideIn 0.38s var(--ease-out) both;
-        z-index: 20;
-    }
-
-        .hub-header::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            width: 45%;
-            border-radius: inherit;
-            background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-secondary) 8%, transparent), transparent);
-            pointer-events: none;
-            animation: shimmerSweep 7s ease-in-out infinite;
-        }
-
-    .hub-title-wrap {
-        position: relative;
-        z-index: 1;
+    .home {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        max-width: 74ch;
+        gap: 28px;
     }
 
-    .hub-path-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .live-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 999px;
-        background: var(--accent-secondary);
-        animation: pulseDot 2.1s ease-in-out infinite;
-    }
-
-    .hub-path {
+    .mono {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        color: var(--accent-secondary);
-        letter-spacing: 0.6px;
     }
 
-    .hub-h1 {
-        margin: 0;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.55rem, 3.2vw, 2.38rem);
-        font-weight: 900;
-        letter-spacing: -0.9px;
-        line-height: 1.1;
-        color: var(--text-main);
-    }
-
-        .hub-h1 span {
-            color: var(--accent-primary);
-        }
-
-    .hub-subtitle {
-        margin: 2px 0 0 0;
-        font-size: 0.92rem;
-        line-height: 1.6;
+    .muted {
         color: var(--text-muted);
     }
 
-    .audience-strip {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-        margin-top: 6px;
-    }
-
-    .audience-pill {
+    .tag {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.68rem;
-        font-weight: 700;
-        padding: 5px 11px;
-        border-radius: 999px;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        color: var(--text-main);
-        transition: transform 0.18s var(--ease-snap), border-color 0.16s ease;
+        font-size: .66rem;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+        color: var(--accent-primary);
+        white-space: nowrap;
     }
 
-        .audience-pill:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-secondary);
+        .tag.teal {
+            background: color-mix(in srgb, var(--accent-secondary) 15%, transparent);
+            color: var(--accent-secondary);
         }
 
-        .audience-pill strong {
+        .tag.rose {
+            background: color-mix(in srgb, var(--accent-contrast) 15%, transparent);
+            color: var(--accent-contrast);
+        }
+
+    .btn {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .72rem;
+        font-weight: 800;
+        padding: 9px 14px;
+        border-radius: var(--r-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--card-bg);
+        color: var(--text-main);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: border-color .15s ease, color .15s ease, transform .15s var(--ease);
+    }
+
+        .btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        .btn.primary {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--card-bg);
+        }
+
+            .btn.primary:hover {
+                color: var(--card-bg);
+            }
+
+        .btn.sm {
+            padding: 5px 10px;
+            font-size: .66rem;
+        }
+
+    .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        padding: 20px;
+        box-shadow: var(--card-shadow);
+        transition: border-color .15s ease, transform .15s var(--ease);
+    }
+
+        .card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+    .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 14px;
+        margin-bottom: 14px;
+    }
+
+        .section-head h2 {
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .section-head p {
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .72rem;
+            color: var(--text-muted);
+        }
+
+    /* HERO */
+    .hero {
+        padding: 26px;
+        border-radius: var(--r-lg);
+        background: var(--well);
+        border: 1px solid var(--border-strong);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 20px;
+        align-items: start;
+        animation: fadeUp .35s var(--ease) both;
+    }
+
+    .hero-path {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .7rem;
+        font-weight: 800;
+        color: var(--accent-secondary);
+        letter-spacing: .5px;
+    }
+
+    .hero h1 {
+        margin: 8px 0 10px;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 900;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        letter-spacing: -.8px;
+        line-height: 1.12;
+        color: var(--text-main);
+    }
+
+        .hero h1 span {
             color: var(--accent-primary);
         }
 
-    /* GLOBALNA WYSZUKIWARKA PORTALU */
-    .hub-toolbar {
-        position: relative;
-        z-index: 30;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
+    .hero-sub {
+        margin: 0;
+        font-size: .93rem;
+        line-height: 1.6;
+        color: var(--text-muted);
+        max-width: 70ch;
     }
 
-    .global-search-wrap {
+    .audience {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+        .audience span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .68rem;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+        }
+
+        .audience strong {
+            color: var(--accent-primary);
+        }
+
+    .hero-side {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+        min-width: 280px;
+    }
+
+    /* SEARCH */
+    .search-wrap {
         position: relative;
-        min-width: 310px;
     }
 
     .search-box {
@@ -252,12 +260,9 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         align-items: center;
         gap: 8px;
         padding: 9px 12px;
-        border-radius: var(--rad-item);
+        border-radius: var(--r-sm);
         background: var(--card-bg);
         border: 1px solid var(--border-strong);
-        width: 100%;
-        box-sizing: border-box;
-        transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
         .search-box:focus-within {
@@ -266,95 +271,76 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
 
         .search-box input {
+            flex: 1;
+            min-width: 0;
             border: none;
             background: transparent;
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            width: 100%;
             outline: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .75rem;
+            color: var(--text-main);
         }
-
-            .search-box input::-webkit-search-cancel-button {
-                -webkit-appearance: none;
-                appearance: none;
-            }
 
             .search-box input::placeholder {
                 color: var(--text-muted);
             }
 
-    .search-clear-btn {
+    .search-clear {
         display: none;
-        align-items: center;
-        justify-content: center;
-        width: 20px;
-        height: 20px;
-        border-radius: 6px;
         border: none;
-        background: color-mix(in srgb, var(--text-main) 8%, transparent);
+        background: transparent;
         color: var(--text-muted);
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.7rem;
         font-weight: 800;
         cursor: pointer;
-        flex-shrink: 0;
+        padding: 0 4px;
     }
 
-        .search-clear-btn.is-visible {
-            display: inline-flex;
+        .search-clear.is-visible {
+            display: inline-block;
         }
 
-        .search-clear-btn:hover {
-            color: var(--text-main);
-            background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        }
-
-    .search-kbd {
+    .kbd {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.64rem;
+        font-size: .62rem;
         font-weight: 800;
         padding: 2px 6px;
         border-radius: 5px;
         border: 1px solid var(--border);
         color: var(--text-muted);
-        background: var(--well-bg);
-        flex-shrink: 0;
     }
 
-    .search-results-popover {
+    .search-results {
         display: none;
         position: absolute;
         top: calc(100% + 8px);
+        left: 0;
         right: 0;
-        width: min(470px, 92vw);
-        max-height: 440px;
+        z-index: 50;
+        max-height: 420px;
         overflow-y: auto;
         padding: 8px;
-        border-radius: 16px;
+        border-radius: var(--r-md);
         background: var(--card-bg);
         border: 1px solid var(--border-strong);
         box-shadow: var(--card-shadow);
-        z-index: 1400;
         flex-direction: column;
         gap: 4px;
     }
 
-        .search-results-popover.is-open {
+        .search-results.is-open {
             display: flex;
-            animation: slideIn 0.2s var(--ease-out) both;
         }
 
-    .sr-header {
+    .sr-head {
         display: flex;
-        align-items: center;
         justify-content: space-between;
+        gap: 8px;
         padding: 4px 8px 6px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.66rem;
+        font-size: .64rem;
         color: var(--text-muted);
         border-bottom: 1px solid var(--border);
-        margin-bottom: 2px;
     }
 
     .sr-item {
@@ -362,618 +348,467 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         flex-direction: column;
         gap: 3px;
         padding: 9px 11px;
-        border-radius: 10px;
-        text-decoration: none;
+        border-radius: var(--r-sm);
         color: var(--text-main);
         border: 1px solid transparent;
-        transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.16s var(--ease-snap);
+        transition: background-color .12s, border-color .12s;
     }
 
         .sr-item:hover {
-            background: var(--well-bg);
+            background: var(--well);
             border-color: var(--accent-primary);
-            transform: translateX(4px);
         }
 
-    .sr-item-top {
+    .sr-top {
         display: flex;
-        align-items: center;
         justify-content: space-between;
         gap: 8px;
+        align-items: center;
     }
 
-    .sr-item-title {
-        font-size: 0.82rem;
+    .sr-title {
+        font-size: .82rem;
         font-weight: 700;
-        color: var(--text-main);
     }
 
-    .sr-item-desc {
-        font-size: 0.74rem;
+    .sr-desc {
+        font-size: .74rem;
         color: var(--text-muted);
         line-height: 1.4;
     }
 
-    .sr-item-meta {
+    .sr-meta {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.63rem;
+        font-size: .62rem;
         color: var(--accent-secondary);
-        margin-top: 2px;
     }
 
-    .sr-highlight {
+    .sr-hl {
         background: color-mix(in srgb, var(--accent-primary) 22%, transparent);
-        color: var(--text-main);
-        padding: 0 2px;
         border-radius: 3px;
+        padding: 0 2px;
         font-weight: 800;
     }
 
-    .btn-pill {
-        position: relative;
-        overflow: hidden;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.73rem;
-        font-weight: 800;
-        padding: 9px 14px;
-        border-radius: var(--rad-item);
-        border: 1px solid var(--border-strong);
-        background: var(--card-bg);
-        color: var(--text-main);
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        cursor: pointer;
-        transition: transform 0.18s var(--ease-snap), border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
-    }
-
-        .btn-pill:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .btn-pill.primary {
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            color: var(--card-bg);
-        }
-
-            .btn-pill.primary:hover {
-                background: color-mix(in srgb, var(--accent-primary) 86%, var(--text-main));
-                color: var(--card-bg);
-            }
-
-    /* SZYBKA NAWIGACJA PO SEKCJACH */
-    .section-jumper {
+    /* JUMP NAV */
+    .jumper {
+        position: sticky;
+        top: 8px;
+        z-index: 30;
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 10px 16px;
-        margin-bottom: 24px;
-        border-radius: var(--rad-panel);
-        background: var(--card-bg);
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        border-radius: 14px;
+        background: color-mix(in srgb, var(--card-bg) 92%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         border: 1px solid var(--border);
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
+        font-size: .7rem;
     }
 
     .jumper-list {
         display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
     }
 
-    .jumper-link {
-        padding: 6px 11px;
-        border-radius: 8px;
-        text-decoration: none;
-        color: var(--text-muted);
-        font-weight: 700;
-        border: 1px solid transparent;
-        transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.15s var(--ease-snap);
-    }
-
-        .jumper-link:hover {
-            color: var(--text-main);
-            background: var(--well-bg);
-            border-color: var(--accent-secondary);
-            transform: translateY(-1px);
+        .jumper-list::-webkit-scrollbar {
+            display: none;
         }
 
-    .jumper-status {
-        display: flex;
-        align-items: center;
-        gap: 12px;
+        .jumper-list a {
+            padding: 6px 10px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-weight: 700;
+            white-space: nowrap;
+            border: 1px solid transparent;
+            transition: color .15s, background-color .15s, border-color .15s;
+        }
+
+            .jumper-list a:hover {
+                color: var(--text-main);
+                background: var(--well);
+                border-color: var(--border);
+            }
+
+    .yt-status {
         color: var(--text-muted);
+        white-space: nowrap;
     }
 
-        .jumper-status strong {
+        .yt-status strong {
             color: var(--accent-secondary);
         }
 
-    /* WSPÓLNE NAGŁÓWKI BLOKÓW */
-    .block-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 14px;
-    }
-
-        .block-head h2 {
-            margin: 0;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.2rem;
-            font-weight: 900;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-    .block-tag {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.66rem;
-        font-weight: 800;
-        padding: 3px 8px;
-        border-radius: 6px;
-        background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
-        color: var(--accent-primary);
-    }
-
-        .block-tag.teal {
-            background: color-mix(in srgb, var(--accent-secondary) 15%, transparent);
-            color: var(--accent-secondary);
-        }
-
-        .block-tag.rose {
-            background: color-mix(in srgb, var(--accent-contrast) 15%, transparent);
-            color: var(--accent-contrast);
-        }
-
-    /* SEKCJA 01: ŚCIEŻKA STARTOWA */
-    .start-block {
-        margin-bottom: 32px;
-    }
-
+    /* START GRID */
     .start-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
+        gap: var(--gap);
     }
 
     .start-card {
-        position: relative;
-        overflow: hidden;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 12px;
-        padding: 18px 20px;
-        border-radius: var(--rad-panel);
-        background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), color-mix(in srgb, var(--accent-primary) 11%, transparent), transparent 65%), var(--card-bg);
-        border: 1px solid var(--border-strong);
+        padding: 18px;
+        border-radius: var(--r-md);
+        background: var(--card-bg);
+        border: 1px solid var(--border);
         text-decoration: none;
-        box-shadow: var(--card-shadow);
-        transition: transform 0.22s var(--ease-snap), border-color 0.16s ease;
+        color: var(--text-main);
+        transition: border-color .15s ease, transform .15s var(--ease);
     }
 
         .start-card:hover {
-            transform: translateY(-4px);
             border-color: var(--accent-primary);
+            transform: translateY(-3px);
         }
 
-    .start-step-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-    }
+        .start-card .step {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .66rem;
+            font-weight: 900;
+            color: var(--text-muted);
+        }
 
-    .start-step-num {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.68rem;
-        font-weight: 900;
-        color: var(--text-muted);
-    }
+        .start-card h3 {
+            margin: 6px 0 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .95rem;
+            font-weight: 900;
+        }
 
-    .start-title {
-        margin: 8px 0 6px 0;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.96rem;
-        font-weight: 900;
-        color: var(--text-main);
-    }
-
-    .start-desc {
-        margin: 0;
-        font-size: 0.83rem;
-        line-height: 1.55;
-        color: var(--text-muted);
-    }
+        .start-card p {
+            margin: 0;
+            font-size: .83rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+        }
 
     .start-foot {
         display: flex;
-        align-items: center;
         justify-content: space-between;
         padding-top: 10px;
         border-top: 1px dashed var(--border);
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.7rem;
+        font-size: .7rem;
         font-weight: 800;
         color: var(--accent-primary);
     }
 
-    /* SEKCJA 02: INTERAKTYWNY EKSPLORATOR LABU I NARZĘDZI */
-    .explorer-block {
-        margin-bottom: 32px;
-    }
-
-    .explorer-layout {
+    /* EXPLORER */
+    .explorer {
         display: grid;
-        grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
-        gap: 18px;
-        align-items: stretch;
+        grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+        gap: var(--gap);
     }
 
-    .tree-nav {
-        border-radius: var(--rad-panel);
-        border: 1px solid var(--border-strong);
-        background: var(--well-bg);
-        padding: 12px;
+    .tree {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 4px;
+        padding: 8px;
+        border-radius: var(--r-md);
+        background: var(--well);
+        border: 1px solid var(--border);
     }
 
-    .tree-item {
-        width: 100%;
-        text-align: left;
-        padding: 12px 14px;
-        border-radius: var(--rad-item);
-        border: 1px solid transparent;
-        background: transparent;
-        color: var(--text-main);
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.18s var(--ease-snap);
-    }
-
-        .tree-item:hover {
-            background: var(--card-bg);
-            border-color: var(--border);
-            transform: translateX(4px);
+        .tree button {
+            text-align: left;
+            padding: 11px 12px;
+            border-radius: var(--r-sm);
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            transition: background-color .15s, border-color .15s;
         }
 
-        .tree-item.is-selected {
-            background: var(--card-bg);
-            border-color: var(--accent-primary);
+            .tree button:hover {
+                background: var(--card-bg);
+                border-color: var(--border);
+            }
+
+            .tree button.is-selected {
+                background: var(--card-bg);
+                border-color: var(--accent-primary);
+            }
+
+        .tree .t-title {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .82rem;
+            font-weight: 800;
         }
 
-    .tree-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.84rem;
-        font-weight: 800;
-        display: block;
-    }
+        .tree .t-meta {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .64rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
 
-    .tree-meta {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.67rem;
-        color: var(--text-muted);
-        display: block;
-        margin-top: 2px;
-    }
+        .tree .t-arrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .68rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            flex-shrink: 0;
+        }
 
-    .tree-arrow {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        color: var(--accent-primary);
-        font-weight: 800;
-        flex-shrink: 0;
-    }
-
-    .detail-pane {
-        position: relative;
-        overflow: hidden;
-        border-radius: var(--rad-panel);
+    .detail {
+        padding: 22px 24px;
+        border-radius: var(--r-md);
+        background: var(--card-bg);
         border: 1px solid var(--border-strong);
-        background: radial-gradient(420px circle at var(--mx, 75%) var(--my, 20%), color-mix(in srgb, var(--accent-secondary) 11%, transparent), transparent 65%), var(--card-bg);
-        padding: 24px 26px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: 18px;
-        box-shadow: var(--card-shadow);
+        gap: 16px;
     }
-
-        .detail-pane.is-updating .detail-animate {
-            animation: slideIn 0.24s var(--ease-out) both;
-        }
 
     .detail-top {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
         justify-content: space-between;
+        align-items: flex-start;
         gap: 12px;
-        padding-bottom: 14px;
+        flex-wrap: wrap;
+        padding-bottom: 12px;
         border-bottom: 1px solid var(--border);
     }
 
     .detail-name {
-        margin: 4px 0 0 0;
+        margin: 6px 0 0;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1.35rem;
+        font-size: 1.3rem;
         font-weight: 900;
-        color: var(--text-main);
     }
 
     .detail-desc {
         margin: 0;
-        font-size: 0.94rem;
+        font-size: .93rem;
         line-height: 1.65;
         color: var(--text-muted);
     }
 
-    .specs-two {
+    .specs {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
-    .spec-box {
-        padding: 12px 14px;
-        border-radius: var(--rad-item);
-        background: var(--well-bg);
+    .spec {
+        padding: 11px 13px;
+        border-radius: var(--r-sm);
+        background: var(--well);
         border: 1px solid var(--border);
-        transition: border-color 0.16s ease, transform 0.18s var(--ease-snap);
     }
 
-        .spec-box:hover {
-            border-color: var(--accent-secondary);
-            transform: translateY(-2px);
-        }
-
-        .spec-box small {
+        .spec small {
+            display: block;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.66rem;
+            font-size: .62rem;
             font-weight: 700;
             color: var(--text-muted);
-            display: block;
             text-transform: uppercase;
         }
 
-        .spec-box strong {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            font-weight: 800;
-            color: var(--text-main);
+        .spec strong {
             display: block;
             margin-top: 3px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .8rem;
+            font-weight: 800;
         }
 
-    .cmd-bar {
+    .cmd {
         display: flex;
-        align-items: center;
         justify-content: space-between;
+        align-items: center;
         gap: 12px;
-        padding: 11px 14px;
-        border-radius: var(--rad-item);
-        background: var(--well-bg);
+        padding: 10px 12px;
+        border-radius: var(--r-sm);
+        background: var(--well);
         border: 1px dashed var(--border-strong);
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
+        font-size: .74rem;
     }
 
-        .cmd-bar code {
+        .cmd code {
             color: var(--accent-primary);
             font-weight: 700;
             overflow-x: auto;
             white-space: nowrap;
         }
 
-    .copy-mini {
-        padding: 5px 10px;
-        border-radius: 7px;
-        border: 1px solid var(--border-strong);
-        background: var(--card-bg);
-        color: var(--text-main);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.68rem;
-        font-weight: 800;
-        cursor: pointer;
-        flex-shrink: 0;
-        transition: transform 0.15s var(--ease-snap), border-color 0.15s ease, color 0.15s ease;
-    }
-
-        .copy-mini:hover {
-            transform: translateY(-1px);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-    /* SEKCJA 03: KOMPAKTOWY PASEK OSTATNICH WPISÓW */
-    .compact-log-strip {
-        margin-bottom: 32px;
-        padding: 16px 20px;
-        border-radius: var(--rad-panel);
-        background: var(--well-bg);
+    /* RECENT LOG */
+    .log {
+        padding: 16px 18px;
+        border-radius: var(--r-md);
+        background: var(--well);
         border: 1px solid var(--border);
     }
 
-    .compact-log-head {
+    .log-row {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 10px;
-    }
-
-    .compact-log-list {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-    }
-
-    .compact-log-row {
-        display: flex;
         align-items: center;
-        justify-content: space-between;
         gap: 12px;
         padding: 9px 12px;
-        border-radius: 10px;
+        border-radius: var(--r-sm);
         background: var(--card-bg);
         border: 1px solid var(--border);
-        text-decoration: none;
-        transition: transform 0.16s var(--ease-snap), border-color 0.15s ease;
+        color: var(--text-main);
+        margin-top: 6px;
+        transition: border-color .15s;
     }
 
-        .compact-log-row:hover {
-            transform: translateX(4px);
+        .log-row:hover {
             border-color: var(--accent-primary);
         }
 
-    .compact-log-left {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        min-width: 0;
-    }
+        .log-row .title {
+            font-size: .85rem;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
 
-    .compact-log-title {
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: var(--text-main);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+        .log-row .date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .68rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
 
-    .compact-log-date {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.68rem;
-        color: var(--text-muted);
-        flex-shrink: 0;
-    }
-
-    /* SEKCJA 04: KANAŁY, PARTNERZY I GIEŁDA */
-    .bottom-matrix {
+    /* CHANNELS */
+    .channels {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        margin-bottom: 24px;
+        gap: var(--gap);
     }
 
-    .panel-box {
-        border-radius: var(--rad-panel);
-        border: 1px solid var(--border);
-        background: var(--card-bg);
-        padding: 20px 22px;
+    .panel {
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
         gap: 14px;
-        transition: transform 0.2s var(--ease-snap), border-color 0.16s ease;
-    }
-
-        .panel-box:hover {
-            transform: translateY(-3px);
-            border-color: var(--border-strong);
-        }
-
-        .panel-box h3 {
-            margin: 0;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            font-weight: 900;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-    .yt-card-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 12px 14px;
-        border-radius: var(--rad-item);
-        background: var(--well-bg);
+        padding: 20px;
+        border-radius: var(--r-md);
+        background: var(--card-bg);
         border: 1px solid var(--border);
-        text-decoration: none;
-        transition: transform 0.18s var(--ease-snap), border-color 0.16s ease;
     }
 
-        .yt-card-row:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-contrast);
+        .panel h3 {
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .86rem;
+            font-weight: 900;
         }
 
-    .partner-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 10px 0;
-        border-bottom: 1px dashed var(--border);
-    }
-
-        .partner-row:last-of-type {
-            border-bottom: none;
+        .panel p {
+            margin: 0;
+            font-size: .84rem;
+            color: var(--text-muted);
         }
 
-    .promo-btn {
-        width: 100%;
-        padding: 9px 12px;
-        border-radius: 9px;
-        border: 1px dashed var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
-        color: var(--text-main);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        cursor: pointer;
-        transition: transform 0.16s var(--ease-snap), background-color 0.16s ease, border-color 0.16s ease;
-    }
-
-        .promo-btn:hover {
-            transform: translateY(-2px);
-            background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
-        }
-
-    .chips-wrap {
+    .chips {
         display: flex;
         flex-wrap: wrap;
         gap: 7px;
     }
 
-    .collab-bar {
-        position: relative;
-        overflow: hidden;
+    .row-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--border);
+    }
+
+        .row-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .row-item b {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .86rem;
+        }
+
+        .row-item small {
+            font-size: .74rem;
+            color: var(--text-muted);
+        }
+
+    .promo {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: var(--r-sm);
+        border: 1px dashed var(--accent-primary);
+        background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
+        color: var(--text-main);
+        cursor: pointer;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .72rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .promo:hover {
+            background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+        }
+
+    /* COLLAB */
+    .collab {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
         justify-content: space-between;
+        align-items: center;
         gap: 18px;
-        padding: 22px 26px;
-        border-radius: var(--rad-shell);
-        background: var(--well-bg);
+        padding: 22px 24px;
+        border-radius: var(--r-lg);
+        background: var(--well);
         border: 1px solid var(--border-strong);
         border-left: 5px solid var(--accent-secondary);
-        box-shadow: var(--card-shadow);
+    }
+
+        .collab h2 {
+            margin: 6px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 900;
+        }
+
+        .collab p {
+            margin: 0;
+            font-size: .88rem;
+            color: var(--text-muted);
+            max-width: 64ch;
+        }
+
+    .collab-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
     @media (max-width: 1120px) {
@@ -981,927 +816,485 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .explorer-layout,
-        .bottom-matrix {
+        .explorer, .channels, .hero {
             grid-template-columns: 1fr;
+        }
+
+        .hero-side {
+            min-width: 0;
         }
     }
 
     @media (max-width: 720px) {
-        .start-grid,
-        .specs-two {
+        .start-grid, .specs {
             grid-template-columns: 1fr;
         }
 
-        .hub-header,
-        .detail-pane,
-        .collab-bar {
+        .hero, .detail, .collab, .panel {
             padding: 16px;
         }
 
-        .global-search-wrap {
-            width: 100%;
-            min-width: 0;
-        }
-
-        .jumper-list {
-            gap: 4px;
-        }
-
-        .jumper-link {
-            padding: 5px 8px;
-            font-size: 0.68rem;
-        }
-
-        .compact-log-row {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 6px;
+        .jumper {
+            position: static;
         }
     }
 </style>
 
-<!-- NAGŁÓWEK ROBOCZY + SEKCJA DLA KOGO / CO TU ZNAJDZIESZ + WYSZUKIWARKA GLOBALNA -->
-<header class="hub-header spotlight-card" id="topHub">
-    <div class="hub-title-wrap">
-        <div class="hub-path-row">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span class="hub-path notranslate">DEVLABSTUDY://ROOT/CIESZYN-LAB · ONLINE</span>
-        </div>
-        <h1 class="hub-h1">Tobiasz Kajzer <span>— Lab &amp; Rust</span></h1>
-        <p class="hub-subtitle">
-            <strong>DevLabStudy</strong> to baza praktycznej wiedzy z działającego środowiska serwerowego, połączona z otwartymi narzędziami CLI tworzonymi w Rust (<strong>DiskScript</strong>, <strong>Pulse Lang</strong>, <strong>dinstall</strong>). Znajdziesz tu gotowe konfiguracje sieciowe, dokumentację klastra Proxmox VE oraz rzetelne pomiary sprzętu.
-        </p>
+<div class="home">
 
-        <div class="audience-strip" aria-label="Dla kogo są te materiały">
-            <span class="audience-pill"><strong>Dla homelabowców:</strong> Proxmox VE, NAS i RACK 10"/19"</span>
-            <span class="audience-pill"><strong>Dla adminów:</strong> MikroTik, Cisco, VLAN i Linux</span>
-            <span class="audience-pill"><strong>Dla devów &amp; testerów:</strong> narzędzia Rust CLI i benchmarki</span>
-        </div>
-    </div>
-
-    <div class="hub-toolbar">
-        <div class="global-search-wrap" id="globalSearchWrap">
-            <form class="search-box" id="globalSearchForm" role="search" aria-label="Szukaj w całym portalu DevLabStudy">
-                <span style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--accent-primary); font-weight:900;">/</span>
-                <input type="search" id="globalSearchInput" placeholder="Szukaj (np. dhcp, cisco, vlan, proxmox)..." autocomplete="off">
-                <button type="button" class="search-clear-btn" id="globalSearchClear" aria-label="Wyczyść wyszukiwanie">x</button>
-                <span class="search-kbd" aria-hidden="true">CTRL+K</span>
-            </form>
-            <div class="search-results-popover" id="globalSearchResults" role="region" aria-label="Wyniki wyszukiwania w portalu"></div>
-        </div>
-        <a href="/tobiasz/" class="btn-pill">O mnie</a>
-        <a href="#collabSection" class="btn-pill primary">Współpraca</a>
-    </div>
-</header>
-
-<!-- PASEK NAWIGACJI SEKCJI I STATUSU -->
-<nav class="section-jumper reveal-on-scroll" aria-label="Nawigacja po stronie głównej">
-    <div class="jumper-list">
-        <a href="#startHereSection" class="jumper-link">01. Zacznij tutaj</a>
-        <a href="#explorerSection" class="jumper-link">02. Lab i narzędzia CLI</a>
-        <a href="#recentLogStrip" class="jumper-link">03. Ostatnie wpisy</a>
-        <a href="#channelsSection" class="jumper-link">04. Kanały, partnerzy i giełda</a>
-        <a href="#collabSection" class="jumper-link">05. Współpraca</a>
-    </div>
-    <div class="jumper-status notranslate">
-        <span>YT: <strong id="ytSubCount" data-fallback="{{ site.youtube.subscribers_fallback | default: 45 }}">{{ site.youtube.subscribers_fallback | default: 45 }}</strong>+</span>
-        <span id="ytSourceBadge" style="font-size:0.65rem; opacity:0.8;">45+ BASE</span>
-    </div>
-</nav>
-
-<!-- 01. ŚCIEŻKA STARTOWA -->
-<section class="start-block reveal-on-scroll" id="startHereSection">
-    <div class="block-head">
-        <h2>01. Zacznij tutaj — Ścieżka Startowa <span class="block-tag teal">START</span></h2>
-        <span style="font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--text-muted);">4 konkretne punkty wejścia do środowiska, sieci, Linuxa i narzędzi CLI</span>
-    </div>
-
-    <div class="start-grid">
-        <a href="/homelab" class="start-card spotlight-card" style="transition-delay: 0ms;">
-            <div>
-                <div class="start-step-top">
-                    <span class="start-step-num">KROK 01 // SIEĆ</span>
-                    <span class="block-tag">VLAN / L2</span>
-                </div>
-                <h3 class="start-title">Pierwsza sieć VLAN</h3>
-                <p class="start-desc">
-                    Jak rozdzielić ruch domowy, IoT oraz serwery na routerze MikroTik i przełącznikach zarządzalnych (802.1Q, trunk, access).
-                </p>
-            </div>
-            <div class="start-foot">
-                <span>Przejdź do sieci</span>
-                <span>[MODUŁ]</span>
-            </div>
-        </a>
-
-        <a href="/homelab" class="start-card spotlight-card" style="transition-delay: 60ms;">
-            <div>
-                <div class="start-step-top">
-                    <span class="start-step-num">KROK 02 // KLASTER</span>
-                    <span class="block-tag teal">PROXMOX VE</span>
-                </div>
-                <h3 class="start-title">Instalacja Proxmox VE</h3>
-                <p class="start-desc">
-                    Konfiguracja węzłów wirtualizacji na Intel NUC i terminalach Thin Client, storage pod VM/LXC oraz strategia kopii zapasowych.
-                </p>
-            </div>
-            <div class="start-foot">
-                <span>Zobacz architekturę</span>
-                <span>[LAB]</span>
-            </div>
-        </a>
-
-        <a href="/poradniki" class="start-card spotlight-card" style="transition-delay: 120ms;">
-            <div>
-                <div class="start-step-top">
-                    <span class="start-step-num">KROK 03 // LINUX PDF</span>
-                    <span class="block-tag rose">PORADNIK</span>
-                </div>
-                <h3 class="start-title">Serwer FTP na Debianie</h3>
-                <p class="start-desc">
-                    Praktyczny poradnik krok po kroku (również w wersji PDF): instalacja, izolacja użytkowników, uprawnienia katalogów i TLS w vsftpd.
-                </p>
-            </div>
-            <div class="start-foot">
-                <span>Otwórz poradniki</span>
-                <span>[DOCS]</span>
-            </div>
-        </a>
-
-        <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer" class="start-card spotlight-card" style="transition-delay: 180ms;">
-            <div>
-                <div class="start-step-top">
-                    <span class="start-step-num">KROK 04 // RUST CLI</span>
-                    <span class="block-tag">OPEN SOURCE</span>
-                </div>
-                <h3 class="start-title notranslate">Co to DiskScript?</h3>
-                <p class="start-desc">
-                    Autorskie narzędzie w języku Rust do szybkiej inspekcji dysków, partycji i automatyzacji operacji storage z poziomu terminala Linux.
-                </p>
-            </div>
-            <div class="start-foot">
-                <span>Zobacz kod na GitHub</span>
-                <span>[GITHUB]</span>
-            </div>
-        </a>
-    </div>
-</section>
-
-<!-- 02. INTERAKTYWNY EKSPLORATOR LABU I NARZĘDZI -->
-<section class="explorer-block reveal-on-scroll" id="explorerSection">
-    <div class="block-head">
-        <h2>02. Eksplorator Środowiska i Projektów <span class="block-tag">INTERAKTYWNY</span></h2>
-        <span style="font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--text-muted);">Wybierz moduł, aby podejrzeć parametry i komendę</span>
-    </div>
-
-    <div class="explorer-layout">
-        <div class="tree-nav" id="treeNav" role="listbox" aria-label="Lista modułów i projektów">
-            <button type="button" class="tree-item is-selected" data-node="proxmox" role="option" aria-selected="true">
-                <div>
-                    <span class="tree-title notranslate">Proxmox VE &amp; RACK</span>
-                    <span class="tree-meta">Wirtualizacja · 19" + 10" · Storage</span>
-                </div>
-                <span class="tree-arrow">PVE</span>
-            </button>
-
-            <button type="button" class="tree-item" data-node="network" role="option" aria-selected="false">
-                <div>
-                    <span class="tree-title notranslate">Sieci VLAN &amp; MikroTik</span>
-                    <span class="tree-meta">MikroTik · Cisco · Lanberg PoE+</span>
-                </div>
-                <span class="tree-arrow">L2/L3</span>
-            </button>
-
-            <button type="button" class="tree-item" data-node="diskscript" role="option" aria-selected="false">
-                <div>
-                    <span class="tree-title notranslate">DiskScript</span>
-                    <span class="tree-meta">Rust CLI · Obsługa dysków Linux</span>
-                </div>
-                <span class="tree-arrow">RUST</span>
-            </button>
-
-            <button type="button" class="tree-item" data-node="pulse" role="option" aria-selected="false">
-                <div>
-                    <span class="tree-title notranslate">Pulse Lang</span>
-                    <span class="tree-meta">Rust DSL · Silnik reguł i plików</span>
-                </div>
-                <span class="tree-arrow">DSL</span>
-            </button>
-
-            <button type="button" class="tree-item" data-node="dinstall" role="option" aria-selected="false">
-                <div>
-                    <span class="tree-title notranslate">dinstall</span>
-                    <span class="tree-meta">CLI Installer · Debian &amp; Proxmox</span>
-                </div>
-                <span class="tree-arrow">CLI</span>
-            </button>
-
-            <button type="button" class="tree-item" data-node="orbit" role="option" aria-selected="false">
-                <div>
-                    <span class="tree-title notranslate">Orbit · WebCraft · Bench</span>
-                    <span class="tree-meta">Panel · WWW · Testy sprzętowe</span>
-                </div>
-                <span class="tree-arrow">HUB</span>
-            </button>
-        </div>
-
-        <div class="detail-pane spotlight-card" id="detailPane" aria-live="polite">
-            <div class="detail-animate" id="detailTopWrap">
-                <div class="detail-top">
-                    <div>
-                        <span class="block-tag teal" id="detailBadge">INFRASTRUKTURA</span>
-                        <h3 class="detail-name notranslate" id="detailTitle">Proxmox VE &amp; RACK</h3>
-                    </div>
-                    <a href="/homelab" class="btn-pill" id="detailLink">Otwórz sekcję</a>
-                </div>
-                <p class="detail-desc" id="detailDesc" style="margin-top:14px;">
-                    Wieloskładnikowy homelab oparty na węzłach wirtualizacji Proxmox VE, mikrokomputerach oraz pamięci masowej z migawkami i kopiami zapasowymi w szafach RACK 19" i 10".
-                </p>
-            </div>
-
-            <div class="specs-two detail-animate" id="detailSpecs">
-                <div class="spec-box"><small>Hypervisor</small><strong>Proxmox VE Cluster</strong></div>
-                <div class="spec-box"><small>Węzły</small><strong>Intel NUC · Futro S520 · HP</strong></div>
-                <div class="spec-box"><small>Pamięć &amp; OS</small><strong>NAS / Fygo OS · Migawki</strong></div>
-                <div class="spec-box"><small>Obudowy</small><strong>RACK 19" + 10" (Lanberg)</strong></div>
-            </div>
-
-            <div class="cmd-bar">
-                <code id="detailCmd">pvesh get /cluster/status</code>
-                <button type="button" class="copy-mini" id="copyDetailCmdBtn">Kopiuj</button>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 03. KOMPAKTOWY PASEK OSTATNICH WPISÓW -->
-<section class="compact-log-strip reveal-on-scroll" id="recentLogStrip">
-    <div class="compact-log-head">
-        <div style="display:flex; align-items:center; gap:8px;">
-            <span class="block-tag rose">OSTATNIE WPISY</span>
-            <span style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; font-weight:800; color:var(--text-main);">Skrót z dziennika technicznego</span>
-        </div>
-        <a href="/blog" class="btn-pill" style="padding:5px 11px; font-size:0.68rem;">Pełny blog</a>
-    </div>
-
-    {% assign recent_posts = site.posts | sort: 'date' | reverse | limit: 3 %}
-    <div class="compact-log-list">
-        {% for post in recent_posts %}
-        <a href="{{ post.url | relative_url }}" class="compact-log-row">
-            <div class="compact-log-left">
-                <span class="block-tag">[{{ post.category | default: "LOG" | upcase }}]</span>
-                <span class="compact-log-title">{{ post.title }}</span>
-            </div>
-            <span class="compact-log-date">{{ post.date | date: "%Y.%m.%d" }}</span>
-        </a>
-        {% endfor %}
-    </div>
-</section>
-
-<!-- 04. KANAŁY, PARTNERZY I GIEŁDA -->
-<section class="bottom-matrix reveal-on-scroll" id="channelsSection">
-    <div class="panel-box">
+    <!-- HERO -->
+    <header class="hero">
         <div>
-            <h3><span>Kanał YouTube</span><span class="block-tag rose">WIDEO</span></h3>
-            <p style="margin:8px 0 12px 0; font-size:0.84rem; color:var(--text-muted);">
-                Materiały z budowy labu, konfiguracji sieci, testów sprzętu i projektów w Rust.
+            <div class="hero-path notranslate">DEVLABSTUDY://ROOT/CIESZYN-LAB · ONLINE</div>
+            <h1>Tobiasz Kajzer <span>— Lab &amp; Rust</span></h1>
+            <p class="hero-sub">
+                <strong>DevLabStudy</strong> to baza praktycznej wiedzy z działającego środowiska serwerowego, połączona z narzędziami CLI w Rust (<strong>DiskScript</strong>, <strong>Pulse Lang</strong>, <strong>dinstall</strong>). Gotowe konfiguracje sieciowe, dokumentacja klastra Proxmox VE i rzetelne pomiary sprzętu.
             </p>
-            <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" class="yt-card-row">
+            <div class="audience">
+                <span><strong>Homelab:</strong> Proxmox VE, NAS, RACK 10"/19"</span>
+                <span><strong>Admini:</strong> MikroTik, Cisco, VLAN, Linux</span>
+                <span><strong>Devy i testerzy:</strong> Rust CLI, benchmarki</span>
+            </div>
+        </div>
+
+        <div class="hero-side">
+            <div class="search-wrap" id="searchWrap">
+                <form class="search-box" id="searchForm" role="search" aria-label="Szukaj w portalu">
+                    <span class="mono" style="color:var(--accent-primary);font-weight:900">/</span>
+                    <input type="search" id="searchInput" placeholder="Szukaj: dhcp, cisco, vlan, proxmox…" autocomplete="off">
+                    <button type="button" class="search-clear" id="searchClear" aria-label="Wyczyść">×</button>
+                    <span class="kbd" aria-hidden="true">CTRL+K</span>
+                </form>
+                <div class="search-results" id="searchResults" role="region" aria-label="Wyniki wyszukiwania"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <a href="/tobiasz/" class="btn">O mnie</a>
+                <a href="#collab" class="btn primary">Współpraca</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAWIGACJA SEKCJI -->
+    <nav class="jumper" aria-label="Nawigacja po stronie głównej">
+        <div class="jumper-list">
+            <a href="#start">01. Start</a>
+            <a href="#explorer">02. Lab i CLI</a>
+            <a href="#log">03. Wpisy</a>
+            <a href="#channels">04. Kanały</a>
+            <a href="#collab">05. Współpraca</a>
+        </div>
+        <div class="yt-status notranslate">
+            YT: <strong id="ytCount" data-fallback="{{ site.youtube.subscribers_fallback | default: 45 }}">{{ site.youtube.subscribers_fallback | default: 45 }}</strong>+
+            <span id="ytBadge" style="opacity:.75">· BASE</span>
+        </div>
+    </nav>
+
+    <!-- 01. START -->
+    <section id="start">
+        <div class="section-head">
+            <h2>01. Zacznij tutaj <span class="tag teal">START</span></h2>
+            <p>4 punkty wejścia: sieć, klaster, Linux, CLI</p>
+        </div>
+        <div class="start-grid">
+            <a href="/homelab" class="start-card">
                 <div>
-                    <div style="font-weight:800; font-size:0.9rem; color:var(--text-main);" class="notranslate">DevLabStudy</div>
-                    <div style="font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--text-muted);">@YouTube · Lab, Sieci, Rust</div>
+                    <div class="step">KROK 01 // SIEĆ</div>
+                    <h3>Pierwsza sieć VLAN</h3>
+                    <p>Jak rozdzielić ruch domowy, IoT i serwery na MikroTiku i przełącznikach zarządzalnych (802.1Q, trunk, access).</p>
                 </div>
-                <span class="btn-pill primary" style="padding:6px 11px;">Otwórz</span>
+                <div class="start-foot"><span>Przejdź do sieci</span><span>[MODUŁ]</span></div>
+            </a>
+            <a href="/homelab" class="start-card">
+                <div>
+                    <div class="step">KROK 02 // KLASTER</div>
+                    <h3>Instalacja Proxmox VE</h3>
+                    <p>Węzły wirtualizacji na Intel NUC i Thin Client, storage pod VM/LXC oraz strategia kopii zapasowych.</p>
+                </div>
+                <div class="start-foot"><span>Zobacz architekturę</span><span>[LAB]</span></div>
+            </a>
+            <a href="/poradniki" class="start-card">
+                <div>
+                    <div class="step">KROK 03 // LINUX PDF</div>
+                    <h3>Serwer FTP na Debianie</h3>
+                    <p>Poradnik krok po kroku (także PDF): instalacja, izolacja użytkowników, uprawnienia i TLS w vsftpd.</p>
+                </div>
+                <div class="start-foot"><span>Otwórz poradniki</span><span>[DOCS]</span></div>
+            </a>
+            <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer" class="start-card">
+                <div>
+                    <div class="step">KROK 04 // RUST CLI</div>
+                    <h3 class="notranslate">Co to DiskScript?</h3>
+                    <p>Narzędzie w Rust do inspekcji dysków, partycji i automatyzacji storage z poziomu terminala Linux.</p>
+                </div>
+                <div class="start-foot"><span>Kod na GitHub</span><span>[GITHUB]</span></div>
             </a>
         </div>
-        <div class="chips-wrap notranslate">
-            <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="btn-pill">GitHub</a>
-            <a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer" class="btn-pill">LinkedIn</a>
-            <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" class="btn-pill">Discord</a>
-        </div>
-    </div>
+    </section>
 
-    <div class="panel-box">
-        <div>
-            <h3><span>Partnerzy</span><a href="/sponsors" class="btn-pill" style="padding:4px 9px; font-size:0.66rem;">Wszyscy</a></h3>
-            <div class="partner-row">
-                <div>
-                    <div style="font-family:'JetBrains Mono', monospace; font-weight:800; font-size:0.86rem; color:var(--text-main);" class="notranslate">LANBERG</div>
-                    <div style="font-size:0.76rem; color:var(--text-muted);">Szafy RACK, okablowanie i sieci</div>
-                </div>
-                <a href="https://lanberg.eu" target="_blank" rel="noopener noreferrer" class="btn-pill notranslate" style="padding:5px 10px; font-size:0.68rem;">lanberg.eu</a>
+    <!-- 02. EKSPLORATOR -->
+    <section id="explorer">
+        <div class="section-head">
+            <h2>02. Eksplorator projektów <span class="tag">INTERAKTYWNY</span></h2>
+            <p>Wybierz moduł, aby zobaczyć parametry i komendę</p>
+        </div>
+        <div class="explorer">
+            <div class="tree" role="listbox" aria-label="Moduły">
+                <button type="button" class="is-selected" data-node="proxmox" role="option" aria-selected="true">
+                    <div><span class="t-title notranslate">Proxmox VE &amp; RACK</span><span class="t-meta">Wirtualizacja · 19" + 10" · Storage</span></div>
+                    <span class="t-arrow">PVE</span>
+                </button>
+                <button type="button" data-node="network" role="option" aria-selected="false">
+                    <div><span class="t-title notranslate">Sieci VLAN &amp; MikroTik</span><span class="t-meta">MikroTik · Cisco · Lanberg PoE+</span></div>
+                    <span class="t-arrow">L2/L3</span>
+                </button>
+                <button type="button" data-node="diskscript" role="option" aria-selected="false">
+                    <div><span class="t-title notranslate">DiskScript</span><span class="t-meta">Rust CLI · Dyski Linux</span></div>
+                    <span class="t-arrow">RUST</span>
+                </button>
+                <button type="button" data-node="pulse" role="option" aria-selected="false">
+                    <div><span class="t-title notranslate">Pulse Lang</span><span class="t-meta">Rust DSL · Reguły plików</span></div>
+                    <span class="t-arrow">DSL</span>
+                </button>
+                <button type="button" data-node="dinstall" role="option" aria-selected="false">
+                    <div><span class="t-title notranslate">dinstall</span><span class="t-meta">CLI Installer · Debian &amp; PVE</span></div>
+                    <span class="t-arrow">CLI</span>
+                </button>
+                <button type="button" data-node="orbit" role="option" aria-selected="false">
+                    <div><span class="t-title notranslate">Orbit · WebCraft · Bench</span><span class="t-meta">Panel · WWW · Testy sprzętu</span></div>
+                    <span class="t-arrow">HUB</span>
+                </button>
             </div>
-            <div class="partner-row">
-                <div>
-                    <div style="font-family:'JetBrains Mono', monospace; font-weight:800; font-size:0.86rem; color:var(--text-main);" class="notranslate">FYGO OS</div>
-                    <div style="font-size:0.76rem; color:var(--text-muted);">System pamięci masowej i NAS</div>
+
+            <div class="detail" aria-live="polite">
+                <div class="detail-top">
+                    <div>
+                        <span class="tag teal" id="dBadge">INFRASTRUKTURA</span>
+                        <h3 class="detail-name notranslate" id="dTitle">Proxmox VE &amp; RACK</h3>
+                    </div>
+                    <a href="/homelab" class="btn" id="dLink">Otwórz sekcję</a>
                 </div>
-                <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener noreferrer" class="btn-pill notranslate" style="padding:5px 10px; font-size:0.68rem;">fygonas.com</a>
+                <p class="detail-desc" id="dDesc"></p>
+                <div class="specs" id="dSpecs"></div>
+                <div class="cmd">
+                    <code id="dCmd"></code>
+                    <button type="button" class="btn sm" id="dCopy">Kopiuj</button>
+                </div>
             </div>
         </div>
-        <button type="button" class="promo-btn" onclick="copyPromoCode(this, '6Y4MFZ')" title="Kliknij, aby skopiować kod rabatowy -10%">
-            <span>KOD RABATOWY -10% (FYGO):</span>
-            <span class="notranslate" style="font-weight:900; color:var(--accent-primary);">6Y4MFZ</span>
-        </button>
-    </div>
+    </section>
 
-    <div class="panel-box">
+    <!-- 03. OSTATNIE WPISY -->
+    <section id="log">
+        <div class="section-head">
+            <h2>03. Ostatnie wpisy <span class="tag rose">DZIENNIK</span></h2>
+            <a href="/blog" class="btn sm">Pełny blog</a>
+        </div>
+        <div class="log">
+            {% assign recent_posts = site.posts | sort: 'date' | reverse | limit: 3 %}
+            {% for post in recent_posts %}
+            <a href="{{ post.url | relative_url }}" class="log-row">
+                <div style="display:flex;gap:10px;align-items:center;min-width:0">
+                    <span class="tag">[{{ post.category | default: "LOG" | upcase }}]</span>
+                    <span class="title">{{ post.title }}</span>
+                </div>
+                <span class="date">{{ post.date | date: "%Y.%m.%d" }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 04. KANAŁY -->
+    <section id="channels" class="channels">
+        <div class="panel">
+            <h3>Kanał YouTube <span class="tag rose">WIDEO</span></h3>
+            <p>Budowa labu, konfiguracja sieci, testy sprzętu i projekty w Rust.</p>
+            <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;">
+                <div>
+                    <div style="font-weight:800" class="notranslate">DevLabStudy</div>
+                    <div class="mono muted" style="font-size:.7rem">@YouTube · Lab, Sieci, Rust</div>
+                </div>
+                <span class="btn primary sm">Otwórz</span>
+            </a>
+            <div class="chips notranslate">
+                <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="btn sm">GitHub</a>
+                <a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer" class="btn sm">LinkedIn</a>
+                <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" class="btn sm">Discord</a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Partnerzy <a href="/sponsors" class="btn sm">Wszyscy</a></h3>
+            <div class="row-item">
+                <div><b class="notranslate">LANBERG</b><small>Szafy RACK, okablowanie i sieci</small></div>
+                <a href="https://lanberg.eu" target="_blank" rel="noopener noreferrer" class="btn sm notranslate">lanberg.eu</a>
+            </div>
+            <div class="row-item">
+                <div><b class="notranslate">FYGO OS</b><small>System pamięci masowej i NAS</small></div>
+                <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener noreferrer" class="btn sm notranslate">fygonas.com</a>
+            </div>
+            <button type="button" class="promo" onclick="copyPromo(this, '6Y4MFZ')" title="Kliknij, aby skopiować kod">
+                <span>KOD RABATOWY -10% (FYGO):</span>
+                <span class="notranslate" style="font-weight:900;color:var(--accent-primary)">6Y4MFZ</span>
+            </button>
+        </div>
+
+        <div class="panel">
+            <h3>Giełda &amp; Wsparcie <span class="tag teal">HUB</span></h3>
+            <p>Sprzęt z testów i wyprzedaży oraz kanały wsparcia projektów.</p>
+            <div class="chips notranslate">
+                <a href="https://www.vinted.pl/member/306118036" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn sm">Vinted</a>
+                <a href="https://allegrolokalnie.pl/uzytkownik/Client:137881965" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn sm">Allegro</a>
+                <a href="https://www.olx.pl/oferty/uzytkownik/2MCZlk/" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn sm">OLX</a>
+                <a href="https://www.buymeacoffee.com/DevLabStudy" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn sm">Buy Me a Coffee</a>
+                <a href="https://www.patreon.com/DevStudyLab" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn sm">Patreon</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. WSPÓŁPRACA -->
+    <section class="collab" id="collab">
         <div>
-            <h3><span>Giełda &amp; Wsparcie</span><span class="block-tag teal">HUB</span></h3>
-            <p style="margin:8px 0 12px 0; font-size:0.84rem; color:var(--text-muted);">
-                Sprzęt z testów i wyprzedaży oraz kanały wspierania rozwoju projektów i labu.
-            </p>
+            <span class="tag">WSPÓŁPRACA I TESTY SPRZĘTOWE</span>
+            <h2>Praktyczne testy sprzętu sieciowego, serwerowego i narzędzi IT</h2>
+            <p>Weryfikacja w działającym środowisku RACK, Proxmox VE i sieciach VLAN — <strong>Tobiasz Kajzer</strong>.</p>
         </div>
-        <div class="chips-wrap notranslate">
-            <a href="https://www.vinted.pl/member/306118036" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn-pill">Vinted</a>
-            <a href="https://allegrolokalnie.pl/uzytkownik/Client:137881965" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn-pill">Allegro</a>
-            <a href="https://www.olx.pl/oferty/uzytkownik/2MCZlk/" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn-pill">OLX</a>
-            <a href="https://www.buymeacoffee.com/DevLabStudy" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn-pill">Buy Me a Coffee</a>
-            <a href="https://www.patreon.com/DevStudyLab" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn-pill">Patreon</a>
+        <div class="collab-actions">
+            <a href="/sponsors" class="btn primary">Zostań partnerem</a>
+            <a href="/assets/downloads/media-kit.pdf" target="_blank" rel="noopener noreferrer" class="btn">Media Kit (PDF)</a>
+            <a href="/kontakt" class="btn">Kontakt</a>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- 05. WSPÓŁPRACA -->
-<section class="collab-bar reveal-on-scroll" id="collabSection">
-    <div style="max-width:64ch;">
-        <span class="block-tag" style="margin-bottom:6px; display:inline-block;">WSPÓŁPRACA I TESTY SPRZĘTOWE</span>
-        <h2 style="margin:0 0 6px 0; font-family:'JetBrains Mono', monospace; font-size:1.18rem; font-weight:900; color:var(--text-main);">
-            Praktyczne testy sprzętu sieciowego, serwerowego i narzędzi IT
-        </h2>
-        <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
-            Weryfikacja w działającym środowisku RACK, Proxmox VE oraz sieciach VLAN — <strong>Tobiasz Kajzer</strong>.
-        </p>
-    </div>
-    <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <a href="/sponsors" class="btn-pill primary">Zostań Partnerem</a>
-        <a href="/assets/downloads/media-kit.pdf" target="_blank" rel="noopener noreferrer" class="btn-pill">Media Kit (PDF)</a>
-        <a href="/kontakt" class="btn-pill">Kontakt</a>
-    </div>
-</section>
+</div>
 
 <script>
-    /* EFEKT ŚWIATŁA POD KURSOREM */
-    (function () {
-        var cards = document.querySelectorAll('.spotlight-card');
-        cards.forEach(function (card) {
-            card.addEventListener('pointermove', function (e) {
-                var rect = card.getBoundingClientRect();
-                var x = Math.round(e.clientX - rect.left);
-                var y = Math.round(e.clientY - rect.top);
-                requestAnimationFrame(function () {
-                    card.style.setProperty('--mx', x + 'px');
-                    card.style.setProperty('--my', y + 'px');
-                });
-            }, { passive: true });
-        });
-    })();
-
-    /* PŁYNNE ODSŁANIANIE SEKCJI PRZY PRZEWIJANIU */
-    (function () {
-        var els = document.querySelectorAll('.reveal-on-scroll');
-        if (!els.length) return;
-        if (!('IntersectionObserver' in window)) {
-            els.forEach(function (el) { el.classList.add('is-visible'); });
-            return;
-        }
-        var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-
-        els.forEach(function (el) { observer.observe(el); });
-    })();
-
-    /* EKSPLORATOR MODUŁÓW I PROJEKTÓW */
-    (function () {
-        var nodes = {
-            proxmox: {
-                badge: 'INFRASTRUKTURA',
-                badgeClass: 'block-tag teal',
-                title: 'Proxmox VE & RACK',
-                link: '/homelab',
-                desc: 'Wieloskładnikowy homelab oparty na węzłach wirtualizacji Proxmox VE, mikrokomputerach oraz pamięci masowej z migawkami i kopiami zapasowymi w szafach RACK 19" i 10".',
-                specs: [
-                    ['Hypervisor', 'Proxmox VE Cluster'],
-                    ['Węzły', 'Intel NUC · Futro S520 · HP'],
-                    ['Pamięć & OS', 'NAS / Fygo OS · Migawki'],
-                    ['Obudowy', 'RACK 19" + 10" (Lanberg)']
-                ],
-                cmd: 'pvesh get /cluster/status'
-            },
-            network: {
-                badge: 'SIEĆ L2/L3',
-                badgeClass: 'block-tag',
-                title: 'Sieci VLAN & MikroTik',
-                link: '/homelab',
-                desc: 'Segmentacja ruchu na sieci VLAN (Main, IoT, Guest), routing, polityki firewalla, przełączniki PoE+ oraz zdalny dostęp przez VPN w realnym środowisku sieciowym.',
-                specs: [
-                    ['Router & L2', 'MikroTik hEX gr3 · Cisco'],
-                    ['Przełączniki', 'Lanberg PoE+ · KeepLink 2.5G'],
-                    ['Segmentacja', '802.1Q VLAN · Firewall'],
-                    ['Zdalny dostęp', 'VPN do środowiska labowego']
-                ],
-                cmd: '/interface vlan print detail'
-            },
-            diskscript: {
-                badge: 'RUST CLI',
-                badgeClass: 'block-tag',
-                title: 'DiskScript',
-                link: 'https://github.com/DevLabStudy/DiskScript',
-                external: true,
-                desc: 'Narzędzie wiersza poleceń napisane w Rust do inspekcji, obsługi i automatyzacji zadań związanych z dyskami oraz pamięciami masowymi w systemach Linux.',
-                specs: [
-                    ['Język', 'Rust (CLI)'],
-                    ['System', 'Linux Storage / Dyski'],
-                    ['Zastosowanie', 'Inspekcja i automatyzacja'],
-                    ['Licencja / Kod', 'GitHub · DevLabStudy']
-                ],
-                cmd: 'cargo run --release -- --help'
-            },
-            pulse: {
-                badge: 'RUST DSL',
-                badgeClass: 'block-tag teal',
-                title: 'Pulse Lang',
-                link: '/pulse',
-                desc: 'Autorski język reguł i silnik w Rust rozwijany z myślą o czytelnym definiowaniu zasad sortowania, filtrowania i porządkowania plików.',
-                specs: [
-                    ['Język', 'Rust (Custom DSL)'],
-                    ['Status', 'Aktywny rozwój'],
-                    ['Domena', 'Reguły i sortowanie plików'],
-                    ['Dokumentacja', 'Sekcja /pulse na portalu']
-                ],
-                cmd: 'pulse run rules.pulse --dry-run'
-            },
-            dinstall: {
-                badge: 'DEBIAN / PVE',
-                badgeClass: 'block-tag',
-                title: 'dinstall',
-                link: '/dinstall',
-                desc: 'Narzędzie instalacyjne upraszczające konfigurację środowisk systemowych, pakietów oraz powtarzalnych wdrożeń na Debianie i węzłach Proxmox VE.',
-                specs: [
-                    ['Nazwa', 'devlab-installer (dinstall)'],
-                    ['Platformy', 'Debian · Proxmox VE'],
-                    ['Cel', 'Szybkie wdrożenia CLI'],
-                    ['Dokumentacja', 'Sekcja /dinstall na portalu']
-                ],
-                cmd: 'dinstall --list-profiles'
-            },
-            orbit: {
-                badge: 'PANEL & BENCH',
-                badgeClass: 'block-tag rose',
-                title: 'Orbit · WebCraft · Bench',
-                link: '/orbit',
-                desc: 'Ekosystem obejmujący panel zarządzania Orbit, projekty webowe WebCraft oraz otwarty test bench do pomiarów wydajności i stabilności podzespołów.',
-                specs: [
-                    ['Panel', 'Orbit'],
-                    ['Strony WWW', 'WebCraft'],
-                    ['Hardware', 'Test Bench & Benchmarki'],
-                    ['Zakres', 'Sprzęt, sieć i aplikacje']
-                ],
-                cmd: 'systemctl status orbit.service'
-            }
-        };
-
-        var items = Array.from(document.querySelectorAll('#treeNav .tree-item'));
-        var paneEl = document.getElementById('detailPane');
-        var badgeEl = document.getElementById('detailBadge');
-        var titleEl = document.getElementById('detailTitle');
-        var descEl = document.getElementById('detailDesc');
-        var specsEl = document.getElementById('detailSpecs');
-        var linkEl = document.getElementById('detailLink');
-        var cmdEl = document.getElementById('detailCmd');
-        var copyBtn = document.getElementById('copyDetailCmdBtn');
-
-        function selectNode(key) {
-            var data = nodes[key] || nodes.proxmox;
-            items.forEach(function (btn) {
-                var active = btn.getAttribute('data-node') === key;
-                btn.classList.toggle('is-selected', active);
-                btn.setAttribute('aria-selected', String(active));
-            });
-
-            if (paneEl) {
-                paneEl.classList.remove('is-updating');
-                void paneEl.offsetWidth;
-                paneEl.classList.add('is-updating');
-            }
-
-            if (badgeEl) {
-                badgeEl.className = data.badgeClass;
-                badgeEl.textContent = data.badge;
-            }
-            if (titleEl) titleEl.textContent = data.title;
-            if (descEl) descEl.textContent = data.desc;
-            if (linkEl) {
-                linkEl.href = data.link;
-                if (data.external) {
-                    linkEl.target = '_blank';
-                    linkEl.rel = 'noopener noreferrer';
-                    linkEl.textContent = 'Repozytorium GitHub';
-                } else {
-                    linkEl.removeAttribute('target');
-                    linkEl.removeAttribute('rel');
-                    linkEl.textContent = 'Otwórz sekcję';
-                }
-            }
-            if (specsEl) {
-                specsEl.innerHTML = data.specs.map(function (s) {
-                    return '<div class="spec-box"><small>' + s[0] + '</small><strong>' + s[1] + '</strong></div>';
-                }).join('');
-            }
-            if (cmdEl) cmdEl.textContent = data.cmd;
-        }
-
-        items.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                selectNode(btn.getAttribute('data-node'));
-            });
-        });
-
-        if (copyBtn && cmdEl) {
-            copyBtn.addEventListener('click', function () {
-                var text = cmdEl.textContent || '';
-                if (navigator.clipboard && window.isSecureContext) {
-                    navigator.clipboard.writeText(text);
-                }
-                var prev = copyBtn.textContent;
-                copyBtn.textContent = 'Skopiowano';
-                setTimeout(function () { copyBtn.textContent = prev; }, 1600);
-            });
-        }
-    })();
-
-    /* GLOBALNA WYSZUKIWARKA — INDEKS Z JEKYLLA + SEARCH.JSON */
-    (function () {
-        var wrap = document.getElementById('globalSearchWrap');
-        var form = document.getElementById('globalSearchForm');
-        var input = document.getElementById('globalSearchInput');
-        var clearBtn = document.getElementById('globalSearchClear');
-        var resultsBox = document.getElementById('globalSearchResults');
-        if (!wrap || !input || !resultsBox) return;
-
-        var BLOCKED_EXACT = {
-            '/': true,
-            '/index': true,
-            '/index.html': true,
-            '/blog': true,
-            '/poradniki': true,
-            '/homelab': true,
-            '/homelab-cc': true,
-            '/linux': true,
-            '/hardware': true,
-            '/benchmarks': true,
-            '/testy': true,
-            '/narzedzia': true,
-            '/script': true,
-            '/dinstall': true,
-            '/pulse': true,
-            '/disk': true,
-            '/phone': true,
-            '/garmin': true,
-            '/apps': true,
-            '/uslugi': true,
-            '/webcraft': true,
-            '/orbit': true,
-            '/devlabstudy': true,
-            '/tobiasz': true,
-            '/sponsors': true,
-            '/updates': true,
-            '/kontakt': true,
-            '/regulamin': true,
-            '/polityka-prywatnosci': true,
-            '/search': true
-        };
-
-        function normCheckPath(u) {
-            var s = String(u || '').trim().split('?')[0].split('#')[0];
-            s = s.replace(/\.html$/i, '').replace(/\/+$/, '');
-            if (!s) return '/';
-            return s.charAt(0) === '/' ? s.toLowerCase() : '/' + s.toLowerCase();
-        }
-
-        function isMainOrCategoryPage(url) {
-            if (!url) return true;
-            if (/^https?:\/\//i.test(url)) return false;
-            return !!BLOCKED_EXACT[normCheckPath(url)];
-        }
-
-        var jekyllBuiltIndex = [
-            {% for post in site.posts %}
-            {
-                title: {{ post.title | jsonify }},
-                url: {{ post.url | relative_url | jsonify }},
-                type: "BLOG",
-                category: {{ post.category | default: "BLOG" | jsonify }},
-                tags: {{ post.tags | jsonify }},
-                desc: {{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 180 | jsonify }}
-            },
-            {% endfor %}
-            {% for col in site.collections %}
-                {% if col.label != "posts" %}
-                    {% for doc in col.docs %}
-                    {
-                        title: {{ doc.title | jsonify }},
-                        url: {{ doc.url | relative_url | jsonify }},
-                        type: {{ col.label | upcase | jsonify }},
-                        category: {{ doc.category | default: col.label | jsonify }},
-                        tags: {{ doc.tags | jsonify }},
-                        desc: {{ doc.description | default: doc.excerpt | strip_html | strip_newlines | truncate: 180 | jsonify }}
-                    },
-                    {% endfor %}
-                {% endif %}
-            {% endfor %}
-            {
-                title: "Jak szybko skonfigurować serwer DHCP na routerze Cisco IOS w Packet Tracerze?",
-                url: "/poradniki/2026-11-19_Poradnik_DHCP_Cisco_IOS/",
-                type: "PORADNIK",
-                category: "CISCO",
-                tags: ["cisco", "cisco-ios", "dhcp", "packet-tracer", "sieci", "inf02", "router0", "test2"],
-                desc: "Praktyczny poradnik krok po kroku: konfiguracja interfejsu routera, utworzenie puli DHCP (test2) dla sieci 10.0.0.0/24 oraz weryfikacja pobrania adresu IP na PC1."
-            },
-            {
-                title: "Jak skonfigurować bezpieczny serwer FTP (vsftpd) na Debianie i podłączyć go do Windowsa 11?",
-                url: "/poradniki/2026-11-17_Poradnik_FTP_Debian/",
-                type: "PORADNIK",
-                category: "LINUX",
-                tags: ["ftp", "vsftpd", "debian", "windows-11", "chroot", "linux", "pdf"],
-                desc: "Kompleksowy poradnik krok po kroku: instalacja vsftpd, konfiguracja uprawnień chroot, zmiana statycznego IP oraz montowanie udziału FTP na Windows 11."
-            }
-        ];
-
-        var searchIndex = [];
-        var seenUrls = {};
-
-        function addItem(raw) {
-            if (!raw || !raw.url || !raw.title) return;
-            var u = String(raw.url).trim();
-            if (isMainOrCategoryPage(u)) return;
-
-            var key = normCheckPath(u);
-            if (seenUrls[key]) return;
-            seenUrls[key] = true;
-
-            var tagsArr = Array.isArray(raw.tags)
-                ? raw.tags
-                : (typeof raw.tags === 'string' ? raw.tags.split(/[,\s]+/) : []);
-
-            searchIndex.push({
-                title: String(raw.title).trim(),
-                url: u,
-                external: /^https?:\/\//i.test(u),
-                type: String(raw.type || raw.collection || 'WPIS').toUpperCase(),
-                category: String(raw.category || '').trim(),
-                tags: tagsArr.filter(Boolean),
-                desc: String(raw.desc || raw.description || raw.excerpt || '').trim()
-            });
-        }
-
-        jekyllBuiltIndex.forEach(addItem);
-
-        var fetched = false;
-        var searchJsonAvailable = false;
-        function fetchExternalJson() {
-            if (fetched) return;
-            fetched = true;
-            fetch('/search.json', { cache: 'no-store' })
-                .then(function (r) {
-                    if (!r.ok) return null;
-                    searchJsonAvailable = true;
-                    return r.json();
-                })
-                .then(function (data) {
-                    if (!Array.isArray(data)) return;
-                    data.forEach(addItem);
-                    if (input.value.trim()) renderResults(input.value);
-                })
-                .catch(function () {});
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function escapeRegExp(str) {
-            return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        }
-
-        function highlightText(text, terms) {
-            var safe = escapeHtml(text || '');
-            if (!terms.length) return safe;
-            var pattern = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi');
-            return safe.replace(pattern, '<span class="sr-highlight">$1</span>');
-        }
-
-        function syncClearBtn() {
-            if (!clearBtn) return;
-            clearBtn.classList.toggle('is-visible', input.value.length > 0);
-        }
-
-        function renderResults(rawQuery) {
-            syncClearBtn();
-            var trimmed = rawQuery.trim();
-            var terms = trimmed.toLowerCase().split(/\s+/).filter(Boolean);
-            if (!terms.length) {
-                resultsBox.classList.remove('is-open');
-                resultsBox.innerHTML = '';
-                return;
-            }
-
-            var scored = [];
-            searchIndex.forEach(function (item) {
-                var titleLow = (item.title || '').toLowerCase();
-                var catLow = (item.category || '').toLowerCase();
-                var tagsLow = (Array.isArray(item.tags) ? item.tags.join(' ') : '').toLowerCase();
-                var descLow = (item.desc || '').toLowerCase();
-                var hay = titleLow + ' ' + catLow + ' ' + tagsLow + ' ' + descLow;
-
-                var allMatch = terms.every(function (t) { return hay.indexOf(t) !== -1; });
-                if (!allMatch) return;
-
-                var score = 0;
-                terms.forEach(function (t) {
-                    if (titleLow.indexOf(t) !== -1) score += 6;
-                    if (tagsLow.indexOf(t) !== -1) score += 4;
-                    if (catLow.indexOf(t) !== -1) score += 3;
-                    if (descLow.indexOf(t) !== -1) score += 2;
-                });
-
-                scored.push({ item: item, score: score });
-            });
-
-            scored.sort(function (a, b) { return b.score - a.score; });
-            var matches = scored.slice(0, 10).map(function (s) { return s.item; });
-
-            var srcLabel = searchJsonAvailable ? 'INDEKS + SEARCH.JSON' : 'INDEKS PORTALU';
-            var html = '<div class="sr-header"><span>WYNIKI (' + matches.length + ') · ' + srcLabel + '</span><span>ESC aby zamknąć</span></div>';
-            if (!matches.length) {
-                html += '<div style="padding:12px; font-size:0.78rem; color:var(--text-muted); font-family:\'JetBrains Mono\', monospace;">Brak dopasowań dla frazy „' + escapeHtml(trimmed) + '”.</div>';
-            } else {
-                matches.forEach(function (m) {
-                    var ext = m.external ? ' target="_blank" rel="noopener noreferrer"' : '';
-                    var metaParts = [];
-                    if (m.category) metaParts.push(m.category);
-                    if (Array.isArray(m.tags) && m.tags.length) metaParts.push('#' + m.tags.slice(0, 4).join(' #'));
-
-                    html += '<a href="' + escapeHtml(m.url) + '"' + ext + ' class="sr-item">' +
-                        '<div class="sr-item-top">' +
-                            '<span class="sr-item-title">' + highlightText(m.title, terms) + '</span>' +
-                            '<span class="block-tag">' + escapeHtml(m.type || 'WPIS') + '</span>' +
-                        '</div>' +
-                        '<span class="sr-item-desc">' + highlightText(m.desc || '', terms) + '</span>' +
-                        (metaParts.length ? '<span class="sr-item-meta">' + highlightText(metaParts.join(' · '), terms) + '</span>' : '') +
-                    '</a>';
-                });
-            }
-
-            resultsBox.innerHTML = html;
-            resultsBox.classList.add('is-open');
-        }
-
-        if (form) {
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                fetchExternalJson();
-                renderResults(input.value);
-            });
-        }
-
-        if (clearBtn) {
-            clearBtn.addEventListener('click', function () {
-                input.value = '';
-                syncClearBtn();
-                resultsBox.classList.remove('is-open');
-                resultsBox.innerHTML = '';
-                input.focus();
-            });
-        }
-
-        input.addEventListener('focus', function () {
-            fetchExternalJson();
-            if (input.value.trim()) renderResults(input.value);
-        });
-
-        input.addEventListener('input', function () {
-            fetchExternalJson();
-            renderResults(input.value);
-        });
-
-        document.addEventListener('click', function (e) {
-            if (!wrap.contains(e.target)) {
-                resultsBox.classList.remove('is-open');
-            }
-        });
-
-        document.addEventListener('keydown', function (e) {
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                fetchExternalJson();
-                input.focus();
-                input.select();
-            } else if (e.key === 'Escape') {
-                resultsBox.classList.remove('is-open');
-            }
-        });
-
-        fetchExternalJson();
-
-        var urlParams = new URLSearchParams(window.location.search);
-        var initialQ = urlParams.get('q');
-        if (initialQ) {
-            input.value = initialQ;
-            syncClearBtn();
-            renderResults(initialQ);
-        }
-    })();
-
-    /* LICZNIK SUBSKRYBENTÓW YOUTUBE */
-    (function () {
-        var countEl = document.getElementById('ytSubCount');
-        var badgeEl = document.getElementById('ytSourceBadge');
-        if (!countEl) return;
-
-        var fallbackVal = parseInt(countEl.getAttribute('data-fallback') || '45', 10);
-        if (isNaN(fallbackVal) || fallbackVal < 45) fallbackVal = 45;
-
-        var directOverride = parseInt(window.DEVLAB_YT_SUBS || localStorage.getItem('devlab_yt_subs_override') || '', 10);
-        var endpoint = '{{ site.youtube.api_endpoint }}' || window.DEVLAB_YT_ENDPOINT || '';
-        var CACHE_KEY = 'devlab_yt_sub_cache_v2';
-        var CACHE_TTL = 900000;
-
-        function setBadge(txt) {
-            if (badgeEl) badgeEl.textContent = txt;
-        }
-
-        countEl.textContent = String(fallbackVal);
-        setBadge('45+ BASE');
-
-        if (!isNaN(directOverride) && directOverride > 0) {
-            countEl.textContent = String(directOverride);
-            setBadge('OVERRIDE');
-            return;
-        }
-
-        var cachedData = null;
-        try {
-            var raw = localStorage.getItem(CACHE_KEY);
-            if (raw) cachedData = JSON.parse(raw);
-        } catch (_) {}
-
-        var now = Date.now();
-        if (cachedData && cachedData.count && (now - cachedData.timestamp < CACHE_TTL)) {
-            countEl.textContent = String(parseInt(cachedData.count, 10) || fallbackVal);
-            setBadge('CACHED');
-        }
-
-        if (endpoint && (!cachedData || (now - cachedData.timestamp >= CACHE_TTL))) {
-            fetch(endpoint, { cache: 'no-store' })
-                .then(function (r) { return r.ok ? r.json() : null; })
-                .then(function (data) {
-                    if (!data) return;
-                    var subs = parseInt(
-                        data.subscribers ||
-                        data.subscriberCount ||
-                        data.count ||
-                        (data.items && data.items[0] && data.items[0].statistics && data.items[0].statistics.subscriberCount),
-                        10
-                    );
-                    if (!isNaN(subs) && subs > 0) {
-                        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ count: subs, timestamp: Date.now() })); } catch (_) {}
-                        countEl.textContent = String(subs);
-                        setBadge('LIVE');
-                    }
-                })
-                .catch(function () {
-                    countEl.textContent = String(fallbackVal);
-                    setBadge('45+ BASE');
-                });
-        }
-    })();
-
-    /* KOPIOWANIE KODU RABATOWEGO */
-    function copyPromoCode(btn, code) {
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(code);
-        } else {
-            var tmp = document.createElement('input');
-            tmp.value = code;
-            document.body.appendChild(tmp);
-            tmp.select();
-            document.execCommand('copy');
-            document.body.removeChild(tmp);
-        }
-        var prev = btn.innerHTML;
-        btn.innerHTML = '<span>STATUS:</span><span style="font-weight:900;">SKOPIOWANO</span>';
-        setTimeout(function () { btn.innerHTML = prev; }, 2000);
+(function () {
+  /* ===== EKSPLORATOR ===== */
+  const nodes = {
+    proxmox: {
+      badge: 'INFRASTRUKTURA', cls: 'tag teal', title: 'Proxmox VE & RACK', link: '/homelab',
+      desc: 'Homelab oparty na węzłach Proxmox VE, mikrokomputerach i pamięci masowej z migawkami oraz kopiami zapasowymi w szafach RACK 19" i 10".',
+      specs: [['Hypervisor','Proxmox VE Cluster'],['Węzły','Intel NUC · Futro S520 · HP'],['Pamięć & OS','NAS / Fygo OS · Migawki'],['Obudowy','RACK 19" + 10" (Lanberg)']],
+      cmd: 'pvesh get /cluster/status'
+    },
+    network: {
+      badge: 'SIEĆ L2/L3', cls: 'tag', title: 'Sieci VLAN & MikroTik', link: '/homelab',
+      desc: 'Segmentacja ruchu na VLAN (Main, IoT, Guest), routing, polityki firewalla, przełączniki PoE+ i zdalny dostęp przez VPN.',
+      specs: [['Router & L2','MikroTik hEX gr3 · Cisco'],['Przełączniki','Lanberg PoE+ · KeepLink 2.5G'],['Segmentacja','802.1Q VLAN · Firewall'],['Zdalny dostęp','VPN do środowiska labowego']],
+      cmd: '/interface vlan print detail'
+    },
+    diskscript: {
+      badge: 'RUST CLI', cls: 'tag', title: 'DiskScript', link: 'https://github.com/DevLabStudy/DiskScript', external: true,
+      desc: 'Narzędzie CLI w Rust do inspekcji, obsługi i automatyzacji zadań związanych z dyskami w systemach Linux.',
+      specs: [['Język','Rust (CLI)'],['System','Linux Storage / Dyski'],['Zastosowanie','Inspekcja i automatyzacja'],['Kod','GitHub · DevLabStudy']],
+      cmd: 'cargo run --release -- --help'
+    },
+    pulse: {
+      badge: 'RUST DSL', cls: 'tag teal', title: 'Pulse Lang', link: '/pulse',
+      desc: 'Autorski język reguł i silnik w Rust do czytelnego definiowania zasad sortowania i porządkowania plików.',
+      specs: [['Język','Rust (Custom DSL)'],['Status','Aktywny rozwój'],['Domena','Reguły i sortowanie plików'],['Dokumentacja','Sekcja /pulse']],
+      cmd: 'pulse run rules.pulse --dry-run'
+    },
+    dinstall: {
+      badge: 'DEBIAN / PVE', cls: 'tag', title: 'dinstall', link: '/dinstall',
+      desc: 'Narzędzie upraszczające konfigurację środowisk, pakietów i powtarzalnych wdrożeń na Debianie i węzłach Proxmox VE.',
+      specs: [['Nazwa','devlab-installer (dinstall)'],['Platformy','Debian · Proxmox VE'],['Cel','Szybkie wdrożenia CLI'],['Dokumentacja','Sekcja /dinstall']],
+      cmd: 'dinstall --list-profiles'
+    },
+    orbit: {
+      badge: 'PANEL & BENCH', cls: 'tag rose', title: 'Orbit · WebCraft · Bench', link: '/orbit',
+      desc: 'Ekosystem: panel Orbit, projekty webowe WebCraft oraz test bench do pomiarów wydajności podzespołów.',
+      specs: [['Panel','Orbit'],['Strony WWW','WebCraft'],['Hardware','Test Bench & Benchmarki'],['Zakres','Sprzęt, sieć i aplikacje']],
+      cmd: 'systemctl status orbit.service'
     }
+  };
+
+  const $ = id => document.getElementById(id);
+  const buttons = document.querySelectorAll('.tree button');
+
+  function select(key) {
+    const d = nodes[key] || nodes.proxmox;
+    buttons.forEach(b => {
+      const on = b.dataset.node === key;
+      b.classList.toggle('is-selected', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    $('dBadge').className = d.cls;
+    $('dBadge').textContent = d.badge;
+    $('dTitle').textContent = d.title;
+    $('dDesc').textContent = d.desc;
+    $('dCmd').textContent = d.cmd;
+    const link = $('dLink');
+    link.href = d.link;
+    if (d.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Repozytorium GitHub'; }
+    else { link.removeAttribute('target'); link.removeAttribute('rel'); link.textContent = 'Otwórz sekcję'; }
+    $('dSpecs').innerHTML = d.specs.map(s => `<div class="spec"><small>${s[0]}</small><strong>${s[1]}</strong></div>`).join('');
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => select(b.dataset.node)));
+  select('proxmox');
+
+  $('dCopy').addEventListener('click', function () {
+    const txt = $('dCmd').textContent;
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt);
+    const prev = this.textContent;
+    this.textContent = 'Skopiowano';
+    setTimeout(() => this.textContent = prev, 1500);
+  });
+
+  /* ===== WYSZUKIWARKA ===== */
+  const wrap = $('searchWrap');
+  const input = $('searchInput');
+  const clearBtn = $('searchClear');
+  const results = $('searchResults');
+
+  const SKIP = new Set(['/', '/index', '/blog', '/poradniki', '/homelab', '/homelab-cc', '/linux', '/benchmarks',
+    '/narzedzia', '/script', '/dinstall', '/pulse', '/disk', '/phone', '/garmin', '/apps', '/uslugi', '/webcraft',
+    '/orbit', '/devlabstudy', '/tobiasz', '/sponsors', '/updates', '/kontakt', '/regulamin', '/polityka-prywatnosci', '/search']);
+
+  const normPath = u => {
+    let s = String(u || '').split(/[?#]/)[0].replace(/\.html$/i, '').replace(/\/+$/, '').toLowerCase();
+    return s.startsWith('/') ? s : '/' + s;
+  };
+
+  const index = [];
+  const seen = new Set();
+
+  function addItem(raw) {
+    if (!raw || !raw.url || !raw.title) return;
+    const u = String(raw.url).trim();
+    const external = /^https?:\/\//i.test(u);
+    if (!external && SKIP.has(normPath(u))) return;
+    const key = normPath(u);
+    if (seen.has(key)) return;
+    seen.add(key);
+    const tags = Array.isArray(raw.tags) ? raw.tags : (typeof raw.tags === 'string' ? raw.tags.split(/[,\s]+/) : []);
+    index.push({
+      title: String(raw.title).trim(), url: u, external,
+      type: String(raw.type || 'WPIS').toUpperCase(),
+      category: String(raw.category || '').trim(),
+      tags: tags.filter(Boolean),
+      desc: String(raw.desc || raw.description || '').trim()
+    });
+  }
+
+  [
+    {% for post in site.posts %}
+    { title: {{ post.title | jsonify }}, url: {{ post.url | relative_url | jsonify }}, type: "BLOG",
+      category: {{ post.category | default: "BLOG" | jsonify }}, tags: {{ post.tags | jsonify }},
+      desc: {{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 180 | jsonify }} },
+    {% endfor %}
+    { title: "Jak szybko skonfigurować serwer DHCP na routerze Cisco IOS w Packet Tracerze?",
+      url: "/poradniki/2026-11-19_Poradnik_DHCP_Cisco_IOS/", type: "PORADNIK", category: "CISCO",
+      tags: ["cisco","cisco-ios","dhcp","packet-tracer","sieci"],
+      desc: "Konfiguracja interfejsu routera, pula DHCP dla 10.0.0.0/24 i weryfikacja na PC1." },
+    { title: "Jak skonfigurować bezpieczny serwer FTP (vsftpd) na Debianie i podłączyć go do Windowsa 11?",
+      url: "/poradniki/2026-11-17_Poradnik_FTP_Debian/", type: "PORADNIK", category: "LINUX",
+      tags: ["ftp","vsftpd","debian","windows-11","chroot","linux"],
+      desc: "Instalacja vsftpd, chroot, statyczne IP i montowanie udziału FTP na Windows 11." }
+  ].forEach(addItem);
+
+  let extLoaded = false;
+  function loadExternal() {
+    if (extLoaded) return;
+    extLoaded = true;
+    fetch('/search.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (Array.isArray(data)) { data.forEach(addItem); if (input.value.trim()) render(input.value); } })
+      .catch(() => {});
+  }
+
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const hl = (text, terms) => {
+    const safe = esc(text);
+    if (!terms.length) return safe;
+    const re = new RegExp('(' + terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+    return safe.replace(re, '<span class="sr-hl">$1</span>');
+  };
+
+  function render(q) {
+    clearBtn.classList.toggle('is-visible', q.length > 0);
+    const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) { results.classList.remove('is-open'); results.innerHTML = ''; return; }
+
+    const scored = [];
+    index.forEach(it => {
+      const t = it.title.toLowerCase(), c = it.category.toLowerCase(),
+            g = it.tags.join(' ').toLowerCase(), d = it.desc.toLowerCase();
+      const hay = t + ' ' + c + ' ' + g + ' ' + d;
+      if (!terms.every(x => hay.includes(x))) return;
+      let score = 0;
+      terms.forEach(x => {
+        if (t.includes(x)) score += 6;
+        if (g.includes(x)) score += 4;
+        if (c.includes(x)) score += 3;
+        if (d.includes(x)) score += 2;
+      });
+      scored.push({ it, score });
+    });
+    scored.sort((a, b) => b.score - a.score);
+    const list = scored.slice(0, 10).map(s => s.it);
+
+    let html = `<div class="sr-head"><span>WYNIKI (${list.length})</span><span>ESC — zamknij</span></div>`;
+    if (!list.length) {
+      html += `<div style="padding:12px;font-size:.78rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace">Brak wyników dla „${esc(q.trim())}”.</div>`;
+    } else {
+      list.forEach(m => {
+        const meta = [m.category, m.tags.slice(0, 4).map(t => '#' + t).join(' ')].filter(Boolean).join(' · ');
+        html += `<a href="${esc(m.url)}" class="sr-item"${m.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+          <div class="sr-top"><span class="sr-title">${hl(m.title, terms)}</span><span class="tag">${esc(m.type)}</span></div>
+          <span class="sr-desc">${hl(m.desc, terms)}</span>
+          ${meta ? `<span class="sr-meta">${hl(meta, terms)}</span>` : ''}
+        </a>`;
+      });
+    }
+    results.innerHTML = html;
+    results.classList.add('is-open');
+  }
+
+  input.addEventListener('focus', () => { loadExternal(); if (input.value.trim()) render(input.value); });
+  input.addEventListener('input', () => { loadExternal(); render(input.value); });
+  document.getElementById('searchForm').addEventListener('submit', e => { e.preventDefault(); loadExternal(); render(input.value); });
+  clearBtn.addEventListener('click', () => { input.value = ''; render(''); input.focus(); });
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) results.classList.remove('is-open'); });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); loadExternal(); input.focus(); input.select(); }
+    else if (e.key === 'Escape') results.classList.remove('is-open');
+  });
+
+  const qParam = new URLSearchParams(location.search).get('q');
+  if (qParam) { input.value = qParam; render(qParam); }
+
+  /* ===== LICZNIK YOUTUBE ===== */
+  const ytEl = $('ytCount'), ytBadge = $('ytBadge');
+  const fallback = Math.max(45, parseInt(ytEl.dataset.fallback || '45', 10) || 45);
+  const endpoint = '{{ site.youtube.api_endpoint }}' || window.DEVLAB_YT_ENDPOINT || '';
+  const KEY = 'devlab_yt_sub_cache_v2', TTL = 15 * 60 * 1000;
+  ytEl.textContent = String(fallback);
+
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
+  if (cached && cached.count && Date.now() - cached.timestamp < TTL) {
+    ytEl.textContent = String(cached.count); ytBadge.textContent = '· CACHE';
+  } else if (endpoint) {
+    fetch(endpoint, { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        const n = parseInt(d && (d.subscribers || d.subscriberCount || d.count ||
+          (d.items && d.items[0] && d.items[0].statistics && d.items[0].statistics.subscriberCount)), 10);
+        if (n > 0) {
+          try { localStorage.setItem(KEY, JSON.stringify({ count: n, timestamp: Date.now() })); } catch (_) {}
+          ytEl.textContent = String(n); ytBadge.textContent = '· LIVE';
+        }
+      })
+      .catch(() => {});
+  }
+})();
+
+function copyPromo(btn, code) {
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code);
+  const prev = btn.innerHTML;
+  btn.innerHTML = '<span>STATUS:</span><span style="font-weight:900">SKOPIOWANO</span>';
+  setTimeout(() => btn.innerHTML = prev, 2000);
+}
 </script>
