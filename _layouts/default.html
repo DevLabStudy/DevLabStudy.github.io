@@ -118,7 +118,7 @@
     <style>
         :where(:root) {
             --bg-body: #f4f1ea;
-            --bg-nav: rgba(244, 241, 234, 0.92);
+            --bg-nav: rgba(244, 241, 234, 0.94);
             --text-main: #1c1917;
             --text-muted: #57534e;
             --border: rgba(28, 25, 23, 0.12);
@@ -127,8 +127,8 @@
             --accent-secondary: #0f766e;
             --accent-contrast: #be123c;
             --card-bg: #fcfbfa;
-            --card-shadow: 0 8px 24px -10px rgba(28, 25, 23, 0.1);
-            --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+            --card-shadow: 0 6px 20px -10px rgba(28, 25, 23, 0.08);
+            --menu-ease: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         *, *::before, *::after {
@@ -143,13 +143,11 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-body);
-            background-image: radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent-primary) 10%, transparent) 0%, transparent 45%), radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--accent-secondary) 8%, transparent) 0%, transparent 42%);
             color: var(--text-main);
             margin: 0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui);
             text-rendering: optimizeLegibility;
             -webkit-font-smoothing: antialiased;
         }
@@ -206,45 +204,25 @@
             text-decoration: none;
         }
 
-        /* ---------- SUBTELNY PASEK POSTĘPU ---------- */
-        .top-progress-line {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            z-index: 1500;
-            transform-origin: 0% 50%;
-            transform: scaleX(0);
-            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-            pointer-events: none;
-        }
-
         /* ---------- NAWIGACJA ---------- */
         .topbar-wrap {
             position: sticky;
-            top: 12px;
+            top: 10px;
             z-index: 1200;
             width: 100%;
-            padding: 0 22px;
-            transition: top 0.2s var(--ease-ui), padding 0.2s var(--ease-ui);
+            padding: 0 20px;
         }
-
-            .topbar-wrap.is-scrolled {
-                top: 8px;
-                padding: 0 18px;
-            }
 
         .site-topbar {
             position: relative;
-            max-width: 1440px;
-            min-height: 56px;
+            max-width: 1280px;
+            min-height: 54px;
             margin: 0 auto;
-            padding: 6px 12px 6px 16px;
-            border-radius: 16px;
+            padding: 6px 12px 6px 14px;
+            border-radius: 14px;
             background: var(--bg-nav);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border-strong);
             box-shadow: var(--card-shadow);
             display: flex;
@@ -262,22 +240,22 @@
         }
 
         .brand-badge {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--accent-primary);
             color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
         }
 
         .brand-text {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 900;
-            letter-spacing: -0.3px;
+            letter-spacing: -0.02em;
             color: var(--text-main);
         }
 
@@ -289,11 +267,7 @@
             position: relative;
             display: flex;
             align-items: center;
-            gap: 4px;
-            padding: 3px;
-            border-radius: 12px;
-            background: color-mix(in srgb, var(--bg-body) 70%, var(--card-bg));
-            border: 1px solid var(--border);
+            gap: 2px;
         }
 
         .nav-group {
@@ -303,8 +277,8 @@
         }
 
         .nav-trigger {
-            padding: 7px 13px;
-            border-radius: 9px;
+            padding: 7px 12px;
+            border-radius: 8px;
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -317,7 +291,6 @@
             line-height: 1;
             cursor: pointer;
             white-space: nowrap;
-            transition: color 0.16s var(--ease-ui), background-color 0.16s var(--ease-ui), border-color 0.16s var(--ease-ui);
         }
 
             .nav-trigger:hover,
@@ -329,15 +302,14 @@
             .nav-trigger.is-active {
                 color: var(--accent-primary);
                 font-weight: 800;
-                background: color-mix(in srgb, var(--accent-primary) 10%, var(--card-bg));
-                border-color: color-mix(in srgb, var(--accent-primary) 28%, transparent);
+                background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
             }
 
         .nav-chevron {
             display: inline-flex;
             align-items: center;
             opacity: 0.75;
-            transition: transform 0.18s var(--ease-ui);
+            transition: transform 0.16s var(--menu-ease);
         }
 
         .nav-group.is-open .nav-chevron {
@@ -345,50 +317,61 @@
             color: var(--accent-primary);
         }
 
+        /* Wysuwane menu rozwijane */
         .nav-dropdown {
             display: none;
             position: absolute;
-            top: calc(100% + 10px);
+            top: calc(100% + 8px);
             left: 50%;
-            transform: translateX(-50%);
             width: max-content;
-            min-width: 330px;
-            max-width: min(460px, calc(100vw - 32px));
+            min-width: 320px;
+            max-width: min(440px, calc(100vw - 32px));
             padding: 8px;
-            border-radius: 14px;
+            border-radius: 12px;
             background: var(--card-bg);
             border: 1px solid var(--border-strong);
-            box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.35);
+            box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.28);
             z-index: 1400;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
+            opacity: 0;
+            transform: translate(-50%, -8px);
+            transition: opacity 0.16s var(--menu-ease), transform 0.18s var(--menu-ease);
+        }
+
+        .nav-group.is-open > .nav-dropdown {
+            display: flex;
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        @starting-style {
+            .nav-group.is-open > .nav-dropdown {
+                opacity: 0;
+                transform: translate(-50%, -8px);
+            }
         }
 
         .nav-dropdown-pair {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 4px;
-        }
-
-        .nav-group.is-open > .nav-dropdown {
-            display: flex;
+            gap: 3px;
         }
 
         .nav-dropdown a {
-            padding: 9px 11px;
-            border-radius: 10px;
+            padding: 8px 10px;
+            border-radius: 9px;
             border: 1px solid transparent;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 9px;
             color: var(--text-main);
-            transition: background-color 0.16s var(--ease-ui), border-color 0.16s var(--ease-ui);
         }
 
             .nav-dropdown a:hover {
-                background: color-mix(in srgb, var(--accent-primary) 8%, var(--bg-body));
-                border-color: color-mix(in srgb, var(--accent-primary) 26%, transparent);
+                background: color-mix(in srgb, var(--accent-primary) 7%, var(--bg-body));
+                border-color: color-mix(in srgb, var(--accent-primary) 22%, transparent);
             }
 
             .nav-dropdown a .dd-left {
@@ -399,14 +382,14 @@
             }
 
             .nav-dropdown a .dd-icon {
-                width: 30px;
-                height: 30px;
-                border-radius: 8px;
+                width: 28px;
+                height: 28px;
+                border-radius: 7px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
                 flex-shrink: 0;
-                background: color-mix(in srgb, var(--text-main) 5%, transparent);
+                background: color-mix(in srgb, var(--text-main) 4%, transparent);
                 border: 1px solid var(--border);
                 color: var(--accent-primary);
             }
@@ -434,13 +417,13 @@
         .nav-dropdown-sep {
             height: 1px;
             background: var(--border);
-            margin: 4px 8px;
+            margin: 4px 6px;
         }
 
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
@@ -448,9 +431,9 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            height: 34px;
-            padding: 0 11px;
-            border-radius: 10px;
+            height: 32px;
+            padding: 0 10px;
+            border-radius: 8px;
             border: 1px solid var(--border-strong);
             background: var(--card-bg);
             color: var(--text-main);
@@ -459,7 +442,6 @@
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-            transition: border-color 0.16s var(--ease-ui), color 0.16s var(--ease-ui);
         }
 
             .ctrl-btn:hover {
@@ -475,9 +457,9 @@
 
         .mobile-toggle {
             display: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
             border: 1px solid var(--border-strong);
             background: var(--card-bg);
             color: var(--text-main);
@@ -503,14 +485,17 @@
                 top: calc(100% + 8px);
                 left: 0;
                 right: 0;
-                border-radius: 14px;
+                border-radius: 12px;
                 flex-direction: column;
                 align-items: stretch;
-                padding: 10px;
-                gap: 4px;
+                padding: 8px;
+                gap: 3px;
                 background: var(--card-bg);
                 border: 1px solid var(--border-strong);
-                box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.35);
+                box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.28);
+                opacity: 0;
+                transform: translateY(-6px);
+                transition: opacity 0.16s var(--menu-ease), transform 0.18s var(--menu-ease);
             }
 
             .nav-dropdown-pair {
@@ -519,6 +504,15 @@
 
             .topbar-wrap.menu-open .header-nav {
                 display: flex;
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            @starting-style {
+                .topbar-wrap.menu-open .header-nav {
+                    opacity: 0;
+                    transform: translateY(-6px);
+                }
             }
 
             .nav-group {
@@ -534,14 +528,20 @@
 
             .nav-dropdown {
                 position: static;
-                transform: none;
                 min-width: 0;
                 max-width: none;
                 width: 100%;
                 margin-top: 4px;
                 margin-bottom: 4px;
                 box-shadow: none;
-                background: color-mix(in srgb, var(--bg-body) 75%, var(--card-bg));
+                background: color-mix(in srgb, var(--bg-body) 72%, var(--card-bg));
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .nav-group.is-open > .nav-dropdown {
+                transform: none;
             }
         }
 
@@ -558,8 +558,7 @@
             align-items: center;
             justify-content: center;
             padding: 16px;
-            background: rgba(0, 0, 0, 0.62);
-            backdrop-filter: blur(4px);
+            background: rgba(0, 0, 0, 0.58);
         }
 
             .settings-modal.is-open {
@@ -570,7 +569,7 @@
             background: var(--card-bg);
             border: 1px solid var(--border-strong);
             border-radius: 16px;
-            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+            box-shadow: 0 20px 46px rgba(0, 0, 0, 0.36);
             width: 100%;
             max-width: 640px;
             max-height: 88vh;
@@ -585,12 +584,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: color-mix(in srgb, var(--bg-body) 60%, var(--card-bg));
+            background: color-mix(in srgb, var(--bg-body) 55%, var(--card-bg));
         }
 
             .modal-header h3 {
                 margin: 0;
-                font-size: 0.95rem;
+                font-size: 0.94rem;
                 font-weight: 800;
                 color: var(--text-main);
             }
@@ -640,7 +639,7 @@
         }
 
         .theme-choice-card, .lang-choice-card {
-            background: color-mix(in srgb, var(--text-main) 2.5%, var(--card-bg));
+            background: color-mix(in srgb, var(--text-main) 2%, var(--card-bg));
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 11px 13px;
@@ -651,7 +650,6 @@
             gap: 12px;
             text-align: left;
             width: 100%;
-            transition: border-color 0.16s var(--ease-ui), background-color 0.16s var(--ease-ui);
         }
 
             .theme-choice-card:hover, .lang-choice-card:hover,
@@ -714,58 +712,58 @@
             font-size: 0.75rem;
             padding: 4px 8px;
             border-radius: 6px;
-            background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+            background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
             color: var(--accent-primary);
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, transparent);
         }
 
         /* ---------- KONTENER GŁÓWNY ---------- */
         .workspace-outer {
             width: 100%;
-            max-width: 1440px;
-            margin: 22px auto 0;
-            padding: 0 22px;
+            max-width: 1280px;
+            margin: 20px auto 0;
+            padding: 0 20px;
             flex: 1;
         }
 
         .dashboard {
             width: 100%;
-            padding: 28px;
+            padding: 24px;
             background: var(--card-bg);
             border: 1px solid var(--border-strong);
-            border-radius: 20px;
+            border-radius: 18px;
             box-shadow: var(--card-shadow);
         }
 
             .dashboard.is-home {
-                padding: 24px;
+                padding: 20px;
             }
 
             .dashboard.is-article {
                 max-width: 1120px;
                 margin: 0 auto;
-                padding: 34px 38px;
+                padding: 32px 36px;
             }
 
         /* ---------- STOPKA ---------- */
         .site-footer {
             width: 100%;
-            max-width: 1440px;
-            margin: 48px auto 24px;
-            padding: 0 22px;
+            max-width: 1280px;
+            margin: 44px auto 24px;
+            padding: 0 20px;
         }
 
         .footer-surface {
             background: var(--card-bg);
             border: 1px solid var(--border-strong);
-            border-radius: 20px;
+            border-radius: 18px;
             overflow: hidden;
             box-shadow: var(--card-shadow);
         }
 
         .footer-cta-banner {
-            padding: 28px;
-            background: color-mix(in srgb, var(--accent-primary) 6%, var(--card-bg));
+            padding: 24px 28px;
+            background: color-mix(in srgb, var(--bg-body) 55%, var(--card-bg));
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -779,15 +777,15 @@
             font-size: 0.7rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.06em;
             color: var(--accent-primary);
             margin-bottom: 6px;
             display: block;
         }
 
         .footer-headline {
-            margin: 0 0 8px 0;
-            font-size: clamp(1.2rem, 2vw, 1.55rem);
+            margin: 0 0 6px 0;
+            font-size: clamp(1.15rem, 1.9vw, 1.45rem);
             font-weight: 800;
             letter-spacing: -0.02em;
             color: var(--text-main);
@@ -797,7 +795,7 @@
             margin: 0;
             max-width: 60ch;
             font-size: 0.88rem;
-            line-height: 1.6;
+            line-height: 1.58;
             color: var(--text-muted);
         }
 
@@ -811,21 +809,20 @@
         .social-dock {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
         .soc-pill {
-            width: 36px;
-            height: 36px;
-            border-radius: 9px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
             border: 1px solid var(--border-strong);
-            background: var(--bg-body);
+            background: var(--card-bg);
             color: var(--text-main);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: border-color 0.16s var(--ease-ui), color 0.16s var(--ease-ui);
         }
 
             .soc-pill:hover {
@@ -834,8 +831,8 @@
             }
 
             .soc-pill svg {
-                width: 16px;
-                height: 16px;
+                width: 15px;
+                height: 15px;
             }
 
         .footer-btn-row {
@@ -849,15 +846,14 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.74rem;
             font-weight: 800;
-            padding: 9px 15px;
-            border-radius: 10px;
+            padding: 8px 14px;
+            border-radius: 9px;
             border: 1px solid var(--border-strong);
             background: var(--card-bg);
             color: var(--text-main);
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            transition: border-color 0.16s var(--ease-ui), color 0.16s var(--ease-ui);
         }
 
             .f-btn:hover {
@@ -871,11 +867,6 @@
                 border-color: transparent;
             }
 
-                .f-btn.primary:hover {
-                    color: #ffffff;
-                    opacity: 0.92;
-                }
-
         .footer-nav-columns {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -883,7 +874,7 @@
         }
 
         .f-column {
-            padding: 24px 28px;
+            padding: 22px 28px;
             border-right: 1px solid var(--border);
         }
 
@@ -894,10 +885,10 @@
             .f-column h3 {
                 margin: 0 0 12px 0;
                 font-family: 'JetBrains Mono', monospace;
-                font-size: 0.74rem;
+                font-size: 0.72rem;
                 font-weight: 800;
                 text-transform: uppercase;
-                letter-spacing: 0.7px;
+                letter-spacing: 0.06em;
                 color: var(--accent-primary);
             }
 
@@ -907,17 +898,16 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            gap: 8px;
         }
 
             .f-plain-list li a {
                 display: inline-flex;
                 align-items: center;
                 gap: 7px;
-                font-size: 0.87rem;
+                font-size: 0.86rem;
                 font-weight: 600;
                 color: var(--text-main);
-                transition: color 0.16s var(--ease-ui);
             }
 
                 .f-plain-list li a:hover {
@@ -927,13 +917,13 @@
                 .f-plain-list li a::before {
                     content: "→";
                     font-family: 'JetBrains Mono', monospace;
-                    font-size: 0.76rem;
+                    font-size: 0.74rem;
                     color: var(--text-muted);
                 }
 
         .footer-base-bar {
-            padding: 15px 28px;
-            background: color-mix(in srgb, var(--bg-body) 75%, var(--card-bg));
+            padding: 14px 28px;
+            background: color-mix(in srgb, var(--bg-body) 72%, var(--card-bg));
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -980,7 +970,7 @@
             border-left: 4px solid var(--accent-primary);
             padding: 15px 18px;
             border-radius: 14px;
-            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.28);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
             z-index: 9999;
             flex-direction: column;
             gap: 12px;
@@ -997,7 +987,7 @@
             justify-content: flex-end;
         }
 
-        /* ---------- CZYSTY WIDŻET WHATSAPP (BEZ PULSOWANIA I DYMKA) ---------- */
+        /* ---------- WHATSAPP ---------- */
         .wa-widget-wrapper {
             position: fixed;
             bottom: 18px;
@@ -1007,18 +997,17 @@
         }
 
         .wa-float-btn {
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             background-color: #15803d;
             color: #ffffff;
-            border-radius: 14px;
-            box-shadow: 0 8px 20px -6px rgba(21, 128, 61, 0.45);
+            border-radius: 12px;
+            box-shadow: 0 8px 18px -6px rgba(21, 128, 61, 0.4);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             border: none;
-            transition: background-color 0.16s var(--ease-ui);
         }
 
             .wa-float-btn:hover {
@@ -1026,28 +1015,41 @@
             }
 
             .wa-float-btn svg {
-                width: 22px;
-                height: 22px;
+                width: 21px;
+                height: 21px;
                 fill: currentColor;
             }
 
+        /* Wysuwane okienko WhatsApp */
         .wa-chat-box {
             display: none;
             position: absolute;
-            bottom: 58px;
+            bottom: 56px;
             right: 0;
             width: min(300px, calc(100vw - 32px));
             background: var(--card-bg);
             border: 1px solid var(--border-strong);
             border-radius: 14px;
-            box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.35);
+            box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.3);
             overflow: hidden;
             flex-direction: column;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.16s var(--menu-ease), transform 0.18s var(--menu-ease);
         }
 
             .wa-chat-box.is-open {
                 display: flex;
+                opacity: 1;
+                transform: translateY(0);
             }
+
+        @starting-style {
+            .wa-chat-box.is-open {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+        }
 
         .wa-chat-header {
             background: var(--bg-body);
@@ -1073,14 +1075,14 @@
             flex-shrink: 0;
         }
 
-        .wa-chat-header-info h4 {
+        .wa-chat-header h4 {
             color: var(--text-main);
             font-size: 0.84rem;
             margin: 0;
             font-family: 'JetBrains Mono', monospace;
         }
 
-        .wa-chat-header-info p {
+        .wa-chat-header p {
             color: var(--text-muted);
             font-size: 0.72rem;
             margin: 2px 0 0;
@@ -1091,8 +1093,8 @@
         }
 
         .wa-msg-bubble {
-            background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 18%, transparent);
+            background: color-mix(in srgb, var(--accent-primary) 7%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 16%, transparent);
             color: var(--text-main);
             padding: 10px;
             border-radius: 9px;
@@ -1113,7 +1115,6 @@
             text-align: center;
             text-decoration: none;
             margin-top: 10px;
-            transition: background-color 0.16s var(--ease-ui);
         }
 
             .wa-start-btn:hover {
@@ -1172,7 +1173,6 @@
     </style>
 </head>
 <body id="top">
-    <div class="top-progress-line" id="topProgressLine" aria-hidden="true"></div>
     <a href="#main-content" class="skip-to-content sr-only">Przejdź do treści głównej</a>
 
     <!-- GÓRNY PANEL NAWIGACYJNY -->
@@ -1189,11 +1189,11 @@
                 </div>
 
                 <div class="nav-group">
-                    <a href="{{ '/poradniki' | relative_url }}" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
+                    <a href="{{ '/poradniki/' | relative_url }}" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
                 </div>
 
                 <div class="nav-group">
-                    <a href="{{ '/homelab' | relative_url }}" class="nav-trigger {% if page.url contains 'homelab' %}is-active{% endif %}">Homelab</a>
+                    <a href="{{ '/homelab/' | relative_url }}" class="nav-trigger {% if page.url contains 'homelab' %}is-active{% endif %}">Homelab</a>
                 </div>
 
                 <!-- Usługi, Projekty i Narzędzia -->
@@ -1205,7 +1205,7 @@
                         </span>
                     </button>
                     <div class="nav-dropdown" id="servicesSubmenu" role="menu">
-                        <a href="{{ '/uslugi' | relative_url }}" role="menuitem">
+                        <a href="{{ '/uslugi/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>
                                 <div><span class="dd-title">Oferta usług</span><span class="dd-sub">Konfiguracje, sieci i wdrożenia</span></div>
@@ -1214,7 +1214,7 @@
                         </a>
 
                         <div class="nav-dropdown-pair">
-                            <a href="{{ '/webcraft' | relative_url }}" role="menuitem">
+                            <a href="{{ '/webcraft/' | relative_url }}" role="menuitem">
                                 <div class="dd-left">
                                     <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></span>
                                     <div><span class="dd-title notranslate" translate="no">WebCraft</span><span class="dd-sub">Strony WWW</span></div>
@@ -1222,7 +1222,7 @@
                                 <span class="dd-arr" aria-hidden="true">→</span>
                             </a>
 
-                            <a href="{{ '/script' | relative_url }}" role="menuitem">
+                            <a href="{{ '/script/' | relative_url }}" role="menuitem">
                                 <div class="dd-left">
                                     <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
                                     <div><span class="dd-title notranslate" translate="no">Script</span><span class="dd-sub">Skrypty i automatyzacja</span></div>
@@ -1234,7 +1234,7 @@
                         <div class="nav-dropdown-sep"></div>
 
                         <div class="nav-dropdown-pair">
-                            <a href="{{ '/pulse' | relative_url }}" role="menuitem">
+                            <a href="{{ '/pulse/' | relative_url }}" role="menuitem">
                                 <div class="dd-left">
                                     <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
                                     <div><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">Reguły plików</span></div>
@@ -1242,7 +1242,7 @@
                                 <span class="dd-arr" aria-hidden="true">→</span>
                             </a>
 
-                            <a href="{{ '/dinstall' | relative_url }}" role="menuitem">
+                            <a href="{{ '/dinstall/' | relative_url }}" role="menuitem">
                                 <div class="dd-left">
                                     <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></span>
                                     <div><span class="dd-title notranslate" translate="no">dinstall</span><span class="dd-sub">Debian &amp; PVE</span></div>
@@ -1251,7 +1251,7 @@
                             </a>
                         </div>
 
-                        <a href="{{ '/orbit' | relative_url }}" role="menuitem">
+                        <a href="{{ '/orbit/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg></span>
                                 <div><span class="dd-title notranslate" translate="no">Orbit</span><span class="dd-sub">Zarządzanie kontenerami i środowiskiem</span></div>
@@ -1270,14 +1270,14 @@
                         </span>
                     </button>
                     <div class="nav-dropdown" id="aboutSubmenu" role="menu">
-                        <a href="{{ '/tobiasz' | relative_url }}" role="menuitem">
+                        <a href="{{ '/tobiasz/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
                                 <div><span class="dd-title">O autorze</span><span class="dd-sub">Tobiasz Kajzer</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true">→</span>
                         </a>
-                        <a href="{{ '/sponsors' | relative_url }}" role="menuitem">
+                        <a href="{{ '/sponsors/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
                                 <div><span class="dd-title">Partnerzy</span><span class="dd-sub">Współprace i wsparcie projektu</span></div>
@@ -1288,7 +1288,7 @@
                 </div>
 
                 <div class="nav-group">
-                    <a href="{{ '/kontakt' | relative_url }}" class="nav-trigger {% if page.url contains 'kontakt' %}is-active{% endif %}">Kontakt</a>
+                    <a href="{{ '/kontakt/' | relative_url }}" class="nav-trigger {% if page.url contains 'kontakt' %}is-active{% endif %}">Kontakt</a>
                 </div>
             </nav>
 
@@ -1505,7 +1505,7 @@
         </main>
     </div>
 
-    <!-- Czysty przycisk WhatsApp bez dymków i animacji pulsowania -->
+    <!-- Wysuwany widżet WhatsApp -->
     <div class="wa-widget-wrapper">
         <div class="wa-chat-box" id="waChatBox" role="dialog" aria-label="Szybki czat WhatsApp" aria-hidden="true">
             <div class="wa-chat-header">
@@ -1526,7 +1526,7 @@
             </div>
         </div>
         <button type="button" class="wa-float-btn" id="waToggleBtn" aria-label="Otwórz czat WhatsApp" aria-expanded="false">
-            <svg class="svg-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" /></svg>
+            <svg class="svg-icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" /></svg>
         </button>
     </div>
 
@@ -1560,31 +1560,31 @@
                 <div class="footer-actions-group">
                     <div class="social-dock" aria-label="Media społecznościowe">
                         <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="soc-pill" title="GitHub" aria-label="GitHub">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                            <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
                         </a>
                         <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" class="soc-pill" title="YouTube" aria-label="YouTube">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
+                            <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
                         </a>
                         <a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer" class="soc-pill" title="LinkedIn" aria-label="LinkedIn">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+                            <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
                         </a>
                         <a href="https://www.facebook.com/devlabstudy" target="_blank" rel="noopener noreferrer" class="soc-pill" title="Facebook" aria-label="Facebook">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
+                            <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
                         </a>
                         <a href="https://www.instagram.com/devlabstudy/" target="_blank" rel="noopener noreferrer" class="soc-pill" title="Instagram" aria-label="Instagram">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
+                            <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
                         </a>
                         <a href="https://www.tiktok.com/@devlabstudy_official" target="_blank" rel="noopener noreferrer" class="soc-pill" title="TikTok" aria-label="TikTok">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg>
+                            <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" /></svg>
                         </a>
                         <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" class="soc-pill" title="Discord" aria-label="Discord">
-                            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" /></svg>
+                            <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" /></svg>
                         </a>
                     </div>
 
                     <div class="footer-btn-row">
                         <a href="mailto:contact@devlabstudy.ovh" class="f-btn notranslate" translate="no">contact@devlabstudy.ovh</a>
-                        <a href="{{ '/kontakt' | relative_url }}" class="f-btn primary">Formularz kontaktowy →</a>
+                        <a href="{{ '/kontakt/' | relative_url }}" class="f-btn primary">Formularz kontaktowy →</a>
                     </div>
                 </div>
             </div>
@@ -1594,29 +1594,29 @@
                     <h3>Infrastruktura i wiedza</h3>
                     <ul class="f-plain-list">
                         <li><a href="{{ '/' | relative_url }}">Strona główna</a></li>
-                        <li><a href="{{ '/homelab' | relative_url }}">Homelab &amp; VLAN</a></li>
-                        <li><a href="{{ '/poradniki' | relative_url }}">Poradniki Linux / Cisco</a></li>
+                        <li><a href="{{ '/homelab/' | relative_url }}">Homelab &amp; VLAN</a></li>
+                        <li><a href="{{ '/poradniki/' | relative_url }}">Poradniki Linux / Cisco</a></li>
                     </ul>
                 </div>
 
                 <div class="f-column">
                     <h3>Usługi, kod i projekty</h3>
                     <ul class="f-plain-list">
-                        <li><a href="{{ '/uslugi' | relative_url }}">Oferta usług</a></li>
-                        <li><a href="{{ '/webcraft' | relative_url }}" class="notranslate" translate="no">WebCraft</a></li>
-                        <li><a href="{{ '/script' | relative_url }}" class="notranslate" translate="no">Script</a></li>
-                        <li><a href="{{ '/pulse' | relative_url }}" class="notranslate" translate="no">Pulse Lang</a></li>
-                        <li><a href="{{ '/dinstall' | relative_url }}" class="notranslate" translate="no">dinstall</a></li>
-                        <li><a href="{{ '/orbit' | relative_url }}" class="notranslate" translate="no">Orbit</a></li>
+                        <li><a href="{{ '/uslugi/' | relative_url }}">Oferta usług</a></li>
+                        <li><a href="{{ '/webcraft/' | relative_url }}" class="notranslate" translate="no">WebCraft</a></li>
+                        <li><a href="{{ '/script/' | relative_url }}" class="notranslate" translate="no">Script</a></li>
+                        <li><a href="{{ '/pulse/' | relative_url }}" class="notranslate" translate="no">Pulse Lang</a></li>
+                        <li><a href="{{ '/dinstall/' | relative_url }}" class="notranslate" translate="no">dinstall</a></li>
+                        <li><a href="{{ '/orbit/' | relative_url }}" class="notranslate" translate="no">Orbit</a></li>
                     </ul>
                 </div>
 
                 <div class="f-column">
                     <h3>Autor i partnerzy</h3>
                     <ul class="f-plain-list">
-                        <li><a href="{{ '/tobiasz' | relative_url }}">O autorze</a></li>
-                        <li><a href="{{ '/sponsors' | relative_url }}">Partnerzy</a></li>
-                        <li><a href="{{ '/kontakt' | relative_url }}">Kontakt</a></li>
+                        <li><a href="{{ '/tobiasz/' | relative_url }}">O autorze</a></li>
+                        <li><a href="{{ '/sponsors/' | relative_url }}">Partnerzy</a></li>
+                        <li><a href="{{ '/kontakt/' | relative_url }}">Kontakt</a></li>
                     </ul>
                 </div>
             </div>
@@ -1627,7 +1627,7 @@
                     <span>·</span>
                     <a href="{{ '/polityka-prywatnosci.md' | relative_url }}">Polityka prywatności</a>
                     <span>·</span>
-                    <a href="{{ '/regulamin' | relative_url }}">Regulamin</a>
+                    <a href="{{ '/regulamin/' | relative_url }}">Regulamin</a>
                     <span>·</span>
                     <a href="#" id="openCookieSettings">Ustawienia cookies</a>
                     <span>·</span>
@@ -1635,8 +1635,8 @@
                 </div>
 
                 <div class="footer-meta-bar notranslate" translate="no">
-                    <div>Aktualizacja: <span>24.11.2026</span></div>
-                    <div>Autor: <a href="{{ '/tobiasz' | relative_url }}">Tobiasz Kajzer</a></div>
+                    <div>Aktualizacja: <span>25.11.2026</span></div>
+                    <div>Autor: <a href="{{ '/tobiasz/' | relative_url }}">Tobiasz Kajzer</a></div>
                     <div>Projekt: <a href="{{ '/' | relative_url }}">DevLabStudy</a></div>
                 </div>
             </div>
@@ -1653,7 +1653,6 @@
             const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const topbarWrap = document.getElementById('topbarWrap');
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            const progressLine = document.getElementById('topProgressLine');
 
             const dropdowns = Array.from(document.querySelectorAll('.nav-group .dropbtn'))
                 .map(btn => ({ btn, group: btn.closest('.nav-group') }))
@@ -1674,27 +1673,6 @@
                 if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
                 closeAllDropdowns();
             }
-
-            let rafScroll = null;
-            function onScrollFrame() {
-                rafScroll = null;
-                const y = window.scrollY;
-                if (topbarWrap) {
-                    topbarWrap.classList.toggle('is-scrolled', y > 20);
-                }
-                if (progressLine) {
-                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
-                    progressLine.style.transform = `scaleX(${ratio})`;
-                }
-            }
-
-            window.addEventListener('scroll', () => {
-                if (!rafScroll) {
-                    rafScroll = window.requestAnimationFrame(onScrollFrame);
-                }
-            }, { passive: true });
-            onScrollFrame();
 
             if (mobileMenuBtn && topbarWrap) {
                 mobileMenuBtn.addEventListener('click', (e) => {
