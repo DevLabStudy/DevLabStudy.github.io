@@ -247,7 +247,7 @@
         @keyframes slideDownMenu {
             0% {
                 opacity: 0;
-                transform: translate3d(-50%, -10px, 0) scale(0.97);
+                transform: translate3d(-50%, -8px, 0) scale(0.98);
             }
 
             100% {
@@ -271,7 +271,7 @@
         @keyframes itemSlideIn {
             0% {
                 opacity: 0;
-                transform: translate3d(-10px, 0, 0);
+                transform: translate3d(0, -6px, 0);
             }
 
             100% {
@@ -522,8 +522,8 @@
             transform: translate3d(-50%, 0, 0);
             transform-origin: top center;
             width: max-content;
-            min-width: 296px;
-            max-width: min(350px, calc(100vw - 32px));
+            min-width: 316px;
+            max-width: min(370px, calc(100vw - 32px));
             padding: 8px;
             border-radius: 18px;
             background: color-mix(in srgb, var(--card-bg) 97%, transparent);
@@ -548,12 +548,12 @@
 
         .nav-group.is-open > .nav-dropdown {
             display: flex;
-            animation: slideDownMenu 0.26s var(--ease-spring) both;
+            animation: slideDownMenu 0.24s var(--ease-smooth) both;
         }
 
             .nav-group.is-open > .nav-dropdown > a,
             .nav-group.is-open > .nav-dropdown > .nav-dropdown-sep {
-                animation: itemSlideIn 0.26s var(--ease-drawer) both;
+                animation: itemSlideIn 0.24s var(--ease-drawer) both;
             }
 
             .nav-group.is-open > .nav-dropdown > *:nth-child(1) {
@@ -561,78 +561,72 @@
             }
 
             .nav-group.is-open > .nav-dropdown > *:nth-child(2) {
-                animation-delay: 0.05s;
+                animation-delay: 0.045s;
             }
 
             .nav-group.is-open > .nav-dropdown > *:nth-child(3) {
-                animation-delay: 0.08s;
+                animation-delay: 0.07s;
             }
 
             .nav-group.is-open > .nav-dropdown > *:nth-child(4) {
-                animation-delay: 0.11s;
+                animation-delay: 0.095s;
             }
 
             .nav-group.is-open > .nav-dropdown > *:nth-child(5) {
-                animation-delay: 0.14s;
+                animation-delay: 0.12s;
             }
 
             .nav-group.is-open > .nav-dropdown > *:nth-child(6) {
-                animation-delay: 0.17s;
+                animation-delay: 0.145s;
             }
 
             .nav-group.is-open > .nav-dropdown > *:nth-child(7) {
-                animation-delay: 0.20s;
+                animation-delay: 0.17s;
             }
 
             .nav-group.is-open > .nav-dropdown > *:nth-child(8) {
-                animation-delay: 0.23s;
+                animation-delay: 0.195s;
             }
 
         .nav-dropdown a {
             position: relative;
-            overflow: hidden;
-            padding: 10px 13px 10px 15px;
+            padding: 9px 11px;
             border-radius: 12px;
             border: 1px solid transparent;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 11px;
             color: var(--text-main);
-            transition: background 0.22s var(--ease-smooth), border-color 0.22s ease, box-shadow 0.24s ease, color 0.18s ease, transform 0.26s var(--ease-spring);
+            transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, transform 0.2s var(--ease-smooth);
         }
 
-            /* Pionowy pasek akcentu z lewej strony kafelka */
-            .nav-dropdown a::before {
-                content: "";
-                position: absolute;
-                left: 5px;
-                top: 22%;
-                bottom: 22%;
-                width: 3px;
-                border-radius: 99px;
-                background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
-                opacity: 0;
-                transform: scaleY(0.2);
-                transition: opacity 0.2s ease, transform 0.28s var(--ease-spring);
+            .nav-dropdown a .dd-left {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                min-width: 0;
             }
 
-            /* Subtelny błysk (sheen) przelatujący po kafelku przy najechaniu */
-            .nav-dropdown a::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: linear-gradient( 105deg, transparent 20%, color-mix(in srgb, var(--accent-primary) 16%, #ffffff 10%) 50%, transparent 80% );
-                transform: translateX(-110%);
-                transition: transform 0.55s var(--ease-drawer);
-                pointer-events: none;
+            .nav-dropdown a .dd-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 9px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                background: color-mix(in srgb, var(--text-main) 6%, transparent);
+                border: 1px solid var(--border);
+                color: var(--text-muted);
+                transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.26s var(--ease-spring);
             }
 
             .nav-dropdown a .dd-title {
                 font-size: 0.82rem;
                 font-weight: 700;
                 display: block;
-                transition: color 0.18s ease, transform 0.24s var(--ease-spring);
+                transition: color 0.18s ease;
             }
 
             .nav-dropdown a .dd-sub {
@@ -652,9 +646,9 @@
                 height: 24px;
                 border-radius: 8px;
                 color: var(--text-muted);
-                background: transparent;
+                opacity: 0.55;
                 flex-shrink: 0;
-                transition: transform 0.26s var(--ease-spring), color 0.18s ease, background-color 0.2s ease;
+                transition: transform 0.24s var(--ease-spring), opacity 0.18s ease, color 0.18s ease;
             }
 
         .nav-dropdown-sep {
@@ -1591,26 +1585,27 @@
                 color: var(--text-main);
             }
 
-            /* Rozbudowana animacja kafelków w rozwijanym menu */
-            .nav-dropdown a:hover {
-                background: linear-gradient( 95deg, color-mix(in srgb, var(--accent-primary) 15%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 8%, var(--card-bg)) );
-                border-color: color-mix(in srgb, var(--accent-primary) 34%, transparent);
-                box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent-primary) 42%, transparent);
-                transform: translate3d(4px, 0, 0);
+            /* Czysty fokus na wybranej karcie + przygaszenie pozostałych */
+            .nav-dropdown:hover a:not(:hover) {
+                opacity: 0.62;
             }
 
-                .nav-dropdown a:hover::before {
-                    opacity: 1;
-                    transform: scaleY(1);
-                }
+            .nav-dropdown a:hover {
+                opacity: 1;
+                background: color-mix(in srgb, var(--accent-primary) 10%, var(--card-bg));
+                border-color: color-mix(in srgb, var(--accent-primary) 32%, transparent);
+                box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.35);
+            }
 
-                .nav-dropdown a:hover::after {
-                    transform: translateX(110%);
+                .nav-dropdown a:hover .dd-icon {
+                    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+                    border-color: transparent;
+                    color: #ffffff;
+                    transform: scale(1.06);
                 }
 
                 .nav-dropdown a:hover .dd-title {
                     color: var(--accent-primary);
-                    transform: translate3d(2px, 0, 0);
                 }
 
                 .nav-dropdown a:hover .dd-sub {
@@ -1618,13 +1613,13 @@
                 }
 
                 .nav-dropdown a:hover .dd-arr {
-                    transform: translate3d(3px, 0, 0) scale(1.06);
+                    opacity: 1;
                     color: var(--accent-primary);
-                    background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+                    transform: translate3d(3px, 0, 0);
                 }
 
             .nav-dropdown a:active {
-                transform: translate3d(2px, 0, 0) scale(0.99);
+                transform: scale(0.988);
             }
 
             .ctrl-btn:hover,
@@ -1772,7 +1767,7 @@
 
                 <!-- Infrastruktura -->
                 <div class="nav-group" id="dropdownInfra">
-                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'homelab' or page.url contains 'benchmarks' or page.url contains 'linux' or page.url contains 'disk' %}is-active{% endif %}" aria-expanded="false" aria-controls="infraSubmenu">
+                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'homelab' or page.url contains 'benchmarks' or page.url contains 'linux' or page.url contains 'sieci' or page.url contains 'sprzet' %}is-active{% endif %}" aria-expanded="false" aria-controls="infraSubmenu">
                         <span>Infrastruktura</span>
                         <span class="nav-chevron" aria-hidden="true">
                             <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -1780,20 +1775,39 @@
                     </button>
                     <div class="nav-dropdown" id="infraSubmenu" role="menu">
                         <a href="/homelab" role="menuitem">
-                            <div><span class="dd-title">HomeLab &amp; RACK</span><span class="dd-sub">VLAN, MikroTik, Cisco, Proxmox</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg></span>
+                                <div><span class="dd-title">HomeLab &amp; RACK</span><span class="dd-sub">Szafy 10"/19", klastry Proxmox VE</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/linux" role="menuitem">
-                            <div><span class="dd-title">Linux &amp; Serwery</span><span class="dd-sub">Administracja, powłoka, usługi</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></span>
+                                <div><span class="dd-title">Linux &amp; Serwery</span><span class="dd-sub">Debian, kontenery, usługi sieciowe</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/benchmarks" role="menuitem">
-                            <div><span class="dd-title">Testy &amp; Benchmarki</span><span class="dd-sub">Pomiary wydajności i stabilności</span></div>
+                        <a href="/sieci" role="menuitem">
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"></circle><circle cx="5" cy="19" r="3"></circle><circle cx="19" cy="19" r="3"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="12" x2="6.5" y2="16.5"></line><line x1="12" y1="12" x2="17.5" y2="16.5"></line></svg></span>
+                                <div><span class="dd-title">Sieci &amp; VLAN</span><span class="dd-sub">MikroTik, Cisco, routing i VPN</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <div class="nav-dropdown-sep"></div>
-                        <a href="/disk" role="menuitem">
-                            <div><span class="dd-title">Dyski &amp; Formatowanie</span><span class="dd-sub">Narzędzia dyskowe, partycje, NAS/DAS</span></div>
+                        <a href="/sprzet" role="menuitem">
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg></span>
+                                <div><span class="dd-title">Sprzęt &amp; Komputery</span><span class="dd-sub">Stacje robocze, serwery i specyfikacje</span></div>
+                            </div>
+                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                        </a>
+                        <a href="/benchmarks" role="menuitem">
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
+                                <div><span class="dd-title">Testy &amp; Benchmarki</span><span class="dd-sub">Pomiary wydajności i stabilności</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                     </div>
@@ -1801,7 +1815,7 @@
 
                 <!-- Narzędzia & CLI -->
                 <div class="nav-group" id="dropdownTools">
-                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'narzedzia' or page.url contains 'script' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'phone' %}is-active{% endif %}" aria-expanded="false" aria-controls="toolsSubmenu">
+                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'narzedzia' or page.url contains 'script' or page.url contains 'dinstall' or page.url contains 'pulse' or page.url contains 'disk' or page.url contains 'phone' %}is-active{% endif %}" aria-expanded="false" aria-controls="toolsSubmenu">
                         <span>Narzędzia &amp; CLI</span>
                         <span class="nav-chevron" aria-hidden="true">
                             <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -1809,24 +1823,46 @@
                     </button>
                     <div class="nav-dropdown" id="toolsSubmenu" role="menu">
                         <a href="/narzedzia" role="menuitem">
-                            <div><span class="dd-title">Katalog Narzędzi</span><span class="dd-sub">Wybrane skrypty i programy</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></span>
+                                <div><span class="dd-title">Katalog Narzędzi</span><span class="dd-sub">Wybrane skrypty i programy</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/script" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">ScriptCraft CLI</span><span class="dd-sub">Automatyzacja Rust / Bash</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+                                <div><span class="dd-title notranslate" translate="no">ScriptCraft CLI</span><span class="dd-sub">Automatyzacja Rust / Bash</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/dinstall" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">devlab-installer</span><span class="dd-sub">Instalator Debian / Proxmox</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span>
+                                <div><span class="dd-title notranslate" translate="no">devlab-installer</span><span class="dd-sub">Instalator Debian / Proxmox</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/pulse" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">DSL w Rust do reguł i plików</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+                                <div><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">DSL w Rust do reguł i plików</span></div>
+                            </div>
+                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                        </a>
+                        <a href="/disk" role="menuitem">
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="12" x2="2" y2="12"></line><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><line x1="6" y1="16" x2="6.01" y2="16"></line><line x1="10" y1="16" x2="10.01" y2="16"></line></svg></span>
+                                <div><span class="dd-title">Dyski &amp; Formatowanie</span><span class="dd-sub">DiskScript, partycje i diagnostyka</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <div class="nav-dropdown-sep"></div>
                         <a href="/phone" role="menuitem">
-                            <div><span class="dd-title">Mobile &amp; Telefonia</span><span class="dd-sub">Testy i konfiguracje mobilne</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></span>
+                                <div><span class="dd-title">Mobile &amp; Telefonia</span><span class="dd-sub">Testy i konfiguracje mobilne</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                     </div>
@@ -1842,32 +1878,53 @@
                     </button>
                     <div class="nav-dropdown" id="servicesSubmenu" role="menu">
                         <a href="/uslugi/" role="menuitem">
-                            <div><span class="dd-title">Oferta Usług</span><span class="dd-sub">Przegląd usług i konfiguracji</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>
+                                <div><span class="dd-title">Oferta Usług</span><span class="dd-sub">Przegląd usług i konfiguracji</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/webcraft" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">WebCraft Studio</span><span class="dd-sub">Projektowanie i budowa stron WWW</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></span>
+                                <div><span class="dd-title notranslate" translate="no">WebCraft Studio</span><span class="dd-sub">Projektowanie i budowa stron WWW</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/orbit" role="menuitem">
-                            <div><span class="dd-title notranslate" translate="no">Orbit</span><span class="dd-sub">Panel zarządzania i monitoring</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line></svg></span>
+                                <div><span class="dd-title notranslate" translate="no">Orbit</span><span class="dd-sub">Panel zarządzania i monitoring</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <div class="nav-dropdown-sep"></div>
                         <a href="/devlabstudy/" role="menuitem">
-                            <div><span class="dd-title">O DevLabStudy</span><span class="dd-sub">Założenia i architektura</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></span>
+                                <div><span class="dd-title">O DevLabStudy</span><span class="dd-sub">Założenia i architektura</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/tobiasz/" role="menuitem">
-                            <div><span class="dd-title">O autorze</span><span class="dd-sub">Tobiasz Kajzer</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+                                <div><span class="dd-title">O autorze</span><span class="dd-sub">Tobiasz Kajzer</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/sponsors" role="menuitem">
-                            <div><span class="dd-title">Partnerzy</span><span class="dd-sub">Współprace i wsparcie</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+                                <div><span class="dd-title">Partnerzy</span><span class="dd-sub">Współprace i wsparcie</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <a href="/updates" role="menuitem">
-                            <div><span class="dd-title">Changelog</span><span class="dd-sub">Historia zmian i nowości</span></div>
+                            <div class="dd-left">
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg></span>
+                                <div><span class="dd-title">Changelog</span><span class="dd-sub">Historia zmian i nowości</span></div>
+                            </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                     </div>
@@ -2187,24 +2244,25 @@
             <div class="footer-grid">
                 <div class="f-section">
                     <h3>Infrastruktura &amp; Wiedza</h3>
-                    <p>Notatki techniczne, pomiary wydajności i przewodniki labowe.</p>
+                    <p>Notatki techniczne, sieci VLAN, sprzęt i pomiary wydajności.</p>
                     <ul class="f-link-list">
-                        <li><a href="/homelab">HomeLab &amp; RACK</a><span class="f-badge">VLAN / PVE</span></li>
+                        <li><a href="/homelab">HomeLab &amp; RACK</a><span class="f-badge">PVE / RACK</span></li>
                         <li><a href="/linux">Linux &amp; Serwery</a><span class="f-badge">SYSADMIN</span></li>
+                        <li><a href="/sieci">Sieci &amp; VLAN</a><span class="f-badge">MIKROTIK / CISCO</span></li>
+                        <li><a href="/sprzet">Sprzęt &amp; Komputery</a><span class="f-badge">HARDWARE</span></li>
                         <li><a href="/benchmarks">Testy &amp; Benchmarki</a><span class="f-badge">POMIARY</span></li>
-                        <li><a href="/disk">Dyski &amp; Formatowanie</a><span class="f-badge">STORAGE</span></li>
-                        <li><a href="/poradniki">Poradniki &amp; PDF</a><span class="f-badge">GUIDES</span></li>
                     </ul>
                 </div>
 
                 <div class="f-section">
                     <h3>Narzędzia &amp; CLI</h3>
-                    <p>Skrypty, narzędzia wiersza poleceń i silniki automatyzacji.</p>
+                    <p>Skrypty, narzędzia dyskowe, programy CLI i silniki automatyzacji.</p>
                     <ul class="f-link-list">
                         <li><a href="/narzedzia">Katalog Narzędzi</a><span class="f-badge">TOOLS</span></li>
                         <li><a href="/script" class="notranslate" translate="no">ScriptCraft CLI</a><span class="f-badge">AUTOMATION</span></li>
                         <li><a href="/dinstall" class="notranslate" translate="no">devlab-installer</a><span class="f-badge">DEBIAN/PVE</span></li>
                         <li><a href="/pulse" class="notranslate" translate="no">Pulse Lang</a><span class="f-badge">RUST DSL</span></li>
+                        <li><a href="/disk">Dyski &amp; Formatowanie</a><span class="f-badge">STORAGE</span></li>
                         <li><a href="/phone">Mobile &amp; Telefonia</a><span class="f-badge">MOBILE</span></li>
                     </ul>
                 </div>
@@ -2215,7 +2273,7 @@
                     <ul class="f-link-list">
                         <li><a href="/uslugi/">Oferta Usług &amp; WebCraft</a><span class="f-badge">OFERTA</span></li>
                         <li><a href="/orbit" class="notranslate" translate="no">Orbit</a><span class="f-badge">PANEL</span></li>
-                        <li><a href="/blog">Dziennik &amp; Wpisy</a><span class="f-badge">BLOG</span></li>
+                        <li><a href="/blog">Dziennik &amp; Poradniki</a><span class="f-badge">WPISY</span></li>
                         <li><a href="/devlabstudy/">O DevLabStudy &amp; autorze</a><span class="f-badge">INFO</span></li>
                         <li><a href="/updates">Changelog</a><span class="f-badge">ZMIANY</span></li>
                     </ul>
