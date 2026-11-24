@@ -1,1602 +1,1605 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="{{ page.description | default: 'DevLabStudy - dokumentacja homelabu, klastrów Proxmox, sieci LAN/VLAN, poradników i projektów programistycznych.' }}">
-    <meta name="author" content="Tobiasz Kajzer" translate="no">
-    <link rel="canonical" href="{{ page.url | absolute_url }}">
-    <link rel="ai-catalog" type="application/json" href="{{ '/.well-known/ai-catalog.json' | relative_url }}">
-    <title>DevLabStudy | {{ page.title }}</title>
+---
+layout: default
+title: "Tobiasz Kajzer — Inżynieria, Rust i Homelab"
+description: "Autorski hub technologiczny Tobiasza Kajzera. Programowanie w Rust (DiskScript, Pulse Lang, dinstall), wirtualizacja Proxmox VE, sieci MikroTik/VLAN i homelab."
+author: "Tobiasz Kajzer"
+keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, Pulse Lang, dinstall, MikroTik, VLAN, sieci komputerowe"
+---
 
-    <meta property="og:title" content="{{ page.title | default: 'Strona główna' }} | DevLabStudy">
-    <meta property="og:description" content="{{ page.description | default: 'Dokumentuję homelab, sieci LAN/VLAN i zarządzanie pamięcią masową.' }}">
-    <meta property="og:image" content="{{ '/assets/images/social-preview.webp' | absolute_url }}">
-    <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090d16'/><polyline points='8 11 14 16 8 21' fill='none' stroke='%232563eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/></svg>">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.webp' | relative_url }}">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="{{ '/assets/css/tailwind.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <link rel="stylesheet" href="{{ '/assets/css/design-system.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <link id="theme-stylesheet" rel="stylesheet" href="{{ '/assets/themes/dark-cyber.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <link rel="stylesheet" href="{{ '/assets/css/i18n.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-
-    <script>
-        (function () {
-            try {
-                const theme = localStorage.getItem('devlab_theme') || 'dark-cyber';
-                const link = document.getElementById('theme-stylesheet');
-                if (link) link.href = "{{ '/assets/themes/' | relative_url }}" + theme + ".css?v={{ site.time | date: '%s' }}";
-                document.documentElement.setAttribute('data-theme', theme);
-                const langs = ['pl','en','de','fr','es','it','cs','uk'];
-                const lang = localStorage.getItem('devlab_lang') || 'pl';
-                document.documentElement.lang = langs.includes(lang) ? lang : 'pl';
-            } catch (_) {}
-        })();
-    </script>
-
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('consent', 'default', { 'analytics_storage': 'denied' });
-        gtag('js', new Date());
-        gtag('config', 'G-4MKVDPE216');
-
-        function loadClarity() {
-            if (window.clarityLoaded) return;
-            window.clarityLoaded = true;
-            (function (c, l, a, r, i, t, y) {
-                c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-                t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-                y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-            })(window, document, "clarity", "script", "zd5jb9e8wq");
-            window.clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://www.devlabstudy.ovh/#tobiasz-kajzer",
+          "name": "Tobiasz Kajzer",
+          "alternateName": "DevLabStudy",
+          "url": "https://www.devlabstudy.ovh/",
+          "jobTitle": "Założyciel DevLabStudy / IT & Homelab Engineer",
+          "description": "Twórca ekosystemu DevLabStudy, programista narzędzi CLI w Rust, administrator sieci i infrastruktury Proxmox VE.",
+          "sameAs": [
+            "https://github.com/DevLabStudy",
+            "https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg",
+            "https://www.linkedin.com/in/tobiaszkajzer"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.devlabstudy.ovh/#website",
+          "url": "https://www.devlabstudy.ovh/",
+          "name": "DevLabStudy — Tobiasz Kajzer",
+          "description": "Inżynieria oprogramowania, automatyzacja, sieci korporacyjne i klaster homelab Proxmox VE.",
+          "author": { "@id": "https://www.devlabstudy.ovh/#tobiasz-kajzer" },
+          "inLanguage": "pl-PL"
         }
+      ]
+    }
+</script>
 
-        function loadAnalyticsScripts() {
-            if (window.analyticsScriptsLoaded) return;
-            window.analyticsScriptsLoaded = true;
-            const g = document.createElement('script'); g.async = true;
-            g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KQCSS9DT';
-            document.head.appendChild(g);
-            const ga = document.createElement('script'); ga.async = true;
-            ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-4MKVDPE216';
-            document.head.appendChild(ga);
-            if (localStorage.getItem('devlab_cookie_consent') === 'all') loadClarity();
-        }
+<style>
+    :root {
+        --r-lg: 22px;
+        --r-md: 16px;
+        --r-sm: 10px;
+        --gap: 16px;
+        --well: color-mix(in srgb, var(--bg) 78%, var(--surface));
+        --card-surface: color-mix(in srgb, var(--surface) 88%, var(--bg));
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-pro: cubic-bezier(0.19, 1, 0.22, 1);
+        --ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
 
-        if (localStorage.getItem('devlab_cookie_consent') === 'all') loadClarity();
-        ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'].forEach(e =>
-            window.addEventListener(e, loadAnalyticsScripts, { once: true, passive: true }));
-        window.addEventListener('load', () => setTimeout(loadAnalyticsScripts, 5500));
-    </script>
+    /* ---------- HUD KURTYNA PRZEJŚCIA PODSTRON ---------- */
+    .hud-curtain {
+        position: fixed;
+        inset: 0;
+        z-index: 9500;
+        pointer-events: none;
+        opacity: 0;
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+        background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--primary) 16%, transparent), color-mix(in srgb, var(--bg) 76%, transparent));
+        transition: opacity .34s var(--ease-pro), backdrop-filter .34s var(--ease-pro);
+    }
 
-    <style>
-        :root {
-            --bg: #f4f1ea;
-            --surface: #fcfbfa;
-            --text: #1c1917;
-            --muted: #57534e;
-            --border: rgba(28,25,23,.14);
-            --border-strong: rgba(28,25,23,.26);
-            --primary: #1d4ed8;
-            --secondary: #0f766e;
-            --contrast: #be123c;
-            --ease: cubic-bezier(.16,1,.3,1);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            overflow-x: clip;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            font-family: 'Inter', system-ui, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        :focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 2px;
-        }
-
-        .svg-icon {
-            display: inline-block;
-            flex-shrink: 0;
-            vertical-align: middle;
-        }
-
-        /* ===== ANIMACJA WCHODZENIA TREŚCI ===== */
-        @keyframes pageEnter {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .dashboard {
-            padding: 32px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            box-shadow: 0 6px 22px -6px rgba(28,25,23,.08);
-            animation: pageEnter 0.45s var(--ease) both;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-            .dashboard.is-leaving {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-
-        @media (prefers-reduced-motion: reduce) {
-            .dashboard {
-                animation: none !important;
-                transition: none !important;
-            }
-        }
-
-        /* ===== TOPBAR ===== */
-        .topbar-wrap {
-            position: sticky;
-            top: 10px;
-            z-index: 1200;
-            padding: 0 20px;
-        }
-
-        .site-topbar {
-            position: relative;
-            max-width: 1520px;
-            margin: 0 auto;
-            min-height: 58px;
-            padding: 6px 12px 6px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            background: color-mix(in srgb, var(--surface) 92%, transparent);
-            backdrop-filter: blur(18px) saturate(150%);
-            -webkit-backdrop-filter: blur(18px) saturate(150%);
-            border: 1px solid var(--border-strong);
-            border-radius: 18px;
-            box-shadow: 0 12px 30px -14px rgba(15,23,42,.3);
-        }
-
-        .brand-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            font-family: 'JetBrains Mono',monospace;
-            flex-shrink: 0;
-        }
-
-        .brand-badge {
-            width: 30px;
-            height: 30px;
-            border-radius: 9px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: #fff;
-            font-weight: 900;
-            font-size: .76rem;
-        }
-
-        .brand-text {
-            font-size: .9rem;
-            font-weight: 900;
-            letter-spacing: -.3px;
-        }
-
-            .brand-text span {
-                color: var(--primary);
-            }
-
-        .header-nav {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 2px;
-            padding: 4px;
-            border-radius: 999px;
-            background: color-mix(in srgb, var(--bg) 75%, var(--surface));
-            border: 1px solid var(--border);
-        }
-
-        .nav-bubble {
+        .hud-curtain::before {
+            content: "";
             position: absolute;
-            top: 4px;
-            bottom: 4px;
             left: 0;
-            width: 0;
-            border-radius: 999px;
-            background: radial-gradient(120% 140% at 30% 25%, color-mix(in srgb, var(--primary) 28%, var(--surface)), color-mix(in srgb, var(--secondary) 18%, var(--bg)));
-            border: 1px solid color-mix(in srgb, var(--primary) 50%, var(--border-strong));
-            box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--primary) 36%, transparent);
+            right: 0;
+            top: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+            box-shadow: 0 0 18px var(--primary);
+            transform: translateY(-10px);
             opacity: 0;
-            pointer-events: none;
-            z-index: 0;
-            transition: transform .36s var(--ease), width .36s var(--ease), opacity .18s ease;
+            transition: transform .42s var(--ease-pro), opacity .3s ease;
         }
 
-        .nav-group {
-            position: relative;
-            z-index: 1;
+        .hud-curtain.is-active {
+            opacity: 1;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
-        .nav-trigger {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 7px 13px;
-            border-radius: 999px;
-            background: transparent;
-            border: none;
-            color: var(--muted);
-            cursor: pointer;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: .72rem;
-            font-weight: 700;
-            white-space: nowrap;
-            transition: color .16s ease;
-        }
-
-            .nav-trigger.is-active, .nav-trigger:hover, .nav-group.is-open > .nav-trigger {
-                color: var(--text);
-                font-weight: 800;
+            .hud-curtain.is-active::before {
+                opacity: 1;
+                transform: translateY(55vh);
             }
 
-        .nav-chevron {
-            display: inline-flex;
-            transition: transform .28s var(--ease);
+    .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 100%;
+        z-index: 1500;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 50%, transparent);
+        pointer-events: none;
+    }
+
+    .home {
+        display: flex;
+        flex-direction: column;
+        gap: 52px;
+        color: var(--text);
+    }
+
+    .mono {
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .muted {
+        color: var(--muted);
+    }
+
+    /* ---------- WSPÓLNE ELEMENTY ---------- */
+    .tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .66rem;
+        font-weight: 800;
+        padding: 3px 8px;
+        border-radius: 6px;
+        white-space: nowrap;
+        background: color-mix(in srgb, var(--primary) 14%, transparent);
+        color: var(--primary);
+    }
+
+        .tag.teal {
+            background: color-mix(in srgb, var(--secondary) 16%, transparent);
+            color: var(--secondary);
         }
 
-        .nav-group.is-open .nav-chevron {
-            transform: rotate(180deg);
+        .tag.rose {
+            background: color-mix(in srgb, var(--contrast) 16%, transparent);
+            color: var(--contrast);
         }
 
-        /* ===== DROPDOWNY (UPORZĄDKOWANE) ===== */
-        .nav-dropdown {
+    .btn {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .72rem;
+        font-weight: 800;
+        padding: 9px 14px;
+        border-radius: var(--r-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: border-color .22s ease, color .22s ease, box-shadow .28s var(--ease-pro), transform .28s var(--ease-spring), background-color .22s ease;
+        will-change: transform;
+    }
+
+        .btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+            box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--primary) 50%, transparent);
+        }
+
+        .btn.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+            .btn.primary:hover {
+                background: color-mix(in srgb, var(--primary) 88%, #000);
+                border-color: var(--primary);
+                color: #fff;
+                box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--primary) 60%, transparent);
+            }
+
+        .btn.sm {
+            padding: 5px 10px;
+            font-size: .66rem;
+        }
+
+    /* Poświata podążająca za kursorem */
+    .spot {
+        position: relative;
+        isolation: isolate;
+        --mx: 50%;
+        --my: 50%;
+        background: radial-gradient(400px circle at var(--mx) var(--my), color-mix(in srgb, var(--primary) 13%, transparent), transparent 65%), var(--surface);
+        transition: border-color .25s ease, transform .38s var(--ease-pro), box-shadow .38s var(--ease-pro);
+    }
+
+        .spot::after {
+            content: "";
             position: absolute;
-            top: calc(100% + 14px);
-            left: 50%;
-            transform: translateX(-50%);
-            display: none;
-            flex-direction: column;
-            gap: 4px;
-            padding: 12px;
-            width: max-content;
-            min-width: 260px;
-            max-width: min(560px, calc(100vw - 32px));
-            background: var(--surface);
-            border: 1px solid var(--border-strong);
-            border-radius: 18px;
-            box-shadow: 0 24px 50px -14px rgba(15,23,42,.38);
-            z-index: 1400;
-        }
-
-            .nav-dropdown.dd-right {
-                left: auto;
-                right: 0;
-                transform: none;
-            }
-
-        .nav-group.is-open > .nav-dropdown {
-            display: flex;
-            animation: ddInCenter .22s var(--ease) both;
-        }
-
-            .nav-group.is-open > .nav-dropdown.dd-right {
-                animation: ddInRight .22s var(--ease) both;
-            }
-
-        @keyframes ddInCenter {
-            from {
-                opacity: 0;
-                transform: translate(-50%, -6px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translate(-50%, 0);
-            }
-        }
-
-        @keyframes ddInRight {
-            from {
-                opacity: 0;
-                transform: translateY(-6px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .dd-columns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .dd-col {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .dd-section-title {
-            font-family: 'JetBrains Mono',monospace;
-            font-size: .62rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: .8px;
-            color: var(--primary);
-            padding: 4px 10px 6px;
-        }
-
-        .dd-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3px;
-        }
-
-        .nav-dropdown a.dd-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 10px;
-            border-radius: 11px;
-            border: 1px solid transparent;
-            color: var(--text);
-            transition: background-color .15s, border-color .15s;
-        }
-
-            .nav-dropdown a.dd-item:hover,
-            .nav-dropdown a.dd-item.is-active {
-                background: color-mix(in srgb, var(--primary) 10%, var(--surface));
-                border-color: color-mix(in srgb, var(--primary) 32%, transparent);
-            }
-
-            .nav-dropdown a.dd-item.dd-featured {
-                background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 11%, var(--surface)), color-mix(in srgb, var(--secondary) 8%, var(--surface)));
-                border-color: color-mix(in srgb, var(--primary) 26%, var(--border));
-                margin-bottom: 4px;
-            }
-
-        .dd-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: color-mix(in srgb, var(--primary) 12%, transparent);
-            color: var(--primary);
-        }
-
-        .dd-title {
-            display: block;
-            font-size: .8rem;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .dd-sub {
-            display: block;
-            font-family: 'JetBrains Mono',monospace;
-            font-size: .61rem;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .dd-sep {
-            height: 1px;
-            background: var(--border);
-            margin: 6px 4px;
-        }
-
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-shrink: 0;
-        }
-
-        .ctrl-btn {
-            height: 34px;
-            padding: 0 12px;
-            border-radius: 11px;
-            border: 1px solid var(--border-strong);
-            background: var(--surface);
-            color: var(--text);
-            cursor: pointer;
-            font-family: 'JetBrains Mono',monospace;
-            font-size: .7rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: border-color .15s, color .15s;
-        }
-
-            .ctrl-btn:hover {
-                border-color: var(--primary);
-                color: var(--primary);
-            }
-
-        .mobile-toggle {
-            display: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 11px;
-            border: 1px solid var(--border-strong);
-            background: var(--surface);
-            color: var(--text);
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        @media (max-width: 1180px) {
-            .mobile-toggle {
-                display: inline-flex;
-            }
-
-            .nav-bubble {
-                display: none;
-            }
-
-            .header-nav {
-                display: none;
-                position: absolute;
-                top: calc(100% + 10px);
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                align-items: stretch;
-                padding: 10px;
-                gap: 4px;
-                border-radius: 16px;
-                background: var(--surface);
-                border: 1px solid var(--border-strong);
-                box-shadow: 0 22px 44px -12px rgba(15,23,42,.35);
-                max-height: calc(100vh - 90px);
-                overflow-y: auto;
-            }
-
-            .topbar-wrap.menu-open .header-nav {
-                display: flex;
-            }
-
-            .nav-group {
-                width: 100%;
-            }
-
-            .nav-trigger {
-                width: 100%;
-                justify-content: space-between;
-                border-radius: 12px;
-                padding: 11px 14px;
-            }
-
-            .nav-dropdown {
-                position: static;
-                transform: none !important;
-                min-width: 0;
-                width: 100%;
-                max-width: none;
-                box-shadow: none;
-                background: color-mix(in srgb, var(--bg) 60%, var(--surface));
-                margin-top: 4px;
-            }
-
-            .nav-group.is-open > .nav-dropdown,
-            .nav-group.is-open > .nav-dropdown.dd-right {
-                display: flex;
-                animation: none;
-            }
-
-            .dd-columns, .dd-grid {
-                grid-template-columns: 1fr;
-                gap: 4px;
-            }
-        }
-
-        /* ===== MODALE (motywy, języki) ===== */
-        .settings-modal {
-            position: fixed;
             inset: 0;
-            z-index: 2000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            background: rgba(0,0,0,.6);
-            backdrop-filter: blur(6px);
-        }
-
-            .settings-modal.is-open {
-                display: flex;
-            }
-
-        .settings-dialog {
-            background: var(--surface);
-            border: 1px solid var(--border-strong);
-            border-radius: 20px;
-            width: 100%;
-            max-width: 620px;
-            max-height: 88vh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 26px 64px rgba(0,0,0,.4);
-        }
-
-        .modal-header {
-            padding: 16px 20px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-            .modal-header h3 {
-                margin: 0;
-                font-family: 'Inter',sans-serif;
-                font-size: .95rem;
-                font-weight: 800;
-            }
-
-            .modal-header p {
-                margin: 3px 0 0;
-                font-family: 'JetBrains Mono',monospace;
-                font-size: .7rem;
-                color: var(--muted);
-            }
-
-        .modal-close {
-            width: 32px;
-            height: 32px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--muted);
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-            .modal-close:hover {
-                color: var(--text);
-                border-color: var(--primary);
-            }
-
-        .modal-body {
-            padding: 18px;
-            overflow-y: auto;
-        }
-
-        .choice-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .choice {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            width: 100%;
-            padding: 11px 14px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--card, var(--surface));
-            cursor: pointer;
-            text-align: left;
-            color: var(--text);
-            transition: border-color .15s, transform .15s;
-        }
-
-            .choice:hover {
-                border-color: var(--primary);
-                transform: translateY(-1px);
-            }
-
-            .choice.active {
-                border-color: var(--primary);
-                box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 25%, transparent);
-            }
-
-        .choice-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .choice b {
-            display: block;
-            font-size: .85rem;
-            font-weight: 700;
-        }
-
-        .choice small {
-            display: block;
-            font-family: 'JetBrains Mono',monospace;
-            font-size: .68rem;
-            color: var(--muted);
-        }
-
-        .swatch {
-            display: flex;
-            gap: 4px;
-            padding: 4px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-        }
-
-            .swatch i {
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
-                display: block;
-            }
-
-        .flag {
-            font-family: 'JetBrains Mono',monospace;
-            font-weight: 800;
-            font-size: .72rem;
-            padding: 4px 8px;
-            border-radius: 6px;
-            background: color-mix(in srgb, var(--primary) 14%, transparent);
-            color: var(--primary);
-        }
-
-        .check {
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(190px circle at var(--mx) var(--my), color-mix(in srgb, var(--secondary) 16%, transparent), transparent 72%);
             opacity: 0;
-            color: var(--primary);
+            transition: opacity .32s ease;
+            z-index: -1;
         }
 
-        .choice.active .check {
+        .spot:hover::after {
             opacity: 1;
         }
 
-        @media (max-width: 600px) {
-            .choice-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .settings-modal {
-                align-items: flex-end;
-                padding: 0;
-            }
-
-            .settings-dialog {
-                max-height: 85vh;
-                border-radius: 20px 20px 0 0;
-            }
+        .spot:hover {
+            border-color: var(--primary);
+            box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--primary) 38%, transparent);
         }
 
-        /* ===== MAIN ===== */
-        .workspace {
-            width: 100%;
-            max-width: 1520px;
-            margin: 22px auto 0;
-            padding: 0 20px;
-            flex: 1;
+    .tilt {
+        transform: perspective(920px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    }
+
+    /* Płynne wejście sekcji i kaskada elementów */
+    .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity .62s var(--ease-pro), transform .72s var(--ease-pro);
+    }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: none;
         }
 
-        @media (max-width: 720px) {
-            .workspace {
-                padding: 0 10px;
-            }
+    .stagger > * {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity .55s var(--ease-pro), transform .62s var(--ease-pro);
+    }
 
-            .dashboard {
-                padding: 18px 14px;
-                border-radius: 16px;
-            }
+    .stagger.is-visible > * {
+        opacity: 1;
+        transform: none;
+    }
+
+        .stagger.is-visible > *:nth-child(1) {
+            transition-delay: .04s;
         }
 
-        /* ===== STOPKA (NAPRAWIONA) ===== */
-        .site-footer {
-            max-width: 1520px;
-            width: 100%;
-            margin: 48px auto 24px;
-            padding: 0 20px;
+        .stagger.is-visible > *:nth-child(2) {
+            transition-delay: .11s;
         }
 
-        .footer-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 22px;
-            background: var(--surface);
-            border: 1px solid var(--border-strong);
-            box-shadow: 0 18px 44px -16px rgba(15,23,42,.28);
+        .stagger.is-visible > *:nth-child(3) {
+            transition-delay: .18s;
         }
 
-            .footer-card::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                right: 0;
-                top: 0;
-                height: 3px;
-                background: linear-gradient(90deg, var(--primary), var(--secondary), var(--contrast));
-            }
-
-        .footer-cta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            padding: 28px 32px;
-            border-bottom: 1px solid var(--border);
-            background: linear-gradient(125deg, color-mix(in srgb, var(--primary) 9%, var(--surface)), color-mix(in srgb, var(--secondary) 7%, var(--surface)));
+        .stagger.is-visible > *:nth-child(4) {
+            transition-delay: .25s;
         }
 
-            .footer-cta h2 {
-                margin: 6px 0 4px;
-                font-family: 'JetBrains Mono',monospace;
-                font-size: 1.2rem;
-                font-weight: 900;
-                letter-spacing: -.02em;
-            }
+    .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 14px;
+        margin-bottom: 18px;
+    }
 
-            .footer-cta p {
-                margin: 0;
-                font-size: .88rem;
-                color: var(--muted);
-                max-width: 58ch;
-                line-height: 1.6;
-            }
-
-        .kicker {
-            font-family: 'JetBrains Mono',monospace;
-            font-size: .66rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: .8px;
-            color: var(--primary);
-        }
-
-        .cta-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .fbtn {
-            font-family: 'JetBrains Mono',monospace;
-            font-size: .72rem;
-            font-weight: 800;
-            padding: 10px 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border-strong);
-            background: var(--surface);
-            color: var(--text);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: border-color .15s, color .15s, transform .15s;
-        }
-
-            .fbtn:hover {
-                border-color: var(--primary);
-                color: var(--primary);
-                transform: translateY(-1px);
-            }
-
-            .fbtn.primary {
-                background: linear-gradient(135deg, var(--primary), var(--secondary));
-                color: #fff;
-                border-color: transparent;
-            }
-
-                .fbtn.primary:hover {
-                    color: #fff;
-                    opacity: .94;
-                }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1.6fr 1fr 1fr 1fr;
-            gap: 28px;
-            padding: 28px 32px;
-        }
-
-        .footer-brand-head {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            font-family: 'JetBrains Mono',monospace;
-        }
-
-        .footer-brand p {
-            margin: 12px 0 0;
-            font-size: .85rem;
-            line-height: 1.6;
-            color: var(--muted);
-            max-width: 38ch;
-        }
-
-        .footer-grid h3 {
-            margin: 0 0 12px;
-            font-family: 'JetBrains Mono',monospace;
-            font-size: .68rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: .8px;
-            color: var(--primary);
-        }
-
-        .footer-grid ul {
-            list-style: none;
+        .section-head h2 {
             margin: 0;
-            padding: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--text);
             display: flex;
-            flex-direction: column;
+            align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .footer-grid a {
-            font-size: .85rem;
-            font-weight: 600;
+        .section-head p {
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .72rem;
+            color: var(--muted);
+        }
+
+    /* ---------- HERO ---------- */
+    .hero {
+        position: relative;
+        padding: 30px;
+        border-radius: var(--r-lg);
+        background: var(--well);
+        border: 1px solid var(--border-strong);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+        gap: 24px;
+        align-items: start;
+        z-index: 20;
+        animation: heroBoot .72s var(--ease-pro) both;
+    }
+
+    @keyframes heroBoot {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        pointer-events: none;
+        background: linear-gradient(120deg, var(--primary), var(--secondary), var(--contrast), var(--primary));
+        background-size: 300% 300%;
+        animation: borderFlow 9s linear infinite;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: .5;
+    }
+
+    @keyframes borderFlow {
+        to {
+            background-position: 300% 50%;
+        }
+    }
+
+    .hero-path {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .7rem;
+        font-weight: 800;
+        color: var(--secondary);
+        letter-spacing: .5px;
+        min-height: 1.2em;
+    }
+
+    .caret {
+        display: inline-block;
+        width: .55em;
+        background: var(--secondary);
+        animation: blink 1s steps(2) infinite;
+    }
+
+    @keyframes blink {
+        50% {
+            opacity: 0;
+        }
+    }
+
+    .hero h1 {
+        margin: 8px 0 12px;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 900;
+        font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+        letter-spacing: -.8px;
+        line-height: 1.1;
+        color: var(--text);
+    }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+    .hero-sub {
+        margin: 0;
+        font-size: .95rem;
+        line-height: 1.65;
+        color: var(--muted);
+        max-width: 66ch;
+    }
+
+        .hero-sub strong {
             color: var(--text);
-            transition: color .15s, transform .15s;
+        }
+
+    .audience {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+        .audience span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .68rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--text);
+            transition: transform .3s var(--ease-spring), border-color .2s;
+        }
+
+            .audience span:hover {
+                transform: translateY(-3px);
+                border-color: var(--primary);
+            }
+
+        .audience strong {
+            color: var(--primary);
+        }
+
+    .hero-side {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* ---------- WYSZUKIWARKA ---------- */
+    .search-wrap {
+        position: relative;
+        z-index: 60;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: var(--r-sm);
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .75rem;
+            color: var(--text);
+        }
+
+            .search-box input::placeholder {
+                color: var(--muted);
+            }
+
+    .search-clear {
+        display: none;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 800;
+        cursor: pointer;
+        padding: 0 4px;
+    }
+
+        .search-clear.is-visible {
             display: inline-block;
         }
 
-            .footer-grid a:hover {
-                color: var(--primary);
-                transform: translateX(3px);
+    .kbd {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .62rem;
+        font-weight: 800;
+        padding: 2px 6px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+    }
+
+    .search-results {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        z-index: 70;
+        max-height: 420px;
+        overflow-y: auto;
+        padding: 8px;
+        border-radius: var(--r-md);
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 24px 50px -16px rgba(15,23,42,.4);
+        flex-direction: column;
+        gap: 4px;
+    }
+
+        .search-results.is-open {
+            display: flex;
+            animation: panelPop .24s var(--ease-pro) both;
+        }
+
+    @keyframes panelPop {
+        from {
+            opacity: 0;
+            transform: translateY(-6px) scale(0.985);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .sr-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 4px 8px 6px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .64rem;
+        color: var(--muted);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sr-item {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 9px 11px;
+        border-radius: var(--r-sm);
+        color: var(--text);
+        border: 1px solid transparent;
+        transition: background-color .15s, border-color .15s, transform .2s var(--ease);
+    }
+
+        .sr-item:hover {
+            background: var(--well);
+            border-color: var(--primary);
+            transform: translateX(3px);
+        }
+
+    .sr-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .sr-title {
+        font-size: .82rem;
+        font-weight: 700;
+    }
+
+    .sr-desc {
+        font-size: .74rem;
+        color: var(--muted);
+        line-height: 1.4;
+    }
+
+    .sr-meta {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .62rem;
+        color: var(--secondary);
+    }
+
+    .sr-hl {
+        background: color-mix(in srgb, var(--primary) 22%, transparent);
+        border-radius: 3px;
+        padding: 0 2px;
+        font-weight: 800;
+    }
+
+    /* ---------- TICKER ---------- */
+    .ticker {
+        overflow: hidden;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 10px 0;
+        -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .ticker-track {
+        display: flex;
+        gap: 36px;
+        width: max-content;
+        animation: marquee 32s linear infinite;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .74rem;
+        font-weight: 800;
+        color: var(--muted);
+    }
+
+        .ticker-track span::before {
+            content: "//";
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+    .ticker:hover .ticker-track {
+        animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    /* ---------- JUMP NAV ---------- */
+    .jumper {
+        position: sticky;
+        top: 84px;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        border-radius: 14px;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border-strong);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .7rem;
+    }
+
+    .jumper-list {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+        .jumper-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .jumper-list a {
+            padding: 6px 10px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-weight: 700;
+            white-space: nowrap;
+            border: 1px solid transparent;
+            transition: color .2s, background-color .2s, border-color .2s;
+        }
+
+            .jumper-list a:hover {
+                color: var(--text);
+                background: var(--well);
+                border-color: var(--border);
             }
 
-        .footer-bottom {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            padding: 18px 32px;
-            border-top: 1px solid var(--border);
-            background: color-mix(in srgb, var(--bg) 45%, var(--surface));
-            font-family: 'JetBrains Mono',monospace;
-            font-size: .7rem;
+            .jumper-list a.is-current {
+                color: var(--primary);
+                background: color-mix(in srgb, var(--primary) 12%, transparent);
+                border-color: color-mix(in srgb, var(--primary) 42%, transparent);
+            }
+
+    .yt-status {
+        color: var(--muted);
+        white-space: nowrap;
+    }
+
+        .yt-status strong {
+            color: var(--secondary);
+            font-size: .8rem;
+        }
+
+    /* ---------- 01. START ---------- */
+    .start-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--gap);
+    }
+
+    .start-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px;
+        border-radius: var(--r-md);
+        border: 1px solid var(--border-strong);
+        text-decoration: none;
+        color: var(--text);
+        min-height: 220px;
+    }
+
+        .start-card .step {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .66rem;
+            font-weight: 900;
+            color: var(--secondary);
+        }
+
+        .start-card h3 {
+            margin: 6px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .95rem;
+            font-weight: 900;
+            color: var(--text);
+        }
+
+        .start-card p {
+            margin: 0;
+            font-size: .83rem;
+            line-height: 1.55;
             color: var(--muted);
         }
 
-        .footer-meta {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
-        }
+    .start-foot {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .7rem;
+        font-weight: 800;
+        color: var(--primary);
+    }
 
-        .socials {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
+    .start-card:hover .start-foot span:first-child {
+        text-decoration: underline;
+    }
 
-        .soc {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            border: 1px solid var(--border-strong);
-            background: var(--surface);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+    /* ---------- 02. EXPLORER ---------- */
+    .explorer {
+        display: grid;
+        grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+        gap: var(--gap);
+    }
+
+    .tree {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px;
+        border-radius: var(--r-md);
+        background: var(--well);
+        border: 1px solid var(--border-strong);
+    }
+
+        .tree button {
+            position: relative;
+            text-align: left;
+            padding: 11px 12px 11px 16px;
+            border-radius: var(--r-sm);
+            border: 1px solid transparent;
+            background: transparent;
             color: var(--text);
-            transition: background-color .15s, color .15s, border-color .15s, transform .15s;
-        }
-
-            .soc:hover {
-                background: var(--primary);
-                color: #fff;
-                border-color: transparent;
-                transform: translateY(-2px);
-            }
-
-            .soc svg {
-                width: 15px;
-                height: 15px;
-            }
-
-        .legal {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px 16px;
-        }
-
-            .legal a:hover {
-                color: var(--primary);
-            }
-
-        @media (max-width: 960px) {
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 720px) {
-            .site-footer {
-                padding: 0 10px;
-            }
-        }
-
-        @media (max-width: 560px) {
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 22px;
-            }
-
-            .footer-cta, .footer-grid, .footer-bottom {
-                padding-left: 18px;
-                padding-right: 18px;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-
-        /* ===== WHATSAPP ===== */
-        .wa-fab {
-            position: fixed;
-            right: 16px;
-            bottom: 16px;
-            z-index: 9000;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: none;
             cursor: pointer;
-            background: #15803d;
-            color: #fff;
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 24px -6px rgba(21,128,61,.55);
-            transition: transform .2s var(--ease);
+            gap: 10px;
+            transition: background-color .2s, border-color .2s, transform .25s var(--ease-pro);
         }
 
-            .wa-fab:hover {
-                transform: scale(1.06);
+            .tree button::before {
+                content: "";
+                position: absolute;
+                left: 5px;
+                top: 22%;
+                bottom: 22%;
+                width: 3px;
+                border-radius: 3px;
+                background: var(--primary);
+                transform: scaleY(0);
+                transition: transform .3s var(--ease-spring);
             }
 
-            .wa-fab svg {
-                width: 24px;
-                height: 24px;
-                fill: currentColor;
+            .tree button:hover {
+                background: var(--surface);
+                transform: translateX(4px);
             }
 
-        .wa-box {
-            display: none;
-            position: fixed;
-            right: 16px;
-            bottom: 76px;
-            z-index: 9000;
-            width: min(300px, calc(100vw - 32px));
-            background: var(--surface);
-            border: 1px solid var(--border-strong);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 22px 48px -12px rgba(15,23,42,.38);
+            .tree button.is-selected {
+                background: var(--surface);
+                border-color: var(--primary);
+            }
+
+                .tree button.is-selected::before {
+                    transform: scaleY(1);
+                }
+
+    .t-title {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .82rem;
+        font-weight: 800;
+        color: var(--text);
+    }
+
+    .t-meta {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .64rem;
+        color: var(--muted);
+        margin-top: 2px;
+    }
+
+    .t-arrow {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .68rem;
+        font-weight: 800;
+        color: var(--primary);
+        flex-shrink: 0;
+    }
+
+    .detail {
+        padding: 24px 26px;
+        border-radius: var(--r-md);
+        border: 1px solid var(--border-strong);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+        .detail.is-updating > * {
+            animation: fadeUp .38s var(--ease-pro) both;
         }
 
-            .wa-box.is-open {
-                display: block;
-                animation: pageEnter .22s var(--ease) both;
-            }
-
-        .wa-box-head {
-            padding: 13px 15px;
-            border-bottom: 1px solid var(--border);
-            font-family: 'JetBrains Mono',monospace;
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
         }
 
-            .wa-box-head b {
-                display: block;
-                font-size: .85rem;
-            }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
 
-            .wa-box-head small {
-                color: var(--muted);
-                font-size: .72rem;
-            }
+    .detail-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+    }
 
-        .wa-box-body {
-            padding: 14px 15px;
-            font-size: .82rem;
+    .detail-name {
+        margin: 6px 0 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.3rem;
+        font-weight: 900;
+        color: var(--text);
+    }
+
+    .detail-desc {
+        margin: 0;
+        font-size: .93rem;
+        line-height: 1.65;
+        color: var(--muted);
+    }
+
+    .specs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .spec {
+        padding: 11px 13px;
+        border-radius: var(--r-sm);
+        background: var(--well);
+        border: 1px solid var(--border);
+        transition: border-color .2s, transform .25s var(--ease-spring);
+    }
+
+        .spec:hover {
+            border-color: var(--secondary);
+            transform: translateY(-2px);
         }
 
-        .wa-start {
+        .spec small {
             display: block;
-            margin-top: 10px;
-            padding: 10px;
-            border-radius: 9px;
-            text-align: center;
-            background: #15803d;
-            color: #fff;
-            font-family: 'JetBrains Mono',monospace;
-            font-weight: 800;
-            font-size: .74rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .62rem;
+            font-weight: 700;
+            color: var(--muted);
             text-transform: uppercase;
         }
 
-        /* ===== COOKIES ===== */
-        #cookieBanner {
-            display: none;
-            position: fixed;
-            left: 16px;
-            bottom: 16px;
-            max-width: 520px;
-            z-index: 9999;
-            background: var(--surface);
-            border: 1px solid var(--border-strong);
-            border-left: 4px solid var(--primary);
-            border-radius: 16px;
-            padding: 16px 18px;
-            flex-direction: column;
-            gap: 12px;
-            box-shadow: 0 20px 44px -12px rgba(15,23,42,.35);
+        .spec strong {
+            display: block;
+            margin-top: 3px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .8rem;
+            font-weight: 800;
+            color: var(--text);
         }
 
-            #cookieBanner.is-visible {
-                display: flex;
-                animation: pageEnter .25s var(--ease) both;
-            }
+    .cmd {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: var(--r-sm);
+        background: var(--well);
+        border: 1px dashed var(--border-strong);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .74rem;
+    }
 
-        .cookie-actions {
+        .cmd code {
+            color: var(--primary);
+            font-weight: 700;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+    /* ---------- 03. KANAŁY ---------- */
+    .channels {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--gap);
+    }
+
+    .panel {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px;
+        border-radius: var(--r-md);
+        border: 1px solid var(--border-strong);
+    }
+
+        .panel h3 {
+            margin: 0;
             display: flex;
+            justify-content: space-between;
+            align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
-            justify-content: flex-end;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .86rem;
+            font-weight: 900;
+            color: var(--text);
         }
 
-            .cookie-actions button {
-                font-family: 'JetBrains Mono',monospace;
-                font-size: .7rem;
-                font-weight: 700;
-                padding: 8px 12px;
-                border-radius: 999px;
-                cursor: pointer;
-                border: 1px solid var(--border-strong);
-                background: var(--surface);
-                color: var(--text);
-            }
-
-            .cookie-actions .btn-primary {
-                background: var(--primary);
-                color: #fff;
-                border-color: transparent;
-            }
-
-        @media (max-width: 720px) {
-            #cookieBanner {
-                left: 10px;
-                right: 10px;
-                bottom: 10px;
-                max-width: none;
-            }
-
-            .wa-fab {
-                bottom: 84px;
-            }
-
-            .wa-box {
-                bottom: 144px;
-            }
+        .panel p {
+            margin: 0;
+            font-size: .84rem;
+            color: var(--muted);
         }
-    </style>
-</head>
-<body id="top">
 
-    <!-- ===== GÓRNY PANEL ===== -->
-    <div class="topbar-wrap" id="topbarWrap">
-        <header class="site-topbar" role="banner">
-            <a href="{{ '/' | relative_url }}" class="brand-link notranslate" translate="no" aria-label="DevLabStudy - strona główna">
-                <span class="brand-badge">DL</span>
-                <span class="brand-text">DEVLAB<span>STUDY</span></span>
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .row-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--border);
+    }
+
+        .row-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .row-item b {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .86rem;
+            color: var(--text);
+        }
+
+        .row-item small {
+            font-size: .74rem;
+            color: var(--muted);
+        }
+
+    .yt-link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 14px;
+        border-radius: var(--r-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--well);
+        transition: border-color .2s, transform .25s var(--ease-spring);
+    }
+
+        .yt-link:hover {
+            border-color: var(--contrast);
+            transform: translateY(-2px);
+        }
+
+    .promo {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: var(--r-sm);
+        border: 1px dashed var(--primary);
+        background: color-mix(in srgb, var(--primary) 10%, transparent);
+        color: var(--text);
+        cursor: pointer;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .72rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color .2s, transform .2s var(--ease-spring);
+    }
+
+        .promo:hover {
+            background: color-mix(in srgb, var(--primary) 16%, transparent);
+            transform: translateY(-1px);
+        }
+
+    /* ---------- 04. WSPÓŁPRACA ---------- */
+    .collab {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        padding: 26px 28px;
+        border-radius: var(--r-lg);
+        background: var(--well);
+        border: 1px solid var(--border-strong);
+        border-left: 5px solid var(--secondary);
+        overflow: hidden;
+    }
+
+        .collab::after {
+            content: "";
+            position: absolute;
+            right: -80px;
+            top: -80px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%);
+            animation: floaty 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+    @keyframes floaty {
+        50% {
+            transform: translate(-24px, 18px);
+        }
+    }
+
+    .collab h2 {
+        margin: 8px 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.12rem;
+        font-weight: 900;
+        color: var(--text);
+    }
+
+    .collab p {
+        margin: 0;
+        font-size: .88rem;
+        color: var(--muted);
+        max-width: 64ch;
+    }
+
+        .collab p strong {
+            color: var(--text);
+        }
+
+    .collab-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* ---------- RESPONSYWNOŚĆ ---------- */
+    @media (max-width: 1120px) {
+        .start-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .explorer, .channels, .hero {
+            grid-template-columns: 1fr;
+        }
+
+        .jumper {
+            position: static;
+        }
+    }
+
+    @media (max-width: 720px) {
+        .home {
+            gap: 38px;
+        }
+
+        .start-grid, .specs {
+            grid-template-columns: 1fr;
+        }
+
+        .hero, .detail, .collab, .panel {
+            padding: 18px;
+        }
+
+        .hero-side {
+            min-width: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        .reveal, .stagger > * {
+            opacity: 1;
+            transform: none;
+        }
+    }
+</style>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="hud-curtain" id="hudCurtain" aria-hidden="true"></div>
+
+<div class="home">
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+        <div>
+            <div class="hero-path notranslate" id="typed">DEVLABSTUDY://ROOT/CIESZYN-LAB · ONLINE<span class="caret">&nbsp;</span></div>
+            <h1>Tobiasz Kajzer <span>— Lab &amp; Rust</span></h1>
+            <p class="hero-sub">
+                <strong>DevLabStudy</strong> to uporządkowana baza wiedzy z działającego środowiska serwerowego, połączona z narzędziami CLI w Rust (<strong>DiskScript</strong>, <strong>Pulse Lang</strong>, <strong>dinstall</strong>). Konfiguracje sieci VLAN, dokumentacja klastra Proxmox VE oraz rzetelne pomiary sprzętu.
+            </p>
+            <div class="audience">
+                <span><strong>Homelab:</strong> Proxmox VE, DAS/NAS, RACK 10"/19"</span>
+                <span><strong>Sieci:</strong> MikroTik, Cisco, VLAN 802.1Q, Linux</span>
+                <span><strong>Kod i testy:</strong> Rust CLI, benchmarki</span>
+            </div>
+        </div>
+
+        <div class="hero-side">
+            <div class="search-wrap" id="searchWrap">
+                <form class="search-box" id="searchForm" role="search" aria-label="Szukaj w portalu">
+                    <span class="mono" style="color:var(--primary);font-weight:900">/</span>
+                    <input type="search" id="searchInput" placeholder="Szukaj: dhcp, cisco, vlan, proxmox…" autocomplete="off">
+                    <button type="button" class="search-clear" id="searchClear" aria-label="Wyczyść">×</button>
+                    <span class="kbd" aria-hidden="true">CTRL+K</span>
+                </form>
+                <div class="search-results" id="searchResults" role="region" aria-label="Wyniki wyszukiwania"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <a href="/tobiasz/" class="btn magnetic">O autorze</a>
+                <a href="#collab" class="btn primary magnetic">Współpraca</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="ticker notranslate" aria-hidden="true">
+        <div class="ticker-track">
+            <span>Proxmox VE</span><span>MikroTik</span><span>VLAN 802.1Q</span><span>Rust CLI</span><span>DiskScript</span><span>Pulse Lang</span><span>dinstall</span><span>Cisco IOS</span><span>Benchmarki</span><span>RACK 19"</span>
+            <span>Proxmox VE</span><span>MikroTik</span><span>VLAN 802.1Q</span><span>Rust CLI</span><span>DiskScript</span><span>Pulse Lang</span><span>dinstall</span><span>Cisco IOS</span><span>Benchmarki</span><span>RACK 19"</span>
+        </div>
+    </div>
+
+    <nav class="jumper" aria-label="Nawigacja po stronie głównej">
+        <div class="jumper-list">
+            <a href="#start" class="is-current">01. Start</a>
+            <a href="#explorer">02. Lab i CLI</a>
+            <a href="#channels">03. Kanały</a>
+            <a href="#collab">04. Współpraca</a>
+        </div>
+        <div class="yt-status notranslate">
+            YT: <strong id="ytCount" data-fallback="{{ site.youtube.subscribers_fallback | default: 45 }}">{{ site.youtube.subscribers_fallback | default: 45 }}</strong>+
+            <span id="ytBadge" style="opacity:.75">· BASE</span>
+        </div>
+    </nav>
+
+    <!-- 01. START -->
+    <section id="start" class="reveal">
+        <div class="section-head">
+            <h2>01. Zacznij tutaj <span class="tag teal">START</span></h2>
+            <p>4 główne ścieżki: sieć, wirtualizacja, Linux, Rust CLI</p>
+        </div>
+        <div class="start-grid stagger">
+            <a href="/homelab" class="start-card spot tilt">
+                <div>
+                    <div class="step">MODUŁ 01 // SIEĆ</div>
+                    <h3>Segmentacja VLAN</h3>
+                    <p>Rozdzielenie ruchu domowego, IoT, testowego i zarządzania na MikroTiku oraz przełącznikach zarządzalnych (802.1Q).</p>
+                </div>
+                <div class="start-foot"><span>Przejdź do sieci →</span><span>[L2/L3]</span></div>
             </a>
-
-            <nav class="header-nav" id="navCenter" aria-label="Główna nawigacja">
-                <span class="nav-bubble" id="navBubble" aria-hidden="true"></span>
-
-                <div class="nav-group">
-                    <a href="{{ '/' | relative_url }}" class="nav-trigger {% if page.url == '/' %}is-active{% endif %}">Główna</a>
-                </div>
-                <div class="nav-group">
-                    <a href="{{ '/blog' | relative_url }}" class="nav-trigger {% if page.url contains 'blog' %}is-active{% endif %}">Blog</a>
-                </div>
-                <div class="nav-group">
-                    <a href="{{ '/poradniki' | relative_url }}" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
-                </div>
-
-                <!-- KATEGORIA 1: HOMELAB I SPRZĘT -->
-                {% assign homelab_active = false %}
-                {% if page.url contains 'homelab' or page.url contains 'benchmarks' or page.url contains 'garmin' or page.url contains 'disk' or page.url contains 'dinstall' %}
-                {% assign homelab_active = true %}
-                {% endif %}
-                <div class="nav-group" data-dropdown>
-                    <button type="button" class="nav-trigger dropbtn {% if homelab_active %}is-active{% endif %}" aria-expanded="false" aria-controls="ddHomelab">
-                        <span>Homelab i sprzęt</span>
-                        <span class="nav-chevron"><svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
-                    </button>
-                    <div class="nav-dropdown" id="ddHomelab" role="menu">
-                        <a href="{{ '/homelab' | relative_url }}" class="dd-item dd-featured {% if page.url == '/homelab' or page.url == '/homelab/' %}is-active{% endif %}" role="menuitem">
-                            <span class="dd-icon"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="1" /><rect x="2" y="14" width="20" height="7" rx="1" /><line x1="6" y1="6.5" x2="6.01" y2="6.5" /><line x1="6" y1="17.5" x2="6.01" y2="17.5" /></svg></span>
-                            <span><span class="dd-title">Infrastruktura Homelab</span><span class="dd-sub">Racki 10"/19", Proxmox, VLAN</span></span>
-                        </a>
-                        <div class="dd-section-title">Narzędzia i testy</div>
-                        <div class="dd-grid">
-                            <a href="{{ '/homelab-cc' | relative_url }}" class="dd-item {% if page.url contains 'homelab-cc' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Homelab CC</span><span class="dd-sub">Konfigurator</span></span></a>
-                            <a href="{{ '/benchmarks' | relative_url }}" class="dd-item {% if page.url contains 'benchmarks' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Benchmarki</span><span class="dd-sub">Wyniki testów</span></span></a>
-                            <a href="{{ '/disk' | relative_url }}" class="dd-item {% if page.url contains 'disk' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Dyski i DAS</span><span class="dd-sub">Pamięć masowa</span></span></a>
-                            <a href="{{ '/dinstall' | relative_url }}" class="dd-item {% if page.url contains 'dinstall' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">DInstall</span><span class="dd-sub">CLI dla Debiana</span></span></a>
-                            <a href="{{ '/garmin' | relative_url }}" class="dd-item {% if page.url contains 'garmin' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">Garmin</span><span class="dd-sub">Connect IQ i dane</span></span></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- KATEGORIA 2: PROJEKTY I USŁUGI -->
-                {% assign proj_active = false %}
-                {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'script' or page.url contains 'pulse' or page.url contains 'orbit' or page.url contains 'phone' or page.url contains 'apps' or page.url contains 'projekty' or page.url contains 'narzedzia' or page.url contains 'linux' %}
-                {% assign proj_active = true %}
-                {% endif %}
-                <div class="nav-group" data-dropdown>
-                    <button type="button" class="nav-trigger dropbtn {% if proj_active %}is-active{% endif %}" aria-expanded="false" aria-controls="ddServices">
-                        <span>Projekty i usługi</span>
-                        <span class="nav-chevron"><svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
-                    </button>
-                    <div class="nav-dropdown" id="ddServices" role="menu">
-                        <a href="{{ '/uslugi' | relative_url }}" class="dd-item dd-featured {% if page.url contains 'uslugi' %}is-active{% endif %}" role="menuitem">
-                            <span class="dd-icon"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg></span>
-                            <span><span class="dd-title">Oferta usług</span><span class="dd-sub">Konfiguracje sieci, serwerów i WWW</span></span>
-                        </a>
-                        <div class="dd-columns">
-                            <div class="dd-col">
-                                <div class="dd-section-title">Aplikacje</div>
-                                <a href="{{ '/webcraft' | relative_url }}" class="dd-item {% if page.url contains 'webcraft' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">WebCraft</span><span class="dd-sub">Strony WWW</span></span></a>
-                                <a href="{{ '/pulse' | relative_url }}" class="dd-item {% if page.url contains 'pulse' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">Sortowanie plików (Rust)</span></span></a>
-                                <a href="{{ '/orbit' | relative_url }}" class="dd-item {% if page.url contains 'orbit' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">Orbit</span><span class="dd-sub">Zarządzanie Dockerem</span></span></a>
-                                <a href="{{ '/script' | relative_url }}" class="dd-item {% if page.url contains 'script' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">DiskScript</span><span class="dd-sub">Automatyzacja dysków</span></span></a>
-                                <a href="{{ '/phone' | relative_url }}" class="dd-item {% if page.url contains 'phone' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Phone / WearOS</span><span class="dd-sub">Aplikacje mobilne</span></span></a>
-                            </div>
-                            <div class="dd-col">
-                                <div class="dd-section-title">Zasoby i katalogi</div>
-                                <a href="{{ '/apps' | relative_url }}" class="dd-item {% if page.url contains 'apps' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Wszystkie aplikacje</span><span class="dd-sub">Pełny przegląd narzędzi</span></span></a>
-                                <a href="{{ '/projekty' | relative_url }}" class="dd-item {% if page.url contains 'projekty' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Projekty</span><span class="dd-sub">Repozytoria i wdrożenia</span></span></a>
-                                <a href="{{ '/narzedzia' | relative_url }}" class="dd-item {% if page.url contains 'narzedzia' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Narzędzia</span><span class="dd-sub">Przydatne linki i CLI</span></span></a>
-                                <a href="{{ '/linux' | relative_url }}" class="dd-item {% if page.url contains 'linux' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Linux</span><span class="dd-sub">Debian, Ubuntu, Proxmox</span></span></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- KATEGORIA 3: O NAS -->
-                {% assign about_active = false %}
-                {% if page.url contains 'tobiasz' or page.url contains 'devlabstudy' or page.url contains 'updates' or page.url contains 'sponsors' %}
-                {% assign about_active = true %}
-                {% endif %}
-                <div class="nav-group" data-dropdown>
-                    <button type="button" class="nav-trigger dropbtn {% if about_active %}is-active{% endif %}" aria-expanded="false" aria-controls="ddAbout">
-                        <span>O projekcie</span>
-                        <span class="nav-chevron"><svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
-                    </button>
-                    <div class="nav-dropdown dd-right" id="ddAbout" role="menu">
-                        <a href="{{ '/tobiasz' | relative_url }}" class="dd-item {% if page.url contains 'tobiasz' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">O autorze</span><span class="dd-sub">Tobiasz Kajzer</span></span></a>
-                        <a href="{{ '/devlabstudy' | relative_url }}" class="dd-item {% if page.url contains 'devlabstudy' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">DevLabStudy</span><span class="dd-sub">Misja i ekosystem</span></span></a>
-                        <a href="{{ '/updates' | relative_url }}" class="dd-item {% if page.url contains 'updates' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Aktualizacje</span><span class="dd-sub">Dziennik zmian</span></span></a>
-                        <a href="{{ '/sponsors' | relative_url }}" class="dd-item {% if page.url contains 'sponsors' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Partnerzy</span><span class="dd-sub">Współprace sprzętowe</span></span></a>
-                    </div>
-                </div>
-
-                <div class="nav-group">
-                    <a href="{{ '/kontakt' | relative_url }}" class="nav-trigger {% if page.url contains 'kontakt' %}is-active{% endif %}">Kontakt</a>
-                </div>
-            </nav>
-
-            <div class="header-controls notranslate" translate="no">
-                <button type="button" id="themeTriggerBtn" class="ctrl-btn" aria-haspopup="dialog" aria-controls="themeModal" title="Wybierz motyw">
-                    <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
-                    <span id="activeThemeLabel">Motyw</span>
-                </button>
-                <button type="button" id="langTriggerBtn" class="ctrl-btn" aria-haspopup="dialog" aria-controls="langModal" title="Wybierz język">
-                    <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
-                    <span id="activeLangLabel">PL</span>
-                </button>
-                <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
-                    <svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
-                </button>
-            </div>
-        </header>
-    </div>
-
-    <!-- ===== MODAL MOTYWÓW ===== -->
-    <div id="themeModal" class="settings-modal notranslate" translate="no" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
-        <div class="settings-dialog">
-            <div class="modal-header">
+            <a href="/homelab" class="start-card spot tilt">
                 <div>
-                    <h3 id="themeModalTitle">Palety kolorystyczne</h3>
-                    <p>// Wybierz wygląd interfejsu</p>
+                    <div class="step">MODUŁ 02 // KLASTER</div>
+                    <h3>Proxmox VE &amp; Storage</h3>
+                    <p>Węzły wirtualizacji na mini PC i thin clientach, macierze / DAS pod VM i LXC oraz polityki backupu.</p>
                 </div>
-                <button type="button" class="modal-close" data-close-modal aria-label="Zamknij">
-                    <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                <div class="start-foot"><span>Zobacz infrastrukturę →</span><span>[PVE]</span></div>
+            </a>
+            <a href="/poradniki" class="start-card spot tilt">
+                <div>
+                    <div class="step">MODUŁ 03 // LINUX &amp; CISCO</div>
+                    <h3>Poradniki techniczne</h3>
+                    <p>Praktyczne instrukcje krok po kroku: konfiguracja DHCP w Cisco IOS, serwer vsftpd na Debianie oraz narzędzia Linux.</p>
+                </div>
+                <div class="start-foot"><span>Otwórz poradniki →</span><span>[DOCS]</span></div>
+            </a>
+            <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer" class="start-card spot tilt">
+                <div>
+                    <div class="step">MODUŁ 04 // RUST CLI</div>
+                    <h3 class="notranslate">DiskScript</h3>
+                    <p>Narzędzie napisane w Rust do inspekcji dysków, partycji i automatyzacji operacji na pamięci masowej w Linux.</p>
+                </div>
+                <div class="start-foot"><span>Repozytorium GitHub →</span><span>[RUST]</span></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 02. EKSPLORATOR -->
+    <section id="explorer" class="reveal">
+        <div class="section-head">
+            <h2>02. Eksplorator projektów <span class="tag">INTERAKTYWNY</span></h2>
+            <p>Wybierz moduł, aby sprawdzić architekturę i komendę</p>
+        </div>
+        <div class="explorer">
+            <div class="tree" role="listbox" aria-label="Moduły">
+                <button type="button" class="is-selected" data-node="proxmox" role="option" aria-selected="true">
+                    <div><span class="t-title notranslate">Proxmox VE &amp; RACK</span><span class="t-meta">Wirtualizacja · 19" + 10" · Storage</span></div>
+                    <span class="t-arrow">PVE</span>
+                </button>
+                <button type="button" data-node="network" role="option" aria-selected="false">
+                    <div><span class="t-title notranslate">Sieci VLAN &amp; MikroTik</span><span class="t-meta">MikroTik · Cisco · Lanberg PoE+</span></div>
+                    <span class="t-arrow">L2/L3</span>
+                </button>
+                <button type="button" data-node="diskscript" role="option" aria-selected="false">
+                    <div><span class="t-title notranslate">DiskScript</span><span class="t-meta">Rust CLI · Dyski Linux</span></div>
+                    <span class="t-arrow">RUST</span>
+                </button>
+                <button type="button" data-node="pulse" role="option" aria-selected="false">
+                    <div><span class="t-title notranslate">Pulse Lang</span><span class="t-meta">Rust DSL · Reguły plików</span></div>
+                    <span class="t-arrow">DSL</span>
+                </button>
+                <button type="button" data-node="dinstall" role="option" aria-selected="false">
+                    <div><span class="t-title notranslate">dinstall</span><span class="t-meta">CLI Installer · Debian &amp; PVE</span></div>
+                    <span class="t-arrow">CLI</span>
+                </button>
+                <button type="button" data-node="orbit" role="option" aria-selected="false">
+                    <div><span class="t-title notranslate">Orbit · WebCraft · Bench</span><span class="t-meta">Panel · WWW · Testy sprzętu</span></div>
+                    <span class="t-arrow">HUB</span>
                 </button>
             </div>
-            <div class="modal-body">
-                <div class="choice-grid" role="radiogroup" aria-label="Motywy">
-                    <button type="button" class="choice" data-set-theme="dark-cyber" role="radio" aria-checked="false">
-                        <span class="choice-left"><span class="swatch" style="background:#090d16"><i style="background:#00d2ff"></i><i style="background:#10b981"></i></span><span><b>Dark Cyber</b><small>Ciemny • Cyjan i szmaragd</small></span></span>
-                        <svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                    </button>
-                    <button type="button" class="choice" data-set-theme="light-tech" role="radio" aria-checked="false">
-                        <span class="choice-left"><span class="swatch" style="background:#fff"><i style="background:#1d4ed8"></i><i style="background:#0f766e"></i></span><span><b>Light Tech</b><small>Jasny • Kobalt i zieleń morska</small></span></span>
-                        <svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                    </button>
-                    <button type="button" class="choice" data-set-theme="nord-aurora" role="radio" aria-checked="false">
-                        <span class="choice-left"><span class="swatch" style="background:#0b0f19"><i style="background:#2dd4bf"></i><i style="background:#818cf8"></i></span><span><b>Nord Aurora</b><small>Ciemny • Turkus i fiolet</small></span></span>
-                        <svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                    </button>
-                    <button type="button" class="choice" data-set-theme="studio-clean" role="radio" aria-checked="false">
-                        <span class="choice-left"><span class="swatch" style="background:#f8fafc"><i style="background:#2563eb"></i><i style="background:#059669"></i></span><span><b>Studio Clean</b><small>Jasny • Czysty kobalt i biel</small></span></span>
-                        <svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                    </button>
-                    <button type="button" class="choice" data-set-theme="amber-gold" role="radio" aria-checked="false">
-                        <span class="choice-left"><span class="swatch" style="background:#120e06"><i style="background:#f59e0b"></i><i style="background:#d97706"></i></span><span><b>Amber Gold</b><small>Ciemny • Bursztyn i złoto</small></span></span>
-                        <svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                    </button>
-                    <button type="button" class="choice" data-set-theme="crimson-oled" role="radio" aria-checked="false">
-                        <span class="choice-left"><span class="swatch" style="background:#000"><i style="background:#f43f5e"></i><i style="background:#38bdf8"></i></span><span><b>Crimson OLED</b><small>Ciemny • Czerwień i błękit</small></span></span>
-                        <svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                    </button>
-                    <button type="button" class="choice" data-set-theme="matrix" role="radio" aria-checked="false">
-                        <span class="choice-left"><span class="swatch" style="background:#051408"><i style="background:#22c55e"></i><i style="background:#15803d"></i></span><span><b>Matrix</b><small>Ciemny • Zieleń terminala</small></span></span>
-                        <svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                    </button>
-                    <button type="button" class="choice" data-set-theme="retro-paper" role="radio" aria-checked="false">
-                        <span class="choice-left"><span class="swatch" style="background:#faf6ee"><i style="background:#b45309"></i><i style="background:#78350f"></i></span><span><b>Retro Paper</b><small>Jasny • Pergamin i sepia</small></span></span>
-                        <svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-                    </button>
+
+            <div class="detail spot" id="detail" aria-live="polite">
+                <div class="detail-top">
+                    <div>
+                        <span class="tag teal" id="dBadge">INFRASTRUKTURA</span>
+                        <h3 class="detail-name notranslate" id="dTitle">Proxmox VE &amp; RACK</h3>
+                    </div>
+                    <a href="/homelab" class="btn" id="dLink">Otwórz sekcję</a>
+                </div>
+                <p class="detail-desc" id="dDesc"></p>
+                <div class="specs" id="dSpecs"></div>
+                <div class="cmd">
+                    <code id="dCmd"></code>
+                    <button type="button" class="btn sm" id="dCopy">Kopiuj</button>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- ===== MODAL JĘZYKÓW ===== -->
-    <div id="langModal" class="settings-modal notranslate" translate="no" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
-        <div class="settings-dialog">
-            <div class="modal-header">
-                <div>
-                    <h3 id="langModalTitle">Wybór języka</h3>
-                    <p>// Język tłumaczenia strony</p>
-                </div>
-                <button type="button" class="modal-close" data-close-modal aria-label="Zamknij">
-                    <svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="choice-grid" role="radiogroup" aria-label="Języki">
-                    <button type="button" class="choice" data-set-lang="pl" role="radio" aria-checked="false"><span class="choice-left"><span class="flag">PL</span><span><b>Polski</b><small>Język podstawowy</small></span></span><svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></button>
-                    <button type="button" class="choice" data-set-lang="en" role="radio" aria-checked="false"><span class="choice-left"><span class="flag">EN</span><span><b>Angielski</b><small>Tłumaczenie automatyczne</small></span></span><svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></button>
-                    <button type="button" class="choice" data-set-lang="de" role="radio" aria-checked="false"><span class="choice-left"><span class="flag">DE</span><span><b>Niemiecki</b><small>Tłumaczenie automatyczne</small></span></span><svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></button>
-                    <button type="button" class="choice" data-set-lang="fr" role="radio" aria-checked="false"><span class="choice-left"><span class="flag">FR</span><span><b>Francuski</b><small>Tłumaczenie automatyczne</small></span></span><svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></button>
-                    <button type="button" class="choice" data-set-lang="es" role="radio" aria-checked="false"><span class="choice-left"><span class="flag">ES</span><span><b>Hiszpański</b><small>Tłumaczenie automatyczne</small></span></span><svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></button>
-                    <button type="button" class="choice" data-set-lang="it" role="radio" aria-checked="false"><span class="choice-left"><span class="flag">IT</span><span><b>Włoski</b><small>Tłumaczenie automatyczne</small></span></span><svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></button>
-                    <button type="button" class="choice" data-set-lang="cs" role="radio" aria-checked="false"><span class="choice-left"><span class="flag">CS</span><span><b>Czeski</b><small>Tłumaczenie automatyczne</small></span></span><svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></button>
-                    <button type="button" class="choice" data-set-lang="uk" role="radio" aria-checked="false"><span class="choice-left"><span class="flag">UK</span><span><b>Ukraiński</b><small>Tłumaczenie automatyczne</small></span></span><svg class="svg-icon check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></button>
-                </div>
+    <!-- 03. KANAŁY -->
+    <section id="channels" class="channels reveal">
+        <div class="panel spot">
+            <h3>Kanał YouTube <span class="tag rose">WIDEO</span></h3>
+            <p>Budowa labu, konfiguracja sieci, testy sprzętu i projekty w Rust.</p>
+            <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" class="yt-link">
+                <div><b class="notranslate">DevLabStudy</b><small class="muted" style="display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem">@YouTube · Lab, Sieci, Rust</small></div>
+                <span class="btn primary sm">Otwórz</span>
+            </a>
+            <div class="chips notranslate">
+                <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="btn sm">GitHub</a>
+                <a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer" class="btn sm">LinkedIn</a>
+                <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" class="btn sm">Discord</a>
             </div>
         </div>
-    </div>
 
-    <!-- ===== TREŚĆ ===== -->
-    <div class="workspace">
-        <main class="dashboard" id="main-content" role="main">
-            {{ content }}
-        </main>
-    </div>
-
-    <!-- ===== STOPKA ===== -->
-    <footer class="site-footer">
-        <div class="footer-card">
-            <div class="footer-cta">
-                <div>
-                    <span class="kicker notranslate" translate="no">DevLabStudy • Tobiasz Kajzer</span>
-                    <h2>Masz pytanie o homelab, skrypt albo stronę WWW?</h2>
-                    <p>Poradniki sieciowo-serwerowe, narzędzia i realizacje internetowe w jednym miejscu. Napisz – odpowiadam na pytania techniczne i propozycje współpracy.</p>
-                </div>
-                <div class="cta-actions">
-                    <a href="{{ '/kontakt' | relative_url }}" class="fbtn primary">Formularz kontaktowy →</a>
-                    <a href="mailto:contact@devlabstudy.ovh" class="fbtn notranslate" translate="no">contact@devlabstudy.ovh</a>
-                </div>
+        <div class="panel spot">
+            <h3>Partnerzy <a href="/sponsors" class="btn sm">Wszyscy</a></h3>
+            <div class="row-item">
+                <div><b class="notranslate">LANBERG</b><small>Szafy RACK, okablowanie i sieci</small></div>
+                <a href="https://lanberg.eu" target="_blank" rel="noopener noreferrer" class="btn sm notranslate">lanberg.eu</a>
             </div>
-
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <div class="footer-brand-head notranslate" translate="no">
-                        <span class="brand-badge">DL</span>
-                        <span class="brand-text">DEVLAB<span>STUDY</span></span>
-                    </div>
-                    <p>Dokumentuję działający homelab, konfiguracje sieci LAN/VLAN i narzędzia CLI w Rust. Wszystko przetestowane na własnym sprzęcie.</p>
-                </div>
-                <div>
-                    <h3>Wiedza i lab</h3>
-                    <ul>
-                        <li><a href="{{ '/homelab' | relative_url }}">Infrastruktura Homelab</a></li>
-                        <li><a href="{{ '/blog' | relative_url }}">Blog</a></li>
-                        <li><a href="{{ '/poradniki' | relative_url }}">Poradniki</a></li>
-                        <li><a href="{{ '/linux' | relative_url }}">Linux</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Usługi i projekty</h3>
-                    <ul>
-                        <li><a href="{{ '/uslugi' | relative_url }}">Oferta usług</a></li>
-                        <li><a href="{{ '/webcraft' | relative_url }}" class="notranslate" translate="no">WebCraft</a></li>
-                        <li><a href="{{ '/pulse' | relative_url }}" class="notranslate" translate="no">Pulse Lang</a></li>
-                        <li><a href="{{ '/projekty' | relative_url }}">Wszystkie projekty</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Informacje</h3>
-                    <ul>
-                        <li><a href="{{ '/tobiasz' | relative_url }}">O autorze</a></li>
-                        <li><a href="{{ '/updates' | relative_url }}">Aktualizacje</a></li>
-                        <li><a href="{{ '/sponsors' | relative_url }}">Partnerzy</a></li>
-                        <li><a href="{{ '/kontakt' | relative_url }}">Kontakt</a></li>
-                    </ul>
-                </div>
+            <div class="row-item">
+                <div><b class="notranslate">FYGO OS</b><small>System pamięci masowej i NAS</small></div>
+                <a href="https://fygonas.com/?ref=DEVLABSTUDY" target="_blank" rel="noopener noreferrer" class="btn sm notranslate">fygonas.com</a>
             </div>
+            <button type="button" class="promo" onclick="copyPromo(this, '6Y4MFZ')" title="Kliknij, aby skopiować kod">
+                <span>KOD RABATOWY -10% (FYGO):</span>
+                <span class="notranslate" style="font-weight:900;color:var(--primary)">6Y4MFZ</span>
+            </button>
+        </div>
 
-            <div class="footer-bottom">
-                <div class="footer-meta">
-                    <div class="socials">
-                        <a class="soc" href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg></a>
-                        <a class="soc" href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a>
-                        <a class="soc" href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg></a>
-                        <a class="soc" href="https://www.facebook.com/devlabstudy" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a>
-                        <a class="soc" href="https://www.instagram.com/devlabstudy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" /></svg></a>
-                        <a class="soc" href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z" /></svg></a>
-                    </div>
-                    <span>•</span>
-                    <span>Aktualizacja: {{ site.time | date: '%d.%m.%Y' }} · Tobiasz Kajzer</span>
-                </div>
-                <div class="legal">
-                    <a href="{{ '/polityka-prywatnosci' | relative_url }}">Polityka prywatności</a>
-                    <a href="{{ '/regulamin' | relative_url }}">Regulamin</a>
-                    <a href="{{ '/sitemap.xml' | relative_url }}">Mapa strony</a>
-                    <a href="#" id="openCookieSettings">Cookies</a>
-                    <a href="#top">↑ Na górę</a>
-                </div>
+        <div class="panel spot">
+            <h3>Giełda &amp; Wsparcie <span class="tag teal">HUB</span></h3>
+            <p>Sprzęt z testów i wyprzedaży oraz kanały wsparcia projektów.</p>
+            <div class="chips notranslate">
+                <a href="https://www.vinted.pl/member/306118036" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn sm">Vinted</a>
+                <a href="https://allegrolokalnie.pl/uzytkownik/Client:137881965" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn sm">Allegro</a>
+                <a href="https://www.olx.pl/oferty/uzytkownik/2MCZlk/" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn sm">OLX</a>
+                <a href="https://www.buymeacoffee.com/DevLabStudy" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn sm">Buy Me a Coffee</a>
+                <a href="https://www.patreon.com/DevStudyLab" data-no-geo="true" target="_blank" rel="noopener noreferrer" class="btn sm">Patreon</a>
             </div>
         </div>
-    </footer>
+    </section>
 
-    <!-- ===== WHATSAPP ===== -->
-    <button class="wa-fab" id="waToggle" aria-label="Otwórz czat WhatsApp" aria-expanded="false">
-        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" /></svg>
-    </button>
-    <div class="wa-box" id="waBox" role="dialog" aria-label="Czat WhatsApp">
-        <div class="wa-box-head"><b>DevLabStudy</b><small>Infrastruktura, kod i projekty</small></div>
-        <div class="wa-box-body">
-            Cześć! Masz pytanie o homelab, kod lub współpracę?
-            <a class="wa-start" href="https://wa.me/48334454122?text=Cze%C5%9B%C4%87!%20Pisze%20z%20g%C5%82%C3%B3wnej%20strony%20DevLabStudy%20-%20mam%20pytanie%20techniczne." target="_blank" rel="noopener noreferrer">Napisz na WhatsApp</a>
+    <!-- 04. WSPÓŁPRACA -->
+    <section class="collab spot reveal" id="collab">
+        <div>
+            <span class="tag">WSPÓŁPRACA I TESTY SPRZĘTOWE</span>
+            <h2>Praktyczne testy sprzętu sieciowego, serwerowego i narzędzi IT</h2>
+            <p>Weryfikacja w działającym środowisku RACK, Proxmox VE i sieciach VLAN — <strong>Tobiasz Kajzer</strong>.</p>
         </div>
-    </div>
-
-    <!-- ===== COOKIES ===== -->
-    <div id="cookieBanner" role="dialog" aria-label="Ustawienia cookies">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--primary);font-weight:800;text-transform:uppercase;">// Prywatność i cookies</div>
-        <p style="margin:0;font-size:.8rem;color:var(--muted);line-height:1.5">Używamy cookies do działania strony oraz analityki (Google Analytics, Microsoft Clarity). Szczegóły w <a href="{{ '/polityka-prywatnosci' | relative_url }}" style="color:var(--primary);text-decoration:underline">Polityce prywatności</a>.</p>
-        <div class="cookie-actions">
-            <button type="button" id="btnNecessary">Tylko wymagane</button>
-            <button type="button" id="btnReject">Odrzuć</button>
-            <button type="button" id="btnAll" class="btn-primary">Akceptuj</button>
+        <div class="collab-actions">
+            <a href="/sponsors" class="btn primary magnetic">Zostań partnerem</a>
+            <a href="/assets/downloads/media-kit.pdf" target="_blank" rel="noopener noreferrer" class="btn magnetic">Media Kit (PDF)</a>
+            <a href="/kontakt" class="btn magnetic">Kontakt</a>
         </div>
-    </div>
+    </section>
 
-    <script defer src="{{ '/assets/js/theme-lang.js' | relative_url }}"></script>
-    <script defer src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
-    <script defer src="{{ '/assets/js/smart-links.js' | relative_url }}"></script>
+</div>
 
-    <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const wrap = document.getElementById('topbarWrap');
-    const navCenter = document.getElementById('navCenter');
-    const bubble = document.getElementById('navBubble');
-    const mobileBtn = document.getElementById('mobileMenuBtn');
-    const groups = document.querySelectorAll('[data-dropdown]');
-    const mainContent = document.getElementById('main-content');
-    const isDesktop = () => window.innerWidth > 1180;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<script>
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
 
-    /* ----- Płynne przejścia między podstronami ----- */
-    if (!reduce && mainContent) {
-        document.querySelectorAll('a[href]').forEach(link => {
-            link.addEventListener('click', e => {
-                const href = link.getAttribute('href');
-                if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || link.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey) return;
-                if (link.origin === window.location.origin && link.pathname !== window.location.pathname) {
-                    e.preventDefault();
-                    mainContent.classList.add('is-leaving');
-                    setTimeout(() => { window.location.href = link.href; }, 160);
-                }
-            });
-        });
-        window.addEventListener('pageshow', e => {
-            if (e.persisted) mainContent.classList.remove('is-leaving');
-        });
-    }
+  /* ===== PASEK POSTĘPU PRZEWIJANIA HUD ===== */
+  const progressBar = $('scrollProgress');
+  if (progressBar && !reduce) {
+    const updateProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
 
-    /* ----- Bańka nawigacji podążająca za kursorem ----- */
-    let lastX = null;
-    function moveBubbleTo(el) {
-        if (!bubble || !isDesktop() || !el) { if (bubble) bubble.style.opacity = '0'; return; }
-        const nav = navCenter.getBoundingClientRect();
-        const r = el.getBoundingClientRect();
-        const pad = parseFloat(getComputedStyle(navCenter).paddingLeft) || 0;
-        const x = r.left - nav.left - pad;
-        const stretch = !reduce && lastX !== null && Math.abs(x - lastX) > 45 ? 1.04 : 1;
-        lastX = x;
-        bubble.style.width = r.width + 'px';
-        bubble.style.transform = `translate3d(${x}px,0,0) scaleX(${stretch})`;
-        bubble.style.opacity = '1';
-        clearTimeout(bubble._t);
-        bubble._t = setTimeout(() => bubble.style.transform = `translate3d(${x}px,0,0) scaleX(1)`, 130);
-    }
-    const triggers = navCenter.querySelectorAll('.nav-trigger');
-    const activeTrigger = () => navCenter.querySelector('.nav-trigger.is-active') || null;
-    triggers.forEach(t => t.addEventListener('pointerenter', () => moveBubbleTo(t)));
-    navCenter.addEventListener('pointerleave', () => {
-        const open = navCenter.querySelector('.nav-group.is-open > .nav-trigger');
-        moveBubbleTo(open || activeTrigger());
-    });
-    requestAnimationFrame(() => moveBubbleTo(activeTrigger()));
-    window.addEventListener('resize', () => moveBubbleTo(activeTrigger()), { passive: true });
-
-    /* ----- Rozwijane menu ----- */
-    function closeAll(except = null) {
-        groups.forEach(g => {
-            if (g !== except) {
-                g.classList.remove('is-open');
-                g.querySelector('.dropbtn').setAttribute('aria-expanded', 'false');
-            }
-        });
-    }
-    groups.forEach(g => {
-        const btn = g.querySelector('.dropbtn');
-        btn.addEventListener('click', e => {
-            e.stopPropagation();
-            const open = !g.classList.contains('is-open');
-            closeAll(g);
-            g.classList.toggle('is-open', open);
-            btn.setAttribute('aria-expanded', String(open));
-            if (open && isDesktop()) moveBubbleTo(btn);
-        });
-    });
-
-    mobileBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        const open = !wrap.classList.contains('menu-open');
-        wrap.classList.toggle('menu-open', open);
-        mobileBtn.setAttribute('aria-expanded', String(open));
-        if (!open) closeAll();
-    });
-
-    document.addEventListener('click', e => {
-        if (!wrap.contains(e.target)) { closeAll(); wrap.classList.remove('menu-open'); }
-        else if (!e.target.closest('[data-dropdown]')) closeAll();
-    });
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-            closeAll(); wrap.classList.remove('menu-open');
-            document.querySelectorAll('.settings-modal.is-open').forEach(m => m.classList.remove('is-open'));
+  /* ===== FUTURYSTYCZNA KURTYNA PRZEJŚCIA MIĘDZY PODSTRONAMI ===== */
+  const curtain = $('hudCurtain');
+  if (curtain && !reduce) {
+    document.querySelectorAll('a[href]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') ||
+            link.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        if (link.origin === window.location.origin && (link.pathname !== window.location.pathname || link.search !== window.location.search)) {
+          e.preventDefault();
+          curtain.classList.add('is-active');
+          setTimeout(() => { window.location.href = link.href; }, 190);
         }
+      });
+    });
+    window.addEventListener('pageshow', () => curtain.classList.remove('is-active'));
+  }
+
+  /* ===== POŚWIATA + PRZECHYŁ KART ===== */
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.spot').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        el.style.setProperty('--mx', x + 'px');
+        el.style.setProperty('--my', y + 'px');
+        if (el.classList.contains('tilt')) {
+          el.style.setProperty('--ry', ((x / r.width) - .5) * 6 + 'deg');
+          el.style.setProperty('--rx', (.5 - y / r.height) * 6 + 'deg');
+        }
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
     });
 
-    window.addEventListener('scroll', () => wrap.classList.toggle('is-scrolled', window.scrollY > 20), { passive: true });
-
-    /* ----- Modale motywów i języków ----- */
-    function openModal(id) { document.getElementById(id).classList.add('is-open'); }
-    function closeModals() { document.querySelectorAll('.settings-modal').forEach(m => m.classList.remove('is-open')); }
-    document.getElementById('themeTriggerBtn').addEventListener('click', e => { e.stopPropagation(); openModal('themeModal'); markActive(); });
-    document.getElementById('langTriggerBtn').addEventListener('click', e => { e.stopPropagation(); openModal('langModal'); markActive(); });
-    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModals));
-    document.querySelectorAll('.settings-modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModals(); }));
-
-    function markActive() {
-        const theme = localStorage.getItem('devlab_theme') || 'dark-cyber';
-        const lang = localStorage.getItem('devlab_lang') || 'pl';
-        document.querySelectorAll('[data-set-theme]').forEach(b => {
-            const on = b.dataset.setTheme === theme;
-            b.classList.toggle('active', on); b.setAttribute('aria-checked', String(on));
-        });
-        document.querySelectorAll('[data-set-lang]').forEach(b => {
-            const on = b.dataset.setLang === lang;
-            b.classList.toggle('active', on); b.setAttribute('aria-checked', String(on));
-        });
-    }
-
-    document.querySelectorAll('[data-set-theme]').forEach(b => b.addEventListener('click', () => {
-        const theme = b.dataset.setTheme;
-        try { localStorage.setItem('devlab_theme', theme); } catch (_) {}
-        const link = document.getElementById('theme-stylesheet');
-        if (link) link.href = "{{ '/assets/themes/' | relative_url }}" + theme + ".css?v={{ site.time | date: '%s' }}";
-        document.documentElement.setAttribute('data-theme', theme);
-        document.getElementById('activeThemeLabel').textContent = b.querySelector('b').textContent;
-        markActive();
-    }));
-    document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => {
-        const lang = b.dataset.setLang;
-        try { localStorage.setItem('devlab_lang', lang); } catch (_) {}
-        document.documentElement.lang = lang;
-        document.getElementById('activeLangLabel').textContent = lang.toUpperCase();
-        markActive();
-    }));
-    const savedTheme = localStorage.getItem('devlab_theme') || 'dark-cyber';
-    document.getElementById('activeThemeLabel').textContent = savedTheme.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-    document.getElementById('activeLangLabel').textContent = (localStorage.getItem('devlab_lang') || 'pl').toUpperCase();
-
-    /* ----- WhatsApp ----- */
-    const waToggle = document.getElementById('waToggle');
-    const waBox = document.getElementById('waBox');
-    waToggle.addEventListener('click', e => {
-        e.stopPropagation();
-        const open = waBox.classList.toggle('is-open');
-        waToggle.setAttribute('aria-expanded', String(open));
+    document.querySelectorAll('.magnetic').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .15}px, ${(e.clientY - r.top - r.height / 2) * .25}px)`;
+      });
+      b.addEventListener('pointerleave', () => b.style.transform = '');
     });
-    document.addEventListener('click', e => {
-        if (!waBox.contains(e.target) && e.target !== waToggle) waBox.classList.remove('is-open');
-    });
+  }
 
-    /* ----- Cookies ----- */
-    const banner = document.getElementById('cookieBanner');
-    const saveConsent = v => { try { localStorage.setItem('devlab_cookie_consent', v); } catch (_) {} banner.classList.remove('is-visible'); };
-    if (!localStorage.getItem('devlab_cookie_consent')) setTimeout(() => banner.classList.add('is-visible'), 300);
-    document.getElementById('btnAll').addEventListener('click', () => saveConsent('all'));
-    document.getElementById('btnReject').addEventListener('click', () => saveConsent('rejected'));
-    document.getElementById('btnNecessary').addEventListener('click', () => saveConsent('necessary'));
-    document.getElementById('openCookieSettings').addEventListener('click', e => { e.preventDefault(); banner.classList.add('is-visible'); });
-});
-    </script>
-</body>
-</html>
+  /* ===== ODSŁANIANIE SEKCJI ===== */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+  }, { threshold: .08, rootMargin: '0px 0px -20px 0px' }) : null;
+  document.querySelectorAll('.reveal, .stagger').forEach(el => {
+    if (io) io.observe(el);
+    else el.classList.add('is-visible');
+  });
+  // Natychmiastowe odsłonięcie widocznych od razu sekcji przy pierwszym renderze
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.reveal, .stagger').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) el.classList.add('is-visible');
+    });
+  });
+
+  /* ===== PODŚWIETLENIE AKTYWNEJ SEKCJI ===== */
+  if ('IntersectionObserver' in window) {
+    const links = document.querySelectorAll('.jumper-list a');
+    const secIO = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) links.forEach(l => l.classList.toggle('is-current', l.getAttribute('href') === '#' + en.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('#start, #explorer, #channels, #collab').forEach(s => secIO.observe(s));
+  }
+
+  /* ===== EFEKT PISANIA ===== */
+  if (!reduce) {
+    const el = $('typed');
+    const full = 'DEVLABSTUDY://ROOT/CIESZYN-LAB · ONLINE';
+    el.innerHTML = '<span class="tp"></span><span class="caret">&nbsp;</span>';
+    const tp = el.querySelector('.tp');
+    let i = 0;
+    const tick = setInterval(() => { tp.textContent = full.slice(0, ++i); if (i >= full.length) clearInterval(tick); }, 28);
+  } else { $('typed').textContent = 'DEVLABSTUDY://ROOT/CIESZYN-LAB · ONLINE'; }
+
+  /* ===== LICZNIK YT (animowany) ===== */
+  const ytEl = $('ytCount'), ytBadge = $('ytBadge');
+  const fallback = Math.max(45, parseInt(ytEl.dataset.fallback || '45', 10) || 45);
+  const endpoint = '{{ site.youtube.api_endpoint }}' || window.DEVLAB_YT_ENDPOINT || '';
+  const KEY = 'devlab_yt_sub_cache_v2', TTL = 15 * 60 * 1000;
+  function countTo(n) {
+    if (reduce) { ytEl.textContent = n; return; }
+    const start = performance.now(), dur = 900;
+    (function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      ytEl.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(start);
+  }
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
+  if (cached && cached.count && Date.now() - cached.timestamp < TTL) { countTo(cached.count); ytBadge.textContent = '· CACHE'; }
+  else {
+    countTo(fallback);
+    if (endpoint) fetch(endpoint, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+      const n = parseInt(d && (d.subscribers || d.subscriberCount || d.count ||
+        (d.items && d.items[0] && d.items[0].statistics && d.items[0].statistics.subscriberCount)), 10);
+      if (n > 0) {
+        try { localStorage.setItem(KEY, JSON.stringify({ count: n, timestamp: Date.now() })); } catch (_) {}
+        countTo(n); ytBadge.textContent = '· LIVE';
+      }
+    }).catch(() => {});
+  }
+
+  /* ===== EKSPLORATOR ===== */
+  const nodes = {
+    proxmox: { badge: 'INFRASTRUKTURA', cls: 'tag teal', title: 'Proxmox VE & RACK', link: '/homelab',
+      desc: 'Homelab oparty na węzłach Proxmox VE, mikrokomputerach i pamięci masowej z migawkami oraz kopiami zapasowymi w szafach RACK 19" i 10".',
+      specs: [['Hypervisor','Proxmox VE Cluster'],['Węzły','Intel NUC · Futro S520 · HP'],['Pamięć & OS','NAS / Fygo OS · Migawki'],['Obudowy','RACK 19" + 10" (Lanberg)']],
+      cmd: 'pvesh get /cluster/status' },
+    network: { badge: 'SIEĆ L2/L3', cls: 'tag', title: 'Sieci VLAN & MikroTik', link: '/homelab',
+      desc: 'Segmentacja ruchu na VLAN (Main, IoT, Guest), routing, polityki firewalla, przełączniki PoE+ i zdalny dostęp przez VPN.',
+      specs: [['Router & L2','MikroTik hEX gr3 · Cisco'],['Przełączniki','Lanberg PoE+ · KeepLink 2.5G'],['Segmentacja','802.1Q VLAN · Firewall'],['Zdalny dostęp','VPN do środowiska labowego']],
+      cmd: '/interface vlan print detail' },
+    diskscript: { badge: 'RUST CLI', cls: 'tag', title: 'DiskScript', link: 'https://github.com/DevLabStudy/DiskScript', external: true,
+      desc: 'Narzędzie CLI w Rust do inspekcji, obsługi i automatyzacji zadań związanych z dyskami w systemach Linux.',
+      specs: [['Język','Rust (CLI)'],['System','Linux Storage / Dyski'],['Zastosowanie','Inspekcja i automatyzacja'],['Kod','GitHub · DevLabStudy']],
+      cmd: 'cargo run --release -- --help' },
+    pulse: { badge: 'RUST DSL', cls: 'tag teal', title: 'Pulse Lang', link: '/pulse',
+      desc: 'Autorski język reguł i silnik w Rust do czytelnego definiowania zasad sortowania i porządkowania plików.',
+      specs: [['Język','Rust (Custom DSL)'],['Status','Aktywny rozwój'],['Domena','Reguły i sortowanie plików'],['Dokumentacja','Sekcja /pulse']],
+      cmd: 'pulse run rules.pulse --dry-run' },
+    dinstall: { badge: 'DEBIAN / PVE', cls: 'tag', title: 'dinstall', link: '/dinstall',
+      desc: 'Narzędzie upraszczające konfigurację środowisk, pakietów i powtarzalnych wdrożeń na Debianie i węzłach Proxmox VE.',
+      specs: [['Nazwa','devlab-installer (dinstall)'],['Platformy','Debian · Proxmox VE'],['Cel','Szybkie wdrożenia CLI'],['Dokumentacja','Sekcja /dinstall']],
+      cmd: 'dinstall --list-profiles' },
+    orbit: { badge: 'PANEL & BENCH', cls: 'tag rose', title: 'Orbit · WebCraft · Bench', link: '/orbit',
+      desc: 'Ekosystem: panel Orbit, projekty webowe WebCraft oraz test bench do pomiarów wydajności podzespołów.',
+      specs: [['Panel','Orbit'],['Strony WWW','WebCraft'],['Hardware','Test Bench & Benchmarki'],['Zakres','Sprzęt, sieć i aplikacje']],
+      cmd: 'systemctl status orbit.service' }
+  };
+  const buttons = document.querySelectorAll('.tree button');
+  const detail = $('detail');
+  function select(key) {
+    const d = nodes[key] || nodes.proxmox;
+    buttons.forEach(b => { const on = b.dataset.node === key; b.classList.toggle('is-selected', on); b.setAttribute('aria-selected', String(on)); });
+    detail.classList.remove('is-updating'); void detail.offsetWidth; detail.classList.add('is-updating');
+    $('dBadge').className = d.cls; $('dBadge').textContent = d.badge;
+    $('dTitle').textContent = d.title; $('dDesc').textContent = d.desc; $('dCmd').textContent = d.cmd;
+    const link = $('dLink'); link.href = d.link;
+    if (d.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Repozytorium GitHub'; }
+    else { link.removeAttribute('target'); link.removeAttribute('rel'); link.textContent = 'Otwórz sekcję'; }
+    $('dSpecs').innerHTML = d.specs.map(s => `<div class="spec"><small>${s[0]}</small><strong>${s[1]}</strong></div>`).join('');
+  }
+  buttons.forEach(b => b.addEventListener('click', () => select(b.dataset.node)));
+  select('proxmox');
+  $('dCopy').addEventListener('click', function () {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText($('dCmd').textContent);
+    const prev = this.textContent; this.textContent = 'Skopiowano';
+    setTimeout(() => this.textContent = prev, 1500);
+  });
+
+  /* ===== WYSZUKIWARKA ===== */
+  const wrap = $('searchWrap'), input = $('searchInput'), clearBtn = $('searchClear'), results = $('searchResults');
+  const SKIP = new Set(['/', '/index', '/blog', '/poradniki', '/homelab', '/homelab-cc', '/linux', '/benchmarks',
+    '/narzedzia', '/script', '/dinstall', '/pulse', '/disk', '/phone', '/garmin', '/apps', '/uslugi', '/webcraft',
+    '/orbit', '/devlabstudy', '/tobiasz', '/sponsors', '/updates', '/kontakt', '/regulamin', '/polityka-prywatnosci', '/search']);
+  const normPath = u => { let s = String(u || '').split(/[?#]/)[0].replace(/\.html$/i, '').replace(/\/+$/, '').toLowerCase(); return s.startsWith('/') ? s : '/' + s; };
+  const index = [], seen = new Set();
+  function addItem(raw) {
+    if (!raw || !raw.url || !raw.title) return;
+    const u = String(raw.url).trim(), external = /^https?:\/\//i.test(u);
+    if (!external && SKIP.has(normPath(u))) return;
+    const key = normPath(u); if (seen.has(key)) return; seen.add(key);
+    const tags = Array.isArray(raw.tags) ? raw.tags : (typeof raw.tags === 'string' ? raw.tags.split(/[,\s]+/) : []);
+    index.push({ title: String(raw.title).trim(), url: u, external, type: String(raw.type || 'WPIS').toUpperCase(),
+      category: String(raw.category || '').trim(), tags: tags.filter(Boolean), desc: String(raw.desc || raw.description || '').trim() });
+  }
+  [
+    {% for post in site.posts %}
+    { title: {{ post.title | jsonify }}, url: {{ post.url | relative_url | jsonify }}, type: "DOKUMENT",
+      category: {{ post.category | default: "LAB" | jsonify }}, tags: {{ post.tags | jsonify }},
+      desc: {{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 180 | jsonify }} },
+    {% endfor %}
+    { title: "Jak szybko skonfigurować serwer DHCP na routerze Cisco IOS w Packet Tracerze?",
+      url: "/poradniki/2026-11-19_Poradnik_DHCP_Cisco_IOS/", type: "PORADNIK", category: "CISCO",
+      tags: ["cisco","cisco-ios","dhcp","packet-tracer","sieci"],
+      desc: "Konfiguracja interfejsu routera, pula DHCP dla 10.0.0.0/24 i weryfikacja na PC1." },
+    { title: "Jak skonfigurować bezpieczny serwer FTP (vsftpd) na Debianie i podłączyć go do Windowsa 11?",
+      url: "/poradniki/2026-11-17_Poradnik_FTP_Debian/", type: "PORADNIK", category: "LINUX",
+      tags: ["ftp","vsftpd","debian","windows-11","chroot","linux"],
+      desc: "Instalacja vsftpd, chroot, statyczne IP i montowanie udziału FTP na Windows 11." }
+  ].forEach(addItem);
+
+  let extLoaded = false;
+  function loadExternal() {
+    if (extLoaded) return; extLoaded = true;
+    fetch('/search.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
+      .then(d => { if (Array.isArray(d)) { d.forEach(addItem); if (input.value.trim()) render(input.value); } })
+      .catch(() => {});
+  }
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const hl = (text, terms) => {
+    const safe = esc(text); if (!terms.length) return safe;
+    const re = new RegExp('(' + terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+    return safe.replace(re, '<span class="sr-hl">$1</span>');
+  };
+  function render(q) {
+    clearBtn.classList.toggle('is-visible', q.length > 0);
+    const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) { results.classList.remove('is-open'); results.innerHTML = ''; return; }
+    const scored = [];
+    index.forEach(it => {
+      const t = it.title.toLowerCase(), c = it.category.toLowerCase(), g = it.tags.join(' ').toLowerCase(), d = it.desc.toLowerCase();
+      if (!terms.every(x => (t + ' ' + c + ' ' + g + ' ' + d).includes(x))) return;
+      let score = 0;
+      terms.forEach(x => { if (t.includes(x)) score += 6; if (g.includes(x)) score += 4; if (c.includes(x)) score += 3; if (d.includes(x)) score += 2; });
+      scored.push({ it, score });
+    });
+    scored.sort((a, b) => b.score - a.score);
+    const list = scored.slice(0, 10).map(s => s.it);
+    let html = `<div class="sr-head"><span>WYNIKI (${list.length})</span><span>ESC — zamknij</span></div>`;
+    if (!list.length) html += `<div style="padding:12px;font-size:.78rem;color:var(--muted);font-family:'JetBrains Mono',monospace">Brak wyników dla „${esc(q.trim())}”.</div>`;
+    else list.forEach(m => {
+      const meta = [m.category, m.tags.slice(0, 4).map(t => '#' + t).join(' ')].filter(Boolean).join(' · ');
+      html += `<a href="${esc(m.url)}" class="sr-item"${m.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+        <div class="sr-top"><span class="sr-title">${hl(m.title, terms)}</span><span class="tag">${esc(m.type)}</span></div>
+        <span class="sr-desc">${hl(m.desc, terms)}</span>
+        ${meta ? `<span class="sr-meta">${hl(meta, terms)}</span>` : ''}
+      </a>`;
+    });
+    results.innerHTML = html; results.classList.add('is-open');
+  }
+  input.addEventListener('focus', () => { loadExternal(); if (input.value.trim()) render(input.value); });
+  input.addEventListener('input', () => { loadExternal(); render(input.value); });
+  $('searchForm').addEventListener('submit', e => { e.preventDefault(); loadExternal(); render(input.value); });
+  clearBtn.addEventListener('click', () => { input.value = ''; render(''); input.focus(); });
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) results.classList.remove('is-open'); });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); loadExternal(); input.focus(); input.select(); }
+    else if (e.key === 'Escape') results.classList.remove('is-open');
+  });
+  const qParam = new URLSearchParams(location.search).get('q');
+  if (qParam) { input.value = qParam; render(qParam); }
+})();
+
+function copyPromo(btn, code) {
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code);
+  const prev = btn.innerHTML;
+  btn.innerHTML = '<span>STATUS:</span><span style="font-weight:900">SKOPIOWANO</span>';
+  setTimeout(() => btn.innerHTML = prev, 2000);
+}
+</script>
