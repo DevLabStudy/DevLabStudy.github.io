@@ -8,68 +8,23 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
     :root {
         --gd-mx: 50%;
         --gd-my: 30%;
-        --gd-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        --gd-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
-        --gd-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
-    }
-
-    @keyframes gdGridPan {
-        0% {
-            background-position: 0 0, 0 0;
-        }
-
-        100% {
-            background-position: 44px 44px, 44px 44px;
-        }
-    }
-
-    @keyframes gdPulse {
-        0%, 49% {
-            opacity: 1;
-        }
-
-        50%, 100% {
-            opacity: 0.2;
-        }
-    }
-
-    @keyframes gdCardIn {
-        0% {
-            opacity: 0;
-            transform: translateY(18px) scale(0.985);
-        }
-
-        100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+        --gd-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        --gd-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
+        --gd-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .guides-hero {
         position: relative;
         overflow: hidden;
         max-width: 1160px;
-        margin: 1.25rem auto 1.75rem auto;
-        padding: 2.25rem 2.5rem;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
-        border-left: 5px solid var(--accent-primary);
-        border-radius: 22px;
-        background: radial-gradient(540px circle at var(--gd-mx) var(--gd-my), var(--gd-glow), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
+        margin: 1rem auto 1.5rem auto;
+        padding: 2rem 2.25rem;
+        border: 1px solid var(--border-strong);
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 18px;
+        background: radial-gradient(520px circle at var(--gd-mx) var(--gd-my), var(--gd-glow), transparent 65%), var(--card-bg);
         box-shadow: var(--card-shadow);
-        animation: gdCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
-        .guides-hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            animation: gdGridPan 18s linear infinite;
-            pointer-events: none;
-        }
 
     .guides-hero-inner {
         position: relative;
@@ -84,107 +39,98 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         font-size: 0.72rem;
         color: var(--accent-primary);
         text-transform: uppercase;
-        letter-spacing: 1.6px;
-        margin-bottom: 0.65rem;
+        letter-spacing: 0.8px;
+        margin-bottom: 0.55rem;
         font-weight: 800;
     }
 
     .gd-dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 2px;
         background: var(--accent-secondary);
-        transform: rotate(45deg);
-        animation: gdPulse 2s infinite ease-in-out;
     }
 
     .guides-main-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.85rem, 4vw, 2.85rem);
+        font-size: clamp(1.75rem, 3.6vw, 2.55rem);
         font-weight: 900;
         color: var(--text-main);
-        margin: 0 0 0.75rem 0;
-        letter-spacing: -1.2px;
-        line-height: 1.08;
+        margin: 0 0 0.6rem 0;
+        letter-spacing: -0.02em;
+        line-height: 1.12;
     }
 
         .guides-main-title span {
-            background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: var(--accent-primary);
         }
 
     .guides-subtitle {
         color: var(--text-muted);
         font-size: 0.84rem;
         font-family: 'JetBrains Mono', monospace;
-        letter-spacing: 0.4px;
     }
 
     /* Pasek filtrów kategorii i wyszukiwania */
     .guides-controls-bar {
         max-width: 1160px;
-        margin: 0 auto 2rem auto;
-        padding: 1rem 1.25rem;
-        border-radius: 16px;
+        margin: 0 auto 1.75rem auto;
+        padding: 0.95rem 1.15rem;
+        border-radius: 14px;
         background: var(--gd-well);
         border: 1px solid var(--border);
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 1rem;
-        box-shadow: var(--card-shadow);
+        gap: 0.9rem;
     }
 
     .guides-category-filters {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.45rem;
     }
 
     .category-filter-btn {
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-radius: 9px;
-        padding: 0.52rem 0.9rem;
+        padding: 0.48rem 0.82rem;
         color: var(--text-muted);
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
+        font-size: 0.7rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.3px;
         cursor: pointer;
-        transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        transition: color 0.16s var(--gd-ease), border-color 0.16s var(--gd-ease), background-color 0.16s var(--gd-ease);
         display: inline-flex;
         align-items: center;
-        gap: 0.45rem;
+        gap: 0.4rem;
     }
 
         .category-filter-btn:hover {
             color: var(--accent-primary);
             border-color: var(--accent-primary);
-            transform: translateY(-2px);
         }
 
         .category-filter-btn.active {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border-color: transparent;
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
             color: #ffffff;
-            box-shadow: 0 8px 18px -8px var(--gd-glow);
         }
 
     .category-count {
-        font-size: 0.68rem;
-        opacity: 0.9;
+        font-size: 0.66rem;
+        opacity: 0.88;
     }
 
     .guides-search-wrapper {
         position: relative;
         width: 100%;
-        max-width: 340px;
+        max-width: 320px;
         margin-left: auto;
     }
 
@@ -194,56 +140,55 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
             background: var(--card-bg);
             border: 1px solid var(--border-strong);
             border-radius: 10px;
-            padding: 0.68rem 1rem 0.68rem 2.4rem;
+            padding: 0.62rem 0.95rem 0.62rem 2.3rem;
             color: var(--text-main);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            font-size: 0.76rem;
+            transition: border-color 0.16s var(--gd-ease);
         }
 
             .guides-search-wrapper input:focus {
-                outline: none;
+                outline: 2px solid var(--accent-primary);
+                outline-offset: 1px;
                 border-color: var(--accent-primary);
-                box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 16%, transparent);
             }
 
         .guides-search-wrapper svg {
             position: absolute;
-            left: 12px;
+            left: 11px;
             top: 50%;
             transform: translateY(-50%);
-            width: 15px;
-            height: 15px;
-            stroke: var(--accent-primary);
+            width: 14px;
+            height: 14px;
+            stroke: var(--text-muted);
+            pointer-events: none;
         }
 
-    /* Siatka kafelków */
+    /* Lista poradników */
     .guides-grid {
         max-width: 1160px;
-        margin: 0 auto 4.5rem auto;
+        margin: 0 auto 3.5rem auto;
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: 0.85rem;
     }
 
     .guide-item-card {
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-left: 4px solid var(--accent-primary);
-        border-radius: 16px;
-        padding: 1.6rem 1.85rem;
+        border-radius: 14px;
+        padding: 1.4rem 1.65rem;
         display: flex;
         flex-direction: column;
-        gap: 0.7rem;
+        gap: 0.55rem;
         text-decoration: none;
         color: inherit;
-        transition: transform 0.24s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+        transition: transform 0.18s var(--gd-ease), border-color 0.18s var(--gd-ease), box-shadow 0.18s var(--gd-ease);
         position: relative;
         overflow: hidden;
         box-shadow: var(--card-shadow);
-        transform-style: preserve-3d;
-        animation: gdCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
         .guide-item-card:nth-child(even) {
@@ -254,15 +199,16 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(300px circle at var(--gd-mx) var(--gd-my), var(--gd-glow), transparent 72%);
+            background: radial-gradient(280px circle at var(--gd-mx) var(--gd-my), var(--gd-glow), transparent 72%);
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s var(--gd-ease);
             pointer-events: none;
         }
 
         .guide-item-card:hover {
+            transform: translateY(-2px);
             border-color: var(--accent-primary);
-            box-shadow: 0 18px 36px -14px var(--gd-glow);
+            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
         }
 
             .guide-item-card:hover::after {
@@ -281,18 +227,18 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         gap: 12px;
         flex-wrap: wrap;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 800;
         color: var(--accent-primary);
     }
 
     .guide-item-title {
-        font-size: 1.2rem;
+        font-size: 1.12rem;
         font-weight: 800;
         margin: 0;
         color: var(--text-main);
         font-family: 'JetBrains Mono', monospace;
-        transition: color 0.2s ease;
+        transition: color 0.16s var(--gd-ease);
     }
 
     .guide-item-card:hover .guide-item-title {
@@ -301,8 +247,8 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
 
     .guide-item-desc {
         color: var(--text-muted);
-        font-size: 0.9rem;
-        line-height: 1.6;
+        font-size: 0.88rem;
+        line-height: 1.55;
         margin: 0;
     }
 
@@ -312,9 +258,9 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         align-items: center;
         gap: 12px;
         flex-wrap: wrap;
-        margin-top: 0.35rem;
+        margin-top: 0.25rem;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         font-weight: 700;
         color: var(--accent-secondary);
     }
@@ -327,25 +273,25 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
     .guides-empty-state {
         display: none;
         text-align: center;
-        padding: 2.5rem 1.5rem;
+        padding: 2.25rem 1.5rem;
         background: var(--gd-well);
         border: 1px dashed var(--border-strong);
-        border-radius: 16px;
+        border-radius: 14px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         color: var(--text-muted);
     }
 
     @media (max-width: 768px) {
         .guides-hero {
-            margin: 0.75rem 0.25rem 1.25rem 0.25rem;
-            padding: 1.5rem 1.25rem;
-            border-radius: 18px;
+            margin: 0.5rem 0 1.1rem 0;
+            padding: 1.35rem 1.15rem;
+            border-radius: 14px;
         }
 
         .guides-controls-bar {
-            padding: 0.85rem;
-            border-radius: 14px;
+            padding: 0.8rem;
+            border-radius: 12px;
         }
 
         .guides-search-wrapper {
@@ -354,15 +300,22 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         }
 
         .guide-item-card {
-            padding: 1.25rem 1.2rem;
-            border-radius: 14px;
+            padding: 1.15rem 1.1rem;
+            border-radius: 12px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
         }
     }
 </style>
 
 <div class="guides-hero" id="gdHero">
     <div class="guides-hero-inner">
-        <div class="guides-category-tag"><span class="gd-dot"></span> // Baza Wiedzy &amp; Inżynieria</div>
+        <div class="guides-category-tag"><span class="gd-dot" aria-hidden="true"></span> // Baza Wiedzy &amp; Inżynieria</div>
         <h1 class="guides-main-title">Darmowe Poradniki &amp; <span>Instrukcje PDF</span></h1>
         <div class="guides-subtitle">// Praktyczne rozwiązania problemów technicznych, sieciowych i homelabowych</div>
     </div>
@@ -389,7 +342,6 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         {% assign cat_count = 0 %}
         {% for guide in sorted_guides %}
         {% assign guide_cat_lower = guide.category | default: "PORADNIK" | strip | downcase %}
-        {% assign guide_tags_lower = guide.tags | join: " " | downcase %}
         {% assign has_cat = false %}
         {% if guide_cat_lower == cat_lower %}
         {% assign has_cat = true %}
@@ -412,8 +364,8 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
     </div>
 
     <div class="guides-search-wrapper">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="liveSearchInput" placeholder="Szukasz konkretnego problemu...">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="liveSearchInput" placeholder="Szukasz konkretnego problemu..." aria-label="Szukaj poradnika">
     </div>
 </div>
 
@@ -423,7 +375,7 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
     {% assign card_cat = guide.category | default: "PORADNIK" | strip | upcase %}
     {% assign card_tags = guide.tags | join: "," | downcase %}
     <a href="{{ guide.url | relative_url }}"
-       class="guide-item-card gd-tilt"
+       class="guide-item-card"
        data-category="{{ card_cat | escape }}"
        data-tags="{{ card_tags | escape }}">
         <div class="guide-item-meta">
@@ -433,7 +385,7 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         <h2 class="guide-item-title">{{ guide.title }}</h2>
         <p class="guide-item-desc">{{ guide.description }}</p>
         <div class="guide-item-footer">
-            <span>Zawiera artykuł krok po kroku + <span class="notranslate" translate="no">PDF</span> do pobrania</span>
+            <span>Artykuł krok po kroku + <span class="notranslate" translate="no">PDF</span></span>
             <span>Czytaj i pobierz <span class="notranslate" translate="no">PDF</span> &rarr;</span>
         </div>
     </a>
@@ -446,75 +398,65 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
 
 <script>
     (function () {
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var hero = document.getElementById('gdHero');
-        var searchInput = document.getElementById('liveSearchInput');
-        var guideCards = [].slice.call(document.querySelectorAll('.guide-item-card'));
-        var filterButtons = [].slice.call(document.querySelectorAll('.category-filter-btn'));
-        var emptyState = document.getElementById('guidesEmptyState');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hero = document.getElementById('gdHero');
+        const searchInput = document.getElementById('liveSearchInput');
+        const guideCards = Array.from(document.querySelectorAll('.guide-item-card'));
+        const filterButtons = Array.from(document.querySelectorAll('.category-filter-btn'));
+        const emptyState = document.getElementById('guidesEmptyState');
 
         if (hero && !reduced) {
-            hero.addEventListener('pointermove', function (e) {
-                var r = hero.getBoundingClientRect();
+            hero.addEventListener('pointermove', (e) => {
+                const r = hero.getBoundingClientRect();
                 hero.style.setProperty('--gd-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
                 hero.style.setProperty('--gd-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
             }, { passive: true });
         }
 
-        var canTilt = window.innerWidth > 768 && !reduced;
-        guideCards.forEach(function (card, idx) {
-            card.style.animationDelay = Math.min(idx * 55, 420) + 'ms';
-            card.addEventListener('pointermove', function (e) {
-                var r = card.getBoundingClientRect();
+        guideCards.forEach((card) => {
+            if (reduced) return;
+            card.addEventListener('pointermove', (e) => {
+                const r = card.getBoundingClientRect();
                 card.style.setProperty('--gd-mx', (e.clientX - r.left) + 'px');
                 card.style.setProperty('--gd-my', (e.clientY - r.top) + 'px');
-                if (canTilt) {
-                    var px = (e.clientX - r.left) / r.width - 0.5;
-                    var py = (e.clientY - r.top) / r.height - 0.5;
-                    card.style.transform = 'perspective(950px) rotateX(' + (-py * 3).toFixed(2) + 'deg) rotateY(' + (px * 4).toFixed(2) + 'deg) translateY(-3px)';
-                }
             }, { passive: true });
-            card.addEventListener('pointerleave', function () {
-                card.style.transform = '';
-            });
         });
 
-        var activeCategory = 'ALL';
+        let activeCategory = 'ALL';
 
         function filterGuides() {
-            var term = searchInput ? searchInput.value.toLowerCase().trim() : '';
-            var activeCatLower = activeCategory.toLowerCase();
-            var visibleCount = 0;
+            const term = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            const activeCatLower = activeCategory.toLowerCase();
+            let visibleCount = 0;
 
-            guideCards.forEach(function (card) {
-                var cardCategoryLower = (card.dataset.category || '').toLowerCase();
-                var cardTagsList = (card.dataset.tags || '')
+            guideCards.forEach((card) => {
+                const cardCategoryLower = (card.dataset.category || '').toLowerCase();
+                const cardTagsList = (card.dataset.tags || '')
                     .split(',')
-                    .map(function (t) { return t.trim().toLowerCase(); })
+                    .map((t) => t.trim().toLowerCase())
                     .filter(Boolean);
 
-                var title = card.querySelector('.guide-item-title').textContent.toLowerCase();
-                var desc = card.querySelector('.guide-item-desc').textContent.toLowerCase();
-                var tagsText = cardTagsList.join(' ');
+                const titleEl = card.querySelector('.guide-item-title');
+                const descEl = card.querySelector('.guide-item-desc');
+                const title = titleEl ? titleEl.textContent.toLowerCase() : '';
+                const desc = descEl ? descEl.textContent.toLowerCase() : '';
+                const tagsText = cardTagsList.join(' ');
 
-                var matchesCategory =
+                const matchesCategory =
                     activeCategory === 'ALL' ||
                     cardCategoryLower === activeCatLower ||
-                    cardTagsList.indexOf(activeCatLower) !== -1;
+                    cardTagsList.includes(activeCatLower);
 
-                var matchesSearch =
+                const matchesSearch =
                     !term ||
-                    title.indexOf(term) !== -1 ||
-                    desc.indexOf(term) !== -1 ||
-                    cardCategoryLower.indexOf(term) !== -1 ||
-                    tagsText.indexOf(term) !== -1;
+                    title.includes(term) ||
+                    desc.includes(term) ||
+                    cardCategoryLower.includes(term) ||
+                    tagsText.includes(term);
 
-                if (matchesCategory && matchesSearch) {
-                    card.style.display = 'flex';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
+                const show = matchesCategory && matchesSearch;
+                card.style.display = show ? 'flex' : 'none';
+                if (show) visibleCount++;
             });
 
             if (emptyState) {
@@ -522,9 +464,9 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
             }
         }
 
-        filterButtons.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                filterButtons.forEach(function (b) { b.classList.remove('active'); });
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach((b) => b.classList.remove('active'));
                 btn.classList.add('active');
                 activeCategory = (btn.dataset.category || 'ALL').toUpperCase();
                 filterGuides();

@@ -6,54 +6,23 @@ layout: default
     :root {
         --ud-mx: 50%;
         --ud-my: 25%;
-        --ud-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        --ud-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
-        --ud-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
-    }
-
-    @keyframes udGridPan {
-        0% {
-            background-position: 0 0, 0 0;
-        }
-
-        100% {
-            background-position: 44px 44px, 44px 44px;
-        }
-    }
-
-    @keyframes udPulse {
-        0%, 49% {
-            opacity: 1;
-        }
-
-        50%, 100% {
-            opacity: 0.2;
-        }
-    }
-
-    @keyframes udCardIn {
-        0% {
-            opacity: 0;
-            transform: translateY(18px) scale(0.985);
-        }
-
-        100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+        --ud-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        --ud-glow-sec: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
+        --ud-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
+        --ud-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .updates-container {
         max-width: 1080px;
-        margin: 16px auto 60px auto;
-        padding: 0 12px;
+        margin: 12px auto 56px auto;
+        padding: 0 8px;
         box-sizing: border-box;
         width: 100%;
     }
 
     .back-btn {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 800;
         color: var(--accent-primary);
         background: var(--ud-well);
@@ -64,41 +33,28 @@ layout: default
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        margin-bottom: 20px;
-        transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+        margin-bottom: 18px;
+        transition: transform 0.16s var(--ud-ease), border-color 0.16s var(--ud-ease), background-color 0.16s var(--ud-ease);
     }
 
         .back-btn:hover {
-            transform: translateX(-4px);
+            transform: translateX(-3px);
             border-color: var(--accent-primary);
-            background: color-mix(in srgb, var(--accent-primary) 9%, var(--card-bg));
+            background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
         }
 
     .updates-hero {
         position: relative;
         overflow: hidden;
-        padding: 34px 38px;
-        margin-bottom: 24px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
-        border-left: 5px solid var(--accent-primary);
-        border-radius: 22px;
-        background: radial-gradient(540px circle at var(--ud-mx) var(--ud-my), var(--ud-glow), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
+        padding: 28px 32px;
+        margin-bottom: 20px;
+        border: 1px solid var(--border-strong);
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 18px;
+        background: radial-gradient(520px circle at var(--ud-mx) var(--ud-my), var(--ud-glow), transparent 65%), var(--card-bg);
         box-shadow: var(--card-shadow);
         text-align: center;
-        animation: udCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
-        .updates-hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            animation: udGridPan 18s linear infinite;
-            pointer-events: none;
-        }
 
     .updates-hero-inner {
         position: relative;
@@ -114,34 +70,30 @@ layout: default
         font-weight: 800;
         color: var(--accent-primary);
         text-transform: uppercase;
-        letter-spacing: 1.4px;
+        letter-spacing: 0.8px;
         margin-bottom: 10px;
     }
 
     .ud-dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 2px;
         background: var(--accent-secondary);
         transform: rotate(45deg);
-        animation: udPulse 2s infinite ease-in-out;
     }
 
     .updates-hero h1 {
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.9rem, 4.6vw, 2.95rem);
+        font-size: clamp(1.85rem, 4.4vw, 2.8rem);
         font-weight: 900;
         color: var(--text-main);
         margin: 0 0 10px 0;
-        letter-spacing: -1.3px;
+        letter-spacing: -0.025em;
         line-height: 1.08;
     }
 
         .updates-hero h1 span {
-            background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: var(--accent-primary);
         }
 
     .updates-hero p {
@@ -156,27 +108,14 @@ layout: default
     .update-header {
         position: relative;
         overflow: hidden;
-        background: radial-gradient(540px circle at var(--ud-mx) var(--ud-my), var(--ud-glow), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
-        border-left: 5px solid var(--accent-primary);
-        border-radius: 22px;
-        padding: 32px 36px;
-        margin-bottom: 22px;
+        background: radial-gradient(520px circle at var(--ud-mx) var(--ud-my), var(--ud-glow), transparent 65%), var(--card-bg);
+        border: 1px solid var(--border-strong);
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 18px;
+        padding: 28px 32px;
+        margin-bottom: 20px;
         box-shadow: var(--card-shadow);
-        animation: udCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
-        .update-header::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            animation: udGridPan 18s linear infinite;
-            pointer-events: none;
-        }
 
     .update-header-inner {
         position: relative;
@@ -185,21 +124,21 @@ layout: default
 
     .update-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.8rem, 4.2vw, 2.5rem);
+        font-size: clamp(1.75rem, 4vw, 2.4rem);
         font-weight: 900;
         color: var(--text-main);
         margin: 10px 0 0 0;
-        letter-spacing: -1px;
+        letter-spacing: -0.02em;
         line-height: 1.15;
     }
 
     .update-meta {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         color: var(--text-muted);
         border-top: 1px dashed var(--border-strong);
         padding-top: 14px;
-        margin-top: 18px;
+        margin-top: 16px;
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
@@ -209,6 +148,7 @@ layout: default
         .update-meta span {
             color: var(--text-main);
             font-weight: 800;
+            font-variant-numeric: tabular-nums;
         }
 
     .update-content {
@@ -217,14 +157,12 @@ layout: default
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-left: 4px solid var(--accent-secondary);
-        border-radius: 20px;
-        padding: 30px 34px;
+        border-radius: 16px;
+        padding: 28px 32px;
         box-shadow: var(--card-shadow);
         color: var(--text-main);
-        line-height: 1.78;
+        line-height: 1.75;
         font-size: 0.98rem;
-        animation: udCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 80ms;
     }
 
         .update-content::after {
@@ -233,7 +171,7 @@ layout: default
             inset: 0;
             background: radial-gradient(340px circle at var(--ud-mx) var(--ud-my), var(--ud-glow-sec), transparent 72%);
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s var(--ud-ease);
             pointer-events: none;
         }
 
@@ -249,8 +187,8 @@ layout: default
         .update-content h2, .update-content h3 {
             font-family: 'JetBrains Mono', monospace;
             color: var(--accent-primary);
-            font-weight: 900;
-            margin-top: 26px;
+            font-weight: 800;
+            margin-top: 24px;
             margin-bottom: 10px;
         }
 
@@ -267,7 +205,7 @@ layout: default
     .updates-list {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
     }
 
     .update-card {
@@ -276,12 +214,10 @@ layout: default
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        padding: 24px 28px;
+        border-radius: 16px;
+        padding: 22px 26px;
         box-shadow: var(--card-shadow);
-        transform-style: preserve-3d;
-        transition: transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
-        animation: udCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        transition: transform 0.18s var(--ud-ease), border-color 0.18s var(--ud-ease), box-shadow 0.18s var(--ud-ease);
     }
 
         .update-card:nth-child(even) {
@@ -294,13 +230,14 @@ layout: default
             inset: 0;
             background: radial-gradient(300px circle at var(--ud-mx) var(--ud-my), var(--ud-glow), transparent 72%);
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s var(--ud-ease);
             pointer-events: none;
         }
 
         .update-card:hover {
+            transform: translateY(-2px);
             border-color: var(--accent-primary);
-            box-shadow: 0 16px 32px -14px var(--ud-glow);
+            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
         }
 
             .update-card:hover::after {
@@ -326,6 +263,7 @@ layout: default
         font-size: 0.75rem;
         color: var(--accent-primary);
         font-weight: 800;
+        font-variant-numeric: tabular-nums;
     }
 
     .update-card-ver {
@@ -336,23 +274,23 @@ layout: default
         color: var(--accent-secondary);
         padding: 3px 9px;
         border-radius: 7px;
-        border: 1px solid color-mix(in srgb, var(--accent-secondary) 30%, var(--border));
+        border: 1px solid color-mix(in srgb, var(--accent-secondary) 28%, var(--border));
     }
 
     .update-card h2 {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1.25rem;
-        font-weight: 900;
+        font-size: 1.2rem;
+        font-weight: 800;
         color: var(--text-main);
         margin: 0 0 8px 0;
-        letter-spacing: -0.4px;
+        letter-spacing: -0.015em;
     }
 
     .update-card p {
         color: var(--text-muted);
         font-size: 0.9rem;
-        line-height: 1.65;
-        margin: 0 0 16px 0;
+        line-height: 1.62;
+        margin: 0 0 14px 0;
     }
 
     .update-card-link {
@@ -364,12 +302,12 @@ layout: default
         color: var(--accent-primary);
         font-weight: 800;
         text-decoration: none;
-        transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), color 0.2s ease;
+        transition: transform 0.16s var(--ud-ease), color 0.16s var(--ud-ease);
     }
 
         .update-card-link:hover {
             color: var(--accent-secondary);
-            transform: translateX(4px);
+            transform: translateX(3px);
         }
 
     .updates-empty {
@@ -379,23 +317,30 @@ layout: default
         background: var(--card-bg);
         border: 1px dashed var(--border-strong);
         border-radius: 16px;
-        padding: 40px 20px;
+        padding: 36px 20px;
     }
 
     @media (max-width: 768px) {
         .updates-container {
-            padding: 0 6px;
-            margin: 10px auto 44px auto;
+            padding: 0 4px;
+            margin: 8px auto 40px auto;
         }
 
         .updates-hero, .update-header {
-            padding: 24px 20px;
-            border-radius: 18px;
+            padding: 20px 16px;
+            border-radius: 14px;
         }
 
         .update-content, .update-card {
-            padding: 20px 18px;
-            border-radius: 16px;
+            padding: 18px 16px;
+            border-radius: 14px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
         }
     }
 </style>
@@ -403,13 +348,12 @@ layout: default
 <div class="updates-container">
 
     {% if page.title and page.url contains '/updates/' %}
-    <!-- 1. WIDOK POJEDYNCZEGO WPISU AKTUALIZACJI -->
-    <a href="/newsy" class="back-btn">&larr; Powrót do Dziennika Zmian</a>
+    <a href="{{ '/newsy/' | relative_url }}" class="back-btn">&larr; Powrót do Dziennika Zmian</a>
 
     <div class="update-header" id="udHero">
         <div class="update-header-inner">
             <div class="updates-kicker">
-                <span class="ud-dot"></span>
+                <span class="ud-dot" aria-hidden="true"></span>
                 <span class="notranslate" translate="no">// DEVLABSTUDY SITE UPDATE</span>
             </div>
             <h1 class="update-title">{{ page.title }}</h1>
@@ -425,11 +369,10 @@ layout: default
     </div>
 
     {% else %}
-    <!-- 2. WIDOK BAZY (LISTA ODZYTUJĄCA WSZYSTKIE PLIKI Z /_updates) -->
     <header class="updates-hero" id="udHero">
         <div class="updates-hero-inner">
             <div class="updates-kicker">
-                <span class="ud-dot"></span>
+                <span class="ud-dot" aria-hidden="true"></span>
                 <span class="notranslate" translate="no">// CHANGELOG &amp; RELEASES</span>
             </div>
             <h1><span class="notranslate" translate="no">DEVLABSTUDY</span> <span>UPDATES</span></h1>
@@ -441,7 +384,7 @@ layout: default
 
     <div class="updates-list">
         {% for item in site.updates reversed %}
-        <div class="update-card ud-tilt">
+        <article class="update-card ud-fx">
             <div class="update-card-top">
                 <span class="update-card-date notranslate" translate="no">
                     // {{ item.date | date: "%Y-%m-%d" }}
@@ -458,10 +401,10 @@ layout: default
             <p>
                 {{ item.description }}
             </p>
-            <a href="{{ item.url }}" class="update-card-link">
+            <a href="{{ item.url | relative_url }}" class="update-card-link">
                 Przeczytaj Wpis &rarr;
             </a>
-        </div>
+        </article>
         {% else %}
         <div class="updates-empty">
             Brak plików aktualizacji w folderze <span class="notranslate" translate="no">/_updates/</span>
@@ -474,35 +417,27 @@ layout: default
 
 <script>
     (function () {
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var hero = document.getElementById('udHero');
-        var body = document.getElementById('udBody');
-        var cards = [].slice.call(document.querySelectorAll('.ud-tilt'));
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hero = document.getElementById('udHero');
+        const body = document.getElementById('udBody');
+        const cards = Array.from(document.querySelectorAll('.ud-fx'));
 
-        [hero, body].forEach(function (el) {
+        [hero, body].forEach((el) => {
             if (!el || reduced) return;
-            el.addEventListener('pointermove', function (e) {
-                var r = el.getBoundingClientRect();
+            el.addEventListener('pointermove', (e) => {
+                const r = el.getBoundingClientRect();
                 el.style.setProperty('--ud-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
                 el.style.setProperty('--ud-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
             }, { passive: true });
         });
 
-        var canTilt = window.innerWidth > 768 && !reduced;
-        cards.forEach(function (card) {
-            card.addEventListener('pointermove', function (e) {
-                var r = card.getBoundingClientRect();
+        cards.forEach((card) => {
+            if (reduced) return;
+            card.addEventListener('pointermove', (e) => {
+                const r = card.getBoundingClientRect();
                 card.style.setProperty('--ud-mx', (e.clientX - r.left) + 'px');
                 card.style.setProperty('--ud-my', (e.clientY - r.top) + 'px');
-                if (canTilt) {
-                    var px = (e.clientX - r.left) / r.width - 0.5;
-                    var py = (e.clientY - r.top) / r.height - 0.5;
-                    card.style.transform = 'perspective(900px) rotateX(' + (-py * 4).toFixed(2) + 'deg) rotateY(' + (px * 5).toFixed(2) + 'deg) translateY(-2px)';
-                }
             }, { passive: true });
-            card.addEventListener('pointerleave', function () {
-                card.style.transform = '';
-            });
         });
     })();
 </script>

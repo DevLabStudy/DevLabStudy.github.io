@@ -7,47 +7,15 @@ title: WebCraft // Studio Web Development
     :root {
         --wc-mx: 50%;
         --wc-my: 30%;
-        --wc-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        --wc-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
-        --wc-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
-    }
-
-    @keyframes wcGridPan {
-        0% {
-            background-position: 0 0, 0 0;
-        }
-
-        100% {
-            background-position: 44px 44px, 44px 44px;
-        }
-    }
-
-    @keyframes wcPulse {
-        0%, 49% {
-            opacity: 1;
-        }
-
-        50%, 100% {
-            opacity: 0.2;
-        }
-    }
-
-    @keyframes wcCardIn {
-        0% {
-            opacity: 0;
-            transform: translateY(18px) scale(0.985);
-        }
-
-        100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+        --wc-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        --wc-glow-sec: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
+        --wc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .wc-page {
         max-width: 1120px;
         margin: 0 auto;
-        padding: 16px 12px 36px;
+        padding: 10px 8px 32px;
         box-sizing: border-box;
         width: 100%;
     }
@@ -55,27 +23,14 @@ title: WebCraft // Studio Web Development
     .wc-hero {
         position: relative;
         overflow: hidden;
-        padding: 34px 38px;
-        margin-bottom: 24px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
-        border-left: 5px solid var(--accent-primary);
-        border-radius: 22px;
-        background: radial-gradient(540px circle at var(--wc-mx) var(--wc-my), var(--wc-glow), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
+        padding: 28px 32px;
+        margin-bottom: 20px;
+        border: 1px solid var(--border-strong);
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 18px;
+        background: radial-gradient(520px circle at var(--wc-mx) var(--wc-my), var(--wc-glow), transparent 65%), var(--card-bg);
         box-shadow: var(--card-shadow);
-        animation: wcCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
-        .wc-hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            animation: wcGridPan 18s linear infinite;
-            pointer-events: none;
-        }
 
     .wc-hero-inner {
         position: relative;
@@ -87,54 +42,50 @@ title: WebCraft // Studio Web Development
         align-items: center;
         gap: 8px;
         color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 32%, transparent);
-        padding: 5px 12px;
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
+        padding: 4px 11px;
         border-radius: 999px;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 1.2px;
-        margin-bottom: 14px;
+        letter-spacing: 0.8px;
+        margin-bottom: 12px;
     }
 
     .wc-dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 2px;
         background: var(--accent-secondary);
         transform: rotate(45deg);
-        animation: wcPulse 2s infinite ease-in-out;
     }
 
     .wc-title {
         color: var(--text-main);
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.9rem, 4.6vw, 3rem);
+        font-size: clamp(1.85rem, 4.4vw, 2.8rem);
         font-weight: 900;
-        letter-spacing: -1.3px;
-        line-height: 1.08;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
         margin: 0;
     }
 
         .wc-title span.wc-grad {
-            background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: var(--accent-primary);
         }
 
     .wc-text {
-        color: var(--text-muted);
+        color: var(--text-main);
     }
 
     .wc-hero-desc {
         color: var(--text-muted);
-        font-size: 1rem;
-        margin: 14px 0 0;
+        font-size: 0.98rem;
+        margin: 12px 0 0;
         max-width: 74ch;
-        line-height: 1.72;
+        line-height: 1.68;
     }
 
     .wc-accent {
@@ -144,8 +95,8 @@ title: WebCraft // Studio Web Development
     .wc-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-        margin-bottom: 24px;
+        gap: 18px;
+        margin-bottom: 20px;
     }
 
     .wc-card {
@@ -154,20 +105,17 @@ title: WebCraft // Studio Web Development
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-left: 4px solid var(--accent-primary);
-        border-radius: 20px;
-        padding: 28px 30px;
+        border-radius: 16px;
+        padding: 22px 24px;
         box-shadow: var(--card-shadow);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        transform-style: preserve-3d;
-        transition: transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
-        animation: wcCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        transition: transform 0.18s var(--wc-ease), border-color 0.18s var(--wc-ease), box-shadow 0.18s var(--wc-ease);
     }
 
         .wc-card:nth-child(2) {
             border-left-color: var(--accent-secondary);
-            animation-delay: 80ms;
         }
 
         .wc-card::after {
@@ -176,13 +124,14 @@ title: WebCraft // Studio Web Development
             inset: 0;
             background: radial-gradient(300px circle at var(--wc-mx) var(--wc-my), var(--wc-glow), transparent 72%);
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s var(--wc-ease);
             pointer-events: none;
         }
 
         .wc-card:hover {
+            transform: translateY(-2px);
             border-color: var(--accent-primary);
-            box-shadow: 0 18px 36px -14px var(--wc-glow);
+            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
         }
 
             .wc-card:hover::after {
@@ -199,67 +148,65 @@ title: WebCraft // Studio Web Development
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
     }
 
     .wc-tag-orange {
         color: var(--accent-secondary);
-        background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-secondary) 32%, transparent);
+        background: color-mix(in srgb, var(--accent-secondary) 11%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-secondary) 26%, transparent);
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         font-weight: 800;
         padding: 4px 10px;
         border-radius: 8px;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
     }
 
     .wc-tag-accent {
         color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 32%, transparent);
+        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         font-weight: 800;
         padding: 4px 10px;
         border-radius: 8px;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
     }
 
     .wc-card h2 {
         color: var(--text-main);
         font-family: 'JetBrains Mono', monospace;
-        font-size: 1.25rem;
-        font-weight: 900;
-        margin: 0 0 10px;
-        letter-spacing: -0.4px;
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin: 0 0 8px;
+        letter-spacing: -0.02em;
     }
 
     .wc-card p {
         color: var(--text-muted);
-        font-size: 0.92rem;
-        line-height: 1.68;
+        font-size: 0.9rem;
+        line-height: 1.65;
         margin: 0;
     }
 
     .wc-cta {
         position: relative;
         overflow: hidden;
-        background: radial-gradient(500px circle at var(--wc-mx) var(--wc-my), var(--wc-glow-sec), transparent 65%), linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 11%, var(--card-bg)), var(--card-bg));
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, var(--border));
-        border-left: 5px solid var(--accent-secondary);
-        border-radius: 22px;
-        padding: 36px 28px;
+        background: radial-gradient(480px circle at var(--wc-mx) var(--wc-my), var(--wc-glow-sec), transparent 65%), color-mix(in srgb, var(--accent-primary) 7%, var(--card-bg));
+        border: 1px solid var(--border-strong);
+        border-left: 4px solid var(--accent-secondary);
+        border-radius: 18px;
+        padding: 28px 24px;
         text-align: center;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         box-shadow: var(--card-shadow);
-        animation: wcCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 140ms;
     }
 
         .wc-cta > * {
@@ -270,18 +217,18 @@ title: WebCraft // Studio Web Development
         .wc-cta h3 {
             color: var(--text-main);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.45rem;
-            font-weight: 900;
-            margin: 0 0 10px;
-            letter-spacing: -0.5px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin: 0 0 8px;
+            letter-spacing: -0.02em;
         }
 
         .wc-cta p {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             max-width: 580px;
-            margin: 0 0 22px;
-            line-height: 1.68;
+            margin: 0 0 20px;
+            line-height: 1.65;
         }
 
     .wc-btn {
@@ -289,24 +236,23 @@ title: WebCraft // Studio Web Development
         align-items: center;
         justify-content: center;
         gap: 8px;
-        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        background: var(--accent-primary);
         color: #ffffff;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         text-decoration: none;
-        padding: 12px 24px;
+        padding: 11px 20px;
         border-radius: 10px;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
-        box-shadow: 0 10px 24px -10px var(--wc-glow);
-        transition: transform 0.24s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.24s ease;
+        letter-spacing: 0.5px;
+        transition: transform 0.16s var(--wc-ease), opacity 0.16s var(--wc-ease);
     }
 
         .wc-btn:hover {
             color: #ffffff;
             transform: translateY(-2px);
-            box-shadow: 0 16px 30px -10px var(--wc-glow);
+            opacity: 0.94;
         }
 
     @media (max-width: 820px) {
@@ -317,17 +263,24 @@ title: WebCraft // Studio Web Development
 
     @media (max-width: 768px) {
         .wc-page {
-            padding: 10px 6px 24px;
+            padding: 6px 2px 20px;
         }
 
         .wc-hero {
-            padding: 26px 20px;
-            border-radius: 18px;
+            padding: 20px 18px;
+            border-radius: 14px;
         }
 
         .wc-card, .wc-cta {
-            padding: 22px 18px;
-            border-radius: 16px;
+            padding: 18px 16px;
+            border-radius: 14px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
         }
     }
 </style>
@@ -338,14 +291,14 @@ title: WebCraft // Studio Web Development
     <header class="wc-hero" id="wcHero">
         <div class="wc-hero-inner">
             <div class="wc-badge">
-                <span class="wc-dot"></span>
+                <span class="wc-dot" aria-hidden="true"></span>
                 <span>// Komercyjne Usługi Deweloperskie</span>
             </div>
             <h1 class="wc-title">
                 <span class="notranslate wc-grad" translate="no">WebCraft</span> <span class="wc-accent">//</span> <span class="notranslate" translate="no">Studio Web Development</span>
             </h1>
             <p class="wc-hero-desc">
-                <strong class="wc-text notranslate" translate="no">WebCraft</strong> to autorska platforma oraz zaawansowane środowisko tworzenia wydajnych, nowoczesnych stron i aplikacji internetowych. Skupiamy się na czystym kodzie, optymalizacji pod kątem <span class="notranslate" translate="no">SEO</span> i unikalnym designie.
+                <strong class="wc-text notranslate" translate="no">WebCraft</strong> to platforma tworzenia stron i aplikacji webowych z naciskiem na wydajność, optymalizację <span class="notranslate" translate="no">SEO</span> i czytelny interfejs.
             </p>
         </div>
     </header>
@@ -354,85 +307,77 @@ title: WebCraft // Studio Web Development
     <div class="wc-grid">
 
         <!-- BOKS 1: Strony Wizytówkowe i Portfolio -->
-        <div class="wc-card wc-tilt">
+        <section class="wc-card">
             <div>
                 <div class="wc-card-top">
                     <span class="wc-tag-orange"><span class="notranslate" translate="no">PRO</span> Wdrożenia</span>
-                    <svg class="wc-accent" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <svg class="wc-accent" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 </div>
                 <h2>
                     Strony Wizytówkowe i <span class="notranslate" translate="no">Portfolio</span>
                 </h2>
                 <p>
-                    Szybkie, responsywne i zoptymalizowane strony dla profesjonalistów, twórców oraz małych firm. Pełna kontrola nad wyglądem i najwyższe wyniki wydajności.
+                    Szybkie, responsywne strony dla twórców, specjalistów i mniejszych firm nastawione na wydajność i czytelność.
                 </p>
             </div>
-        </div>
+        </section>
 
         <!-- BOKS 2: Aplikacje Webowe -->
-        <div class="wc-card wc-tilt">
+        <section class="wc-card">
             <div>
                 <div class="wc-card-top">
                     <span class="wc-tag-accent notranslate" translate="no">SSR / SPA</span>
-                    <svg class="wc-accent" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <svg class="wc-accent" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
                 </div>
                 <h2>
                     Aplikacje Webowe (<span class="notranslate" translate="no">SPA / SSR</span>)
                 </h2>
                 <p>
-                    Dedykowane rozwiązania internetowe oparte o nowoczesne stosy technologiczne, systemy zarządzania treścią i panele administracyjne.
+                    Rozwiązania webowe oparte o nowoczesne stosy technologiczne, systemy zarządzania treścią oraz panele administracyjne.
                 </p>
             </div>
-        </div>
+        </section>
 
     </div>
 
     <!-- BANER DOLNY: Jesteś zainteresowany? -->
-    <div class="wc-cta" id="wcCta">
+    <section class="wc-cta" id="wcCta">
         <h3>
             Jesteś zainteresowany współpracą?
         </h3>
         <p>
-            Przejrzyj pełną ofertę, pakiety abonamentowe oraz szczegóły techniczne przygotowane w cenniku platformy <span class="notranslate" translate="no">WebCraft</span>.
+            Sprawdź ofertę, pakiety oraz szczegóły techniczne w cenniku platformy <span class="notranslate" translate="no">WebCraft</span>.
         </p>
         <a href="https://webcraft.devlabstudy.ovh/index.html#pricing" target="_blank" rel="noopener noreferrer" class="wc-btn">
             PRZEJRZYJ OFERTĘ // CENNIK →
         </a>
-    </div>
+    </section>
 
 </div>
 
 <script>
     (function () {
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var hero = document.getElementById('wcHero');
-        var cta = document.getElementById('wcCta');
-        var cards = [].slice.call(document.querySelectorAll('.wc-tilt'));
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hero = document.getElementById('wcHero');
+        const cta = document.getElementById('wcCta');
+        const cards = Array.from(document.querySelectorAll('.wc-card'));
 
-        [hero, cta].forEach(function (el) {
+        [hero, cta].forEach((el) => {
             if (!el || reduced) return;
-            el.addEventListener('pointermove', function (e) {
-                var r = el.getBoundingClientRect();
+            el.addEventListener('pointermove', (e) => {
+                const r = el.getBoundingClientRect();
                 el.style.setProperty('--wc-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
                 el.style.setProperty('--wc-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
             }, { passive: true });
         });
 
-        var canTilt = window.innerWidth > 768 && !reduced;
-        cards.forEach(function (card) {
-            card.addEventListener('pointermove', function (e) {
-                var r = card.getBoundingClientRect();
+        cards.forEach((card) => {
+            if (reduced) return;
+            card.addEventListener('pointermove', (e) => {
+                const r = card.getBoundingClientRect();
                 card.style.setProperty('--wc-mx', (e.clientX - r.left) + 'px');
                 card.style.setProperty('--wc-my', (e.clientY - r.top) + 'px');
-                if (canTilt) {
-                    var px = (e.clientX - r.left) / r.width - 0.5;
-                    var py = (e.clientY - r.top) / r.height - 0.5;
-                    card.style.transform = 'perspective(900px) rotateX(' + (-py * 4.5).toFixed(2) + 'deg) rotateY(' + (px * 5.5).toFixed(2) + 'deg) translateY(-3px)';
-                }
             }, { passive: true });
-            card.addEventListener('pointerleave', function () {
-                card.style.transform = '';
-            });
         });
     })();
 </script>

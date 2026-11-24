@@ -8,70 +8,27 @@ url: /benchmarks
     :root {
         --bm-mx: 50%;
         --bm-my: 35%;
-        --bm-glow-1: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        --bm-glow-2: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
-        --bm-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
-    }
-
-    @keyframes bmGridPan {
-        0% {
-            background-position: 0 0, 0 0;
-        }
-
-        100% {
-            background-position: 42px 42px, 42px 42px;
-        }
-    }
-
-    @keyframes bmPulse {
-        0%, 49% {
-            opacity: 1;
-        }
-
-        50%, 100% {
-            opacity: 0.2;
-        }
-    }
-
-    @keyframes bmCardIn {
-        0% {
-            opacity: 0;
-            transform: translateY(18px) scale(0.985);
-        }
-
-        100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+        --bm-glow-1: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        --bm-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
+        --bm-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     /* BANER HERO BENCHMARKS */
     .bm-hero {
         position: relative;
         overflow: hidden;
-        border-radius: 22px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, var(--border));
-        background: radial-gradient(520px circle at var(--bm-mx) var(--bm-my), var(--bm-glow-1), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
-        padding: 36px 38px;
-        margin-bottom: 24px;
+        border-radius: 18px;
+        border: 1px solid var(--border-strong);
+        border-left: 4px solid var(--accent-primary);
+        background: radial-gradient(520px circle at var(--bm-mx) var(--bm-my), var(--bm-glow-1), transparent 65%), var(--card-bg);
+        padding: 28px 32px;
+        margin-bottom: 20px;
         display: grid;
         grid-template-columns: minmax(0, 1.35fr) auto;
-        gap: 28px;
+        gap: 24px;
         align-items: center;
         box-shadow: var(--card-shadow);
     }
-
-        .bm-hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
-            background-size: 42px 42px;
-            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            animation: bmGridPan 18s linear infinite;
-            pointer-events: none;
-        }
 
     .bm-hero-left, .bm-hero-stats {
         position: relative;
@@ -82,7 +39,7 @@ url: /benchmarks
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         font-weight: 800;
-        letter-spacing: 1.4px;
+        letter-spacing: 0.8px;
         text-transform: uppercase;
         color: var(--accent-primary);
         display: inline-flex;
@@ -91,29 +48,25 @@ url: /benchmarks
     }
 
     .bm-dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 2px;
         background: var(--accent-secondary);
         transform: rotate(45deg);
-        animation: bmPulse 2s infinite ease-in-out;
     }
 
     .bm-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(2rem, 4.4vw, 3.35rem);
+        font-size: clamp(1.9rem, 4.4vw, 3.1rem);
         font-weight: 900;
-        letter-spacing: -1.6px;
-        line-height: 1.02;
-        margin: 12px 0;
+        letter-spacing: -0.025em;
+        line-height: 1.06;
+        margin: 10px 0;
         color: var(--text-main);
     }
 
         .bm-title span {
-            background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: var(--accent-primary);
         }
 
     .bm-lead {
@@ -126,21 +79,21 @@ url: /benchmarks
 
     .bm-hero-stats {
         display: grid;
-        grid-template-columns: repeat(2, minmax(125px, 1fr));
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
         gap: 12px;
     }
 
     .bm-stat-pill {
         background: var(--bm-well);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, var(--border));
-        border-radius: 16px;
-        padding: 16px 18px;
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        padding: 14px 16px;
         text-align: left;
     }
 
         .bm-stat-pill .num {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             font-weight: 900;
             line-height: 1;
             color: var(--accent-primary);
@@ -157,7 +110,7 @@ url: /benchmarks
             color: var(--text-muted);
             text-transform: uppercase;
             margin-top: 6px;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
         }
 
     /* PASEK FILTRÓW I WYSZUKIWARKI */
@@ -167,9 +120,9 @@ url: /benchmarks
         align-items: center;
         justify-content: space-between;
         gap: 14px;
-        padding: 14px 18px;
-        margin-bottom: 34px;
-        border-radius: 16px;
+        padding: 13px 18px;
+        margin-bottom: 28px;
+        border-radius: 14px;
         background: var(--bm-well);
         border: 1px solid var(--border);
     }
@@ -182,41 +135,39 @@ url: /benchmarks
 
     .bm-tab {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
         padding: 8px 14px;
         border-radius: 10px;
         border: 1px solid var(--border);
         background: var(--card-bg);
         color: var(--text-muted);
         cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.22, 1.35, 0.36, 1);
+        transition: color 0.16s var(--bm-ease), border-color 0.16s var(--bm-ease), background-color 0.16s var(--bm-ease);
     }
 
         .bm-tab:hover {
             border-color: var(--accent-primary);
             color: var(--text-main);
-            transform: translateY(-2px);
         }
 
         .bm-tab.is-active {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border-color: transparent;
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
             color: #ffffff;
-            box-shadow: 0 8px 20px -8px var(--bm-glow-1);
         }
 
     .bm-search-box {
         position: relative;
-        min-width: 250px;
+        min-width: 240px;
         flex: 0 1 320px;
     }
 
         .bm-search-box input {
             width: 100%;
-            padding: 9px 14px 9px 34px;
+            padding: 9px 14px 9px 32px;
             border-radius: 10px;
             border: 1px solid var(--border-strong);
             background: var(--card-bg);
@@ -224,12 +175,11 @@ url: /benchmarks
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.76rem;
             outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.16s var(--bm-ease);
         }
 
             .bm-search-box input:focus {
                 border-color: var(--accent-primary);
-                box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 14%, transparent);
             }
 
         .bm-search-box span {
@@ -246,7 +196,7 @@ url: /benchmarks
 
     /* SEKCJE KATEGORII */
     .category-section {
-        margin-bottom: 46px;
+        margin-bottom: 36px;
     }
 
         .category-section[hidden] {
@@ -255,12 +205,12 @@ url: /benchmarks
 
     .category-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         color: var(--accent-primary);
         text-transform: uppercase;
-        margin-bottom: 20px;
+        margin-bottom: 16px;
         font-weight: 800;
-        letter-spacing: 1.4px;
+        letter-spacing: 0.8px;
         display: flex;
         align-items: center;
         gap: 12px;
@@ -274,28 +224,26 @@ url: /benchmarks
             content: '';
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, color-mix(in srgb, var(--accent-primary) 35%, var(--border)), transparent);
+            background: var(--border);
         }
 
     .devices-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 20px;
+        gap: 18px;
     }
 
-    /* KARTA URZĄDZENIA — SPLIT-RAIL + 3D TILT + SPOTLIGHT */
+    /* KARTA URZĄDZENIA — SPLIT-RAIL + SPOTLIGHT */
     .device-card {
         position: relative;
         overflow: hidden;
         display: grid;
-        grid-template-columns: 6px minmax(0, 1fr);
+        grid-template-columns: 4px minmax(0, 1fr);
         background: var(--card-bg);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, var(--border));
+        border: 1px solid var(--border);
         border-radius: 16px;
         box-shadow: var(--card-shadow);
-        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-        transform-style: preserve-3d;
-        animation: bmCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        transition: transform 0.18s var(--bm-ease), border-color 0.18s var(--bm-ease), box-shadow 0.18s var(--bm-ease);
     }
 
         .device-card[hidden] {
@@ -308,13 +256,14 @@ url: /benchmarks
             inset: 0;
             background: radial-gradient(260px circle at var(--bm-mx) var(--bm-my), var(--bm-glow-1), transparent 72%);
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s var(--bm-ease);
             pointer-events: none;
         }
 
         .device-card:hover {
+            transform: translateY(-2px);
             border-color: var(--accent-primary);
-            box-shadow: 0 20px 38px -14px var(--bm-glow-1);
+            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
         }
 
             .device-card:hover::after {
@@ -322,36 +271,36 @@ url: /benchmarks
             }
 
     .device-rail {
-        background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+        background: var(--accent-primary);
     }
 
         .device-rail.mobile-rail {
-            background: linear-gradient(180deg, var(--accent-secondary), var(--accent-contrast));
+            background: var(--accent-secondary);
         }
 
     .device-body {
         position: relative;
         z-index: 2;
-        padding: 22px 24px;
+        padding: 20px 22px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 16px;
+        gap: 14px;
     }
 
     .device-head {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        gap: 12px;
+        gap: 10px;
         margin-bottom: 10px;
     }
 
     .device-name {
         font-family: 'JetBrains Mono', monospace;
-        font-weight: 900;
+        font-weight: 800;
         color: var(--text-main);
-        font-size: 1.16rem;
+        font-size: 1.12rem;
         line-height: 1.25;
     }
 
@@ -363,14 +312,14 @@ url: /benchmarks
         border-radius: 6px;
         white-space: nowrap;
         color: var(--accent-secondary);
-        background: color-mix(in srgb, var(--accent-secondary) 13%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-secondary) 32%, transparent);
+        background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-secondary) 28%, transparent);
     }
 
         .status-tag.mobile {
             color: var(--accent-primary);
-            background: color-mix(in srgb, var(--accent-primary) 13%, transparent);
-            border-color: color-mix(in srgb, var(--accent-primary) 32%, transparent);
+            background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+            border-color: color-mix(in srgb, var(--accent-primary) 28%, transparent);
         }
 
     .device-spec {
@@ -390,36 +339,37 @@ url: /benchmarks
         align-items: center;
         justify-content: center;
         gap: 8px;
-        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        background: var(--accent-primary);
         color: #ffffff;
-        padding: 11px 18px;
+        padding: 10px 16px;
         border-radius: 10px;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
-        font-size: 0.76rem;
-        letter-spacing: 0.5px;
+        font-size: 0.74rem;
+        letter-spacing: 0.4px;
         text-transform: uppercase;
         text-decoration: none;
         text-align: center;
-        transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.22s ease;
+        transition: transform 0.16s var(--bm-ease), opacity 0.16s var(--bm-ease);
     }
 
         .btn-open-test:hover {
+            color: #ffffff;
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px -8px var(--bm-glow-1);
+            opacity: 0.94;
         }
 
     .bm-empty-msg {
         display: none;
-        padding: 28px;
-        border-radius: 16px;
+        padding: 26px;
+        border-radius: 14px;
         border: 1px dashed var(--border-strong);
         background: var(--bm-well);
         text-align: center;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         color: var(--text-muted);
-        margin-bottom: 24px;
+        margin-bottom: 20px;
     }
 
         .bm-empty-msg.is-shown {
@@ -429,7 +379,8 @@ url: /benchmarks
     @media (max-width: 860px) {
         .bm-hero {
             grid-template-columns: 1fr;
-            padding: 24px 20px;
+            padding: 20px 18px;
+            border-radius: 14px;
         }
 
         .bm-search-box {
@@ -441,14 +392,21 @@ url: /benchmarks
             grid-template-columns: 1fr;
         }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
 </style>
 
 <section class="bm-hero" id="bmHero">
     <div class="bm-hero-left">
-        <span class="bm-kicker"><span class="bm-dot"></span> HARDWARE LAB // BENCHMARKS</span>
+        <span class="bm-kicker"><span class="bm-dot" aria-hidden="true"></span> <span class="notranslate" translate="no">HARDWARE LAB // BENCHMARKS</span></span>
         <h1 class="bm-title notranslate" translate="no">BENCH<span>MARKS</span></h1>
         <p class="bm-lead">
-            Baza udokumentowanych testów syntetycznych, pomiarów temperatur, poboru mocy oraz wydajności w grach i zadaniach użytkowych. Wybierz platformę, aby przejść do pełnego raportu.
+            Zestawienie testów wydajności, temperatur, poboru mocy oraz wyników w grach i zadaniach użytkowych. Wybierz platformę, aby przejść do szczegółowego raportu.
         </p>
     </div>
 
@@ -489,7 +447,7 @@ url: /benchmarks
 
         {% if site.data.komputery %}
         {% for pc in site.data.komputery %}
-        <article class="device-card bm-tilt" data-type="pc" data-search="{{ pc.title | downcase }} {{ pc.totalCost }}">
+        <article class="device-card" data-type="pc" data-search="{{ pc.title | downcase }} {{ pc.totalCost }}">
             <div class="device-rail" aria-hidden="true"></div>
             <div class="device-body">
                 <div>
@@ -498,18 +456,17 @@ url: /benchmarks
                         <span class="status-tag">[ZAKOŃCZONY]</span>
                     </div>
                     <p class="device-spec">
-                        Koszt całkowity: <strong>{{ pc.totalCost }} PLN</strong>
+                        Koszt całkowity: <strong class="notranslate" translate="no">{{ pc.totalCost }} PLN</strong>
                     </p>
                 </div>
-                <a href="{{ pc.url }}" class="btn-open-test">
+                <a href="{{ pc.url | relative_url }}" class="btn-open-test">
                     Otwórz Raport Z Testów PC →
                 </a>
             </div>
         </article>
         {% endfor %}
         {% else %}
-        <!-- FALLBACK HARDCODED -->
-        <article class="device-card bm-tilt" data-type="pc" data-search="pc #1 budget 1080p ryzen 5 1600af rx 570 4gb 16gb ddr4">
+        <article class="device-card" data-type="pc" data-search="pc #1 budget 1080p ryzen 5 1600af rx 570 4gb 16gb ddr4">
             <div class="device-rail" aria-hidden="true"></div>
             <div class="device-body">
                 <div>
@@ -517,11 +474,11 @@ url: /benchmarks
                         <span class="device-name notranslate" translate="no">PC #1: BUDGET 1080P</span>
                         <span class="status-tag">[ZAKOŃCZONY]</span>
                     </div>
-                    <p class="device-spec">
+                    <p class="device-spec notranslate" translate="no">
                         Ryzen 5 1600AF | RX 570 4GB | 16GB DDR4
                     </p>
                 </div>
-                <a href="/testy/komputery/pc-1-ryzen-rx570/" class="btn-open-test">
+                <a href="{{ '/testy/komputery/pc-1-ryzen-rx570/' | relative_url }}" class="btn-open-test">
                     Otwórz Raport Z Testów PC #1 →
                 </a>
             </div>
@@ -538,7 +495,7 @@ url: /benchmarks
 
         {% if site.data.telefony %}
         {% for phone in site.data.telefony %}
-        <article class="device-card bm-tilt" data-type="mobile" data-search="{{ phone.title | downcase }} {{ phone.cpu | downcase }} {{ phone.ram | downcase }} {{ phone.os | downcase }}">
+        <article class="device-card" data-type="mobile" data-search="{{ phone.title | downcase }} {{ phone.cpu | downcase }} {{ phone.ram | downcase }} {{ phone.os | downcase }}">
             <div class="device-rail mobile-rail" aria-hidden="true"></div>
             <div class="device-body">
                 <div>
@@ -546,19 +503,19 @@ url: /benchmarks
                         <span class="device-name notranslate" translate="no">{{ phone.title }}</span>
                         <span class="status-tag mobile">[PRZETESTOWANY]</span>
                     </div>
-                    <p class="device-spec">
+                    <p class="device-spec notranslate" translate="no">
                         {{ phone.cpu }} | {{ phone.ram }} RAM | {{ phone.os }}
                     </p>
                 </div>
-                <a href="/testy/telefony/{{ phone.id }}/" class="btn-open-test">
+                {% assign phone_path = '/testy/telefony/' | append: phone.id | append: '/' %}
+                <a href="{{ phone_path | relative_url }}" class="btn-open-test">
                     Otwórz Raport Z Testów Telefonu →
                 </a>
             </div>
         </article>
         {% endfor %}
         {% else %}
-        <!-- KARTA DLA MOTOROLA MOTO G35 5G -->
-        <article class="device-card bm-tilt" data-type="mobile" data-search="moto g35 5g unisoc t760 mali-g57 8 gb ram android 16">
+        <article class="device-card" data-type="mobile" data-search="moto g35 5g unisoc t760 mali-g57 8 gb ram android 16">
             <div class="device-rail mobile-rail" aria-hidden="true"></div>
             <div class="device-body">
                 <div>
@@ -566,11 +523,11 @@ url: /benchmarks
                         <span class="device-name notranslate" translate="no">MOTO G35 5G</span>
                         <span class="status-tag mobile">[PRZETESTOWANY]</span>
                     </div>
-                    <p class="device-spec">
+                    <p class="device-spec notranslate" translate="no">
                         Unisoc T760 | Mali-G57 | 8 GB RAM | Android 16
                     </p>
                 </div>
-                <a href="/testy/telefony/moto-g35-5g/" class="btn-open-test">
+                <a href="{{ '/testy/telefony/moto-g35-5g/' | relative_url }}" class="btn-open-test">
                     Otwórz Raport Z Testów Telefonu →
                 </a>
             </div>
@@ -582,72 +539,61 @@ url: /benchmarks
 
 <script>
     (function () {
-        var cards = [].slice.call(document.querySelectorAll('.device-card'));
-        var sections = [].slice.call(document.querySelectorAll('.category-section'));
-        var tabs = [].slice.call(document.querySelectorAll('.bm-tab'));
-        var searchInput = document.getElementById('bmSearchInput');
-        var emptyMsg = document.getElementById('bmEmptyMsg');
-        var hero = document.getElementById('bmHero');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const cards = Array.from(document.querySelectorAll('.device-card'));
+        const sections = Array.from(document.querySelectorAll('.category-section'));
+        const tabs = Array.from(document.querySelectorAll('.bm-tab'));
+        const searchInput = document.getElementById('bmSearchInput');
+        const emptyMsg = document.getElementById('bmEmptyMsg');
+        const hero = document.getElementById('bmHero');
 
-        /* AUTOMATYCZNE LICZNIKI W HERO */
-        var pcStat = document.getElementById('statPcCount');
-        var mobStat = document.getElementById('statPhoneCount');
-        if (pcStat) pcStat.textContent = cards.filter(function (c) { return c.dataset.type === 'pc'; }).length;
-        if (mobStat) mobStat.textContent = cards.filter(function (c) { return c.dataset.type === 'mobile'; }).length;
+        const pcStat = document.getElementById('statPcCount');
+        const mobStat = document.getElementById('statPhoneCount');
+        if (pcStat) pcStat.textContent = String(cards.filter((c) => c.dataset.type === 'pc').length);
+        if (mobStat) mobStat.textContent = String(cards.filter((c) => c.dataset.type === 'mobile').length);
 
-        /* POŚWIATA KURSORA I 3D TILT */
-        if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            hero.addEventListener('pointermove', function (e) {
-                var r = hero.getBoundingClientRect();
+        if (hero && !reduced) {
+            hero.addEventListener('pointermove', (e) => {
+                const r = hero.getBoundingClientRect();
                 hero.style.setProperty('--bm-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
                 hero.style.setProperty('--bm-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
             }, { passive: true });
         }
 
-        var canTilt = window.innerWidth > 860 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        cards.forEach(function (card, idx) {
-            card.style.animationDelay = (idx * 65) + 'ms';
-            card.addEventListener('pointermove', function (e) {
-                var r = card.getBoundingClientRect();
+        cards.forEach((card) => {
+            if (reduced) return;
+            card.addEventListener('pointermove', (e) => {
+                const r = card.getBoundingClientRect();
                 card.style.setProperty('--bm-mx', (e.clientX - r.left) + 'px');
                 card.style.setProperty('--bm-my', (e.clientY - r.top) + 'px');
-                if (canTilt) {
-                    var px = (e.clientX - r.left) / r.width - 0.5;
-                    var py = (e.clientY - r.top) / r.height - 0.5;
-                    card.style.transform = 'perspective(900px) rotateX(' + (-py * 4.5).toFixed(2) + 'deg) rotateY(' + (px * 5.5).toFixed(2) + 'deg) translateY(-3px)';
-                }
             }, { passive: true });
-            card.addEventListener('pointerleave', function () {
-                card.style.transform = '';
-            });
         });
 
-        /* FILTROWANIE KATEGORII + SZUKAJKA */
-        var activeType = 'all';
+        let activeType = 'all';
         function applyFilters() {
-            var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-            var visibleTotal = 0;
+            const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            let visibleTotal = 0;
 
-            cards.forEach(function (card) {
-                var matchType = activeType === 'all' || card.dataset.type === activeType;
-                var hay = (card.dataset.search || card.textContent || '').toLowerCase();
-                var matchQuery = !q || hay.indexOf(q) !== -1;
-                var show = matchType && matchQuery;
+            cards.forEach((card) => {
+                const matchType = activeType === 'all' || card.dataset.type === activeType;
+                const hay = (card.dataset.search || card.textContent || '').toLowerCase();
+                const matchQuery = !q || hay.includes(q);
+                const show = matchType && matchQuery;
                 card.hidden = !show;
                 if (show) visibleTotal++;
             });
 
-            sections.forEach(function (sec) {
-                var anyVisible = [].slice.call(sec.querySelectorAll('.device-card')).some(function (c) { return !c.hidden; });
+            sections.forEach((sec) => {
+                const anyVisible = Array.from(sec.querySelectorAll('.device-card')).some((c) => !c.hidden);
                 sec.hidden = !anyVisible;
             });
 
             if (emptyMsg) emptyMsg.classList.toggle('is-shown', visibleTotal === 0);
         }
 
-        tabs.forEach(function (tab) {
-            tab.addEventListener('click', function () {
-                tabs.forEach(function (t) { t.classList.remove('is-active'); });
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                tabs.forEach((t) => t.classList.remove('is-active'));
                 tab.classList.add('is-active');
                 activeType = tab.dataset.filter || 'all';
                 applyFilters();

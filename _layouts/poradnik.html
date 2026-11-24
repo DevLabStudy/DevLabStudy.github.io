@@ -17,6 +17,7 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
           "url": {{ site.url | append: page.url | jsonify }},
           "name": {{ page.title | jsonify }},
           "description": {{ page.description | default: 'Poradnik DevLabStudy' | jsonify }},
+          {% if page.date %}"datePublished": {{ page.date | date_to_xmlschema | jsonify }},{% endif %}
           "author": {
             "@id": "https://www.devlabstudy.ovh/#tobiasz-kajzer"
           },
@@ -59,11 +60,7 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         overflow: hidden;
         border-radius: 20px;
         border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, var(--border));
-        background: radial-gradient(
-            420px circle at var(--gh-mx, 50%) var(--gh-my, 20%),
-            color-mix(in srgb, var(--accent-primary) 13%, transparent),
-            transparent 70%
-        ), var(--card-bg);
+        background: radial-gradient( 420px circle at var(--gh-mx, 50%) var(--gh-my, 20%), color-mix(in srgb, var(--accent-primary) 13%, transparent), transparent 70% ), var(--card-bg);
         padding: 28px;
         margin-bottom: 22px;
         box-shadow: var(--card-shadow);
@@ -99,11 +96,11 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    .guide-category-badge:hover {
-        transform: translateX(3px);
-        background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        border-color: var(--accent-primary);
-    }
+        .guide-category-badge:hover {
+            transform: translateX(3px);
+            background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+            border-color: var(--accent-primary);
+        }
 
     .guide-title {
         margin: 0;
@@ -156,17 +153,17 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         white-space: nowrap;
     }
 
-    .btn-download-pdf:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px -8px color-mix(in srgb, var(--accent-primary) 55%, transparent);
-    }
+        .btn-download-pdf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -8px color-mix(in srgb, var(--accent-primary) 55%, transparent);
+        }
 
-    .btn-download-pdf svg {
-        width: 16px;
-        height: 16px;
-        stroke: currentColor;
-        flex-shrink: 0;
-    }
+        .btn-download-pdf svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            flex-shrink: 0;
+        }
 
     .guide-markdown-body {
         border-radius: 20px;
@@ -179,22 +176,22 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         overflow-wrap: break-word;
     }
 
-    .guide-markdown-body img {
-        display: block;
-        max-width: 100%;
-        height: auto;
-        margin: 18px auto;
-        border-radius: 12px;
-        border: 1px solid var(--border);
-        cursor: zoom-in;
-        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
+        .guide-markdown-body img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 18px auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            cursor: zoom-in;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
 
-    .guide-markdown-body img:hover {
-        transform: translateY(-2px);
-        border-color: var(--accent-primary);
-        box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--accent-primary) 35%, transparent);
-    }
+            .guide-markdown-body img:hover {
+                transform: translateY(-2px);
+                border-color: var(--accent-primary);
+                box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--accent-primary) 35%, transparent);
+            }
 
     .guide-table-scroll {
         width: 100%;
@@ -205,11 +202,11 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         background: var(--card-bg);
     }
 
-    .guide-table-scroll table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 0;
-    }
+        .guide-table-scroll table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
 
     .guide-sidebar {
         position: sticky;
@@ -225,20 +222,20 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         box-shadow: var(--card-shadow);
     }
 
-    .support-widget-card h3 {
-        margin: 0 0 10px 0;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.92rem;
-        font-weight: 800;
-        color: var(--text-main);
-    }
+        .support-widget-card h3 {
+            margin: 0 0 10px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
 
-    .support-widget-card p {
-        margin: 0 0 16px 0;
-        font-size: 0.86rem;
-        line-height: 1.58;
-        color: var(--text-muted);
-    }
+        .support-widget-card p {
+            margin: 0 0 16px 0;
+            font-size: 0.86rem;
+            line-height: 1.58;
+            color: var(--text-muted);
+        }
 
     .btn-patreon,
     .btn-buymeacoffee {
@@ -264,11 +261,11 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         color: #111827;
     }
 
-    .btn-patreon:hover,
-    .btn-buymeacoffee:hover {
-        transform: translateY(-2px);
-        filter: brightness(1.05);
-    }
+        .btn-patreon:hover,
+        .btn-buymeacoffee:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
 
     /* LIGHTBOX MODAL */
     .image-modal-overlay {
@@ -285,10 +282,10 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         transition: opacity 0.2s ease;
     }
 
-    .image-modal-overlay.is-open {
-        display: flex;
-        opacity: 1;
-    }
+        .image-modal-overlay.is-open {
+            display: flex;
+            opacity: 1;
+        }
 
     .image-modal-box {
         position: relative;
@@ -328,10 +325,10 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    .image-modal-close:hover {
-        transform: scale(1.06);
-        background: rgba(30, 41, 59, 0.95);
-    }
+        .image-modal-close:hover {
+            transform: scale(1.06);
+            background: rgba(30, 41, 59, 0.95);
+        }
 
     @media (max-width: 1024px) {
         .guide-page {
@@ -373,7 +370,7 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         <header class="guide-header" id="guideHeaderCard">
             <div class="guide-header-top">
                 <div class="guide-header-tag">// Baza Wiedzy <span class="notranslate" translate="no">DevLabStudy</span></div>
-                <a href="{{ '/poradniki' | relative_url }}" class="guide-category-badge" title="Zobacz wszystkie poradniki w bazie">
+                <a href="{{ '/poradniki/' | relative_url }}" class="guide-category-badge" title="Zobacz wszystkie poradniki w bazie">
                     {{ page.category | default: 'PORADNIK' | upcase }} &rarr;
                 </a>
             </div>
@@ -434,7 +431,6 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-        // Subtelna poświata kursora w nagłówku poradnika
         const headerCard = document.getElementById('guideHeaderCard');
         if (headerCard && !reduced && hasFinePointer) {
             headerCard.addEventListener('pointermove', (e) => {
@@ -447,7 +443,6 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
         const container = document.getElementById('guideContentBody');
         if (!container) return;
 
-        // Opakowanie każdej tabeli w responsywny kontener przewijania
         container.querySelectorAll('table').forEach((table) => {
             if (!table.parentElement || !table.parentElement.classList.contains('guide-table-scroll')) {
                 const wrapper = document.createElement('div');
@@ -457,7 +452,6 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
             }
         });
 
-        // Poprawa grafik w treści (lazy loading + async decode jeśli brak)
         container.querySelectorAll('img').forEach((img, index) => {
             if (!img.hasAttribute('loading') && index > 0) {
                 img.setAttribute('loading', 'lazy');
@@ -467,20 +461,22 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
             }
         });
 
-        // Obsługa powiększania zdjęć (LightBox po kliknięciu)
         const modal = document.getElementById('imageModal');
         const modalImg = document.getElementById('modalImage');
         const closeBtn = document.getElementById('closeImageModal');
+        let lastFocusedImg = null;
 
         if (!modal || !modalImg) return;
 
         const openModal = (img) => {
+            lastFocusedImg = img;
             modalImg.src = img.currentSrc || img.src;
             modalImg.alt = img.alt || 'Zrzut ekranu poradnika';
             modal.hidden = false;
             requestAnimationFrame(() => {
                 modal.classList.add('is-open');
             });
+            if (closeBtn) closeBtn.focus();
         };
 
         const closeModal = () => {
@@ -489,6 +485,10 @@ keywords: Tobiasz Kajzer, DevLabStudy, poradnik, homelab, Proxmox VE
                 if (!modal.classList.contains('is-open')) {
                     modal.hidden = true;
                     modalImg.removeAttribute('src');
+                    if (lastFocusedImg && typeof lastFocusedImg.focus === 'function') {
+                        lastFocusedImg.focus();
+                    }
+                    lastFocusedImg = null;
                 }
             }, 180);
         };

@@ -7,73 +7,28 @@ title: HomeLab Inventory
     :root {
         --hl-mx: 50%;
         --hl-my: 30%;
-        --hl-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        --hl-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
-        --hl-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
-    }
-
-    @keyframes hlGridPan {
-        0% {
-            background-position: 0 0, 0 0;
-        }
-
-        100% {
-            background-position: 44px 44px, 44px 44px;
-        }
-    }
-
-    @keyframes hlPulse {
-        0%, 49% {
-            opacity: 1;
-        }
-
-        50%, 100% {
-            opacity: 0.2;
-        }
-    }
-
-    @keyframes hlCardIn {
-        0% {
-            opacity: 0;
-            transform: translateY(18px) scale(0.985);
-        }
-
-        100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+        --hl-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        --hl-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
+        --hl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     /* HERO NAGŁÓWEK */
     .hero-homelab {
         position: relative;
         overflow: hidden;
-        background: radial-gradient(540px circle at var(--hl-mx) var(--hl-my), var(--hl-glow), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
-        border-left: 5px solid var(--accent-primary);
-        border-radius: 22px;
-        padding: 34px 36px;
-        margin-bottom: 24px;
+        background: radial-gradient(520px circle at var(--hl-mx) var(--hl-my), var(--hl-glow), transparent 65%), var(--card-bg);
+        border: 1px solid var(--border-strong);
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 18px;
+        padding: 28px 32px;
+        margin-bottom: 20px;
         box-shadow: var(--card-shadow);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
+        gap: 20px;
         flex-wrap: wrap;
-        animation: hlCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
-        .hero-homelab::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            animation: hlGridPan 18s linear infinite;
-            pointer-events: none;
-        }
 
     .hero-text {
         position: relative;
@@ -90,38 +45,39 @@ title: HomeLab Inventory
         font-weight: 800;
         color: var(--accent-primary);
         text-transform: uppercase;
-        letter-spacing: 1.2px;
+        letter-spacing: 0.8px;
         margin-bottom: 8px;
     }
 
     .hl-dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 2px;
         background: var(--accent-secondary);
         transform: rotate(45deg);
-        animation: hlPulse 2s infinite ease-in-out;
     }
 
     .hero-homelab h2 {
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.9rem, 4.4vw, 2.9rem);
-        margin: 0 0 10px 0;
-        background: linear-gradient(125deg, var(--text-main) 25%, var(--accent-primary) 65%, var(--accent-secondary) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+        margin: 0 0 8px 0;
+        color: var(--text-main);
         font-weight: 900;
-        letter-spacing: -1.4px;
+        letter-spacing: -0.025em;
         line-height: 1.08;
     }
 
+        .hero-homelab h2 span {
+            color: var(--accent-primary);
+        }
+
     .hero-homelab p {
         color: var(--accent-secondary);
-        font-size: 0.9rem;
+        font-size: 0.86rem;
         font-family: 'JetBrains Mono', monospace;
         margin: 0;
         font-weight: 700;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.4px;
     }
 
     .hl-stats-strip {
@@ -134,7 +90,7 @@ title: HomeLab Inventory
 
     .hl-stat-box {
         background: var(--hl-well);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, var(--border));
+        border: 1px solid var(--border-strong);
         border-radius: 14px;
         padding: 12px 16px;
         font-family: 'JetBrains Mono', monospace;
@@ -143,7 +99,7 @@ title: HomeLab Inventory
 
         .hl-stat-box b {
             display: block;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 900;
             line-height: 1;
             color: var(--accent-primary);
@@ -168,9 +124,9 @@ title: HomeLab Inventory
         align-items: center;
         justify-content: space-between;
         gap: 14px;
-        padding: 14px 18px;
+        padding: 13px 18px;
         margin-bottom: 18px;
-        border-radius: 16px;
+        border-radius: 14px;
         background: var(--hl-well);
         border: 1px solid var(--border);
     }
@@ -181,7 +137,7 @@ title: HomeLab Inventory
         font-weight: 800;
         color: var(--text-muted);
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.5px;
     }
 
     .hl-search-wrap {
@@ -212,24 +168,23 @@ title: HomeLab Inventory
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.76rem;
         outline: none;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        transition: border-color 0.16s var(--hl-ease);
     }
 
         .hl-search-input:focus {
             border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
         }
 
     .section-title {
         font-family: 'JetBrains Mono', monospace;
         color: var(--text-main);
         border-left: 4px solid var(--accent-secondary);
-        padding-left: 15px;
-        margin: 44px 0 22px 0;
-        font-size: 1.2rem;
-        font-weight: 900;
+        padding-left: 14px;
+        margin: 36px 0 18px 0;
+        font-size: 1.12rem;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 1px;
+        letter-spacing: 0.8px;
         display: flex;
         align-items: center;
         gap: 12px;
@@ -239,7 +194,7 @@ title: HomeLab Inventory
             content: "";
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, color-mix(in srgb, var(--accent-secondary) 38%, var(--border)), transparent);
+            background: var(--border);
         }
 
         .section-title[hidden] {
@@ -249,15 +204,15 @@ title: HomeLab Inventory
     .nodes-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 20px;
-        margin-bottom: 26px;
+        gap: 18px;
+        margin-bottom: 24px;
     }
 
         .nodes-grid[hidden] {
             display: none;
         }
 
-    /* KARTA WĘZŁA — SPLIT-RAIL + 3D TILT + POŚWIATA */
+    /* KARTA WĘZŁA — SPLIT-RAIL + POŚWIATA */
     .node-card {
         position: relative;
         overflow: hidden;
@@ -265,11 +220,9 @@ title: HomeLab Inventory
         border: 1px solid var(--border);
         border-radius: 16px;
         display: grid;
-        grid-template-columns: 5px minmax(0, 1fr);
-        transition: transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+        grid-template-columns: 4px minmax(0, 1fr);
+        transition: transform 0.18s var(--hl-ease), border-color 0.18s var(--hl-ease), box-shadow 0.18s var(--hl-ease);
         box-shadow: var(--card-shadow);
-        transform-style: preserve-3d;
-        animation: hlCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
         .node-card[hidden] {
@@ -282,13 +235,14 @@ title: HomeLab Inventory
             inset: 0;
             background: radial-gradient(260px circle at var(--hl-mx) var(--hl-my), var(--hl-glow), transparent 72%);
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s var(--hl-ease);
             pointer-events: none;
         }
 
         .node-card:hover {
+            transform: translateY(-2px);
             border-color: var(--accent-primary);
-            box-shadow: 0 18px 34px -14px var(--hl-glow);
+            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
         }
 
             .node-card:hover::after {
@@ -296,13 +250,17 @@ title: HomeLab Inventory
             }
 
     .node-rail {
-        background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+        background: var(--accent-primary);
+    }
+
+    .node-card:nth-child(even) .node-rail {
+        background: var(--accent-secondary);
     }
 
     .node-body {
         position: relative;
         z-index: 2;
-        padding: 24px 26px;
+        padding: 20px 22px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -312,15 +270,15 @@ title: HomeLab Inventory
     /* Status Badge */
     .status-badge {
         position: absolute;
-        top: 22px;
-        right: 22px;
+        top: 18px;
+        right: 18px;
         background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
         color: var(--accent-primary);
-        padding: 5px 11px;
+        padding: 4px 10px;
         border-radius: 999px;
         font-weight: 800;
         font-size: 0.68rem;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
         text-transform: uppercase;
         font-family: 'JetBrains Mono', monospace;
     }
@@ -328,36 +286,36 @@ title: HomeLab Inventory
         .status-badge.inactive {
             background: color-mix(in srgb, var(--accent-contrast) 11%, transparent);
             color: var(--accent-contrast);
-            border-color: color-mix(in srgb, var(--accent-contrast) 28%, transparent);
+            border-color: color-mix(in srgb, var(--accent-contrast) 26%, transparent);
         }
 
         .status-badge.migration {
-            background: rgba(245, 158, 11, 0.12);
-            color: #f59e0b;
-            border-color: rgba(245, 158, 11, 0.28);
+            background: rgba(217, 119, 6, 0.12);
+            color: #d97706;
+            border-color: rgba(217, 119, 6, 0.28);
         }
 
         .status-badge.mobile {
             background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
             color: var(--accent-secondary);
-            border-color: color-mix(in srgb, var(--accent-secondary) 30%, transparent);
+            border-color: color-mix(in srgb, var(--accent-secondary) 28%, transparent);
         }
 
         .status-badge.phone {
-            background: rgba(168, 85, 247, 0.12);
-            color: #c084fc;
-            border-color: rgba(168, 85, 247, 0.28);
+            background: rgba(147, 51, 234, 0.12);
+            color: #9333ea;
+            border-color: rgba(147, 51, 234, 0.28);
         }
 
     .node-name {
-        font-size: 1.12rem;
+        font-size: 1.08rem;
         font-weight: 800;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
         display: block;
         padding-right: 92px;
         color: var(--text-main);
         font-family: 'JetBrains Mono', monospace;
-        letter-spacing: -0.4px;
+        letter-spacing: -0.02em;
         line-height: 1.3;
     }
 
@@ -365,10 +323,10 @@ title: HomeLab Inventory
         display: flex;
         align-items: baseline;
         gap: 10px;
-        margin-bottom: 9px;
-        padding-bottom: 9px;
+        margin-bottom: 8px;
+        padding-bottom: 8px;
         border-bottom: 1px dashed var(--border);
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         font-family: 'JetBrains Mono', monospace;
         color: var(--text-main);
     }
@@ -390,38 +348,36 @@ title: HomeLab Inventory
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        margin-top: 18px;
-        padding: 8px 15px;
-        background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
+        margin-top: 16px;
+        padding: 8px 14px;
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
         color: var(--accent-primary);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
         border-radius: 8px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         font-weight: 800;
         text-decoration: none;
-        text-align: center;
-        transition: all 0.22s cubic-bezier(0.22, 1.35, 0.36, 1);
+        transition: transform 0.16s var(--hl-ease), background-color 0.16s var(--hl-ease), color 0.16s var(--hl-ease);
         align-self: flex-start;
     }
 
         .card-btn:hover {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border-color: transparent;
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
             color: #ffffff;
             transform: translateX(3px);
-            box-shadow: 0 8px 18px -8px var(--hl-glow);
         }
 
     .hl-empty {
         display: none;
-        padding: 28px;
-        border-radius: 16px;
+        padding: 24px;
+        border-radius: 14px;
         border: 1px dashed var(--border-strong);
         background: var(--hl-well);
         text-align: center;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         color: var(--text-muted);
     }
 
@@ -431,8 +387,8 @@ title: HomeLab Inventory
 
     @media (max-width: 768px) {
         .hero-homelab {
-            padding: 24px 20px;
-            border-radius: 18px;
+            padding: 20px 18px;
+            border-radius: 14px;
         }
 
         .hl-search-wrap {
@@ -445,14 +401,21 @@ title: HomeLab Inventory
         }
 
         .node-body {
-            padding: 20px 18px;
+            padding: 18px 16px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
         }
     }
 </style>
 
 <section class="hero-homelab" id="hlHero">
     <div class="hero-text">
-        <span class="hl-kicker"><span class="hl-dot"></span> RACK, COMPUTE, MOBILE &amp; CLOUD</span>
+        <span class="hl-kicker"><span class="hl-dot" aria-hidden="true"></span> RACK, COMPUTE, MOBILE &amp; CLOUD</span>
         <h2>Infrastructure &amp; <span class="notranslate" translate="no">HomeLab</span></h2>
         <p class="notranslate" translate="no">&gt;_ Current Network Backbone, Compute Nodes &amp; Cloud</p>
     </div>
@@ -482,7 +445,7 @@ title: HomeLab Inventory
 
 <h3 class="section-title notranslate" translate="no">Rack 19" Main Cabinet</h3>
 <div class="nodes-grid">
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -492,10 +455,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Main Gateway / RouterOS</span></div>
                 <div class="spec-line"><span class="spec-label">Ports:</span><span class="notranslate" translate="no">5x 1GbE / Hardware Crypto</span></div>
             </div>
-            <a href="/hardware/mikrotik-hex-gr3/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/mikrotik-hex-gr3/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -505,10 +468,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">PoE Budget:</span><span class="notranslate" translate="no">250W (IEEE 802.3af/at)</span></div>
                 <div class="spec-line"><span class="spec-label">Uplinks:</span><span class="notranslate" translate="no">2x 1GbE Combo + 2x SFP</span></div>
             </div>
-            <a href="/hardware/lanberg-rsge-24p/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/lanberg-rsge-24p/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -517,14 +480,14 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Compact Access / VLAN Switch</span></div>
                 <div class="spec-line"><span class="spec-label">Features:</span><span class="notranslate" translate="no">LAN Base IOS (Fanless)</span></div>
             </div>
-            <a href="/hardware/cisco-catalyst-2960c/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/cisco-catalyst-2960c/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
 </div>
 
 <h3 class="section-title notranslate" translate="no">Rack 10" Auxiliary Wall Cabinet</h3>
 <div class="nodes-grid">
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -533,10 +496,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Auxiliary 10" Cabinet Switch</span></div>
                 <div class="spec-line"><span class="spec-label">Ports:</span><span class="notranslate" translate="no">8x 1GbE</span></div>
             </div>
-            <a href="/hardware/fujitsu-futro-s520-1/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/lanberg-8port-10/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -546,10 +509,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">RAM:</span><span class="notranslate" translate="no">4GB DDR3L</span></div>
                 <div class="spec-line"><span class="spec-label">Location:</span><span class="notranslate" translate="no">10" Wall Cabinet Node</span></div>
             </div>
-            <a href="/hardware/fujitsu-futro-s520-1/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/fujitsu-futro-s520-1/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -559,10 +522,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">RAM:</span><span class="notranslate" translate="no">4GB DDR3L</span></div>
                 <div class="spec-line"><span class="spec-label">Location:</span><span class="notranslate" translate="no">10" Wall Cabinet Node</span></div>
             </div>
-            <a href="/hardware/fujitsu-futro-s520-2/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/fujitsu-futro-s520-2/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -572,14 +535,14 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Uplink:</span><span class="notranslate" translate="no">Lanberg 8-Port Switch (10")</span></div>
                 <div class="spec-line"><span class="spec-label">Standard:</span><span class="notranslate" translate="no">AC1200 Dual-Band</span></div>
             </div>
-            <a href="/hardware/tp-link-archer-c6-alt/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/tp-link-archer-c6-alt/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
 </div>
 
 <h3 class="section-title notranslate" translate="no">Rack 10" Open-Rack Cabinets (2x 6U)</h3>
 <div class="nodes-grid">
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -588,10 +551,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Auxiliary Switch (Open-Rack 10" #1)</span></div>
                 <div class="spec-line"><span class="spec-label">Ports:</span><span class="notranslate" translate="no">8x 1GbE</span></div>
             </div>
-            <a href="/hardware/lanberg-8port-open1/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/lanberg-8port-open1/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -600,10 +563,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Auxiliary Switch (Open-Rack 10" #2)</span></div>
                 <div class="spec-line"><span class="spec-label">Ports:</span><span class="notranslate" translate="no">8x 1GbE</span></div>
             </div>
-            <a href="/hardware/lanberg-8port-open2/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/lanberg-8port-open2/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -614,14 +577,14 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Proxmox VE Node #1</span></div>
                 <div class="spec-line"><span class="spec-label">Location:</span><span class="notranslate" translate="no">Open-Rack 10" #2 Node</span></div>
             </div>
-            <a href="/hardware/intel-nuc/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/intel-nuc/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
 </div>
 
 <h3 class="section-title notranslate" translate="no">Wireless Access Points &amp; Peripherals</h3>
 <div class="nodes-grid">
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -631,10 +594,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Uplink:</span><span class="notranslate" translate="no">Lanberg 24-Port Core Switch</span></div>
                 <div class="spec-line"><span class="spec-label">Standard:</span><span class="notranslate" translate="no">AC1200 Dual-Band</span></div>
             </div>
-            <a href="/hardware/tp-link-archer-c6/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/tp-link-archer-c6/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -643,10 +606,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">OS:</span><span class="notranslate" translate="no">Factory / OpenWrt</span></div>
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Secondary / Mobile Lab Wi-Fi</span></div>
             </div>
-            <a href="/hardware/tp-link-wr1043nd/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/tp-link-wr1043nd/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -655,14 +618,14 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Network Inkjet Printer</span></div>
                 <div class="spec-line"><span class="spec-label">Conn:</span><span class="notranslate" translate="no">LAN / Wi-Fi</span></div>
             </div>
-            <a href="/hardware/canon-ts705a/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/canon-ts705a/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
 </div>
 
 <h3 class="section-title notranslate" translate="no">Compute Layer (Desk Nodes &amp; Workstations)</h3>
 <div class="nodes-grid">
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -673,10 +636,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Storage:</span><span class="notranslate" translate="no">ADATA SU900 SSD (MLC)</span></div>
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Proxmox VE Node #2 (24/7)</span></div>
             </div>
-            <a href="/hardware/dell-vostro-sff/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/dell-vostro-sff/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -687,10 +650,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Storage:</span><span class="notranslate" translate="no">256GB SSD + 1TB HDD</span></div>
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Proxmox VE Node #3</span></div>
             </div>
-            <a href="/hardware/hp-8200-usdt/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/hp-8200-usdt/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -701,10 +664,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Storage:</span><span class="notranslate" translate="no">320GB HDD</span></div>
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Service Workstation</span></div>
             </div>
-            <a href="/hardware/hp-6300-diagnostyka/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/hp-6300-diagnostyka/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -714,10 +677,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Cooling:</span><span class="notranslate" translate="no">5V USB Fan Pad Assisted</span></div>
                 <div class="spec-line"><span class="spec-label">Location:</span><span class="notranslate" translate="no">Desk Node (24/7 Passive/Active)</span></div>
             </div>
-            <a href="/hardware/fujitsu-futro-s720/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/fujitsu-futro-s720/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -727,14 +690,14 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">RAM:</span><span class="notranslate" translate="no">16GB DDR4</span></div>
                 <div class="spec-line"><span class="spec-label">GPU:</span><span class="notranslate" translate="no">Radeon RX 7600 8GB</span></div>
             </div>
-            <a href="/hardware/gamingowy-host/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/gamingowy-host/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
 </div>
 
 <h3 class="section-title notranslate" translate="no">Mobile Devices &amp; Test Lab</h3>
 <div class="nodes-grid">
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -744,10 +707,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">SIM 1:</span><span class="notranslate" translate="no">T-Mobile Physical SIM</span></div>
                 <div class="spec-line"><span class="spec-label">SIM 2:</span><span class="notranslate" translate="no">Play eSIM</span></div>
             </div>
-            <a href="/hardware/motorola-g35-5g/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/motorola-g35-5g/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -757,10 +720,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Services:</span><span class="notranslate" translate="no">FRP, Uptime Kuma</span></div>
                 <div class="spec-line"><span class="spec-label">Type:</span><span class="notranslate" translate="no">ARM64 Architecture</span></div>
             </div>
-            <a href="/hardware/nokia-8-sirocco/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/nokia-8-sirocco/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -769,10 +732,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Storage:</span><span class="notranslate" translate="no">32GB MicroSD</span></div>
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Legacy Lab</span></div>
             </div>
-            <a href="/hardware/samsung-galaxy-s5-neo/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/samsung-galaxy-s5-neo/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -781,10 +744,10 @@ title: HomeLab Inventory
                 <div class="spec-line"><span class="spec-label">Storage:</span><span class="notranslate" translate="no">32GB MicroSD</span></div>
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Legacy Lab</span></div>
             </div>
-            <a href="/hardware/samsung-galaxy-s5/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/samsung-galaxy-s5/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -792,10 +755,10 @@ title: HomeLab Inventory
                 <span class="node-name notranslate" translate="no">Samsung Galaxy S4</span>
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Legacy Lab</span></div>
             </div>
-            <a href="/hardware/samsung-galaxy-s4/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/samsung-galaxy-s4/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -803,10 +766,10 @@ title: HomeLab Inventory
                 <span class="node-name notranslate" translate="no">HTC Desire 510</span>
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Legacy Lab</span></div>
             </div>
-            <a href="/hardware/htc-desire-510/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/htc-desire-510/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -814,14 +777,14 @@ title: HomeLab Inventory
                 <span class="node-name notranslate" translate="no">HTC One M9e</span>
                 <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Legacy Lab</span></div>
             </div>
-            <a href="/hardware/htc-one-m9e/" class="card-btn">Szczegóły urządzenia →</a>
+            <a href="{{ '/hardware/htc-one-m9e/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
         </div>
     </div>
 </div>
 
 <h3 class="section-title notranslate" translate="no">Cloud Infrastructure</h3>
 <div class="nodes-grid">
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -832,7 +795,7 @@ title: HomeLab Inventory
             </div>
         </div>
     </div>
-    <div class="node-card hl-tilt">
+    <div class="node-card">
         <div class="node-rail" aria-hidden="true"></div>
         <div class="node-body">
             <div>
@@ -847,66 +810,57 @@ title: HomeLab Inventory
 
 <script>
     (function () {
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var hero = document.getElementById('hlHero');
-        var cards = [].slice.call(document.querySelectorAll('.node-card'));
-        var grids = [].slice.call(document.querySelectorAll('.nodes-grid'));
-        var searchInput = document.getElementById('hlSearchInput');
-        var emptyEl = document.getElementById('hlEmpty');
-        var totalEl = document.getElementById('hlTotalNodes');
-        var visibleEl = document.getElementById('hlVisibleNodes');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hero = document.getElementById('hlHero');
+        const cards = Array.from(document.querySelectorAll('.node-card'));
+        const grids = Array.from(document.querySelectorAll('.nodes-grid'));
+        const searchInput = document.getElementById('hlSearchInput');
+        const emptyEl = document.getElementById('hlEmpty');
+        const totalEl = document.getElementById('hlTotalNodes');
+        const visibleEl = document.getElementById('hlVisibleNodes');
 
-        if (totalEl) totalEl.textContent = cards.length;
-        if (visibleEl) visibleEl.textContent = cards.length;
+        if (totalEl) totalEl.textContent = String(cards.length);
+        if (visibleEl) visibleEl.textContent = String(cards.length);
 
         if (hero && !reduced) {
-            hero.addEventListener('pointermove', function (e) {
-                var r = hero.getBoundingClientRect();
+            hero.addEventListener('pointermove', (e) => {
+                const r = hero.getBoundingClientRect();
                 hero.style.setProperty('--hl-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
                 hero.style.setProperty('--hl-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
             }, { passive: true });
         }
 
-        var canTilt = window.innerWidth > 768 && !reduced;
-        cards.forEach(function (card, idx) {
-            card.style.animationDelay = Math.min(idx * 40, 480) + 'ms';
-            card.addEventListener('pointermove', function (e) {
-                var r = card.getBoundingClientRect();
+        cards.forEach((card) => {
+            if (reduced) return;
+            card.addEventListener('pointermove', (e) => {
+                const r = card.getBoundingClientRect();
                 card.style.setProperty('--hl-mx', (e.clientX - r.left) + 'px');
                 card.style.setProperty('--hl-my', (e.clientY - r.top) + 'px');
-                if (canTilt) {
-                    var px = (e.clientX - r.left) / r.width - 0.5;
-                    var py = (e.clientY - r.top) / r.height - 0.5;
-                    card.style.transform = 'perspective(900px) rotateX(' + (-py * 4).toFixed(2) + 'deg) rotateY(' + (px * 5).toFixed(2) + 'deg) translateY(-4px)';
-                }
             }, { passive: true });
-            card.addEventListener('pointerleave', function () {
-                card.style.transform = '';
-            });
         });
 
         if (searchInput) {
-            searchInput.addEventListener('input', function () {
-                var q = (searchInput.value || '').trim().toLowerCase();
-                var shown = 0;
+            searchInput.addEventListener('input', () => {
+                const q = (searchInput.value || '').trim().toLowerCase();
+                let shown = 0;
 
-                cards.forEach(function (card) {
-                    var hay = (card.textContent || '').toLowerCase();
-                    var match = !q || hay.indexOf(q) !== -1;
+                cards.forEach((card) => {
+                    const hay = (card.textContent || '').toLowerCase();
+                    const match = !q || hay.includes(q);
                     card.hidden = !match;
                     if (match) shown++;
                 });
 
-                grids.forEach(function (grid) {
-                    var anyCard = [].slice.call(grid.querySelectorAll('.node-card')).some(function (c) { return !c.hidden; });
+                grids.forEach((grid) => {
+                    const anyCard = Array.from(grid.querySelectorAll('.node-card')).some((c) => !c.hidden);
                     grid.hidden = !anyCard;
-                    var title = grid.previousElementSibling;
+                    const title = grid.previousElementSibling;
                     if (title && title.classList && title.classList.contains('section-title')) {
                         title.hidden = !anyCard;
                     }
                 });
 
-                if (visibleEl) visibleEl.textContent = shown;
+                if (visibleEl) visibleEl.textContent = String(shown);
                 if (emptyEl) emptyEl.classList.toggle('is-shown', shown === 0);
             });
         }

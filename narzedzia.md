@@ -7,29 +7,14 @@ title: "DevLab NetTools & Hub"
     :root {
         --nt-mx: 50%;
         --nt-my: 30%;
-        --nt-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        --nt-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
-        --nt-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
-    }
-
-    @keyframes ntGridPan {
-        0% { background-position: 0 0, 0 0; }
-        100% { background-position: 44px 44px, 44px 44px; }
-    }
-
-    @keyframes ntPulse {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0.2; }
-    }
-
-    @keyframes ntCardIn {
-        0% { opacity: 0; transform: translateY(18px) scale(0.985); }
-        100% { opacity: 1; transform: translateY(0) scale(1); }
+        --nt-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        --nt-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
+        --nt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .dashboard {
         max-width: 1400px !important;
-        padding: 28px 20px 56px !important;
+        padding: 20px 16px 48px !important;
     }
 
     /* NAGŁÓWEK NARZĘDZI */
@@ -37,30 +22,15 @@ title: "DevLab NetTools & Hub"
         position: relative;
         overflow: hidden;
         background:
-            radial-gradient(540px circle at var(--nt-mx) var(--nt-my), var(--nt-glow), transparent 62%),
-            linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
-        border-left: 5px solid var(--accent-primary);
-        border-radius: 22px;
-        padding: 32px 36px;
+            radial-gradient(520px circle at var(--nt-mx) var(--nt-my), var(--nt-glow), transparent 65%),
+            var(--card-bg);
+        border: 1px solid var(--border-strong);
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 18px;
+        padding: 26px 30px;
         margin-bottom: 10px;
         box-shadow: var(--card-shadow);
-        animation: ntCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
-        .blog-header::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px),
-                linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            animation: ntGridPan 18s linear infinite;
-            pointer-events: none;
-        }
 
     .blog-header-inner {
         position: relative;
@@ -75,52 +45,48 @@ title: "DevLab NetTools & Hub"
         font-size: 0.72rem;
         color: var(--accent-primary);
         text-transform: uppercase;
-        letter-spacing: 1.8px;
+        letter-spacing: 0.8px;
         font-weight: 800;
-        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
         padding: 5px 12px;
         border-radius: 999px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
     }
 
     .nt-dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 2px;
         background: var(--accent-secondary);
         transform: rotate(45deg);
-        animation: ntPulse 2s infinite ease-in-out;
     }
 
     .blog-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+        font-size: clamp(1.8rem, 4vw, 2.75rem);
         font-weight: 900;
         color: var(--text-main);
-        margin: 14px 0 8px 0;
-        letter-spacing: -1.2px;
-        line-height: 1.08;
+        margin: 12px 0 8px 0;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
     }
 
         .blog-title span {
-            background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: var(--accent-primary);
         }
 
     .blog-subtitle {
         color: var(--text-muted);
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-family: 'JetBrains Mono', monospace;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
     }
 
     .tools-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 24px;
-        margin-top: 24px;
+        gap: 20px;
+        margin-top: 20px;
     }
 
     @media (max-width: 1024px) {
@@ -132,37 +98,35 @@ title: "DevLab NetTools & Hub"
     .tool-card {
         position: relative;
         overflow: hidden;
-        background: var(--card-bg, #0c101a);
-        border: 1px solid var(--border, rgba(37, 99, 235, 0.2));
+        background: var(--card-bg);
+        border: 1px solid var(--border);
         border-left: 4px solid var(--accent-primary);
-        border-radius: 20px;
-        box-shadow: var(--card-shadow, 0 4px 20px -2px rgba(15, 23, 42, 0.08));
-        padding: 28px 30px;
+        border-radius: 16px;
+        box-shadow: var(--card-shadow);
+        padding: 22px 24px;
         display: flex;
         flex-direction: column;
-        gap: 18px;
-        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1);
-        animation: ntCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        gap: 15px;
+        transition: border-color 0.18s var(--nt-ease), box-shadow 0.18s var(--nt-ease);
     }
 
-        .tool-card:nth-child(2) {
+        .tool-card:nth-child(even) {
             border-left-color: var(--accent-secondary);
-            animation-delay: 80ms;
         }
 
         .tool-card::after {
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(320px circle at var(--nt-mx) var(--nt-my), var(--nt-glow), transparent 72%);
+            background: radial-gradient(300px circle at var(--nt-mx) var(--nt-my), var(--nt-glow), transparent 72%);
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s var(--nt-ease);
             pointer-events: none;
         }
 
         .tool-card:hover {
             border-color: var(--accent-primary);
-            box-shadow: 0 20px 38px -14px var(--nt-glow);
+            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
         }
 
             .tool-card:hover::after {
@@ -176,8 +140,8 @@ title: "DevLab NetTools & Hub"
 
     .tool-header h3 {
         color: var(--text-main);
-        font-size: 1.25rem;
-        font-weight: 900;
+        font-size: 1.16rem;
+        font-weight: 800;
         margin: 0 0 6px 0;
         font-family: 'JetBrains Mono', monospace;
     }
@@ -193,34 +157,33 @@ title: "DevLab NetTools & Hub"
     .tool-form-group {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 7px;
     }
 
     .tool-label {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         font-weight: 800;
         color: var(--accent-primary);
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
     }
 
     .tool-input, .tool-select {
         background: var(--nt-well);
         border: 1px solid var(--border-strong);
         color: var(--text-main);
-        padding: 11px 14px;
+        padding: 10px 13px;
         border-radius: 10px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.85rem;
+        font-size: 0.84rem;
         outline: none;
-        transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        transition: border-color 0.16s var(--nt-ease), background-color 0.16s var(--nt-ease);
     }
 
         .tool-input:focus, .tool-select:focus {
             background: var(--card-bg);
             border-color: var(--accent-primary);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 16%, transparent);
         }
 
     .nt-len-presets {
@@ -240,13 +203,12 @@ title: "DevLab NetTools & Hub"
         background: var(--nt-well);
         color: var(--text-muted);
         cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.22, 1.35, 0.36, 1);
+        transition: color 0.16s var(--nt-ease), border-color 0.16s var(--nt-ease);
     }
 
         .nt-preset-btn:hover {
             border-color: var(--accent-primary);
             color: var(--accent-primary);
-            transform: translateY(-1px);
         }
 
     .nt-btn-row {
@@ -256,45 +218,40 @@ title: "DevLab NetTools & Hub"
     }
 
     .tool-btn {
-        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        background: var(--accent-primary);
         color: #ffffff;
         border: none;
-        padding: 12px 18px;
+        padding: 11px 16px;
         border-radius: 10px;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
-        font-size: 0.78rem;
-        letter-spacing: 0.5px;
+        font-size: 0.76rem;
+        letter-spacing: 0.4px;
         cursor: pointer;
         text-transform: uppercase;
-        transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.22s ease;
-        box-shadow: 0 8px 20px -10px var(--nt-glow);
+        transition: transform 0.16s var(--nt-ease), opacity 0.16s var(--nt-ease);
     }
 
         .tool-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 14px 26px -10px var(--nt-glow);
-        }
-
-        .tool-btn:active {
-            transform: scale(0.99);
+            opacity: 0.94;
         }
 
         .tool-btn.secondary {
             background: var(--nt-well);
             color: var(--text-main);
             border: 1px solid var(--border-strong);
-            box-shadow: none;
         }
 
             .tool-btn.secondary:hover {
                 border-color: var(--accent-primary);
                 color: var(--accent-primary);
+                opacity: 1;
             }
 
             .tool-btn.secondary.is-copied {
-                background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-                border-color: transparent;
+                background: var(--accent-primary);
+                border-color: var(--accent-primary);
                 color: #ffffff;
             }
 
@@ -302,12 +259,12 @@ title: "DevLab NetTools & Hub"
         background: var(--nt-well);
         border: 1px solid var(--border);
         border-radius: 12px;
-        padding: 16px 18px;
+        padding: 14px 16px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 7px;
     }
 
     .result-row {
@@ -316,7 +273,7 @@ title: "DevLab NetTools & Hub"
         align-items: center;
         gap: 12px;
         border-bottom: 1px dashed var(--border);
-        padding-bottom: 7px;
+        padding-bottom: 6px;
     }
 
         .result-row:last-child {
@@ -335,32 +292,47 @@ title: "DevLab NetTools & Hub"
         word-break: break-word;
     }
 
+    .tool-error {
+        color: #dc2626;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        font-weight: 700;
+        min-height: 18px;
+    }
+
     @media (max-width: 768px) {
         .dashboard {
-            padding: 16px 12px 40px !important;
+            padding: 14px 10px 36px !important;
         }
 
         .blog-header {
-            padding: 24px 20px;
-            border-radius: 18px;
+            padding: 20px 18px;
+            border-radius: 14px;
         }
 
         .tool-card {
-            padding: 22px 18px;
-            border-radius: 16px;
+            padding: 18px 16px;
+            border-radius: 14px;
         }
 
         .nt-btn-row {
             grid-template-columns: 1fr;
         }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
 </style>
 
 <div class="blog-header" id="ntHero">
     <div class="blog-header-inner">
-        <span class="badge-tag"><span class="nt-dot"></span> // NETWORK UTILITIES</span>
+        <span class="badge-tag"><span class="nt-dot" aria-hidden="true"></span> // NETWORK UTILITIES</span>
         <h1 class="blog-title">Narzędzia Sieciowe &amp; <span>Admin Tools</span></h1>
-        <div class="blog-subtitle">// SZYBKIE KALKULATORY IP, CIDR ORAZ GENERATORY BEZPIECZEŃSTWA</div>
+        <div class="blog-subtitle">// KALKULATORY IP, VLAN, GENERATORY KLUCZY I KONWERTERY</div>
     </div>
 </div>
 
@@ -369,10 +341,10 @@ title: "DevLab NetTools & Hub"
     <div class="tool-card nt-fx">
         <div class="tool-header">
             <h3>Kalkulator Podsieci IPv4</h3>
-            <p>Wylicz adres sieci, broadcast oraz zakres użytecznych adresów IP dla planowanych VLAN-ów.</p>
+            <p>Wylicz adres sieci, broadcast, maskę wildcard oraz zakres użytecznych adresów IP dla podsieci i VLAN-ów.</p>
         </div>
         <div class="tool-form-group">
-            <label class="tool-label" for="ipInput">Adres IP (np. 192.168.1.15)</label>
+            <label class="tool-label" for="ipInput">Adres IP (np. 192.168.10.50)</label>
             <input type="text" id="ipInput" class="tool-input notranslate" translate="no" value="192.168.10.50">
         </div>
         <div class="tool-form-group">
@@ -392,10 +364,12 @@ title: "DevLab NetTools & Hub"
                 <option value="16">/16 (255.255.0.0 - 65534 hosty)</option>
             </select>
         </div>
+        <div class="tool-error" id="ipError" role="status" aria-live="polite"></div>
         <button type="button" class="tool-btn" id="calcBtn">Oblicz podsieć</button>
         <div class="tool-results notranslate" translate="no" id="calcResults">
             <div class="result-row"><span class="result-label">Adres sieci:</span><span class="result-value" id="resNet">192.168.10.0</span></div>
             <div class="result-row"><span class="result-label">Maska dziesiętna:</span><span class="result-value" id="resMask">255.255.255.0</span></div>
+            <div class="result-row"><span class="result-label">Wildcard mask:</span><span class="result-value" id="resWildcard">0.0.0.255</span></div>
             <div class="result-row"><span class="result-label">Pierwszy host:</span><span class="result-value" id="resFirst">192.168.10.1</span></div>
             <div class="result-row"><span class="result-label">Ostatni host:</span><span class="result-value" id="resLast">192.168.10.254</span></div>
             <div class="result-row"><span class="result-label">Broadcast:</span><span class="result-value" id="resBroadcast">192.168.10.255</span></div>
@@ -406,7 +380,7 @@ title: "DevLab NetTools & Hub"
     <div class="tool-card nt-fx">
         <div class="tool-header">
             <h3>Generator Haseł / Kluczy</h3>
-            <p>Generuj silne, losowe ciągi znaków zabezpieczające kontenery <span class="notranslate" translate="no">Proxmox</span>, bazy danych lub <span class="notranslate" translate="no">SSH</span>.</p>
+            <p>Generuj losowe ciągi znaków pod kontenery <span class="notranslate" translate="no">Proxmox</span>, usługi sieciowe, bazy danych lub klucze dostępu.</p>
         </div>
         <div class="tool-form-group">
             <label class="tool-label" for="passLength">Długość klucza (znaki)</label>
@@ -427,39 +401,90 @@ title: "DevLab NetTools & Hub"
             <button type="button" class="tool-btn secondary" id="copyBtn">Kopiuj do schowka</button>
         </div>
     </div>
+    <!-- NARZĘDZIE 3: KALKULATOR VLAN / 802.1Q -->
+    <div class="tool-card nt-fx">
+        <div class="tool-header">
+            <h3>Kalkulator VLAN (<span class="notranslate" translate="no">802.1Q</span>)</h3>
+            <p>Sprawdź klasę <span class="notranslate" translate="no">VLAN</span>, format tagu <span class="notranslate" translate="no">802.1Q</span> oraz typowe przypisanie podsieci w labie.</p>
+        </div>
+        <div class="tool-form-group">
+            <label class="tool-label" for="vlanIdInput">Numer VLAN ID (1–4094)</label>
+            <input type="number" id="vlanIdInput" class="tool-input notranslate" translate="no" value="20" min="1" max="4094">
+        </div>
+        <div class="tool-form-group">
+            <label class="tool-label" for="vlanBaseOctet">Baza podsieci /24 (trzeci oktet 192.168.X.0)</label>
+            <input type="number" id="vlanBaseOctet" class="tool-input notranslate" translate="no" value="20" min="0" max="255">
+        </div>
+        <div class="tool-results notranslate" translate="no" id="vlanResults">
+            <div class="result-row"><span class="result-label">Zakres VLAN:</span><span class="result-value" id="vlanRange">Normalny (1–1005)</span></div>
+            <div class="result-row"><span class="result-label">Tag 802.1Q (HEX):</span><span class="result-value" id="vlanHex">0x0014</span></div>
+            <div class="result-row"><span class="result-label">Proponowana podsieć:</span><span class="result-value" id="vlanSubnet">192.168.20.0/24</span></div>
+            <div class="result-row"><span class="result-label">Brama domyślna (.1):</span><span class="result-value" id="vlanGw">192.168.20.1</span></div>
+        </div>
+    </div>
+    <!-- NARZĘDZIE 4: KONWERTER TEKSTU / KODOWANIA -->
+    <div class="tool-card nt-fx">
+        <div class="tool-header">
+            <h3>Konwerter Tekstu &amp; Kodowania</h3>
+            <p>Szybka konwersja między zwykłym tekstem a formatami <span class="notranslate" translate="no">Base64</span>, <span class="notranslate" translate="no">Hex</span>, binarnym oraz <span class="notranslate" translate="no">URL</span>.</p>
+        </div>
+        <div class="tool-form-group">
+            <label class="tool-label" for="convMode">Tryb konwersji</label>
+            <select id="convMode" class="tool-select notranslate" translate="no">
+                <option value="b64-enc">Tekst → Base64</option>
+                <option value="b64-dec">Base64 → Tekst</option>
+                <option value="hex-enc">Tekst → Hex</option>
+                <option value="hex-dec">Hex → Tekst</option>
+                <option value="bin-enc">Tekst → Binarnie (UTF-8)</option>
+                <option value="url-enc">Tekst → URL Encode</option>
+            </select>
+        </div>
+        <div class="tool-form-group">
+            <label class="tool-label" for="convInput">Wejście</label>
+            <input type="text" id="convInput" class="tool-input notranslate" translate="no" value="devlabstudy.ovh">
+        </div>
+        <div class="tool-form-group">
+            <label class="tool-label" for="convOutput">Wynik</label>
+            <input type="text" id="convOutput" class="tool-input notranslate" translate="no" readonly>
+        </div>
+        <div class="nt-btn-row">
+            <button type="button" class="tool-btn" id="convRunBtn">Przelicz</button>
+            <button type="button" class="tool-btn secondary" id="convCopyBtn">Kopiuj wynik</button>
+        </div>
+    </div>
 </div>
 
 <script>
     (function () {
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var hero = document.getElementById('ntHero');
-        var cards = [].slice.call(document.querySelectorAll('.nt-fx'));
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hero = document.getElementById('ntHero');
+        const cards = Array.from(document.querySelectorAll('.nt-fx'));
 
         if (hero && !reduced) {
-            hero.addEventListener('pointermove', function (e) {
-                var r = hero.getBoundingClientRect();
+            hero.addEventListener('pointermove', (e) => {
+                const r = hero.getBoundingClientRect();
                 hero.style.setProperty('--nt-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
                 hero.style.setProperty('--nt-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
             }, { passive: true });
         }
 
-        cards.forEach(function (card, idx) {
-            card.style.animationDelay = (idx * 80) + 'ms';
-            card.addEventListener('pointermove', function (e) {
-                var r = card.getBoundingClientRect();
+        cards.forEach((card) => {
+            if (reduced) return;
+            card.addEventListener('pointermove', (e) => {
+                const r = card.getBoundingClientRect();
                 card.style.setProperty('--nt-mx', (e.clientX - r.left) + 'px');
                 card.style.setProperty('--nt-my', (e.clientY - r.top) + 'px');
             }, { passive: true });
         });
 
-        // --- KALKULATOR CIDR ---
+        // --- 1. KALKULATOR CIDR ---
         function ipToInt(ip) {
-            var parts = ip.split('.');
+            const parts = ip.split('.');
             if (parts.length !== 4) return NaN;
-            var acc = 0;
-            for (var i = 0; i < 4; i++) {
+            let acc = 0;
+            for (let i = 0; i < 4; i++) {
                 if (!/^\d{1,3}$/.test(parts[i])) return NaN;
-                var oct = parseInt(parts[i], 10);
+                const oct = parseInt(parts[i], 10);
                 if (oct < 0 || oct > 255) return NaN;
                 acc = ((acc * 256) + oct) >>> 0;
             }
@@ -476,55 +501,58 @@ title: "DevLab NetTools & Hub"
         }
 
         function calculateSubnet() {
-            var ipStr = document.getElementById('ipInput').value.trim();
-            var cidr = parseInt(document.getElementById('cidrSelect').value, 10);
+            const ipStr = document.getElementById('ipInput').value.trim();
+            const cidr = parseInt(document.getElementById('cidrSelect').value, 10);
+            const errEl = document.getElementById('ipError');
+            const ipInt = ipToInt(ipStr);
 
-            var ipInt = ipToInt(ipStr);
             if (isNaN(ipInt)) {
-                alert('Wprowadź poprawny adres IPv4!');
+                if (errEl) errEl.textContent = 'Podaj poprawny adres IPv4 (np. 192.168.10.50).';
                 return;
             }
+            if (errEl) errEl.textContent = '';
 
-            var maskInt = cidr === 0 ? 0 : ((0xFFFFFFFF << (32 - cidr)) >>> 0);
-            var netInt = (ipInt & maskInt) >>> 0;
-            var broadcastInt = (netInt | (~maskInt >>> 0)) >>> 0;
+            const maskInt = cidr === 0 ? 0 : ((0xFFFFFFFF << (32 - cidr)) >>> 0);
+            const wildcardInt = (~maskInt) >>> 0;
+            const netInt = (ipInt & maskInt) >>> 0;
+            const broadcastInt = (netInt | wildcardInt) >>> 0;
 
-            var firstHostInt = cidr >= 31 ? netInt : ((netInt + 1) >>> 0);
-            var lastHostInt = cidr >= 31 ? broadcastInt : ((broadcastInt > 0 ? broadcastInt - 1 : 0) >>> 0);
-            var totalHosts = cidr >= 31 ? (cidr === 32 ? 1 : 2) : (Math.pow(2, 32 - cidr) - 2);
+            const firstHostInt = cidr >= 31 ? netInt : ((netInt + 1) >>> 0);
+            const lastHostInt = cidr >= 31 ? broadcastInt : ((broadcastInt > 0 ? broadcastInt - 1 : 0) >>> 0);
+            const totalHosts = cidr >= 31 ? (cidr === 32 ? 1 : 2) : (Math.pow(2, 32 - cidr) - 2);
 
             document.getElementById('resNet').textContent = intToIp(netInt);
             document.getElementById('resMask').textContent = intToIp(maskInt);
+            document.getElementById('resWildcard').textContent = intToIp(wildcardInt);
             document.getElementById('resFirst').textContent = intToIp(firstHostInt);
             document.getElementById('resLast').textContent = intToIp(lastHostInt);
             document.getElementById('resBroadcast').textContent = intToIp(broadcastInt);
-            document.getElementById('resHosts').textContent = totalHosts;
+            document.getElementById('resHosts').textContent = String(totalHosts);
         }
 
         document.getElementById('calcBtn').addEventListener('click', calculateSubnet);
         document.getElementById('ipInput').addEventListener('input', calculateSubnet);
         document.getElementById('cidrSelect').addEventListener('change', calculateSubnet);
-
         calculateSubnet();
 
-        // --- GENERATOR HASEŁ ---
+        // --- 2. GENERATOR HASEŁ ---
         function generatePassword() {
-            var rawLen = parseInt(document.getElementById('passLength').value, 10);
-            var length = isNaN(rawLen) ? 24 : Math.min(64, Math.max(8, rawLen));
+            const rawLen = parseInt(document.getElementById('passLength').value, 10);
+            const length = isNaN(rawLen) ? 24 : Math.min(64, Math.max(8, rawLen));
             document.getElementById('passLength').value = length;
 
-            var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
-            var password = '';
-            var array = new Uint32Array(length);
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+            let password = '';
+            const array = new Uint32Array(length);
             window.crypto.getRandomValues(array);
-            for (var i = 0; i < length; i++) {
+            for (let i = 0; i < length; i++) {
                 password += chars[array[i] % chars.length];
             }
             document.getElementById('generatedPassword').value = password;
         }
 
-        document.querySelectorAll('.nt-preset-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
+        document.querySelectorAll('.nt-preset-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
                 document.getElementById('passLength').value = btn.getAttribute('data-len');
                 generatePassword();
             });
@@ -532,22 +560,112 @@ title: "DevLab NetTools & Hub"
 
         document.getElementById('genBtn').addEventListener('click', generatePassword);
 
-        document.getElementById('copyBtn').addEventListener('click', function () {
-            var passField = document.getElementById('generatedPassword');
-            passField.select();
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(passField.value).catch(function () {});
-            }
-            var btn = document.getElementById('copyBtn');
-            var originalText = btn.textContent;
+        document.getElementById('copyBtn').addEventListener('click', async () => {
+            const passField = document.getElementById('generatedPassword');
+            const btn = document.getElementById('copyBtn');
+            const originalText = btn.textContent;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(passField.value);
+                }
+            } catch (_) {}
             btn.textContent = 'Skopiowano ✓';
             btn.classList.add('is-copied');
-            setTimeout(function () {
+            setTimeout(() => {
                 btn.textContent = originalText;
                 btn.classList.remove('is-copied');
             }, 1500);
         });
 
         generatePassword();
+
+        // --- 3. KALKULATOR VLAN ---
+        function calculateVlan() {
+            const rawId = parseInt(document.getElementById('vlanIdInput').value, 10);
+            const vlanId = isNaN(rawId) ? 20 : Math.min(4094, Math.max(1, rawId));
+            const rawOct = parseInt(document.getElementById('vlanBaseOctet').value, 10);
+            const oct = isNaN(rawOct) ? vlanId % 255 : Math.min(255, Math.max(0, rawOct));
+
+            let rangeLabel = 'Normalny (1–1005)';
+            if (vlanId === 1) rangeLabel = 'Domyślny / Management (VLAN 1)';
+            else if (vlanId >= 1002 && vlanId <= 1005) rangeLabel = 'Rezerwa legacy (1002–1005)';
+            else if (vlanId > 1005) rangeLabel = 'Rozszerzony / Extended (1006–4094)';
+
+            document.getElementById('vlanRange').textContent = rangeLabel;
+            document.getElementById('vlanHex').textContent = '0x' + vlanId.toString(16).toUpperCase().padStart(4, '0');
+            document.getElementById('vlanSubnet').textContent = '192.168.' + oct + '.0/24';
+            document.getElementById('vlanGw').textContent = '192.168.' + oct + '.1';
+        }
+
+        document.getElementById('vlanIdInput').addEventListener('input', calculateVlan);
+        document.getElementById('vlanBaseOctet').addEventListener('input', calculateVlan);
+        calculateVlan();
+
+        // --- 4. KONWERTER TEKSTU / KODOWANIA ---
+        function runConverter() {
+            const mode = document.getElementById('convMode').value;
+            const input = document.getElementById('convInput').value || '';
+            const outEl = document.getElementById('convOutput');
+            const encoder = new TextEncoder();
+            const decoder = new TextDecoder();
+
+            try {
+                if (mode === 'b64-enc') {
+                    const bytes = encoder.encode(input);
+                    let bin = '';
+                    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+                    outEl.value = btoa(bin);
+                } else if (mode === 'b64-dec') {
+                    const bin = atob(input.trim());
+                    const bytes = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                    outEl.value = decoder.decode(bytes);
+                } else if (mode === 'hex-enc') {
+                    const bytes = encoder.encode(input);
+                    outEl.value = Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join(' ');
+                } else if (mode === 'hex-dec') {
+                    const clean = input.replace(/[^0-9a-fA-F]/g, '');
+                    if (clean.length % 2 !== 0) {
+                        outEl.value = 'Nieparzysta liczba znaków HEX';
+                        return;
+                    }
+                    const bytes = new Uint8Array(clean.length / 2);
+                    for (let i = 0; i < clean.length; i += 2) {
+                        bytes[i / 2] = parseInt(clean.slice(i, i + 2), 16);
+                    }
+                    outEl.value = decoder.decode(bytes);
+                } else if (mode === 'bin-enc') {
+                    const bytes = encoder.encode(input);
+                    outEl.value = Array.from(bytes).map((b) => b.toString(2).padStart(8, '0')).join(' ');
+                } else if (mode === 'url-enc') {
+                    outEl.value = encodeURIComponent(input);
+                }
+            } catch (_) {
+                outEl.value = 'Błąd konwersji wejścia';
+            }
+        }
+
+        document.getElementById('convMode').addEventListener('change', runConverter);
+        document.getElementById('convInput').addEventListener('input', runConverter);
+        document.getElementById('convRunBtn').addEventListener('click', runConverter);
+
+        document.getElementById('convCopyBtn').addEventListener('click', async () => {
+            const outField = document.getElementById('convOutput');
+            const btn = document.getElementById('convCopyBtn');
+            const originalText = btn.textContent;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(outField.value);
+                }
+            } catch (_) {}
+            btn.textContent = 'Skopiowano ✓';
+            btn.classList.add('is-copied');
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.classList.remove('is-copied');
+            }, 1500);
+        });
+
+        runConverter();
     })();
 </script>

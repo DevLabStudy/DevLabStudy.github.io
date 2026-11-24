@@ -355,9 +355,9 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         margin: 8px 0 12px;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 900;
-        font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+        font-size: clamp(1.55rem, 3.1vw, 2.3rem);
         letter-spacing: -.8px;
-        line-height: 1.1;
+        line-height: 1.12;
         color: var(--text-main);
     }
 
@@ -370,43 +370,35 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
     .hero-sub {
         margin: 0;
-        font-size: .95rem;
+        font-size: .96rem;
         line-height: 1.65;
         color: var(--text-muted);
-        max-width: 66ch;
+        max-width: 64ch;
     }
 
-    .audience {
+        .hero-sub strong {
+            color: var(--text-main);
+        }
+
+    .hero-cta-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px;
         margin-top: 18px;
     }
-
-        .audience span {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: .68rem;
-            padding: 6px 12px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text-main);
-            transition: transform .3s var(--ease-spring), border-color .2s;
-        }
-
-            .audience span:hover {
-                transform: translateY(-3px);
-                border-color: var(--accent-secondary);
-            }
-
-        .audience strong {
-            color: var(--accent-primary);
-        }
 
     .hero-side {
         display: flex;
         flex-direction: column;
         gap: 12px;
+    }
+
+    .hero-side-note {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .68rem;
+        line-height: 1.5;
+        color: var(--text-muted);
     }
 
     /* ---------- WYSZUKIWARKA ---------- */
@@ -711,10 +703,11 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     .start-foot {
         display: flex;
         justify-content: space-between;
+        gap: 8px;
         padding-top: 10px;
         border-top: 1px dashed var(--border);
         font-family: 'JetBrains Mono', monospace;
-        font-size: .7rem;
+        font-size: .68rem;
         font-weight: 800;
         color: var(--accent-primary);
     }
@@ -1123,18 +1116,17 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
 <div class="home">
 
-    <!-- HERO -->
-    <header class="hero" id="hero">
+    <!-- HERO: jasne "kim jesteś i co robisz" w 3 sekundy + dwa główne CTA -->
+    <header class="hero" id="hero" data-stage="00" data-stage-slug="hero">
         <div>
-            <div class="hero-path notranslate" id="typed">DEVLABSTUDY://ROOT/CIESZYN-LAB · ONLINE<span class="caret">&nbsp;</span></div>
-            <h1>Tobiasz Kajzer <span>— Lab &amp; Rust</span></h1>
+            <div class="hero-path notranslate" id="typed">DEVLABSTUDY://TOBIASZ-KAJZER · HOMELAB &amp; RUST<span class="caret">&nbsp;</span></div>
+            <h1>Homelab i narzędzia Rust od <span>Tobiasza Kajzera</span></h1>
             <p class="hero-sub">
-                <strong>DevLabStudy</strong> to uporządkowana baza wiedzy z działającego środowiska serwerowego, połączona z narzędziami CLI w Rust (<strong>DiskScript</strong>, <strong>Pulse Lang</strong>, <strong>dinstall</strong>). Konfiguracje sieci VLAN, dokumentacja klastra Proxmox VE oraz rzetelne pomiary sprzętu.
+                Jestem <strong>Tobiasz Kajzer</strong>. W <strong>DevLabStudy</strong> dokumentuję sieci <strong>VLAN/MikroTik</strong>, klaster <strong>Proxmox VE</strong> oraz piszę narzędzia CLI w Rust (<strong>DiskScript</strong>, <strong>Pulse Lang</strong>, <strong>dinstall</strong>).
             </p>
-            <div class="audience">
-                <span><strong>Homelab:</strong> Proxmox VE, DAS/NAS, RACK 10"/19"</span>
-                <span><strong>Sieci:</strong> MikroTik, Cisco, VLAN 802.1Q, Linux</span>
-                <span><strong>Kod i testy:</strong> Rust CLI, benchmarki</span>
+            <div class="hero-cta-row">
+                <a href="/poradniki" class="btn primary magnetic">Przejdź do poradników →</a>
+                <a href="/homelab" class="btn magnetic">Zobacz topologię homelabu</a>
             </div>
         </div>
 
@@ -1148,23 +1140,13 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                 </form>
                 <div class="search-results" id="searchResults" role="region" aria-label="Wyniki wyszukiwania"></div>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <a href="/tobiasz/" class="btn magnetic">O autorze</a>
-                <a href="#collab" class="btn primary magnetic">Współpraca</a>
-            </div>
+            <p class="hero-side-note">Szybkie wyszukiwanie w poradnikach i notatkach konfiguracyjnych.</p>
         </div>
     </header>
 
-    <div class="ticker notranslate" aria-hidden="true">
-        <div class="ticker-track">
-            <span>Proxmox VE</span><span>MikroTik</span><span>VLAN 802.1Q</span><span>Rust CLI</span><span>DiskScript</span><span>Pulse Lang</span><span>dinstall</span><span>Cisco IOS</span><span>Benchmarki</span><span>RACK 19"</span>
-            <span>Proxmox VE</span><span>MikroTik</span><span>VLAN 802.1Q</span><span>Rust CLI</span><span>DiskScript</span><span>Pulse Lang</span><span>dinstall</span><span>Cisco IOS</span><span>Benchmarki</span><span>RACK 19"</span>
-        </div>
-    </div>
-
     <nav class="jumper" aria-label="Nawigacja po stronie głównej">
         <div class="jumper-list">
-            <a href="#start" class="is-current">01. Start</a>
+            <a href="#start" class="is-current">01. Zacznij tutaj</a>
             <a href="#explorer">02. Lab i CLI</a>
             <a href="#channels">03. Kanały</a>
             <a href="#collab">04. Współpraca</a>
@@ -1175,50 +1157,58 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         </div>
     </nav>
 
-    <!-- 01. START -->
-    <section id="start" class="reveal">
+    <!-- 01. ZACZNIJ TUTAJ (z wyraźnymi etapami i opisowymi CTA) -->
+    <section id="start" class="reveal" data-stage-group="onboarding">
         <div class="section-head">
-            <h2>01. Zacznij tutaj <span class="tag teal">START</span></h2>
-            <p>4 główne ścieżki: sieć, wirtualizacja, Linux, Rust CLI</p>
+            <h2>01. Zacznij tutaj <span class="tag teal">ETAPY 01–04</span></h2>
+            <p>Wybierz etap dopasowany do celu: sieć, wirtualizacja, poradniki lub Rust CLI</p>
         </div>
         <div class="start-grid stagger">
-            <a href="/homelab" class="start-card spot tilt">
+            <a href="/homelab" class="start-card spot tilt" data-stage="01" data-stage-slug="segmentacja-vlan">
                 <div>
-                    <div class="step">MODUŁ 01 // SIEĆ</div>
+                    <div class="step">ETAP 01 // SIEĆ 802.1Q</div>
                     <h3>Segmentacja VLAN</h3>
-                    <p>Rozdzielenie ruchu domowego, IoT, testowego i zarządzania na MikroTiku oraz przełącznikach zarządzalnych (802.1Q).</p>
+                    <p>Rozdzielenie ruchu domowego, IoT, testowego i zarządzania na MikroTiku oraz przełącznikach zarządzalnych.</p>
                 </div>
-                <div class="start-foot"><span>Przejdź do sieci →</span><span>[L2/L3]</span></div>
+                <div class="start-foot"><span>Przejdź do konfiguracji VLAN →</span><span>[01]</span></div>
             </a>
-            <a href="/homelab" class="start-card spot tilt">
+            <a href="/homelab" class="start-card spot tilt" data-stage="02" data-stage-slug="proxmox-storage">
                 <div>
-                    <div class="step">MODUŁ 02 // KLASTER</div>
+                    <div class="step">ETAP 02 // KLASTER PVE</div>
                     <h3>Proxmox VE &amp; Storage</h3>
                     <p>Węzły wirtualizacji na mini PC i thin clientach, macierze / DAS pod VM i LXC oraz polityki backupu.</p>
                 </div>
-                <div class="start-foot"><span>Zobacz infrastrukturę →</span><span>[PVE]</span></div>
+                <div class="start-foot"><span>Zobacz architekturę klastra →</span><span>[02]</span></div>
             </a>
-            <a href="/poradniki" class="start-card spot tilt">
+            <a href="/poradniki" class="start-card spot tilt" data-stage="03" data-stage-slug="poradniki-techniczne">
                 <div>
-                    <div class="step">MODUŁ 03 // LINUX &amp; CISCO</div>
+                    <div class="step">ETAP 03 // ARTYKUŁY KROK PO KROKU</div>
                     <h3>Poradniki techniczne</h3>
-                    <p>Praktyczne instrukcje krok po kroku: konfiguracja DHCP w Cisco IOS, serwer vsftpd na Debianie oraz narzędzia Linux.</p>
+                    <p>Praktyczne instrukcje i komendy: konfiguracja DHCP w Cisco IOS, serwer vsftpd na Debianie oraz narzędzia Linux.</p>
                 </div>
-                <div class="start-foot"><span>Otwórz poradniki →</span><span>[DOCS]</span></div>
+                <div class="start-foot"><span>Otwórz listę artykułów →</span><span>[03]</span></div>
             </a>
-            <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer" class="start-card spot tilt">
+            <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer" class="start-card spot tilt" data-stage="04" data-stage-slug="diskscript-rust">
                 <div>
-                    <div class="step">MODUŁ 04 // RUST CLI</div>
+                    <div class="step">ETAP 04 // NARZĘDZIA RUST CLI</div>
                     <h3 class="notranslate">DiskScript</h3>
                     <p>Narzędzie napisane w Rust do inspekcji dysków, partycji i automatyzacji operacji na pamięci masowej w Linux.</p>
                 </div>
-                <div class="start-foot"><span>Repozytorium GitHub →</span><span>[RUST]</span></div>
+                <div class="start-foot"><span>Otwórz repozytorium GitHub →</span><span>[04]</span></div>
             </a>
         </div>
     </section>
 
+    <!-- Tagowy ticker przeniesiony niżej, poza pierwszy ekran -->
+    <div class="ticker notranslate" aria-hidden="true">
+        <div class="ticker-track">
+            <span>Proxmox VE</span><span>MikroTik</span><span>VLAN 802.1Q</span><span>Rust CLI</span><span>DiskScript</span><span>Pulse Lang</span><span>dinstall</span><span>Cisco IOS</span><span>Benchmarki</span><span>RACK 19"</span>
+            <span>Proxmox VE</span><span>MikroTik</span><span>VLAN 802.1Q</span><span>Rust CLI</span><span>DiskScript</span><span>Pulse Lang</span><span>dinstall</span><span>Cisco IOS</span><span>Benchmarki</span><span>RACK 19"</span>
+        </div>
+    </div>
+
     <!-- 02. EKSPLORATOR -->
-    <section id="explorer" class="reveal">
+    <section id="explorer" class="reveal" data-stage="05" data-stage-slug="eksplorator-modulow">
         <div class="section-head">
             <h2>02. Eksplorator projektów <span class="tag">INTERAKTYWNY</span></h2>
             <p>Wybierz moduł, aby sprawdzić architekturę i komendę</p>
@@ -1257,7 +1247,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                         <span class="tag teal" id="dBadge">INFRASTRUKTURA</span>
                         <h3 class="detail-name notranslate" id="dTitle">Proxmox VE &amp; RACK</h3>
                     </div>
-                    <a href="/homelab" class="btn" id="dLink">Otwórz sekcję</a>
+                    <a href="/homelab" class="btn" id="dLink">Przejdź do opisu homelabu →</a>
                 </div>
                 <p class="detail-desc" id="dDesc"></p>
                 <div class="specs" id="dSpecs"></div>
@@ -1270,13 +1260,13 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     </section>
 
     <!-- 03. KANAŁY -->
-    <section id="channels" class="channels reveal">
+    <section id="channels" class="channels reveal" data-stage="06" data-stage-slug="kanaly-i-partnerzy">
         <div class="panel spot">
             <h3>Kanał YouTube <span class="tag rose">WIDEO</span></h3>
             <p>Budowa labu, konfiguracja sieci, testy sprzętu i projekty w Rust.</p>
             <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" class="yt-link">
                 <div><b class="notranslate">DevLabStudy</b><small class="muted" style="display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem">@YouTube · Lab, Sieci, Rust</small></div>
-                <span class="btn primary sm">Otwórz</span>
+                <span class="btn primary sm">Zobacz kanał YT →</span>
             </a>
             <div class="chips notranslate">
                 <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="btn sm">GitHub</a>
@@ -1286,7 +1276,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         </div>
 
         <div class="panel spot">
-            <h3>Partnerzy <a href="/sponsors" class="btn sm">Wszyscy</a></h3>
+            <h3>Partnerzy <a href="/sponsors" class="btn sm">Wszyscy partnerzy</a></h3>
             <div class="row-item">
                 <div><b class="notranslate">LANBERG</b><small>Szafy RACK, okablowanie i sieci</small></div>
                 <a href="https://lanberg.eu" target="_blank" rel="noopener noreferrer" class="btn sm notranslate">lanberg.eu</a>
@@ -1315,7 +1305,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     </section>
 
     <!-- 04. WSPÓŁPRACA -->
-    <section class="collab spot reveal" id="collab">
+    <section class="collab spot reveal" id="collab" data-stage="07" data-stage-slug="wspolpraca">
         <div>
             <span class="tag">WSPÓŁPRACA I TESTY SPRZĘTOWE</span>
             <h2>Praktyczne testy sprzętu sieciowego, serwerowego i narzędzi IT</h2>
@@ -1413,12 +1403,12 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
   /* ===== EFEKT PISANIA ===== */
   if (!reduce) {
     const el = $('typed');
-    const full = 'DEVLABSTUDY://ROOT/CIESZYN-LAB · ONLINE';
+    const full = 'DEVLABSTUDY://TOBIASZ-KAJZER · HOMELAB & RUST';
     el.innerHTML = '<span class="tp"></span><span class="caret">&nbsp;</span>';
     const tp = el.querySelector('.tp');
     let i = 0;
     const tick = setInterval(() => { tp.textContent = full.slice(0, ++i); if (i >= full.length) clearInterval(tick); }, 28);
-  } else { $('typed').textContent = 'DEVLABSTUDY://ROOT/CIESZYN-LAB · ONLINE'; }
+  } else { $('typed').textContent = 'DEVLABSTUDY://TOBIASZ-KAJZER · HOMELAB & RUST'; }
 
   /* ===== LICZNIK YT (animowany) ===== */
   const ytEl = $('ytCount'), ytBadge = $('ytBadge');
@@ -1451,27 +1441,27 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
   /* ===== EKSPLORATOR ===== */
   const nodes = {
-    proxmox: { badge: 'INFRASTRUKTURA', cls: 'tag teal', title: 'Proxmox VE & RACK', link: '/homelab',
+    proxmox: { badge: 'INFRASTRUKTURA', cls: 'tag teal', title: 'Proxmox VE & RACK', link: '/homelab', cta: 'Przejdź do opisu homelabu →',
       desc: 'Homelab oparty na węzłach Proxmox VE, mikrokomputerach i pamięci masowej z migawkami oraz kopiami zapasowymi w szafach RACK 19" i 10".',
       specs: [['Hypervisor','Proxmox VE Cluster'],['Węzły','Intel NUC · Futro S520 · HP'],['Pamięć & OS','NAS / Fygo OS · Migawki'],['Obudowy','RACK 19" + 10" (Lanberg)']],
       cmd: 'pvesh get /cluster/status' },
-    network: { badge: 'SIEĆ L2/L3', cls: 'tag', title: 'Sieci VLAN & MikroTik', link: '/homelab',
+    network: { badge: 'SIEĆ L2/L3', cls: 'tag', title: 'Sieci VLAN & MikroTik', link: '/homelab', cta: 'Zobacz konfigurację sieci VLAN →',
       desc: 'Segmentacja ruchu na VLAN (Main, IoT, Guest), routing, polityki firewalla, przełączniki PoE+ i zdalny dostęp przez VPN.',
       specs: [['Router & L2','MikroTik hEX gr3 · Cisco'],['Przełączniki','Lanberg PoE+ · KeepLink 2.5G'],['Segmentacja','802.1Q VLAN · Firewall'],['Zdalny dostęp','VPN do środowiska labowego']],
       cmd: '/interface vlan print detail' },
-    diskscript: { badge: 'RUST CLI', cls: 'tag', title: 'DiskScript', link: 'https://github.com/DevLabStudy/DiskScript', external: true,
+    diskscript: { badge: 'RUST CLI', cls: 'tag', title: 'DiskScript', link: 'https://github.com/DevLabStudy/DiskScript', external: true, cta: 'Otwórz repozytorium DiskScript →',
       desc: 'Narzędzie CLI w Rust do inspekcji, obsługi i automatyzacji zadań związanych z dyskami w systemach Linux.',
       specs: [['Język','Rust (CLI)'],['System','Linux Storage / Dyski'],['Zastosowanie','Inspekcja i automatyzacja'],['Kod','GitHub · DevLabStudy']],
       cmd: 'cargo run --release -- --help' },
-    pulse: { badge: 'RUST DSL', cls: 'tag teal', title: 'Pulse Lang', link: '/pulse',
+    pulse: { badge: 'RUST DSL', cls: 'tag teal', title: 'Pulse Lang', link: '/pulse', cta: 'Zobacz dokumentację Pulse Lang →',
       desc: 'Autorski język reguł i silnik w Rust do czytelnego definiowania zasad sortowania i porządkowania plików.',
       specs: [['Język','Rust (Custom DSL)'],['Status','Aktywny rozwój'],['Domena','Reguły i sortowanie plików'],['Dokumentacja','Sekcja /pulse']],
       cmd: 'pulse run rules.pulse --dry-run' },
-    dinstall: { badge: 'DEBIAN / PVE', cls: 'tag', title: 'dinstall', link: '/dinstall',
+    dinstall: { badge: 'DEBIAN / PVE', cls: 'tag', title: 'dinstall', link: '/dinstall', cta: 'Przejdź do opisu dinstall →',
       desc: 'Narzędzie upraszczające konfigurację środowisk, pakietów i powtarzalnych wdrożeń na Debianie i węzłach Proxmox VE.',
       specs: [['Nazwa','devlab-installer (dinstall)'],['Platformy','Debian · Proxmox VE'],['Cel','Szybkie wdrożenia CLI'],['Dokumentacja','Sekcja /dinstall']],
       cmd: 'dinstall --list-profiles' },
-    orbit: { badge: 'PANEL & BENCH', cls: 'tag rose', title: 'Orbit · WebCraft · Bench', link: '/orbit',
+    orbit: { badge: 'PANEL & BENCH', cls: 'tag rose', title: 'Orbit · WebCraft · Bench', link: '/orbit', cta: 'Przejdź do opisu Orbit →',
       desc: 'Ekosystem: panel Orbit, projekty webowe WebCraft oraz test bench do pomiarów wydajności podzespołów.',
       specs: [['Panel','Orbit'],['Strony WWW','WebCraft'],['Hardware','Test Bench & Benchmarki'],['Zakres','Sprzęt, sieć i aplikacje']],
       cmd: 'systemctl status orbit.service' }
@@ -1485,8 +1475,9 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     $('dBadge').className = d.cls; $('dBadge').textContent = d.badge;
     $('dTitle').textContent = d.title; $('dDesc').textContent = d.desc; $('dCmd').textContent = d.cmd;
     const link = $('dLink'); link.href = d.link;
-    if (d.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Repozytorium GitHub'; }
-    else { link.removeAttribute('target'); link.removeAttribute('rel'); link.textContent = 'Otwórz sekcję'; }
+    if (d.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+    else { link.removeAttribute('target'); link.removeAttribute('rel'); }
+    link.textContent = d.cta || 'Otwórz sekcję →';
     $('dSpecs').innerHTML = d.specs.map(s => `<div class="spec"><small>${s[0]}</small><strong>${s[1]}</strong></div>`).join('');
   }
   buttons.forEach(b => b.addEventListener('click', () => select(b.dataset.node)));

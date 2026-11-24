@@ -7,47 +7,15 @@ title: ScriptDisk - DevLabStudy
     :root {
         --sd-mx: 50%;
         --sd-my: 30%;
-        --sd-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        --sd-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
-        --sd-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
-    }
-
-    @keyframes sdGridPan {
-        0% {
-            background-position: 0 0, 0 0;
-        }
-
-        100% {
-            background-position: 44px 44px, 44px 44px;
-        }
-    }
-
-    @keyframes sdPulse {
-        0%, 49% {
-            opacity: 1;
-        }
-
-        50%, 100% {
-            opacity: 0.2;
-        }
-    }
-
-    @keyframes sdCardIn {
-        0% {
-            opacity: 0;
-            transform: translateY(18px) scale(0.985);
-        }
-
-        100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+        --sd-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        --sd-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
+        --sd-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .disk-page {
         max-width: 1120px;
         margin: 0 auto;
-        padding: 14px 12px 24px;
+        padding: 10px 8px 24px;
         box-sizing: border-box;
         width: 100%;
     }
@@ -56,27 +24,14 @@ title: ScriptDisk - DevLabStudy
     .sd-hero {
         position: relative;
         overflow: hidden;
-        background: radial-gradient(540px circle at var(--sd-mx) var(--sd-my), var(--sd-glow), transparent 62%), linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
-        border-left: 5px solid var(--accent-primary);
-        border-radius: 22px;
-        padding: 34px 38px;
-        margin-bottom: 24px;
+        background: radial-gradient(520px circle at var(--sd-mx) var(--sd-my), var(--sd-glow), transparent 65%), var(--card-bg);
+        border: 1px solid var(--border-strong);
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 18px;
+        padding: 28px 32px;
+        margin-bottom: 20px;
         box-shadow: var(--card-shadow);
-        animation: sdCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
-        .sd-hero::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: linear-gradient(to right, color-mix(in srgb, var(--accent-primary) 7%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-            animation: sdGridPan 18s linear infinite;
-            pointer-events: none;
-        }
 
     .sd-hero-inner {
         position: relative;
@@ -88,41 +43,37 @@ title: ScriptDisk - DevLabStudy
         align-items: center;
         gap: 8px;
         color: var(--accent-primary);
-        font: 800 .72rem 'JetBrains Mono', monospace;
-        letter-spacing: 1.2px;
+        font: 800 0.72rem 'JetBrains Mono', monospace;
+        letter-spacing: 0.8px;
         text-transform: uppercase;
         margin-bottom: 10px;
     }
 
     .sd-dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 2px;
         background: var(--accent-secondary);
         transform: rotate(45deg);
-        animation: sdPulse 2s infinite ease-in-out;
     }
 
     .disk-page h1 {
-        margin: 0 0 12px;
+        margin: 0 0 10px;
         color: var(--text-main);
-        font: 900 clamp(2rem, 5vw, 3.1rem) 'JetBrains Mono', monospace;
-        letter-spacing: -1.4px;
-        line-height: 1.06;
+        font: 900 clamp(1.9rem, 4.6vw, 2.9rem) 'JetBrains Mono', monospace;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
     }
 
         .disk-page h1 span {
-            background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: var(--accent-primary);
         }
 
     .disk-lead {
         max-width: 76ch;
         color: var(--text-muted);
-        font-size: 1rem;
-        line-height: 1.7;
+        font-size: 0.98rem;
+        line-height: 1.68;
         margin: 0;
     }
 
@@ -130,26 +81,18 @@ title: ScriptDisk - DevLabStudy
     .disk-section {
         position: relative;
         overflow: hidden;
-        margin-top: 22px;
-        padding: 28px 34px;
+        margin-top: 18px;
+        padding: 24px 28px;
         border: 1px solid var(--border);
-        border-radius: 18px;
+        border-left: 4px solid var(--accent-primary);
+        border-radius: 16px;
         background: var(--card-bg);
         box-shadow: var(--card-shadow);
-        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-        animation: sdCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        transition: border-color 0.18s var(--sd-ease), box-shadow 0.18s var(--sd-ease);
     }
 
-        .disk-section::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: 4px;
-            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
-            opacity: 0.75;
-            transition: opacity 0.2s ease;
+        .disk-section:nth-of-type(even) {
+            border-left-color: var(--accent-secondary);
         }
 
         .disk-section::after {
@@ -158,18 +101,14 @@ title: ScriptDisk - DevLabStudy
             inset: 0;
             background: radial-gradient(300px circle at var(--sd-mx) var(--sd-my), var(--sd-glow), transparent 72%);
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s var(--sd-ease);
             pointer-events: none;
         }
 
         .disk-section:hover {
-            border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
-            box-shadow: 0 18px 36px -14px var(--sd-glow);
+            border-color: var(--accent-primary);
+            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
         }
-
-            .disk-section:hover::before {
-                opacity: 1;
-            }
 
             .disk-section:hover::after {
                 opacity: 1;
@@ -181,66 +120,59 @@ title: ScriptDisk - DevLabStudy
         }
 
         .disk-section h2 {
-            margin: 0 0 14px;
+            margin: 0 0 12px;
             padding-bottom: 10px;
             border-bottom: 1px solid var(--border);
             color: var(--text-main);
-            font: 900 1.2rem 'JetBrains Mono', monospace;
+            font: 800 1.15rem 'JetBrains Mono', monospace;
         }
 
         .disk-section p {
             color: var(--text-muted);
-            line-height: 1.7;
+            line-height: 1.68;
             margin: 0;
         }
 
     /* PODGLĄD APLIKACJI */
     .disk-preview {
-        margin-top: 22px;
+        margin-top: 18px;
         overflow: hidden;
         border: 1px solid var(--border-strong);
         border-radius: 14px;
         background: var(--sd-well);
-        box-shadow: 0 16px 40px rgba(0, 0, 0, .2);
     }
 
         .disk-preview img {
             display: block;
             width: 100%;
             height: auto;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .disk-preview:hover img {
-            transform: scale(1.018);
         }
 
     .disk-caption {
         margin: 0;
-        padding: 12px 16px;
+        padding: 10px 14px;
         color: var(--text-muted);
         border-top: 1px solid var(--border);
-        font: 700 .74rem 'JetBrains Mono', monospace;
+        font: 700 0.74rem 'JetBrains Mono', monospace;
     }
 
     /* SIATKA MOŻLIWOŚCI */
     .disk-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 16px;
-        margin-top: 18px;
+        gap: 14px;
+        margin-top: 16px;
     }
 
     .disk-feature {
         position: relative;
         overflow: hidden;
-        padding: 20px;
+        padding: 18px;
         border: 1px solid var(--border);
         border-top: 3px solid var(--accent-primary);
-        border-radius: 14px;
+        border-radius: 12px;
         background: var(--sd-well);
-        transition: transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
-        transform-style: preserve-3d;
+        transition: transform 0.16s var(--sd-ease), border-color 0.16s var(--sd-ease);
     }
 
         .disk-feature:nth-child(2) {
@@ -248,23 +180,23 @@ title: ScriptDisk - DevLabStudy
         }
 
         .disk-feature:nth-child(3) {
-            border-top-color: var(--accent-contrast);
+            border-top-color: var(--accent-primary);
         }
 
         .disk-feature:hover {
+            transform: translateY(-2px);
             border-color: var(--accent-primary);
-            box-shadow: 0 14px 28px -12px var(--sd-glow);
         }
 
         .disk-feature h3 {
-            margin: 0 0 8px;
+            margin: 0 0 6px;
             color: var(--text-main);
-            font: 800 .95rem 'JetBrains Mono', monospace;
+            font: 800 0.92rem 'JetBrains Mono', monospace;
         }
 
         .disk-feature p {
             margin: 0;
-            font-size: .88rem;
+            font-size: 0.88rem;
             line-height: 1.6;
         }
 
@@ -272,8 +204,8 @@ title: ScriptDisk - DevLabStudy
     .disk-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 22px;
+        gap: 10px;
+        margin-top: 18px;
     }
 
     .disk-button {
@@ -281,20 +213,21 @@ title: ScriptDisk - DevLabStudy
         align-items: center;
         gap: 8px;
         padding: 11px 18px;
-        border: 1px solid transparent;
+        border: 1px solid var(--accent-primary);
         border-radius: 10px;
         color: #ffffff;
-        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-        font: 800 .78rem 'JetBrains Mono', monospace;
+        background: var(--accent-primary);
+        font: 800 0.76rem 'JetBrains Mono', monospace;
         text-transform: uppercase;
         letter-spacing: 0.4px;
         text-decoration: none;
-        transition: transform 0.24s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease, color 0.2s ease;
+        transition: transform 0.16s var(--sd-ease), opacity 0.16s var(--sd-ease);
     }
 
         .disk-button:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 12px 24px -8px var(--sd-glow);
+            color: #ffffff;
+            transform: translateY(-2px);
+            opacity: 0.94;
         }
 
         .disk-button.secondary {
@@ -306,22 +239,29 @@ title: ScriptDisk - DevLabStudy
             .disk-button.secondary:hover {
                 border-color: var(--accent-primary);
                 color: var(--accent-primary);
-                box-shadow: 0 10px 20px -10px var(--sd-glow);
+                opacity: 1;
             }
 
     @media (max-width: 768px) {
         .disk-page {
-            padding: 8px 4px 16px;
+            padding: 6px 2px 16px;
         }
 
         .sd-hero {
-            padding: 24px 20px;
-            border-radius: 18px;
+            padding: 20px 18px;
+            border-radius: 14px;
         }
 
         .disk-section {
-            padding: 22px 18px;
-            border-radius: 16px;
+            padding: 18px 16px;
+            border-radius: 14px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
         }
     }
 </style>
@@ -329,15 +269,15 @@ title: ScriptDisk - DevLabStudy
 <div class="disk-page">
     <header class="sd-hero" id="sdHero">
         <div class="sd-hero-inner">
-            <span class="disk-kicker"><span class="sd-dot"></span> <span class="notranslate" translate="no">DevLabStudy // Apps // Windows</span></span>
+            <span class="disk-kicker"><span class="sd-dot" aria-hidden="true"></span> <span class="notranslate" translate="no">DevLabStudy // Apps // Windows</span></span>
             <h1 class="notranslate" translate="no">Script<span>Disk</span></h1>
-            <p class="disk-lead">Graficzne narzędzie do formatowania dysków, rozwijane w ramach projektu <strong class="notranslate" translate="no">DiskScript</strong>. Program łączy czytelny panel zarządzania nośnikami z bezpośrednim dostępem do operacji formatowania.</p>
+            <p class="disk-lead">Narzędzie z interfejsem graficznym do formatowania dysków, rozwijane w ramach projektu <strong class="notranslate" translate="no">DiskScript</strong>. Łączy podgląd nośników z szybkim dostępem do operacji formatowania.</p>
         </div>
     </header>
 
     <section class="disk-section sd-fx">
         <h2>Panel programu</h2>
-        <p>Widok przedstawia główny panel <strong class="notranslate" translate="no">ScriptDisk</strong> z listą wykrytych dysków, ich pojemnością, systemem plików oraz stanem urządzenia. Przed rozpoczęciem operacji użytkownik może wybrać konkretny nośnik i sprawdzić jego podstawowe informacje.</p>
+        <p>Widok przedstawia główny panel <strong class="notranslate" translate="no">ScriptDisk</strong> z listą wykrytych dysków, pojemnością, systemem plików oraz stanem nośnika przed rozpoczęciem formatowania.</p>
         <figure class="disk-preview">
             <img src="{{ '/assets/images/discscript.webp' | relative_url }}" alt="Panel programu ScriptDisk z listą dysków i przyciskiem formatowania" loading="lazy">
             <figcaption class="disk-caption">Podgląd panelu <span class="notranslate" translate="no">ScriptDisk</span></figcaption>
@@ -347,67 +287,52 @@ title: ScriptDisk - DevLabStudy
     <section class="disk-section sd-fx">
         <h2>Najważniejsze możliwości</h2>
         <div class="disk-grid">
-            <article class="disk-feature sd-tilt">
+            <article class="disk-feature">
                 <h3>Lista dysków</h3>
-                <p>Przegląd podłączonych nośników wraz z pojemnością, systemem plików i aktualnym statusem.</p>
+                <p>Podgląd podłączonych nośników wraz z pojemnością, systemem plików i statusem.</p>
             </article>
-            <article class="disk-feature sd-tilt">
+            <article class="disk-feature">
                 <h3>Formatowanie</h3>
-                <p>Graficzny wybór dysku i przygotowanie go do formatowania bez konieczności korzystania wyłącznie z terminala.</p>
+                <p>Graficzny wybór nośnika i przygotowanie operacji formatowania bez pracy wyłącznie w konsoli.</p>
             </article>
-            <article class="disk-feature sd-tilt">
+            <article class="disk-feature">
                 <h3>Czytelny interfejs</h3>
-                <p>Prosty układ panelu ułatwia rozpoznanie właściwego urządzenia przed wykonaniem operacji.</p>
+                <p>Przejrzysty układ ułatwiający identyfikację właściwego dysku przed wykonaniem akcji.</p>
             </article>
         </div>
     </section>
 
     <section class="disk-section sd-fx">
         <h2>Projekt <span class="notranslate" translate="no">DiskScript</span></h2>
-        <p><strong class="notranslate" translate="no">ScriptDisk</strong> jest rozwijany jako otwarty projekt. W repozytorium znajdziesz kod źródłowy, konfigurację, przykłady skryptów oraz informacje o dalszym rozwoju narzędzia. Operacje na dyskach mogą usuwać dane, dlatego przed formatowaniem zawsze sprawdź wybrany nośnik i wykonaj kopię zapasową ważnych plików.</p>
+        <p><strong class="notranslate" translate="no">ScriptDisk</strong> jest rozwijany jako otwarty projekt. W repozytorium znajduje się kod źródłowy, konfiguracja oraz przykłady skryptów. Formatowanie może usunąć dane, dlatego zawsze zweryfikuj wybrany dysk i wykonaj kopię zapasową.</p>
         <div class="disk-actions">
             <a class="disk-button" href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer">Przejdź do repozytorium <span class="notranslate" translate="no">ScriptDisk</span> ↗</a>
-            <a class="disk-button secondary" href="/apps/">Wróć do katalogu <span class="notranslate" translate="no">Apps</span></a>
+            <a class="disk-button secondary" href="{{ '/apps/' | relative_url }}">Wróć do katalogu <span class="notranslate" translate="no">Apps</span></a>
         </div>
     </section>
 </div>
 
 <script>
     (function () {
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var hero = document.getElementById('sdHero');
-        var sections = [].slice.call(document.querySelectorAll('.sd-fx'));
-        var features = [].slice.call(document.querySelectorAll('.sd-tilt'));
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hero = document.getElementById('sdHero');
+        const sections = Array.from(document.querySelectorAll('.sd-fx'));
 
         if (hero && !reduced) {
-            hero.addEventListener('pointermove', function (e) {
-                var r = hero.getBoundingClientRect();
+            hero.addEventListener('pointermove', (e) => {
+                const r = hero.getBoundingClientRect();
                 hero.style.setProperty('--sd-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
                 hero.style.setProperty('--sd-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
             }, { passive: true });
         }
 
-        sections.forEach(function (sec, idx) {
-            sec.style.animationDelay = (idx * 75) + 'ms';
-            sec.addEventListener('pointermove', function (e) {
-                var r = sec.getBoundingClientRect();
+        sections.forEach((sec) => {
+            if (reduced) return;
+            sec.addEventListener('pointermove', (e) => {
+                const r = sec.getBoundingClientRect();
                 sec.style.setProperty('--sd-mx', (e.clientX - r.left) + 'px');
                 sec.style.setProperty('--sd-my', (e.clientY - r.top) + 'px');
             }, { passive: true });
-        });
-
-        var canTilt = window.innerWidth > 768 && !reduced;
-        features.forEach(function (card) {
-            card.addEventListener('pointermove', function (e) {
-                if (!canTilt) return;
-                var r = card.getBoundingClientRect();
-                var px = (e.clientX - r.left) / r.width - 0.5;
-                var py = (e.clientY - r.top) / r.height - 0.5;
-                card.style.transform = 'perspective(850px) rotateX(' + (-py * 4.5).toFixed(2) + 'deg) rotateY(' + (px * 5.5).toFixed(2) + 'deg) translateY(-3px)';
-            }, { passive: true });
-            card.addEventListener('pointerleave', function () {
-                card.style.transform = '';
-            });
         });
     })();
 </script>

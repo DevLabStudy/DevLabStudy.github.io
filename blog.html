@@ -7,71 +7,38 @@ title: System Logs & Blog
     :root {
         --bl-mx: 50%;
         --bl-my: 30%;
-        --bl-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        --bl-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
-        --bl-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
-    }
-
-    @keyframes blGridDrift {
-        0%   { background-position: 0 0, 0 0; }
-        100% { background-position: 44px 44px, 44px 44px; }
-    }
-
-    @keyframes blPulse {
-        0%, 49%  { opacity: 1; }
-        50%, 100%{ opacity: 0.2; }
-    }
-
-    @keyframes blRowIn {
-        0%   { opacity: 0; transform: translateY(16px) scale(0.985); }
-        100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .blog-header::before,
-        .bl-dot { animation: none !important; }
-        .post-card { animation: none !important; }
+        --bl-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        --bl-glow-sec: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
+        --bl-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
+        --bl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .dashboard {
         max-width: 1440px !important;
-        padding: 40px 36px !important;
+        padding: 32px 28px !important;
     }
 
     /* ═══ NAGŁÓWEK — asymetryczny układ ═══ */
     .blog-header {
         position: relative;
         overflow: hidden;
-        border-radius: 22px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border));
-        background:
-            radial-gradient(520px circle at var(--bl-mx) var(--bl-my), var(--bl-glow), transparent 62%),
-            linear-gradient(155deg, color-mix(in srgb, var(--card-bg) 88%, var(--accent-primary) 12%), var(--card-bg));
-        padding: 32px 36px;
-        margin-bottom: 24px;
+        border-radius: 18px;
+        border: 1px solid var(--border-strong);
+        border-left: 4px solid var(--accent-primary);
+        background: radial-gradient(520px circle at var(--bl-mx) var(--bl-my), var(--bl-glow), transparent 65%), var(--card-bg);
+        padding: 28px 32px;
+        margin-bottom: 20px;
         box-shadow: var(--card-shadow);
         display: grid;
         grid-template-columns: 1fr auto;
         align-items: center;
-        gap: 24px;
+        gap: 20px;
     }
 
-    @media (max-width: 600px) {
-        .blog-header { grid-template-columns: 1fr; }
-    }
-
-    .blog-header::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image:
-            linear-gradient(to right,  color-mix(in srgb, var(--accent-primary)   7%, transparent) 1px, transparent 1px),
-            linear-gradient(to bottom, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
-        background-size: 44px 44px;
-        mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-        -webkit-mask-image: radial-gradient(ellipse 85% 85% at 75% 40%, #000 10%, transparent 80%);
-        animation: blGridDrift 18s linear infinite;
-        pointer-events: none;
+    @media (max-width: 680px) {
+        .blog-header {
+            grid-template-columns: 1fr;
+        }
     }
 
     .blog-header-inner {
@@ -83,7 +50,7 @@ title: System Logs & Blog
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         font-weight: 800;
-        letter-spacing: 1.4px;
+        letter-spacing: 0.8px;
         text-transform: uppercase;
         color: var(--accent-primary);
         display: inline-flex;
@@ -93,36 +60,32 @@ title: System Logs & Blog
     }
 
     .bl-dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 2px;
         background: var(--accent-secondary);
         transform: rotate(45deg);
-        animation: blPulse 2s infinite ease-in-out;
     }
 
     .blog-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.9rem, 4vw, 3.1rem);
+        font-size: clamp(1.85rem, 4vw, 2.95rem);
         font-weight: 900;
         color: var(--text-main);
-        margin: 10px 0 6px 0;
-        letter-spacing: -1.4px;
-        line-height: 1.05;
+        margin: 8px 0 6px 0;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
     }
 
-    .blog-title span {
-        background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
+        .blog-title span {
+            color: var(--accent-primary);
+        }
 
     .blog-subtitle {
         color: var(--text-muted);
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-family: 'JetBrains Mono', monospace;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
     }
 
     /* Badge kategorii w headerze */
@@ -130,7 +93,7 @@ title: System Logs & Blog
         display: flex;
         flex-wrap: wrap;
         gap: 6px;
-        margin-top: 10px;
+        margin-top: 8px;
     }
 
     .bl-badge {
@@ -138,19 +101,19 @@ title: System Logs & Blog
         font-size: 0.65rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.5px;
         padding: 3px 10px;
         border-radius: 999px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 32%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
         background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
         color: var(--accent-primary);
     }
 
-    .bl-badge:nth-child(even) {
-        border-color: color-mix(in srgb, var(--accent-secondary) 32%, transparent);
-        background: color-mix(in srgb, var(--accent-secondary) 10%, transparent);
-        color: var(--accent-secondary);
-    }
+        .bl-badge:nth-child(even) {
+            border-color: color-mix(in srgb, var(--accent-secondary) 28%, transparent);
+            background: color-mix(in srgb, var(--accent-secondary) 10%, transparent);
+            color: var(--accent-secondary);
+        }
 
     /* Panel statystyk po prawej */
     .bl-stats-panel {
@@ -162,70 +125,78 @@ title: System Logs & Blog
         align-items: flex-end;
     }
 
+    @media (max-width: 680px) {
+        .bl-stats-panel {
+            flex-direction: row;
+            align-items: stretch;
+            flex-wrap: wrap;
+        }
+    }
+
     .bl-counter-pill {
         background: var(--bl-well);
-        border: 1px solid color-mix(in srgb, var(--accent-secondary) 32%, var(--border));
+        border: 1px solid var(--border-strong);
         border-radius: 14px;
-        padding: 14px 20px;
+        padding: 12px 18px;
         font-family: 'JetBrains Mono', monospace;
         text-align: right;
-        min-width: 130px;
+        min-width: 124px;
     }
 
-    .bl-counter-pill b {
-        display: block;
-        font-size: 2rem;
-        font-weight: 900;
-        line-height: 1;
-        color: var(--accent-secondary);
-    }
+        .bl-counter-pill b {
+            display: block;
+            font-size: 1.85rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--accent-secondary);
+        }
 
-    .bl-counter-pill small {
-        font-size: 0.65rem;
-        font-weight: 800;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.6px;
-    }
+        .bl-counter-pill small {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
 
     .bl-last-date-pill {
         background: var(--bl-well);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 20%, var(--border));
+        border: 1px solid var(--border);
         border-radius: 14px;
         padding: 10px 16px;
         font-family: 'JetBrains Mono', monospace;
         text-align: right;
-        min-width: 130px;
+        min-width: 124px;
     }
 
-    .bl-last-date-pill small {
-        display: block;
-        font-size: 0.63rem;
-        font-weight: 800;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 2px;
-    }
+        .bl-last-date-pill small {
+            display: block;
+            font-size: 0.63rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
 
-    .bl-last-date-pill span {
-        font-size: 0.82rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-    }
+        .bl-last-date-pill span {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+        }
 
     /* ═══ KONTROLKI I FILTRY ═══ */
     .blog-controls {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 16px;
-        margin-bottom: 28px;
+        gap: 14px;
+        margin-bottom: 22px;
         flex-wrap: wrap;
         background: var(--bl-well);
         border: 1px solid var(--border);
-        padding: 14px 18px;
-        border-radius: 16px;
+        padding: 13px 18px;
+        border-radius: 14px;
         box-shadow: var(--card-shadow);
     }
 
@@ -236,36 +207,33 @@ title: System Logs & Blog
         align-items: center;
     }
 
-    /* Pill-style filter buttons */
     .filter-btn {
         background: var(--card-bg);
         border: 1px solid var(--border);
         color: var(--text-muted);
-        padding: 9px 18px;
+        padding: 8px 16px;
         border-radius: 999px;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         font-weight: 800;
         cursor: pointer;
-        transition: all 0.22s cubic-bezier(0.22, 1.35, 0.36, 1);
+        transition: color 0.16s var(--bl-ease), border-color 0.16s var(--bl-ease), background-color 0.16s var(--bl-ease);
         text-transform: uppercase;
         letter-spacing: 0.4px;
-        min-height: 40px;
+        min-height: 38px;
     }
 
     @media (hover: hover) and (pointer: fine) {
         .filter-btn:hover {
             color: var(--text-main);
             border-color: var(--accent-primary);
-            transform: translateY(-2px);
         }
     }
 
     .filter-btn.active {
-        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        background: var(--accent-primary);
         color: #ffffff;
-        border-color: transparent;
-        box-shadow: 0 8px 20px -8px var(--bl-glow);
+        border-color: var(--accent-primary);
     }
 
     .bl-search-wrap {
@@ -274,36 +242,35 @@ title: System Logs & Blog
         min-width: 220px;
     }
 
-    .bl-search-wrap span {
-        position: absolute;
-        left: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
-        font-weight: 900;
-        color: var(--accent-primary);
-        pointer-events: none;
-    }
+        .bl-search-wrap span {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: var(--accent-primary);
+            pointer-events: none;
+        }
 
     .search-input {
         width: 100%;
         background: var(--card-bg);
         border: 1px solid var(--border-strong);
         color: var(--text-main);
-        padding: 9px 14px 9px 30px;
+        padding: 8px 14px 8px 30px;
         border-radius: 999px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         outline: none;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        min-height: 40px;
+        transition: border-color 0.16s var(--bl-ease);
+        min-height: 38px;
     }
 
-    .search-input:focus {
-        border-color: var(--accent-primary);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
-    }
+        .search-input:focus {
+            border-color: var(--accent-primary);
+        }
 
     /* ═══ GRID WPISÓW — 2 kolumny desktop ═══ */
     .posts-container {
@@ -326,54 +293,37 @@ title: System Logs & Blog
         border: 1px solid var(--border);
         border-radius: 16px;
         display: grid;
-        grid-template-columns: 5px minmax(0, 1fr);
+        grid-template-columns: 4px minmax(0, 1fr);
         grid-template-rows: 1fr auto;
         align-items: stretch;
         text-decoration: none;
         box-shadow: var(--card-shadow);
-        animation: blRowIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-        /* scroll-reveal: starts hidden */
-        opacity: 0;
-        transform: translate3d(0, 16px, 0);
-        transition:
-            border-color 0.22s ease,
-            box-shadow    0.24s ease;
+        transition: border-color 0.18s var(--bl-ease), box-shadow 0.18s var(--bl-ease);
     }
 
-    .post-card.is-revealed {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-    }
+        .post-card[hidden] {
+            display: none;
+        }
 
     @media (hover: hover) and (pointer: fine) {
-        .post-card {
-            transition:
-                transform 0.24s cubic-bezier(0.22, 1.35, 0.36, 1),
-                border-color 0.22s ease,
-                box-shadow   0.24s ease,
-                opacity      0.24s ease;
-        }
-
         .post-card:hover {
             border-color: var(--accent-primary);
-            transform: translate3d(4px, -3px, 0);
-            box-shadow: 0 18px 34px -14px var(--bl-glow);
+            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
         }
 
-        .post-card:hover::after {
-            opacity: 1;
-        }
+            .post-card:hover::after {
+                opacity: 1;
+            }
 
-        .post-card:hover .post-action {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border-color: transparent;
-            color: #ffffff;
-            transform: translateX(3px);
-        }
+            .post-card:hover .post-action {
+                background: var(--accent-primary);
+                border-color: var(--accent-primary);
+                color: #ffffff;
+            }
 
-        .post-card:hover .post-title {
-            color: var(--accent-primary);
-        }
+            .post-card:hover .post-title {
+                color: var(--accent-primary);
+            }
     }
 
     .post-card::after {
@@ -382,25 +332,24 @@ title: System Logs & Blog
         inset: 0;
         background: radial-gradient(280px circle at var(--bl-mx) var(--bl-my), var(--bl-glow), transparent 72%);
         opacity: 0;
-        transition: opacity 0.25s ease;
+        transition: opacity 0.2s var(--bl-ease);
         pointer-events: none;
     }
 
     /* Lewa belka koloru akcentu */
     .post-rail {
         grid-row: 1 / -1;
-        background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
-        border-radius: 16px 0 0 16px;
+        background: var(--accent-primary);
     }
 
     .post-card:nth-child(even) .post-rail {
-        background: linear-gradient(180deg, var(--accent-secondary), var(--accent-contrast, var(--accent-primary)));
+        background: var(--accent-secondary);
     }
 
     .post-main-content {
         position: relative;
         z-index: 2;
-        padding: 20px 22px;
+        padding: 18px 20px;
         display: flex;
         flex-direction: column;
         gap: 8px;
@@ -420,13 +369,12 @@ title: System Logs & Blog
         color: var(--accent-primary);
         font-weight: 800;
         text-transform: uppercase;
-        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
         padding: 3px 10px;
         border-radius: 999px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
     }
 
-    /* Data w formacie monospace */
     .post-date {
         color: var(--text-muted);
         font-family: 'JetBrains Mono', monospace;
@@ -434,12 +382,12 @@ title: System Logs & Blog
     }
 
     .post-title {
-        font-size: 1.1rem;
+        font-size: 1.08rem;
         font-weight: 800;
         color: var(--text-main);
         line-height: 1.35;
         margin: 0;
-        transition: color 0.2s ease;
+        transition: color 0.16s var(--bl-ease);
     }
 
     .post-excerpt {
@@ -459,48 +407,58 @@ title: System Logs & Blog
         grid-column: 2;
         display: flex;
         align-items: center;
-        padding: 0 22px 18px;
+        padding: 0 20px 16px;
         justify-content: flex-end;
     }
 
     .post-action {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         color: var(--accent-primary);
         font-weight: 800;
         white-space: nowrap;
         background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
-        padding: 8px 15px;
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
+        padding: 7px 14px;
         border-radius: 999px;
-        transition: all 0.2s ease;
+        transition: background-color 0.16s var(--bl-ease), border-color 0.16s var(--bl-ease), color 0.16s var(--bl-ease);
     }
 
     /* Empty state */
     .bl-empty-state {
         display: none;
-        padding: 28px;
-        border-radius: 16px;
+        padding: 26px;
+        border-radius: 14px;
         border: 1px dashed var(--border-strong);
         background: var(--bl-well);
         text-align: center;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.84rem;
         color: var(--text-muted);
-        margin-top: 12px;
+        margin-top: 8px;
         grid-column: 1 / -1;
     }
 
-    .bl-empty-state.is-visible { display: block; }
+        .bl-empty-state.is-visible {
+            display: block;
+        }
 
     /* ═══ RESPONSIVE ═══ */
     @media (max-width: 860px) {
-        .dashboard { padding: 20px 16px !important; }
-        .blog-header { padding: 24px 20px; }
+        .dashboard {
+            padding: 20px 16px !important;
+        }
+
+        .blog-header {
+            padding: 20px 18px;
+            border-radius: 14px;
+        }
+
         .blog-controls {
             flex-direction: column;
             align-items: stretch;
         }
+
         .bl-search-wrap {
             flex: 1 1 auto;
             max-width: none;
@@ -508,21 +466,34 @@ title: System Logs & Blog
     }
 
     @media (max-width: 768px) {
-        .filter-btn { min-height: 44px; padding: 10px 16px; }
-        .search-input { min-height: 44px; }
+        .filter-btn {
+            min-height: 42px;
+            padding: 9px 15px;
+        }
+
+        .search-input {
+            min-height: 42px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
+        }
     }
 </style>
 
 <div class="blog-header" id="blogHeader">
     <div class="blog-header-inner">
-        <span class="bl-kicker"><span class="bl-dot"></span> ARCHIWUM SYSTEMOWE // LOGS</span>
+        <span class="bl-kicker"><span class="bl-dot" aria-hidden="true"></span> ARCHIWUM SYSTEMOWE // LOGS</span>
         <h1 class="blog-title">Dziennik Inżynieryjny / <span>Blog</span></h1>
         <div class="blog-subtitle">// REJESTR ZMIAN, KONFIGURACJI I WDROŻEŃ W HOMELABIE</div>
         <!-- Badge kategorii generowane z kolekcji -->
         <div class="bl-header-badges">
             {% assign hdr_cats = site.posts | map: "category" | compact | uniq %}
             {% for hcat in hdr_cats %}
-            <span class="bl-badge">{{ hcat | upcase }}</span>
+            <span class="bl-badge notranslate" translate="no">{{ hcat | upcase }}</span>
             {% endfor %}
         </div>
     </div>
@@ -546,7 +517,7 @@ title: System Logs & Blog
         <button type="button" class="filter-btn active" data-filter="all">Wszystkie</button>
         {% assign raw_categories = site.posts | map: "category" | compact | uniq %}
         {% for cat in raw_categories %}
-        <button type="button" class="filter-btn" data-filter="{{ cat | downcase }}">{{ cat | upcase }}</button>
+        <button type="button" class="filter-btn notranslate" translate="no" data-filter="{{ cat | downcase }}">{{ cat | upcase }}</button>
         {% endfor %}
     </div>
     <div class="bl-search-wrap">
@@ -565,8 +536,8 @@ title: System Logs & Blog
         <div class="post-rail" aria-hidden="true"></div>
         <div class="post-main-content">
             <div class="post-meta-line">
-                <span class="post-category">[{{ post.category | default: "SYSTEM" | upcase }}]</span>
-                <span class="post-date">// {{ post.date | date: "%Y.%m.%d" }}</span>
+                <span class="post-category notranslate" translate="no">[{{ post.category | default: "SYSTEM" | upcase }}]</span>
+                <span class="post-date notranslate" translate="no">// {{ post.date | date: "%Y.%m.%d" }}</span>
             </div>
             <h2 class="post-title">{{ post.title }}</h2>
             <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 155 }}</p>
@@ -581,90 +552,65 @@ title: System Logs & Blog
     </div>
 </div>
 
-<!-- SKRYPT: filtrowanie, wyszukiwanie, hover-guard, scroll-reveal -->
-<script defer>
+<script>
     (function () {
-        var reduced      = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var canHover     = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        var filterBtns   = [].slice.call(document.querySelectorAll('.filter-btn'));
-        var searchInput  = document.getElementById('searchInput');
-        var postCards    = [].slice.call(document.querySelectorAll('.post-card'));
-        var visibleCount = document.getElementById('visiblePostsCount');
-        var emptyState   = document.getElementById('blEmptyState');
-        var blogHeader   = document.getElementById('blogHeader');
-        var currentCategory = 'all';
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+        const searchInput = document.getElementById('searchInput');
+        const postCards = Array.from(document.querySelectorAll('.post-card'));
+        const visibleCount = document.getElementById('visiblePostsCount');
+        const emptyState = document.getElementById('blEmptyState');
+        const blogHeader = document.getElementById('blogHeader');
+        let currentCategory = 'all';
 
-        /* Parallax glow on header — only real pointer */
         if (blogHeader && canHover && !reduced) {
-            blogHeader.addEventListener('pointermove', function (e) {
-                var r = blogHeader.getBoundingClientRect();
-                blogHeader.style.setProperty('--bl-mx', (((e.clientX - r.left) / r.width)  * 100).toFixed(1) + '%');
-                blogHeader.style.setProperty('--bl-my', (((e.clientY - r.top)  / r.height) * 100).toFixed(1) + '%');
+            blogHeader.addEventListener('pointermove', (e) => {
+                const r = blogHeader.getBoundingClientRect();
+                blogHeader.style.setProperty('--bl-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+                blogHeader.style.setProperty('--bl-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
             }, { passive: true });
         }
 
-        /* Hover glow on cards — only real pointer */
         if (canHover && !reduced) {
-            postCards.forEach(function (card) {
-                card.addEventListener('pointermove', function (e) {
-                    var r = card.getBoundingClientRect();
+            postCards.forEach((card) => {
+                card.addEventListener('pointermove', (e) => {
+                    const r = card.getBoundingClientRect();
                     card.style.setProperty('--bl-mx', (e.clientX - r.left) + 'px');
-                    card.style.setProperty('--bl-my', (e.clientY - r.top)  + 'px');
+                    card.style.setProperty('--bl-my', (e.clientY - r.top) + 'px');
                 }, { passive: true });
             });
         }
 
-        /* Scroll-reveal via IntersectionObserver (240 ms delay stagger) */
-        if (!reduced && 'IntersectionObserver' in window) {
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        var card = entry.target;
-                        var idx  = postCards.indexOf(card);
-                        setTimeout(function () {
-                            card.classList.add('is-revealed');
-                        }, Math.min(idx * 60, 360));
-                        io.unobserve(card);
-                    }
-                });
-            }, { threshold: 0.08 });
-            postCards.forEach(function (card) { io.observe(card); });
-        } else {
-            /* No IO or reduced-motion: show all immediately */
-            postCards.forEach(function (c) { c.classList.add('is-revealed'); });
+        function filterPosts() {
+            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            let shown = 0;
+
+            postCards.forEach((card) => {
+                const cat = card.getAttribute('data-category');
+                const haystack = card.getAttribute('data-search') || '';
+                const matchCat = (currentCategory === 'all' || cat === currentCategory);
+                const matchSrch = (!query || haystack.includes(query));
+                const ok = matchCat && matchSrch;
+                card.hidden = !ok;
+                if (ok) shown++;
+            });
+
+            if (visibleCount) visibleCount.textContent = String(shown);
+            if (emptyState) emptyState.classList.toggle('is-visible', shown === 0);
         }
 
-        /* Category filter */
-        filterBtns.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                filterBtns.forEach(function (b) { b.classList.remove('active'); });
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach((b) => b.classList.remove('active'));
                 btn.classList.add('active');
-                currentCategory = btn.getAttribute('data-filter');
+                currentCategory = btn.getAttribute('data-filter') || 'all';
                 filterPosts();
             });
         });
 
         if (searchInput) {
             searchInput.addEventListener('input', filterPosts);
-        }
-
-        function filterPosts() {
-            var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-            var shown = 0;
-            postCards.forEach(function (card) {
-                var cat      = card.getAttribute('data-category');
-                var haystack = card.getAttribute('data-search') || '';
-                var matchCat  = (currentCategory === 'all' || cat === currentCategory);
-                var matchSrch = (!query || haystack.indexOf(query) !== -1);
-                if (matchCat && matchSrch) {
-                    card.style.display = '';
-                    shown++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-            if (visibleCount) visibleCount.textContent = shown;
-            if (emptyState)   emptyState.classList.toggle('is-visible', shown === 0);
         }
     })();
 </script>

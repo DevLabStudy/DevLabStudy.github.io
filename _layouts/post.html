@@ -6,29 +6,10 @@ layout: default
     :root {
         --ps-mx: 50%;
         --ps-my: 20%;
-        --ps-glow: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        --ps-glow-sec: color-mix(in srgb, var(--accent-secondary) 20%, transparent);
-        --ps-well: color-mix(in srgb, var(--bg-body) 80%, var(--card-bg));
-    }
-
-    @keyframes psCardIn {
-        0% {
-            opacity: 0;
-            transform: translate3d(0, 16px, 0) scale(0.985);
-        }
-        100% {
-            opacity: 1;
-            transform: translate3d(0, 0, 0) scale(1);
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .article-wrapper-card,
-        .sidebar-toc,
-        .sidebar-support,
-        .sidebar-related {
-            animation: none !important;
-        }
+        --ps-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        --ps-glow-sec: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
+        --ps-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
+        --ps-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     /* ── BREADCRUMB ── */
@@ -39,45 +20,45 @@ layout: default
         box-sizing: border-box;
     }
 
-    .post-breadcrumb ol {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 4px;
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
-        color: var(--text-muted);
-    }
+        .post-breadcrumb ol {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
 
-    .post-breadcrumb li + li::before {
-        content: '→';
-        margin-right: 4px;
-        color: var(--accent-primary);
-        opacity: 0.6;
-    }
+        .post-breadcrumb li + li::before {
+            content: '→';
+            margin-right: 4px;
+            color: var(--accent-primary);
+            opacity: 0.65;
+        }
 
-    .post-breadcrumb a {
-        color: var(--text-muted);
-        text-decoration: none;
-        transition: color 0.18s ease;
-    }
+        .post-breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.16s var(--ps-ease);
+        }
 
-    .post-breadcrumb a:hover,
-    .post-breadcrumb a:focus-visible {
-        color: var(--accent-primary);
-    }
+            .post-breadcrumb a:hover,
+            .post-breadcrumb a:focus-visible {
+                color: var(--accent-primary);
+            }
 
-    .post-breadcrumb [aria-current="page"] {
-        color: var(--accent-primary);
-        font-weight: 700;
-        max-width: 28ch;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
+        .post-breadcrumb [aria-current="page"] {
+            color: var(--accent-primary);
+            font-weight: 700;
+            max-width: 28ch;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
 
     /* ── GŁÓWNY KONTENER POSTU ── */
     .post-container {
@@ -97,37 +78,36 @@ layout: default
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-left: 4px solid var(--accent-primary);
-        border-radius: 20px;
-        padding: 36px 40px;
+        border-radius: 18px;
+        padding: 32px 36px;
         min-width: 0;
         box-shadow: var(--card-shadow);
-        animation: psCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .article-wrapper-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(440px circle at var(--ps-mx) var(--ps-my), var(--ps-glow), transparent 72%);
-        opacity: 0;
-        transition: opacity 0.25s ease;
-        pointer-events: none;
-    }
+        .article-wrapper-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(440px circle at var(--ps-mx) var(--ps-my), var(--ps-glow), transparent 72%);
+            opacity: 0;
+            transition: opacity 0.2s var(--ps-ease);
+            pointer-events: none;
+        }
 
-    .article-wrapper-card:hover::after {
-        opacity: 1;
-    }
+        .article-wrapper-card:hover::after {
+            opacity: 1;
+        }
 
-    .article-wrapper-card > * {
-        position: relative;
-        z-index: 2;
-    }
+        .article-wrapper-card > * {
+            position: relative;
+            z-index: 2;
+        }
 
     /* ── NAGŁÓWEK ARTYKUŁU ── */
     .post-article-header {
         border-bottom: 1px dashed var(--border-strong);
-        padding-bottom: 24px;
-        margin-bottom: 32px;
+        padding-bottom: 22px;
+        margin-bottom: 28px;
     }
 
     .article-meta-bar {
@@ -149,8 +129,8 @@ layout: default
         text-transform: uppercase;
         letter-spacing: 0.5px;
         color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
         padding: 4px 12px;
         border-radius: 999px;
     }
@@ -160,15 +140,16 @@ layout: default
         font-size: 0.78rem;
         color: var(--text-muted);
         font-weight: 700;
+        font-variant-numeric: tabular-nums;
     }
 
     .article-title {
         font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        font-size: clamp(1.6rem, 4vw, 2.35rem);
         margin: 12px 0 10px 0;
         font-weight: 900;
-        letter-spacing: -0.8px;
-        line-height: 1.22;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
         color: var(--text-main);
         overflow-wrap: break-word;
     }
@@ -180,10 +161,10 @@ layout: default
         margin: 0 0 10px 0;
     }
 
-    .article-author span {
-        color: var(--accent-secondary);
-        font-weight: 700;
-    }
+        .article-author span {
+            color: var(--accent-secondary);
+            font-weight: 700;
+        }
 
     .article-description {
         font-size: 0.95rem;
@@ -192,7 +173,6 @@ layout: default
         margin: 0;
         border-left: 3px solid var(--accent-primary);
         padding-left: 14px;
-        opacity: 0.9;
     }
 
     .article-tags-row {
@@ -217,76 +197,75 @@ layout: default
     .article-content {
         font-size: 1.02rem;
         color: var(--text-muted);
-        line-height: 1.8;
+        line-height: 1.78;
         overflow-wrap: break-word;
     }
 
-    .article-content p {
-        margin-bottom: 1.5em;
-        color: var(--text-main);
-    }
+        .article-content p {
+            margin-bottom: 1.5em;
+            color: var(--text-main);
+        }
 
-    .article-content h1,
-    .article-content h2,
-    .article-content h3,
-    .article-content h4 {
-        color: var(--text-main);
-        font-family: 'JetBrains Mono', monospace;
-        letter-spacing: -0.4px;
-        margin-top: 2.1em;
-        margin-bottom: 0.85em;
-        line-height: 1.3;
-        scroll-margin-top: 96px;
-    }
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4 {
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.015em;
+            margin-top: 2em;
+            margin-bottom: 0.8em;
+            line-height: 1.3;
+            scroll-margin-top: 96px;
+        }
 
-    .article-content h2 {
-        font-size: 1.42rem;
-        font-weight: 900;
-        border-left: 3px solid var(--accent-primary);
-        padding-left: 14px;
-    }
+        .article-content h2 {
+            font-size: 1.38rem;
+            font-weight: 800;
+            border-left: 3px solid var(--accent-primary);
+            padding-left: 14px;
+        }
 
-    .article-content h3 {
-        font-size: 1.18rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        border-left: 3px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
-        padding-left: 10px;
-    }
+        .article-content h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            border-left: 3px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
+            padding-left: 10px;
+        }
 
-    .article-content a {
-        color: var(--accent-primary);
-        text-decoration: none;
-        font-weight: 700;
-        border-bottom: 1px dashed color-mix(in srgb, var(--accent-primary) 45%, transparent);
-        transition: color 0.2s ease, border-color 0.2s ease;
-    }
+        .article-content a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 1px dashed color-mix(in srgb, var(--accent-primary) 45%, transparent);
+            transition: color 0.16s var(--ps-ease), border-color 0.16s var(--ps-ease);
+        }
 
-    .article-content a:hover {
-        color: var(--accent-secondary);
-        border-bottom-style: solid;
-    }
+            .article-content a:hover {
+                color: var(--accent-secondary);
+                border-bottom-style: solid;
+            }
 
-    .article-content a:focus-visible {
-        outline: 2px solid var(--accent-primary);
-        outline-offset: 2px;
-        border-radius: 3px;
-    }
+            .article-content a:focus-visible {
+                outline: 2px solid var(--accent-primary);
+                outline-offset: 2px;
+                border-radius: 3px;
+            }
 
-    .article-content img {
-        max-width: 100% !important;
-        height: auto !important;
-        display: block;
-        margin: 28px auto;
-        border-radius: 12px;
-        border: 1px solid var(--border);
-        box-shadow: var(--card-shadow);
-        transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.2s ease;
-    }
+        .article-content img {
+            max-width: 100% !important;
+            height: auto !important;
+            display: block;
+            margin: 26px auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+            transition: border-color 0.16s var(--ps-ease);
+        }
 
     @media (hover: hover) and (pointer: fine) {
         .article-content img:hover {
-            transform: scale(1.01);
             border-color: var(--accent-primary);
         }
     }
@@ -297,7 +276,7 @@ layout: default
         background: var(--ps-well);
         border: 1px solid var(--border-strong);
         border-left: 3px solid var(--accent-secondary);
-        padding: 18px 20px;
+        padding: 16px 18px;
         border-radius: 12px;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.88rem;
@@ -305,7 +284,7 @@ layout: default
     }
 
     .article-content code {
-        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
         border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, transparent);
         padding: 2px 7px;
         border-radius: 6px;
@@ -326,7 +305,7 @@ layout: default
     .table-wrapper {
         width: 100%;
         overflow-x: auto;
-        margin: 26px 0;
+        margin: 24px 0;
         border-radius: 12px;
         border: 1px solid var(--border);
         background: var(--ps-well);
@@ -342,21 +321,21 @@ layout: default
     }
 
     .article-content thead {
-        background: color-mix(in srgb, var(--accent-primary) 12%, var(--card-bg));
-        border-bottom: 2px solid color-mix(in srgb, var(--accent-primary) 32%, var(--border));
+        background: color-mix(in srgb, var(--accent-primary) 11%, var(--card-bg));
+        border-bottom: 2px solid color-mix(in srgb, var(--accent-primary) 30%, var(--border));
     }
 
     .article-content th,
     .article-content td {
-        padding: 13px 16px;
+        padding: 12px 15px;
         border-bottom: 1px solid var(--border);
         border-right: 1px solid var(--border);
     }
 
-    .article-content th:last-child,
-    .article-content td:last-child {
-        border-right: none;
-    }
+        .article-content th:last-child,
+        .article-content td:last-child {
+            border-right: none;
+        }
 
     .article-content th {
         font-family: 'JetBrains Mono', monospace;
@@ -392,38 +371,32 @@ layout: default
     .sidebar-related {
         background: var(--card-bg);
         border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: 20px 22px;
+        border-radius: 16px;
+        padding: 18px 20px;
         box-shadow: var(--card-shadow);
     }
 
     .sidebar-toc {
         border-left: 4px solid var(--accent-primary);
-        animation: psCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 60ms;
     }
 
     .sidebar-support {
         border-left: 4px solid var(--accent-secondary);
-        animation: psCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 100ms;
     }
 
     .sidebar-related {
         border-left: 4px solid var(--accent-primary);
-        animation: psCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 140ms;
     }
 
     .toc-title,
     .related-title {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.82rem;
-        font-weight: 900;
+        font-weight: 800;
         color: var(--text-main);
-        margin: 0 0 14px 0;
+        margin: 0 0 12px 0;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: 0.5px;
         border-bottom: 1px solid var(--border);
         padding-bottom: 10px;
     }
@@ -445,26 +418,26 @@ layout: default
         display: block;
         padding: 5px 9px;
         border-radius: 7px;
-        transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), color 0.2s ease, background-color 0.2s ease;
+        transition: color 0.16s var(--ps-ease), background-color 0.16s var(--ps-ease), transform 0.16s var(--ps-ease);
     }
 
-    .toc-item a:hover {
-        color: var(--accent-primary);
-        transform: translateX(4px);
-    }
+        .toc-item a:hover {
+            color: var(--accent-primary);
+            transform: translateX(3px);
+        }
 
     .toc-item.active a {
         color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
         font-weight: 800;
         border-left: 2px solid var(--accent-primary);
-        transform: translateX(4px);
+        transform: translateX(3px);
     }
 
     .support-title {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.8rem;
-        font-weight: 900;
+        font-weight: 800;
         color: var(--text-main);
         margin: 0 0 10px 0;
         text-transform: uppercase;
@@ -493,42 +466,40 @@ layout: default
         justify-content: center;
         gap: 8px;
         width: 100%;
-        padding: 0.76rem;
+        padding: 0.74rem;
         border-radius: 999px;
         font-family: 'JetBrains Mono', monospace;
         font-weight: 800;
         font-size: 0.75rem;
         text-decoration: none;
         text-transform: uppercase;
-        transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.16s var(--ps-ease), background-color 0.16s var(--ps-ease), color 0.16s var(--ps-ease);
         box-sizing: border-box;
     }
 
     .btn-patreon {
-        background: color-mix(in srgb, var(--accent-primary) 13%, var(--ps-well));
+        background: color-mix(in srgb, var(--accent-primary) 12%, var(--ps-well));
         border: 1px solid var(--accent-primary);
         color: var(--text-main);
     }
 
-    .btn-patreon:hover {
-        background: var(--accent-primary);
-        color: #ffffff;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px -10px var(--ps-glow);
-    }
+        .btn-patreon:hover {
+            background: var(--accent-primary);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
 
     .btn-buymeacoffee {
-        background: color-mix(in srgb, var(--accent-secondary) 13%, var(--ps-well));
+        background: color-mix(in srgb, var(--accent-secondary) 12%, var(--ps-well));
         border: 1px solid var(--accent-secondary);
         color: var(--text-main);
     }
 
-    .btn-buymeacoffee:hover {
-        background: var(--accent-secondary);
-        color: #ffffff;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px -10px var(--ps-glow-sec);
-    }
+        .btn-buymeacoffee:hover {
+            background: var(--accent-secondary);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
 
     .related-list {
         list-style: none;
@@ -539,33 +510,33 @@ layout: default
         gap: 8px;
     }
 
-    .related-list a {
-        color: var(--text-muted);
-        text-decoration: none;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 6px 9px;
-        border-radius: 7px;
-        transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1);
-        border-left: 2px solid transparent;
-    }
+        .related-list a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 9px;
+            border-radius: 7px;
+            transition: color 0.16s var(--ps-ease), background-color 0.16s var(--ps-ease), transform 0.16s var(--ps-ease);
+            border-left: 2px solid transparent;
+        }
 
-    .related-list a:hover {
-        color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
-        border-left-color: var(--accent-primary);
-        transform: translateX(4px);
-    }
+            .related-list a:hover {
+                color: var(--accent-primary);
+                background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+                border-left-color: var(--accent-primary);
+                transform: translateX(3px);
+            }
 
     .related-match-tag {
         font-size: 0.65rem;
         font-weight: 800;
         color: var(--accent-secondary);
-        background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
+        background: color-mix(in srgb, var(--accent-secondary) 11%, transparent);
         padding: 2px 6px;
         border-radius: 5px;
         flex-shrink: 0;
@@ -573,8 +544,8 @@ layout: default
 
     /* ── POST INTERACTIONS ── */
     .post-interactions {
-        margin-top: 44px;
-        padding-top: 28px;
+        margin-top: 40px;
+        padding-top: 26px;
         border-top: 1px dashed var(--border-strong);
         display: flex;
         flex-direction: column;
@@ -587,7 +558,7 @@ layout: default
         align-items: stretch;
         gap: 14px;
         flex-wrap: wrap;
-        margin-top: 32px;
+        margin-top: 28px;
     }
 
     .post-nav-btn {
@@ -599,39 +570,44 @@ layout: default
         font-weight: 800;
         color: var(--accent-primary);
         background: color-mix(in srgb, var(--accent-primary) 10%, var(--ps-well));
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
         border-radius: 999px;
-        padding: 10px 20px;
+        padding: 10px 18px;
         text-decoration: none;
-        transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.2s ease;
+        transition: background-color 0.16s var(--ps-ease), color 0.16s var(--ps-ease), transform 0.16s var(--ps-ease);
         max-width: 48%;
         text-overflow: ellipsis;
         overflow: hidden;
         white-space: nowrap;
     }
 
-    .post-nav-btn:hover {
-        background: var(--accent-primary);
-        color: #ffffff;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px -8px var(--ps-glow);
-    }
+        .post-nav-btn:hover {
+            background: var(--accent-primary);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
 
-    .post-nav-btn.prev { align-self: flex-start; }
-    .post-nav-btn.next { align-self: flex-end; margin-left: auto; }
+        .post-nav-btn.prev {
+            align-self: flex-start;
+        }
+
+        .post-nav-btn.next {
+            align-self: flex-end;
+            margin-left: auto;
+        }
 
     .comments-section {
         background: var(--ps-well);
         border: 1px solid var(--border);
         border-left: 3px solid var(--accent-primary);
         border-radius: 14px;
-        padding: 24px;
+        padding: 22px;
     }
 
     .comments-title {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.92rem;
-        font-weight: 900;
+        font-weight: 800;
         color: var(--text-main);
         margin: 0 0 10px 0;
         text-transform: uppercase;
@@ -640,10 +616,10 @@ layout: default
         gap: 8px;
     }
 
-    .comments-title::before {
-        content: '//';
-        color: var(--accent-primary);
-    }
+        .comments-title::before {
+            content: '//';
+            color: var(--accent-primary);
+        }
 
     .comments-placeholder {
         color: var(--text-muted);
@@ -656,7 +632,7 @@ layout: default
         display: flex;
         flex-direction: column;
         gap: 12px;
-        margin-bottom: 22px;
+        margin-bottom: 20px;
     }
 
     .comment-input,
@@ -664,21 +640,20 @@ layout: default
         background: var(--card-bg);
         border: 1px solid var(--border-strong);
         color: var(--text-main);
-        padding: 12px 15px;
+        padding: 12px 14px;
         border-radius: 10px;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.84rem;
         outline: none;
         width: 100%;
         box-sizing: border-box;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        transition: border-color 0.16s var(--ps-ease);
     }
 
-    .comment-input:focus,
-    .comment-textarea:focus {
-        border-color: var(--accent-primary);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 16%, transparent);
-    }
+        .comment-input:focus,
+        .comment-textarea:focus {
+            border-color: var(--accent-primary);
+        }
 
     .comment-textarea {
         resize: vertical;
@@ -686,7 +661,7 @@ layout: default
     }
 
     .comment-submit {
-        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        background: var(--accent-primary);
         border: none;
         color: #ffffff;
         padding: 10px 20px;
@@ -697,14 +672,13 @@ layout: default
         text-transform: uppercase;
         font-size: 0.78rem;
         align-self: flex-start;
-        box-shadow: 0 8px 18px -8px var(--ps-glow);
-        transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.2s ease;
+        transition: transform 0.16s var(--ps-ease), opacity 0.16s var(--ps-ease);
     }
 
-    .comment-submit:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 24px -8px var(--ps-glow);
-    }
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            opacity: 0.94;
+        }
 
     .submitted-comments {
         margin-top: 12px;
@@ -743,19 +717,19 @@ layout: default
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
         font-weight: 700;
-        transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        transition: color 0.16s var(--ps-ease), border-color 0.16s var(--ps-ease), background-color 0.16s var(--ps-ease);
     }
 
-    .comment-action-btn:hover {
-        background: color-mix(in srgb, var(--accent-primary) 10%, var(--card-bg));
-        border-color: var(--accent-primary);
-        color: var(--text-main);
-    }
+        .comment-action-btn:hover {
+            background: color-mix(in srgb, var(--accent-primary) 10%, var(--card-bg));
+            border-color: var(--accent-primary);
+            color: var(--text-main);
+        }
 
-    .comment-action-btn.delete:hover {
-        border-color: var(--accent-secondary);
-        color: var(--accent-secondary);
-    }
+        .comment-action-btn.delete:hover {
+            border-color: var(--accent-secondary);
+            color: var(--accent-secondary);
+        }
 
     @media (max-width: 1024px) {
         .post-container {
@@ -796,6 +770,13 @@ layout: default
             margin-left: 0;
         }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
 </style>
 
 <!-- BREADCRUMB -->
@@ -806,7 +787,7 @@ layout: default
             <meta itemprop="position" content="1">
         </li>
         <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <a href="{{ '/blog' | relative_url }}" itemprop="item"><span itemprop="name">Blog</span></a>
+            <a href="{{ '/blog/' | relative_url }}" itemprop="item"><span itemprop="name">Blog</span></a>
             <meta itemprop="position" content="2">
         </li>
         <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
@@ -822,12 +803,12 @@ layout: default
     <main class="article-wrapper-card" id="psArticleCard">
         <header class="post-article-header">
             <div class="article-meta-bar">
-                <span class="article-category-pill">{{ page.category | default: "SYSTEM" | upcase }}</span>
-                <span class="article-date">// {{ page.date | date: "%Y.%m.%d" }}</span>
+                <span class="article-category-pill notranslate" translate="no">{{ page.category | default: "SYSTEM" | upcase }}</span>
+                <span class="article-date notranslate" translate="no">// {{ page.date | date: "%Y.%m.%d" }}</span>
             </div>
             <h1 class="article-title">{{ page.title }}</h1>
             {% if page.author %}
-            <p class="article-author">// Autor: <span>{{ page.author }}</span></p>
+            <p class="article-author">// Autor: <span class="notranslate" translate="no">{{ page.author }}</span></p>
             {% endif %}
             {% if page.description %}
             <p class="article-description">{{ page.description }}</p>
@@ -835,7 +816,7 @@ layout: default
             {% if page.tags and page.tags.size > 0 %}
             <div class="article-tags-row" aria-label="Tagi wpisu">
                 {% for t in page.tags %}
-                <span class="article-tag-chip">#{{ t }}</span>
+                <span class="article-tag-chip notranslate" translate="no">#{{ t }}</span>
                 {% endfor %}
             </div>
             {% endif %}
@@ -850,20 +831,20 @@ layout: default
         {% assign sorted_posts = site.posts | sort: 'date' | reverse %}
         {% assign current_index = -1 %}
         {% for post in sorted_posts %}
-            {% if post.url == page.url %}
-                {% assign current_index = forloop.index0 %}
-            {% endif %}
+        {% if post.url == page.url %}
+        {% assign current_index = forloop.index0 %}
+        {% endif %}
         {% endfor %}
         <nav class="post-nav" aria-label="Nawigacja między wpisami">
             {% if current_index >= 0 and current_index < sorted_posts.size | minus: 1 %}
-                {% assign next_index = current_index | plus: 1 %}
-                {% assign next_post = sorted_posts[next_index] %}
-                <a href="{{ next_post.url | relative_url }}" class="post-nav-btn prev" rel="prev">← {{ next_post.title | truncate: 36 }}</a>
+            {% assign next_index = current_index | plus: 1 %}
+            {% assign next_post = sorted_posts[next_index] %}
+            <a href="{{ next_post.url | relative_url }}" class="post-nav-btn prev" rel="prev">← {{ next_post.title | truncate: 36 }}</a>
             {% endif %}
             {% if current_index > 0 %}
-                {% assign prev_index = current_index | minus: 1 %}
-                {% assign prev_post = sorted_posts[prev_index] %}
-                <a href="{{ prev_post.url | relative_url }}" class="post-nav-btn next" rel="next">{{ prev_post.title | truncate: 36 }} →</a>
+            {% assign prev_index = current_index | minus: 1 %}
+            {% assign prev_post = sorted_posts[prev_index] %}
+            <a href="{{ prev_post.url | relative_url }}" class="post-nav-btn next" rel="next">{{ prev_post.title | truncate: 36 }} →</a>
             {% endif %}
         </nav>
 
@@ -876,7 +857,7 @@ layout: default
                 <div class="comment-form">
                     <input type="text" id="commentAuthor" class="comment-input" placeholder="Twoje imię / nick...">
                     <textarea id="commentText" class="comment-textarea" placeholder="Treść komentarza..."></textarea>
-                    <button class="comment-submit" id="commentSubmit">Dodaj komentarz</button>
+                    <button type="button" class="comment-submit" id="commentSubmit">Dodaj komentarz</button>
                 </div>
 
                 <div class="submitted-comments" id="commentsList"></div>
@@ -913,80 +894,77 @@ layout: default
         <div class="sidebar-related">
             <h4 class="related-title">// Powiązane wpisy</h4>
             <ul class="related-list" id="relatedList">
-                {% comment %} 1. Dopasowanie po wspólnych tagach {% endcomment %}
                 {% if page.tags and page.tags.size > 0 %}
-                    {% for rp in sorted_posts %}
-                        {% unless rp.url == page.url or related_count >= 5 %}
-                            {% assign shared_tags = 0 %}
-                            {% assign matched_tag_label = "" %}
-                            {% for ptag in page.tags %}
-                                {% assign ptag_down = ptag | downcase %}
-                                {% for rtag in rp.tags %}
-                                    {% assign rtag_down = rtag | downcase %}
-                                    {% if ptag_down == rtag_down %}
-                                        {% assign shared_tags = shared_tags | plus: 1 %}
-                                        {% if matched_tag_label == "" %}
-                                            {% assign matched_tag_label = rtag %}
-                                        {% endif %}
-                                    {% endif %}
-                                {% endfor %}
-                            {% endfor %}
+                {% for rp in sorted_posts %}
+                {% unless rp.url == page.url or related_count >= 5 %}
+                {% assign shared_tags = 0 %}
+                {% assign matched_tag_label = "" %}
+                {% for ptag in page.tags %}
+                {% assign ptag_down = ptag | downcase %}
+                {% for rtag in rp.tags %}
+                {% assign rtag_down = rtag | downcase %}
+                {% if ptag_down == rtag_down %}
+                {% assign shared_tags = shared_tags | plus: 1 %}
+                {% if matched_tag_label == "" %}
+                {% assign matched_tag_label = rtag %}
+                {% endif %}
+                {% endif %}
+                {% endfor %}
+                {% endfor %}
 
-                            {% if shared_tags > 0 %}
-                                {% assign marker = rp.url | append: "||" %}
-                                {% unless shown_urls contains marker %}
-                                    <li>
-                                        <a href="{{ rp.url | relative_url }}">
-                                            <span>→ {{ rp.title | truncate: 40 }}</span>
-                                            <span class="related-match-tag">#{{ matched_tag_label }}</span>
-                                        </a>
-                                    </li>
-                                    {% assign shown_urls = shown_urls | append: marker %}
-                                    {% assign related_count = related_count | plus: 1 %}
-                                {% endunless %}
-                            {% endif %}
-                        {% endunless %}
-                    {% endfor %}
+                {% if shared_tags > 0 %}
+                {% assign marker = rp.url | append: "||" %}
+                {% unless shown_urls contains marker %}
+                <li>
+                    <a href="{{ rp.url | relative_url }}">
+                        <span>→ {{ rp.title | truncate: 40 }}</span>
+                        <span class="related-match-tag notranslate" translate="no">#{{ matched_tag_label }}</span>
+                    </a>
+                </li>
+                {% assign shown_urls = shown_urls | append: marker %}
+                {% assign related_count = related_count | plus: 1 %}
+                {% endunless %}
+                {% endif %}
+                {% endunless %}
+                {% endfor %}
                 {% endif %}
 
-                {% comment %} 2. Dopełnienie tą samą kategorią, jeśli brakuje do 5 wpisów {% endcomment %}
                 {% if related_count < 5 and page_cat_down != "" %}
-                    {% for rp in sorted_posts %}
-                        {% unless rp.url == page.url or related_count >= 5 %}
-                            {% assign rp_cat_down = rp.category | downcase %}
-                            {% if rp_cat_down == page_cat_down %}
-                                {% assign marker = rp.url | append: "||" %}
-                                {% unless shown_urls contains marker %}
-                                    <li>
-                                        <a href="{{ rp.url | relative_url }}">
-                                            <span>→ {{ rp.title | truncate: 40 }}</span>
-                                            <span class="related-match-tag">{{ rp.category | upcase }}</span>
-                                        </a>
-                                    </li>
-                                    {% assign shown_urls = shown_urls | append: marker %}
-                                    {% assign related_count = related_count | plus: 1 %}
-                                {% endunless %}
-                            {% endif %}
-                        {% endunless %}
-                    {% endfor %}
+                {% for rp in sorted_posts %}
+                {% unless rp.url == page.url or related_count >= 5 %}
+                {% assign rp_cat_down = rp.category | downcase %}
+                {% if rp_cat_down == page_cat_down %}
+                {% assign marker = rp.url | append: "||" %}
+                {% unless shown_urls contains marker %}
+                <li>
+                    <a href="{{ rp.url | relative_url }}">
+                        <span>→ {{ rp.title | truncate: 40 }}</span>
+                        <span class="related-match-tag notranslate" translate="no">{{ rp.category | upcase }}</span>
+                    </a>
+                </li>
+                {% assign shown_urls = shown_urls | append: marker %}
+                {% assign related_count = related_count | plus: 1 %}
+                {% endunless %}
+                {% endif %}
+                {% endunless %}
+                {% endfor %}
                 {% endif %}
 
-                {% comment %} 3. Fallback do najnowszych wpisów, gdy post nie ma tagów/kategorii {% endcomment %}
                 {% if related_count < 5 %}
-                    {% for rp in sorted_posts %}
-                        {% unless rp.url == page.url or related_count >= 5 %}
-                            {% assign marker = rp.url | append: "||" %}
-                            {% unless shown_urls contains marker %}
-                                <li>
-                                    <a href="{{ rp.url | relative_url }}">
-                                        <span>→ {{ rp.title | truncate: 44 }}</span>
-                                    </a>
-                                </li>
-                                {% assign shown_urls = shown_urls | append: marker %}
-                                {% assign related_count = related_count | plus: 1 %}
-                            {% endunless %}
-                        {% endunless %}
-                    {% endfor %}
+                {% for rp in sorted_posts %}
+                {% unless rp.url == page.url or related_count >= 5 %}
+                {% assign marker = rp.url | append: "||" %}
+                {% unless shown_urls contains marker %}
+                <li>
+                    <a href="{{ rp.url | relative_url }}">
+                        <span>→ {{ rp.title | truncate: 44 }}</span>
+                    </a>
+                </li>
+                {% assign shown_urls = shown_urls | append: marker %}
+                {% assign related_count = related_count | plus: 1 %}
+                {% endunless %}
+                {% endunless %}
+                {% endfor %}
                 {% endif %}
             </ul>
         </div>
@@ -996,121 +974,154 @@ layout: default
 
 <script>
     (function () {
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var articleCard = document.getElementById('psArticleCard');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const articleCard = document.getElementById('psArticleCard');
         if (articleCard && !reduced) {
-            articleCard.addEventListener('pointermove', function (e) {
-                var r = articleCard.getBoundingClientRect();
+            articleCard.addEventListener('pointermove', (e) => {
+                const r = articleCard.getBoundingClientRect();
                 articleCard.style.setProperty('--ps-mx', (e.clientX - r.left) + 'px');
                 articleCard.style.setProperty('--ps-my', (e.clientY - r.top) + 'px');
             }, { passive: true });
         }
     })();
 
-    document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('#articleBody img:not([loading])').forEach(function (img) {
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('#articleBody img:not([loading])').forEach((img) => {
             img.loading = 'lazy';
             img.decoding = 'async';
         });
 
-        document.querySelectorAll('#articleBody table').forEach(function (table) {
+        document.querySelectorAll('#articleBody table').forEach((table) => {
             if (!table.parentElement.classList.contains('table-wrapper')) {
-                var wrapper = document.createElement('div');
+                const wrapper = document.createElement('div');
                 wrapper.className = 'table-wrapper';
                 table.parentNode.insertBefore(wrapper, table);
                 wrapper.appendChild(table);
             }
         });
 
-        var headings = Array.from(document.querySelectorAll('#articleBody h2, #articleBody h3'));
-        var tocList = document.getElementById('tocList');
+        const headings = Array.from(document.querySelectorAll('#articleBody h2, #articleBody h3'));
+        const tocList = document.getElementById('tocList');
 
         if (tocList) {
             if (headings.length === 0) {
                 tocList.innerHTML = '<li style="color: var(--text-muted); font-family: \'JetBrains Mono\', monospace; font-size: 0.76rem;">// Brak nagłówków</li>';
             } else {
-                headings.forEach(function (heading, index) {
+                headings.forEach((heading, index) => {
                     if (!heading.id) { heading.id = 'heading-' + index; }
-                    var li = document.createElement('li');
+                    const li = document.createElement('li');
                     li.className = 'toc-item';
                     li.setAttribute('data-target', heading.id);
                     li.style.paddingLeft = heading.tagName === 'H3' ? '12px' : '0';
-                    li.innerHTML = '<a href="#' + heading.id + '">&rarr; ' + heading.textContent + '</a>';
+                    const a = document.createElement('a');
+                    a.href = '#' + heading.id;
+                    a.textContent = '→ ' + heading.textContent;
+                    li.appendChild(a);
                     tocList.appendChild(li);
                 });
 
-                var observer = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
                         if (entry.isIntersecting) {
-                            var id = entry.target.getAttribute('id');
-                            document.querySelectorAll('.toc-item').forEach(function (item) {
+                            const id = entry.target.getAttribute('id');
+                            document.querySelectorAll('.toc-item').forEach((item) => {
                                 item.classList.toggle('active', item.getAttribute('data-target') === id);
                             });
                         }
                     });
                 }, { root: null, rootMargin: '0px 0px -65% 0px', threshold: 0 });
 
-                headings.forEach(function (h) { observer.observe(h); });
+                headings.forEach((h) => observer.observe(h));
             }
         }
 
-        var postId = window.location.pathname;
-        var commentAuthor = document.getElementById('commentAuthor');
-        var commentText = document.getElementById('commentText');
-        var commentSubmit = document.getElementById('commentSubmit');
-        var commentsList = document.getElementById('commentsList');
-        var commentsKey = 'devlab_comments_' + postId;
-        var savedComments = JSON.parse(localStorage.getItem(commentsKey)) || [];
-
-        function escapeHtml(str) {
-            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        }
+        const postId = window.location.pathname;
+        const commentAuthor = document.getElementById('commentAuthor');
+        const commentText = document.getElementById('commentText');
+        const commentSubmit = document.getElementById('commentSubmit');
+        const commentsList = document.getElementById('commentsList');
+        const commentsKey = 'devlab_comments_' + postId;
+        let savedComments = JSON.parse(localStorage.getItem(commentsKey) || '[]');
 
         function renderComments() {
             if (!commentsList) return;
-            commentsList.innerHTML = '';
+            commentsList.textContent = '';
+
             if (savedComments.length === 0) {
-                commentsList.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem; font-family: \'JetBrains Mono\', monospace;">// Brak wpisów w buforze. Bądź pierwszy!</div>';
+                const empty = document.createElement('div');
+                empty.style.cssText = 'color: var(--text-muted); font-size: 0.85rem; font-family: \'JetBrains Mono\', monospace;';
+                empty.textContent = '// Brak wpisów w buforze. Bądź pierwszy!';
+                commentsList.appendChild(empty);
                 return;
             }
-            savedComments.forEach(function (c, index) {
-                var div = document.createElement('div');
+
+            savedComments.forEach((c, index) => {
+                const div = document.createElement('div');
                 div.className = 'user-comment';
-                div.innerHTML = '<div style="flex:1"><div style="font-family:\'JetBrains Mono\',monospace;font-size:.75rem;color:var(--accent-primary);margin-bottom:4px">// ' + escapeHtml(c.author) + ' — ' + c.date + '</div><div style="color:var(--text-main);font-size:.95rem">' + escapeHtml(c.text) + '</div></div><div class="comment-actions"><button class="comment-action-btn" onclick="editComment(' + index + ')">Edytuj</button><button class="comment-action-btn delete" onclick="deleteComment(' + index + ')">Usuń</button></div>';
+
+                const bodyWrap = document.createElement('div');
+                bodyWrap.style.flex = '1';
+
+                const meta = document.createElement('div');
+                meta.style.cssText = 'font-family:\'JetBrains Mono\',monospace;font-size:.75rem;color:var(--accent-primary);margin-bottom:4px';
+                meta.textContent = '// ' + c.author + ' — ' + c.date;
+
+                const textEl = document.createElement('div');
+                textEl.style.cssText = 'color:var(--text-main);font-size:.95rem';
+                textEl.textContent = c.text;
+
+                bodyWrap.appendChild(meta);
+                bodyWrap.appendChild(textEl);
+
+                const actions = document.createElement('div');
+                actions.className = 'comment-actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'comment-action-btn';
+                editBtn.textContent = 'Edytuj';
+                editBtn.addEventListener('click', () => {
+                    const newText = prompt('Edytuj treść komentarza:', c.text);
+                    if (newText !== null && newText.trim().length >= 2) {
+                        savedComments[index].text = newText.trim();
+                        localStorage.setItem(commentsKey, JSON.stringify(savedComments));
+                        renderComments();
+                    }
+                });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'comment-action-btn delete';
+                delBtn.textContent = 'Usuń';
+                delBtn.addEventListener('click', () => {
+                    savedComments.splice(index, 1);
+                    localStorage.setItem(commentsKey, JSON.stringify(savedComments));
+                    renderComments();
+                });
+
+                actions.appendChild(editBtn);
+                actions.appendChild(delBtn);
+
+                div.appendChild(bodyWrap);
+                div.appendChild(actions);
                 commentsList.appendChild(div);
             });
         }
 
-        if (commentSubmit) {
-            commentSubmit.addEventListener('click', function () {
-                var author = commentAuthor.value.trim() || 'Operator';
-                var text = commentText.value.trim();
+        if (commentSubmit && commentAuthor && commentText) {
+            commentSubmit.addEventListener('click', () => {
+                const author = commentAuthor.value.trim() || 'Operator';
+                const text = commentText.value.trim();
                 if (text.length < 2) return;
-                var now = new Date();
-                var dateStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
-                savedComments.push({ author: author, text: text, date: dateStr });
+                const now = new Date();
+                const dateStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
+                savedComments.push({ author, text, date: dateStr });
                 localStorage.setItem(commentsKey, JSON.stringify(savedComments));
                 commentText.value = '';
                 commentAuthor.value = '';
                 renderComments();
             });
         }
-
-        window.deleteComment = function (index) {
-            savedComments.splice(index, 1);
-            localStorage.setItem(commentsKey, JSON.stringify(savedComments));
-            renderComments();
-        };
-
-        window.editComment = function (index) {
-            var current = savedComments[index];
-            var newText = prompt('Edytuj treść komentarza:', current.text);
-            if (newText !== null && newText.trim().length >= 2) {
-                savedComments[index].text = newText.trim();
-                localStorage.setItem(commentsKey, JSON.stringify(savedComments));
-                renderComments();
-            }
-        };
 
         renderComments();
     });
