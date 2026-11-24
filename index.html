@@ -62,18 +62,37 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     }
 
     @keyframes slideIn {
-        from { opacity: 0; transform: translateY(12px); }
-        to { opacity: 1; transform: translateY(0); }
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     @keyframes pulseDot {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(1.35); opacity: 0.55; }
+        0%, 100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        50% {
+            transform: scale(1.35);
+            opacity: 0.55;
+        }
     }
 
     @keyframes shimmerSweep {
-        0% { transform: translateX(-140%) skewX(-18deg); }
-        100% { transform: translateX(260%) skewX(-18deg); }
+        0% {
+            transform: translateX(-140%) skewX(-18deg);
+        }
+
+        100% {
+            transform: translateX(260%) skewX(-18deg);
+        }
     }
 
     .reveal-on-scroll {
@@ -83,10 +102,10 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         will-change: transform, opacity;
     }
 
-    .reveal-on-scroll.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
     @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
@@ -94,6 +113,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
             animation-iteration-count: 1 !important;
             transition-duration: 0.01ms !important;
         }
+
         .reveal-on-scroll {
             opacity: 1 !important;
             transform: none !important;
@@ -103,7 +123,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
     /* GÓRNY PASEK ROBOCZY STRONY */
     .hub-header {
         position: relative;
-        overflow: hidden;
+        overflow: visible;
         display: flex;
         flex-wrap: wrap;
         align-items: flex-start;
@@ -112,23 +132,23 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         padding: 24px 26px;
         margin-bottom: 18px;
         border-radius: var(--rad-shell);
-        background:
-            radial-gradient(520px circle at var(--mx, 50%) var(--my, 15%), color-mix(in srgb, var(--accent-primary) 13%, transparent), transparent 60%),
-            var(--well-bg);
+        background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 15%), color-mix(in srgb, var(--accent-primary) 13%, transparent), transparent 60%), var(--well-bg);
         border: 1px solid var(--border-strong);
         box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.45);
         animation: slideIn 0.38s var(--ease-out) both;
+        z-index: 20;
     }
 
-    .hub-header::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        width: 45%;
-        background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-secondary) 8%, transparent), transparent);
-        pointer-events: none;
-        animation: shimmerSweep 7s ease-in-out infinite;
-    }
+        .hub-header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-secondary) 8%, transparent), transparent);
+            pointer-events: none;
+            animation: shimmerSweep 7s ease-in-out infinite;
+        }
 
     .hub-title-wrap {
         position: relative;
@@ -173,12 +193,12 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         color: var(--text-main);
     }
 
-    .hub-h1 span {
-        background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
+        .hub-h1 span {
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
 
     .hub-subtitle {
         margin: 2px 0 0 0;
@@ -208,19 +228,19 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: transform 0.18s var(--ease-snap), border-color 0.16s ease;
     }
 
-    .audience-pill:hover {
-        transform: translateY(-2px);
-        border-color: var(--accent-secondary);
-    }
+        .audience-pill:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-secondary);
+        }
 
-    .audience-pill strong {
-        color: var(--accent-primary);
-    }
+        .audience-pill strong {
+            color: var(--accent-primary);
+        }
 
     /* GLOBALNA WYSZUKIWARKA PORTALU */
     .hub-toolbar {
         position: relative;
-        z-index: 2;
+        z-index: 30;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -229,7 +249,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
     .global-search-wrap {
         position: relative;
-        min-width: 280px;
+        min-width: 295px;
     }
 
     .search-box {
@@ -244,24 +264,55 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .search-box:focus-within {
-        border-color: var(--accent-primary);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 18%, transparent);
-    }
+        .search-box:focus-within {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+        }
 
-    .search-box input {
+        .search-box input {
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            width: 100%;
+            outline: none;
+        }
+
+            .search-box input::-webkit-search-cancel-button {
+                -webkit-appearance: none;
+                appearance: none;
+            }
+
+            .search-box input::placeholder {
+                color: var(--text-muted);
+            }
+
+    .search-clear-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
         border: none;
-        background: transparent;
-        color: var(--text-main);
+        background: color-mix(in srgb, var(--text-main) 8%, transparent);
+        color: var(--text-muted);
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.75rem;
-        width: 100%;
-        outline: none;
+        font-size: 0.7rem;
+        font-weight: 800;
+        cursor: pointer;
+        flex-shrink: 0;
     }
 
-    .search-box input::placeholder {
-        color: var(--text-muted);
-    }
+        .search-clear-btn.is-visible {
+            display: inline-flex;
+        }
+
+        .search-clear-btn:hover {
+            color: var(--text-main);
+            background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        }
 
     .search-kbd {
         font-family: 'JetBrains Mono', monospace;
@@ -280,23 +331,23 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         position: absolute;
         top: calc(100% + 8px);
         right: 0;
-        width: min(440px, 92vw);
-        max-height: 410px;
+        width: min(460px, 92vw);
+        max-height: 430px;
         overflow-y: auto;
         padding: 8px;
         border-radius: 16px;
         background: var(--card-bg);
         border: 1px solid var(--border-strong);
         box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.48);
-        z-index: 1100;
+        z-index: 1400;
         flex-direction: column;
         gap: 4px;
     }
 
-    .search-results-popover.is-open {
-        display: flex;
-        animation: slideIn 0.2s var(--ease-out) both;
-    }
+        .search-results-popover.is-open {
+            display: flex;
+            animation: slideIn 0.2s var(--ease-out) both;
+        }
 
     .sr-header {
         display: flex;
@@ -322,11 +373,11 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.16s var(--ease-snap);
     }
 
-    .sr-item:hover {
-        background: var(--well-bg);
-        border-color: var(--accent-primary);
-        transform: translateX(4px);
-    }
+        .sr-item:hover {
+            background: var(--well-bg);
+            border-color: var(--accent-primary);
+            transform: translateX(4px);
+        }
 
     .sr-item-top {
         display: flex;
@@ -345,6 +396,21 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         font-size: 0.74rem;
         color: var(--text-muted);
         line-height: 1.4;
+    }
+
+    .sr-item-meta {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.63rem;
+        color: var(--accent-secondary);
+        margin-top: 2px;
+    }
+
+    .sr-highlight {
+        background: color-mix(in srgb, var(--accent-primary) 22%, transparent);
+        color: var(--text-main);
+        padding: 0 2px;
+        border-radius: 3px;
+        font-weight: 800;
     }
 
     .btn-pill {
@@ -366,23 +432,23 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: transform 0.18s var(--ease-snap), border-color 0.16s ease, color 0.16s ease, box-shadow 0.18s ease;
     }
 
-    .btn-pill:hover {
-        transform: translateY(-2px);
-        border-color: var(--accent-primary);
-        color: var(--accent-primary);
-        box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--accent-primary) 45%, transparent);
-    }
+        .btn-pill:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--accent-primary) 45%, transparent);
+        }
 
-    .btn-pill.primary {
-        background: linear-gradient(135deg, var(--accent-primary), color-mix(in srgb, var(--accent-primary) 78%, var(--accent-secondary)));
-        border-color: var(--accent-primary);
-        color: #ffffff;
-    }
+        .btn-pill.primary {
+            background: linear-gradient(135deg, var(--accent-primary), color-mix(in srgb, var(--accent-primary) 78%, var(--accent-secondary)));
+            border-color: var(--accent-primary);
+            color: #ffffff;
+        }
 
-    .btn-pill.primary:hover {
-        color: #ffffff;
-        box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--accent-primary) 65%, transparent);
-    }
+            .btn-pill.primary:hover {
+                color: #ffffff;
+                box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--accent-primary) 65%, transparent);
+            }
 
     /* SZYBKA NAWIGACJA PO SEKCJACH */
     .section-jumper {
@@ -416,12 +482,12 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.15s var(--ease-snap);
     }
 
-    .jumper-link:hover {
-        color: var(--text-main);
-        background: var(--well-bg);
-        border-color: var(--accent-secondary);
-        transform: translateY(-1px);
-    }
+        .jumper-link:hover {
+            color: var(--text-main);
+            background: var(--well-bg);
+            border-color: var(--accent-secondary);
+            transform: translateY(-1px);
+        }
 
     .jumper-status {
         display: flex;
@@ -430,9 +496,9 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         color: var(--text-muted);
     }
 
-    .jumper-status strong {
-        color: var(--accent-secondary);
-    }
+        .jumper-status strong {
+            color: var(--accent-secondary);
+        }
 
     /* WSPÓLNE NAGŁÓWKI BLOKÓW */
     .block-head {
@@ -444,16 +510,16 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         margin-bottom: 14px;
     }
 
-    .block-head h2 {
-        margin: 0;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 1.2rem;
-        font-weight: 900;
-        color: var(--text-main);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
+        .block-head h2 {
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
     .block-tag {
         font-family: 'JetBrains Mono', monospace;
@@ -465,15 +531,15 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         color: var(--accent-primary);
     }
 
-    .block-tag.teal {
-        background: color-mix(in srgb, var(--accent-secondary) 15%, transparent);
-        color: var(--accent-secondary);
-    }
+        .block-tag.teal {
+            background: color-mix(in srgb, var(--accent-secondary) 15%, transparent);
+            color: var(--accent-secondary);
+        }
 
-    .block-tag.rose {
-        background: color-mix(in srgb, var(--accent-contrast) 15%, transparent);
-        color: var(--accent-contrast);
-    }
+        .block-tag.rose {
+            background: color-mix(in srgb, var(--accent-contrast) 15%, transparent);
+            color: var(--accent-contrast);
+        }
 
     /* SEKCJA 01: ŚCIEŻKA STARTOWA („ZACZNIJ TUTAJ”) */
     .start-block {
@@ -495,36 +561,34 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         gap: 12px;
         padding: 18px 20px;
         border-radius: var(--rad-panel);
-        background:
-            radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), color-mix(in srgb, var(--accent-primary) 11%, transparent), transparent 65%),
-            var(--card-bg);
+        background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), color-mix(in srgb, var(--accent-primary) 11%, transparent), transparent 65%), var(--card-bg);
         border: 1px solid var(--border-strong);
         text-decoration: none;
         box-shadow: var(--card-shadow);
         transition: transform 0.22s var(--ease-snap), border-color 0.16s ease, box-shadow 0.2s ease;
     }
 
-    .start-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-        opacity: 0;
-        transition: opacity 0.2s ease;
-    }
+        .start-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
 
-    .start-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--accent-primary);
-        box-shadow: 0 18px 34px -18px color-mix(in srgb, var(--accent-primary) 42%, transparent);
-    }
+        .start-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 18px 34px -18px color-mix(in srgb, var(--accent-primary) 42%, transparent);
+        }
 
-    .start-card:hover::before {
-        opacity: 1;
-    }
+            .start-card:hover::before {
+                opacity: 1;
+            }
 
     .start-step-top {
         display: flex;
@@ -567,15 +631,15 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         color: var(--accent-primary);
     }
 
-    .start-foot span:last-child {
-        transition: transform 0.18s var(--ease-snap);
-    }
+        .start-foot span:last-child {
+            transition: transform 0.18s var(--ease-snap);
+        }
 
     .start-card:hover .start-foot span:last-child {
         transform: translateX(4px);
     }
 
-    /* SEKCJA 02: INTERAKTYWNY EKSPLORATOR LABU I PROJEKTÓW */
+    /* SEKCJA 02: INTERAKTYWNY EKSPLORATOR LABU I NARZĘDZI */
     .explorer-block {
         margin-bottom: 32px;
     }
@@ -613,17 +677,17 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.18s var(--ease-snap), box-shadow 0.18s ease;
     }
 
-    .tree-item:hover {
-        background: var(--card-bg);
-        border-color: var(--border);
-        transform: translateX(4px);
-    }
+        .tree-item:hover {
+            background: var(--card-bg);
+            border-color: var(--border);
+            transform: translateX(4px);
+        }
 
-    .tree-item.is-selected {
-        background: var(--card-bg);
-        border-color: var(--accent-primary);
-        box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--accent-primary) 45%, transparent);
-    }
+        .tree-item.is-selected {
+            background: var(--card-bg);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--accent-primary) 45%, transparent);
+        }
 
     .tree-title {
         font-family: 'JetBrains Mono', monospace;
@@ -658,9 +722,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         overflow: hidden;
         border-radius: var(--rad-panel);
         border: 1px solid var(--border-strong);
-        background:
-            radial-gradient(420px circle at var(--mx, 75%) var(--my, 20%), color-mix(in srgb, var(--accent-secondary) 11%, transparent), transparent 65%),
-            var(--card-bg);
+        background: radial-gradient(420px circle at var(--mx, 75%) var(--my, 20%), color-mix(in srgb, var(--accent-secondary) 11%, transparent), transparent 65%), var(--card-bg);
         padding: 24px 26px;
         display: flex;
         flex-direction: column;
@@ -669,9 +731,9 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         box-shadow: var(--card-shadow);
     }
 
-    .detail-pane.is-updating .detail-animate {
-        animation: slideIn 0.24s var(--ease-out) both;
-    }
+        .detail-pane.is-updating .detail-animate {
+            animation: slideIn 0.24s var(--ease-out) both;
+        }
 
     .detail-top {
         display: flex;
@@ -712,28 +774,28 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: border-color 0.16s ease, transform 0.18s var(--ease-snap);
     }
 
-    .spec-box:hover {
-        border-color: var(--accent-secondary);
-        transform: translateY(-2px);
-    }
+        .spec-box:hover {
+            border-color: var(--accent-secondary);
+            transform: translateY(-2px);
+        }
 
-    .spec-box small {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.66rem;
-        font-weight: 700;
-        color: var(--text-muted);
-        display: block;
-        text-transform: uppercase;
-    }
+        .spec-box small {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: block;
+            text-transform: uppercase;
+        }
 
-    .spec-box strong {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
-        font-weight: 800;
-        color: var(--text-main);
-        display: block;
-        margin-top: 3px;
-    }
+        .spec-box strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: block;
+            margin-top: 3px;
+        }
 
     .cmd-bar {
         display: flex;
@@ -748,12 +810,12 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         font-size: 0.75rem;
     }
 
-    .cmd-bar code {
-        color: var(--accent-primary);
-        font-weight: 700;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
+        .cmd-bar code {
+            color: var(--accent-primary);
+            font-weight: 700;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
 
     .copy-mini {
         padding: 5px 10px;
@@ -769,11 +831,11 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: transform 0.15s var(--ease-snap), border-color 0.15s ease, color 0.15s ease;
     }
 
-    .copy-mini:hover {
-        transform: translateY(-1px);
-        border-color: var(--accent-primary);
-        color: var(--accent-primary);
-    }
+        .copy-mini:hover {
+            transform: translateY(-1px);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
 
     /* SEKCJA 03: KOMPAKTOWY PASEK OSTATNICH NOTATEK */
     .compact-log-strip {
@@ -812,10 +874,10 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: transform 0.16s var(--ease-snap), border-color 0.15s ease;
     }
 
-    .compact-log-row:hover {
-        transform: translateX(5px);
-        border-color: var(--accent-primary);
-    }
+        .compact-log-row:hover {
+            transform: translateX(5px);
+            border-color: var(--accent-primary);
+        }
 
     .compact-log-left {
         display: flex;
@@ -860,21 +922,21 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: transform 0.2s var(--ease-snap), border-color 0.16s ease;
     }
 
-    .panel-box:hover {
-        transform: translateY(-3px);
-        border-color: var(--border-strong);
-    }
+        .panel-box:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-strong);
+        }
 
-    .panel-box h3 {
-        margin: 0;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.85rem;
-        font-weight: 900;
-        color: var(--text-main);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
+        .panel-box h3 {
+            margin: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
 
     .yt-card-row {
         display: flex;
@@ -889,10 +951,10 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: transform 0.18s var(--ease-snap), border-color 0.16s ease;
     }
 
-    .yt-card-row:hover {
-        transform: translateY(-2px);
-        border-color: var(--accent-contrast);
-    }
+        .yt-card-row:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-contrast);
+        }
 
     .partner-row {
         display: flex;
@@ -903,9 +965,9 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         border-bottom: 1px dashed var(--border);
     }
 
-    .partner-row:last-of-type {
-        border-bottom: none;
-    }
+        .partner-row:last-of-type {
+            border-bottom: none;
+        }
 
     .promo-btn {
         width: 100%;
@@ -923,10 +985,10 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         transition: transform 0.16s var(--ease-snap), background-color 0.16s ease, border-color 0.16s ease;
     }
 
-    .promo-btn:hover {
-        transform: translateY(-2px);
-        background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
-    }
+        .promo-btn:hover {
+            transform: translateY(-2px);
+            background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+        }
 
     .chips-wrap {
         display: flex;
@@ -954,6 +1016,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         .start-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+
         .explorer-layout,
         .bottom-matrix {
             grid-template-columns: 1fr;
@@ -965,22 +1028,27 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         .specs-two {
             grid-template-columns: 1fr;
         }
+
         .hub-header,
         .detail-pane,
         .collab-bar {
             padding: 16px;
         }
+
         .global-search-wrap {
             width: 100%;
             min-width: 0;
         }
+
         .jumper-list {
             gap: 4px;
         }
+
         .jumper-link {
             padding: 5px 8px;
             font-size: 0.68rem;
         }
+
         .compact-log-row {
             flex-direction: column;
             align-items: flex-start;
@@ -1010,11 +1078,12 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
     <div class="hub-toolbar">
         <div class="global-search-wrap" id="globalSearchWrap">
-            <label class="search-box" aria-label="Szukaj w całym portalu DevLabStudy">
+            <form class="search-box" id="globalSearchForm" role="search" aria-label="Szukaj w całym portalu DevLabStudy">
                 <span style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--accent-primary); font-weight:900;">/</span>
-                <input type="search" id="globalSearchInput" placeholder="Szukaj w poradnikach, blogu i CLI..." autocomplete="off">
+                <input type="search" id="globalSearchInput" placeholder="Szukaj (np. dhcp, cisco, vlan, proxmox)..." autocomplete="off">
+                <button type="button" class="search-clear-btn" id="globalSearchClear" aria-label="Wyczyść wyszukiwanie">×</button>
                 <span class="search-kbd" aria-hidden="true">CTRL+K</span>
-            </label>
+            </form>
             <div class="search-results-popover" id="globalSearchResults" role="region" aria-label="Wyniki wyszukiwania w portalu"></div>
         </div>
         <a href="/tobiasz/" class="btn-pill">O mnie</a>
@@ -1504,46 +1573,70 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
     })();
 
-    /* GLOBALNA WYSZUKIWARKA PO CAŁYM PORTALU */
+    /* GLOBALNA WYSZUKIWARKA PO CAŁYM PORTALU (WPISY, PORADNIKI, TAGI, STRONY) */
     (function () {
         var wrap = document.getElementById('globalSearchWrap');
+        var form = document.getElementById('globalSearchForm');
         var input = document.getElementById('globalSearchInput');
+        var clearBtn = document.getElementById('globalSearchClear');
         var resultsBox = document.getElementById('globalSearchResults');
         if (!wrap || !input || !resultsBox) return;
 
         var fallbackIndex = [
-            { title: 'HomeLab & RACK (Proxmox VE, MikroTik, Cisco)', url: '/homelab', type: 'STRONA', category: 'Infrastruktura', desc: 'Dokumentacja klastra Proxmox VE, szaf RACK 10"/19" oraz segmentacji VLAN.' },
-            { title: 'Poradniki & Dokumentacja PDF (Serwer FTP na Debianie)', url: '/poradniki', type: 'PORADNIK', category: 'Linux', desc: 'Poradniki techniczne oraz materiały PDF do pobrania i czytania.' },
-            { title: 'DiskScript — Narzędzie dyskowe CLI w Rust', url: 'https://github.com/DevLabStudy/DiskScript', type: 'NARZĘDZIE', category: 'Rust CLI', desc: 'Inspekcja i automatyzacja operacji na dyskach i partycjach w Linuksie.' },
-            { title: 'Pulse Lang — Język reguł w Rust', url: '/pulse', type: 'PROJEKT', category: 'Rust DSL', desc: 'Autorski język dziedzinowy (DSL) do sortowania i filtrowania plików.' },
-            { title: 'devlab-installer (dinstall)', url: '/dinstall', type: 'PROJEKT', category: 'Debian/PVE', desc: 'Instalator pakietów i profili konfiguracyjnych dla Debiana i Proxmox VE.' },
-            { title: 'ScriptCraft CLI', url: '/script', type: 'PROJEKT', category: 'Automatyzacja', desc: 'Zestaw narzędzi i skryptów wiersza poleceń w Rust i Bash.' },
-            { title: 'Testy & Benchmarki sprzętowe', url: '/benchmarks', type: 'STRONA', category: 'Hardware', desc: 'Pomiary wydajności, temperatur i stabilności podzespołów z test bencha.' },
-            { title: 'Linux & Administracja Serwerami', url: '/linux', type: 'STRONA', category: 'SysAdmin', desc: 'Konfiguracja usług, powłoki, bezpieczeństwa i sieci w Linuksie.' },
-            { title: 'Dyski & Pamięć masowa (NAS / DAS / Fygo OS)', url: '/disk', type: 'STRONA', category: 'Storage', desc: 'Macierze dyskowe, partycjonowanie, kopie zapasowe i systemy plików.' },
-            { title: 'Orbit — Panel zarządzania i monitoring', url: '/orbit', type: 'PROJEKT', category: 'Aplikacja', desc: 'Panel zarządzania kontenerami, usługami i stanem środowiska.' },
-            { title: 'WebCraft Studio — Tworzenie stron WWW', url: '/webcraft', type: 'USŁUGA', category: 'Web', desc: 'Projektowanie i wdrażanie szybkich stron internetowych.' },
-            { title: 'O autorze — Tobiasz Kajzer', url: '/tobiasz/', type: 'INFO', category: 'Profil', desc: 'Kim jestem, historia labu DevLabStudy, certyfikaty oraz Media Kit.' },
-            { title: 'Partnerzy i Współpraca', url: '/sponsors', type: 'INFO', category: 'Współpraca', desc: 'Partnerzy projektu (Lanberg, Fygo OS) i możliwości współpracy testowej.' },
-            { title: 'Blog i Dziennik Techniczny', url: '/blog', type: 'BLOG', category: 'Wpisy', desc: 'Wszystkie wpisy, aktualizacje prac i notatki z labu.' }
+            { title: 'Jak szybko skonfigurować serwer DHCP na routerze Cisco IOS w Packet Tracerze?', url: '/poradniki/cisco-ios-dhcp-packet-tracer/', type: 'PORADNIK', category: 'CISCO', tags: ['cisco', 'cisco-ios', 'dhcp', 'packet-tracer', 'sieci', 'inf02'], desc: 'Praktyczny poradnik krok po kroku: konfiguracja interfejsu routera, utworzenie puli DHCP i test klienta w Packet Tracerze.' },
+            { title: 'HomeLab & RACK (Proxmox VE, MikroTik, Cisco)', url: '/homelab', type: 'STRONA', category: 'Infrastruktura', tags: ['homelab', 'rack', 'proxmox', 'mikrotik', 'cisco', 'vlan', 'dhcp'], desc: 'Dokumentacja klastra Proxmox VE, szaf RACK 10"/19" oraz segmentacji VLAN.' },
+            { title: 'Poradniki & Dokumentacja PDF (Serwer FTP na Debianie)', url: '/poradniki', type: 'PORADNIK', category: 'Linux', tags: ['poradniki', 'pdf', 'ftp', 'debian', 'vsftpd', 'cisco', 'dhcp'], desc: 'Poradniki techniczne (w tym Cisco IOS DHCP oraz serwer FTP na Debianie) i materiały PDF.' },
+            { title: 'DiskScript — Narzędzie dyskowe CLI w Rust', url: 'https://github.com/DevLabStudy/DiskScript', type: 'NARZĘDZIE', category: 'Rust CLI', tags: ['rust', 'cli', 'diskscript', 'dyski', 'linux', 'storage'], desc: 'Inspekcja i automatyzacja operacji na dyskach i partycjach w Linuksie.' },
+            { title: 'Pulse Lang — Język reguł w Rust', url: '/pulse', type: 'PROJEKT', category: 'Rust DSL', tags: ['rust', 'dsl', 'pulse', 'reguły', 'pliki'], desc: 'Autorski język dziedzinowy (DSL) do sortowania i filtrowania plików.' },
+            { title: 'devlab-installer (dinstall)', url: '/dinstall', type: 'PROJEKT', category: 'Debian/PVE', tags: ['dinstall', 'debian', 'proxmox', 'instalator', 'cli'], desc: 'Instalator pakietów i profili konfiguracyjnych dla Debiana i Proxmox VE.' },
+            { title: 'ScriptCraft CLI', url: '/script', type: 'PROJEKT', category: 'Automatyzacja', tags: ['cli', 'rust', 'bash', 'automatyzacja'], desc: 'Zestaw narzędzi i skryptów wiersza poleceń w Rust i Bash.' },
+            { title: 'Testy & Benchmarki sprzętowe', url: '/benchmarks', type: 'STRONA', category: 'Hardware', tags: ['benchmarki', 'testy', 'sprzęt', 'wydajność'], desc: 'Pomiary wydajności, temperatur i stabilności podzespołów z test bencha.' },
+            { title: 'Linux & Administracja Serwerami', url: '/linux', type: 'STRONA', category: 'SysAdmin', tags: ['linux', 'serwery', 'debian', 'sysadmin'], desc: 'Konfiguracja usług, powłoki, bezpieczeństwa i sieci w Linuksie.' },
+            { title: 'Dyski & Pamięć masowa (NAS / DAS / Fygo OS)', url: '/disk', type: 'STRONA', category: 'Storage', tags: ['dyski', 'nas', 'das', 'fygo', 'storage'], desc: 'Macierze dyskowe, partycjonowanie, kopie zapasowe i systemy plików.' },
+            { title: 'Orbit — Panel zarządzania i monitoring', url: '/orbit', type: 'PROJEKT', category: 'Aplikacja', tags: ['orbit', 'monitoring', 'kontenery', 'panel'], desc: 'Panel zarządzania kontenerami, usługami i stanem środowiska.' },
+            { title: 'WebCraft Studio — Tworzenie stron WWW', url: '/webcraft', type: 'USŁUGA', category: 'Web', tags: ['webcraft', 'strony', 'www', 'web'], desc: 'Projektowanie i wdrażanie szybkich stron internetowych.' },
+            { title: 'O autorze — Tobiasz Kajzer', url: '/tobiasz/', type: 'INFO', category: 'Profil', tags: ['tobiasz kajzer', 'autor', 'certyfikaty', 'media kit'], desc: 'Kim jestem, historia labu DevLabStudy, certyfikaty oraz Media Kit.' },
+            { title: 'Partnerzy i Współpraca', url: '/sponsors', type: 'INFO', category: 'Współpraca', tags: ['partnerzy', 'lanberg', 'fygo', 'współpraca'], desc: 'Partnerzy projektu (Lanberg, Fygo OS) i możliwości współpracy testowej.' },
+            { title: 'Blog i Dziennik Techniczny', url: '/blog', type: 'BLOG', category: 'Wpisy', tags: ['blog', 'wpisy', 'notatki', 'lab'], desc: 'Wszystkie wpisy, aktualizacje prac i notatki z labu.' }
         ];
 
         var searchIndex = fallbackIndex.slice();
         var fetched = false;
 
+        function normalizeItem(raw) {
+            if (!raw || !raw.url) return null;
+            var tagsArr = Array.isArray(raw.tags)
+                ? raw.tags
+                : (typeof raw.tags === 'string' ? raw.tags.split(/[,\s]+/) : []);
+            return {
+                title: String(raw.title || '').trim(),
+                url: String(raw.url || '').trim(),
+                type: String(raw.type || raw.collection || 'PORTAL').toUpperCase(),
+                category: String(raw.category || '').trim(),
+                tags: tagsArr.filter(Boolean),
+                desc: String(raw.desc || raw.description || raw.excerpt || '').trim()
+            };
+        }
+
         function ensureFullIndex() {
             if (fetched) return;
             fetched = true;
-            fetch('{{ "/search.json" | relative_url }}')
+            fetch('{{ "/search.json" | relative_url }}', { cache: 'no-store' })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .then(function (data) {
                     if (!Array.isArray(data) || !data.length) return;
-                    var seen = {};
-                    searchIndex.forEach(function (item) { seen[item.url] = true; });
-                    data.forEach(function (item) {
-                        if (item && item.url && !seen[item.url]) {
-                            seen[item.url] = true;
-                            searchIndex.push(item);
+                    var byUrl = {};
+                    searchIndex.forEach(function (item) {
+                        if (item && item.url) byUrl[item.url] = item;
+                    });
+                    data.forEach(function (raw) {
+                        var norm = normalizeItem(raw);
+                        if (!norm || !norm.url) return;
+                        if (byUrl[norm.url]) {
+                            byUrl[norm.url] = Object.assign({}, byUrl[norm.url], norm);
+                        } else {
+                            byUrl[norm.url] = norm;
+                            searchIndex.push(norm);
                         }
                     });
                     if (input.value.trim()) renderResults(input.value);
@@ -1559,37 +1652,98 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                 .replace(/"/g, '&quot;');
         }
 
+        function escapeRegExp(str) {
+            return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function highlightText(text, terms) {
+            var safe = escapeHtml(text || '');
+            if (!terms.length) return safe;
+            var pattern = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi');
+            return safe.replace(pattern, '<span class="sr-highlight">$1</span>');
+        }
+
+        function syncClearBtn() {
+            if (!clearBtn) return;
+            clearBtn.classList.toggle('is-visible', input.value.length > 0);
+        }
+
         function renderResults(rawQuery) {
-            var q = rawQuery.trim().toLowerCase();
-            if (!q) {
+            syncClearBtn();
+            var trimmed = rawQuery.trim();
+            var terms = trimmed.toLowerCase().split(/\s+/).filter(Boolean);
+            if (!terms.length) {
                 resultsBox.classList.remove('is-open');
                 resultsBox.innerHTML = '';
                 return;
             }
 
-            var matches = searchIndex.filter(function (item) {
-                var hay = (item.title + ' ' + (item.category || '') + ' ' + (item.desc || '')).toLowerCase();
-                return hay.indexOf(q) !== -1;
-            }).slice(0, 8);
+            var scored = [];
+            searchIndex.forEach(function (item) {
+                var titleLow = (item.title || '').toLowerCase();
+                var catLow = (item.category || '').toLowerCase();
+                var tagsLow = (Array.isArray(item.tags) ? item.tags.join(' ') : '').toLowerCase();
+                var descLow = (item.desc || '').toLowerCase();
+                var hay = titleLow + ' ' + catLow + ' ' + tagsLow + ' ' + descLow;
+
+                var allMatch = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+                if (!allMatch) return;
+
+                var score = 0;
+                terms.forEach(function (t) {
+                    if (titleLow.indexOf(t) !== -1) score += 6;
+                    if (tagsLow.indexOf(t) !== -1) score += 4;
+                    if (catLow.indexOf(t) !== -1) score += 3;
+                    if (descLow.indexOf(t) !== -1) score += 2;
+                });
+
+                scored.push({ item: item, score: score });
+            });
+
+            scored.sort(function (a, b) { return b.score - a.score; });
+            var matches = scored.slice(0, 10).map(function (s) { return s.item; });
 
             var html = '<div class="sr-header"><span>WYNIKI W PORTALU (' + matches.length + ')</span><span>ESC aby zamknąć</span></div>';
             if (!matches.length) {
-                html += '<div style="padding:12px; font-size:0.78rem; color:var(--text-muted); font-family:\'JetBrains Mono\', monospace;">Brak dopasowań dla „' + escapeHtml(rawQuery) + '”. Sprawdź <a href="/blog" style="color:var(--accent-primary); text-decoration:underline;">archiwum wpisów</a>.</div>';
+                html += '<div style="padding:12px; font-size:0.78rem; color:var(--text-muted); font-family:\'JetBrains Mono\', monospace;">Brak dopasowań dla „' + escapeHtml(trimmed) + '”. Sprawdź <a href="/poradniki" style="color:var(--accent-primary); text-decoration:underline;">poradniki</a> lub <a href="/blog" style="color:var(--accent-primary); text-decoration:underline;">archiwum wpisów</a>.</div>';
             } else {
                 matches.forEach(function (m) {
                     var ext = /^https?:\/\//.test(m.url) ? ' target="_blank" rel="noopener noreferrer"' : '';
+                    var metaParts = [];
+                    if (m.category) metaParts.push(m.category);
+                    if (Array.isArray(m.tags) && m.tags.length) metaParts.push('#' + m.tags.slice(0, 4).join(' #'));
+
                     html += '<a href="' + escapeHtml(m.url) + '"' + ext + ' class="sr-item">' +
                         '<div class="sr-item-top">' +
-                            '<span class="sr-item-title">' + escapeHtml(m.title) + '</span>' +
+                            '<span class="sr-item-title">' + highlightText(m.title, terms) + '</span>' +
                             '<span class="block-tag">' + escapeHtml(m.type || 'PORTAL') + '</span>' +
                         '</div>' +
-                        '<span class="sr-item-desc">' + escapeHtml(m.desc || '') + '</span>' +
+                        '<span class="sr-item-desc">' + highlightText(m.desc || '', terms) + '</span>' +
+                        (metaParts.length ? '<span class="sr-item-meta">' + highlightText(metaParts.join(' · '), terms) + '</span>' : '') +
                     '</a>';
                 });
             }
 
             resultsBox.innerHTML = html;
             resultsBox.classList.add('is-open');
+        }
+
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                ensureFullIndex();
+                renderResults(input.value);
+            });
+        }
+
+        if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+                input.value = '';
+                syncClearBtn();
+                resultsBox.classList.remove('is-open');
+                resultsBox.innerHTML = '';
+                input.focus();
+            });
         }
 
         input.addEventListener('focus', function () {
@@ -1619,11 +1773,13 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
             }
         });
 
+        ensureFullIndex();
+
         var urlParams = new URLSearchParams(window.location.search);
         var initialQ = urlParams.get('q');
         if (initialQ) {
             input.value = initialQ;
-            ensureFullIndex();
+            syncClearBtn();
             renderResults(initialQ);
         }
     })();

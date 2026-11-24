@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="{{ page.description | default: 'DevLabStudy - Homelab documentation, Proxmox clusters, and Project Orbit.' }}">
     <meta name="author" content="Tobiasz Kajzer" translate="no">
-    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-    <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="ai-catalog" type="application/json" href="{{ '/.well-known/ai-catalog.json' | relative_url }}">
     <title>DevLabStudy | {{ page.title }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,19 +15,19 @@
     <!-- Open Graph / Social Preview -->
     <meta property="og:title" content="{{ page.title | default: 'Home' }} | DevLabStudy" />
     <meta property="og:description" content="{{ page.description | default: 'Dokumentuję rozbudowę środowiska homelab (Cisco, MikroTik, Proxmox VE), konfigurację sieci LAN/VLAN oraz zarządzanie pamięcią masową.' }}" />
-    <meta property="og:image" content="{{ site.url }}/assets/images/social-preview.webp" />
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta property="og:image" content="{{ '/assets/images/social-preview.webp' | absolute_url }}" />
+    <meta property="og:url" content="{{ page.url | absolute_url }}" />
     <meta property="og:type" content="website" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{{ page.title | default: 'Home' }} | DevLabStudy" />
     <meta name="twitter:description" content="{{ page.description | default: 'Dokumentuję rozbudowę środowiska homelab (Cisco, MikroTik, Proxmox VE), konfigurację sieci LAN/VLAN oraz zarządzanie pamięcią masową.' }}" />
-    <meta name="twitter:image" content="{{ site.url }}/assets/images/social-preview.webp" />
+    <meta name="twitter:image" content="{{ '/assets/images/social-preview.webp' | absolute_url }}" />
 
     <!-- Dynamiczny SVG favicon -->
     <link rel="icon" type="image/svg+xml" id="dynamicFavicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090d16'/><rect x='1.5' y='1.5' width='29' height='29' rx='6.5' fill='none' stroke='%232563eb' stroke-width='2.5'/><polyline points='8 11 14 16 8 21' fill='none' stroke='%232563eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/><line x1='16' y1='21' x2='24' y2='21' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/></svg>">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.webp">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.webp' | relative_url }}">
 
     <!-- Czcionki (nieblokujące pierwsze renderowanie) -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap">
@@ -512,7 +512,6 @@
             color: var(--accent-primary);
         }
 
-        /* Zsuwane menu rozwijane idealnie wyśrodkowane względem przycisku */
         .nav-dropdown {
             display: none;
             position: absolute;
@@ -536,7 +535,6 @@
             gap: 3px;
         }
 
-            /* Niewidoczny mostek nad menu ułatwiający przejście kursorem */
             .nav-dropdown::before {
                 content: "";
                 position: absolute;
@@ -1585,7 +1583,6 @@
                 color: var(--text-main);
             }
 
-            /* Czysty fokus na wybranej karcie + przygaszenie pozostałych */
             .nav-dropdown:hover a:not(:hover) {
                 opacity: 0.62;
             }
@@ -1747,7 +1744,7 @@
     <!-- GÓRNY PANEL Z BAŃKĄ PODĄŻAJĄCĄ PO POZYCJACH MENU -->
     <div class="topbar-wrap" id="topbarWrap">
         <header class="site-topbar" id="mainNavbar" role="banner">
-            <a href="/" class="brand-link notranslate" translate="no" aria-label="DevLabStudy Strona Główna">
+            <a href="{{ '/' | relative_url }}" class="brand-link notranslate" translate="no" aria-label="DevLabStudy Strona Główna">
                 <span class="brand-badge">DL</span>
                 <span class="brand-text">DEVLAB<span>STUDY</span></span>
             </a>
@@ -1756,13 +1753,13 @@
                 <span class="nav-bubble" id="navBubble" aria-hidden="true"></span>
 
                 <div class="nav-group">
-                    <a href="/" class="nav-trigger {% if page.url == '/' %}is-active{% endif %}">Hub</a>
+                    <a href="{{ '/' | relative_url }}" class="nav-trigger {% if page.url == '/' %}is-active{% endif %}">Hub</a>
                 </div>
                 <div class="nav-group">
-                    <a href="/blog" class="nav-trigger {% if page.url contains 'blog' or page.url contains 'newsy' %}is-active{% endif %}">Blog</a>
+                    <a href="{{ '/blog/' | relative_url }}" class="nav-trigger {% if page.url contains 'blog' or page.url contains 'newsy' %}is-active{% endif %}">Blog</a>
                 </div>
                 <div class="nav-group">
-                    <a href="/poradniki" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
+                    <a href="{{ '/poradniki/' | relative_url }}" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
                 </div>
 
                 <!-- Infrastruktura -->
@@ -1774,21 +1771,21 @@
                         </span>
                     </button>
                     <div class="nav-dropdown" id="infraSubmenu" role="menu">
-                        <a href="/homelab" role="menuitem">
+                        <a href="{{ '/homelab/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg></span>
                                 <div><span class="dd-title">HomeLab &amp; RACK</span><span class="dd-sub">Szafy 10"/19", klastry Proxmox VE</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/linux" role="menuitem">
+                        <a href="{{ '/linux/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></span>
                                 <div><span class="dd-title">Linux &amp; Serwery</span><span class="dd-sub">Debian, kontenery, usługi sieciowe</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/sieci" role="menuitem">
+                        <a href="{{ '/sieci/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"></circle><circle cx="5" cy="19" r="3"></circle><circle cx="19" cy="19" r="3"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="12" x2="6.5" y2="16.5"></line><line x1="12" y1="12" x2="17.5" y2="16.5"></line></svg></span>
                                 <div><span class="dd-title">Sieci &amp; VLAN</span><span class="dd-sub">MikroTik, Cisco, routing i VPN</span></div>
@@ -1796,14 +1793,14 @@
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <div class="nav-dropdown-sep"></div>
-                        <a href="/sprzet" role="menuitem">
+                        <a href="{{ '/sprzet/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg></span>
                                 <div><span class="dd-title">Sprzęt &amp; Komputery</span><span class="dd-sub">Stacje robocze, serwery i specyfikacje</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/benchmarks" role="menuitem">
+                        <a href="{{ '/benchmarks/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
                                 <div><span class="dd-title">Testy &amp; Benchmarki</span><span class="dd-sub">Pomiary wydajności i stabilności</span></div>
@@ -1822,35 +1819,35 @@
                         </span>
                     </button>
                     <div class="nav-dropdown" id="toolsSubmenu" role="menu">
-                        <a href="/narzedzia" role="menuitem">
+                        <a href="{{ '/narzedzia/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></span>
                                 <div><span class="dd-title">Katalog Narzędzi</span><span class="dd-sub">Wybrane skrypty i programy</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/script" role="menuitem">
+                        <a href="{{ '/script/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
                                 <div><span class="dd-title notranslate" translate="no">ScriptCraft CLI</span><span class="dd-sub">Automatyzacja Rust / Bash</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/dinstall" role="menuitem">
+                        <a href="{{ '/dinstall/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></span>
                                 <div><span class="dd-title notranslate" translate="no">devlab-installer</span><span class="dd-sub">Instalator Debian / Proxmox</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/pulse" role="menuitem">
+                        <a href="{{ '/pulse/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
                                 <div><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">DSL w Rust do reguł i plików</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/disk" role="menuitem">
+                        <a href="{{ '/disk/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="12" x2="2" y2="12"></line><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><line x1="6" y1="16" x2="6.01" y2="16"></line><line x1="10" y1="16" x2="10.01" y2="16"></line></svg></span>
                                 <div><span class="dd-title">Dyski &amp; Formatowanie</span><span class="dd-sub">DiskScript, partycje i diagnostyka</span></div>
@@ -1858,7 +1855,7 @@
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <div class="nav-dropdown-sep"></div>
-                        <a href="/phone" role="menuitem">
+                        <a href="{{ '/phone/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></span>
                                 <div><span class="dd-title">Mobile &amp; Telefonia</span><span class="dd-sub">Testy i konfiguracje mobilne</span></div>
@@ -1877,21 +1874,21 @@
                         </span>
                     </button>
                     <div class="nav-dropdown" id="servicesSubmenu" role="menu">
-                        <a href="/uslugi/" role="menuitem">
+                        <a href="{{ '/uslugi/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>
                                 <div><span class="dd-title">Oferta Usług</span><span class="dd-sub">Przegląd usług i konfiguracji</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/webcraft" role="menuitem">
+                        <a href="{{ '/webcraft/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></span>
                                 <div><span class="dd-title notranslate" translate="no">WebCraft Studio</span><span class="dd-sub">Projektowanie i budowa stron WWW</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/orbit" role="menuitem">
+                        <a href="{{ '/orbit/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line></svg></span>
                                 <div><span class="dd-title notranslate" translate="no">Orbit</span><span class="dd-sub">Panel zarządzania i monitoring</span></div>
@@ -1899,28 +1896,28 @@
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                         <div class="nav-dropdown-sep"></div>
-                        <a href="/devlabstudy/" role="menuitem">
+                        <a href="{{ '/devlabstudy/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></span>
                                 <div><span class="dd-title">O DevLabStudy</span><span class="dd-sub">Założenia i architektura</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/tobiasz/" role="menuitem">
+                        <a href="{{ '/tobiasz/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
                                 <div><span class="dd-title">O autorze</span><span class="dd-sub">Tobiasz Kajzer</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/sponsors" role="menuitem">
+                        <a href="{{ '/sponsors/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
                                 <div><span class="dd-title">Partnerzy</span><span class="dd-sub">Współprace i wsparcie</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="/updates" role="menuitem">
+                        <a href="{{ '/updates/' | relative_url }}" role="menuitem">
                             <div class="dd-left">
                                 <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg></span>
                                 <div><span class="dd-title">Changelog</span><span class="dd-sub">Historia zmian i nowości</span></div>
@@ -1931,7 +1928,7 @@
                 </div>
 
                 <div class="nav-group">
-                    <a href="/kontakt" class="nav-trigger {% if page.url contains 'kontakt' %}is-active{% endif %}">Kontakt</a>
+                    <a href="{{ '/kontakt/' | relative_url }}" class="nav-trigger {% if page.url contains 'kontakt' %}is-active{% endif %}">Kontakt</a>
                 </div>
             </nav>
 
@@ -2185,7 +2182,7 @@
         <div>
             <div id="cookieBannerTitle" style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 6px; font-weight: 800;">// Prywatność &amp; Pliki Cookies</div>
             <p style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; margin: 0; font-family: 'Inter', sans-serif;">
-                Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics i Microsoft Clarity. Poznaj szczegóły w naszej <a href="/polityka-prywatnosci" style="color: var(--accent-primary); text-decoration: underline;">Polityce Prywatności</a>.
+                Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics i Microsoft Clarity. Poznaj szczegóły w naszej <a href="{{ '/polityka-prywatnosci/' | relative_url }}" style="color: var(--accent-primary); text-decoration: underline;">Polityce Prywatności</a>.
             </p>
         </div>
         <div class="cookie-actions">
@@ -2232,8 +2229,8 @@
                     </div>
 
                     <div class="footer-cta-row">
-                        <a href="/sponsors" class="f-btn">Partnerzy</a>
-                        <a href="/kontakt" class="f-btn primary">
+                        <a href="{{ '/sponsors/' | relative_url }}" class="f-btn">Partnerzy</a>
+                        <a href="{{ '/kontakt/' | relative_url }}" class="f-btn primary">
                             <span>Kontakt</span>
                             <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </a>
@@ -2246,11 +2243,11 @@
                     <h3>Infrastruktura &amp; Wiedza</h3>
                     <p>Notatki techniczne, sieci VLAN, sprzęt i pomiary wydajności.</p>
                     <ul class="f-link-list">
-                        <li><a href="/homelab">HomeLab &amp; RACK</a><span class="f-badge">PVE / RACK</span></li>
-                        <li><a href="/linux">Linux &amp; Serwery</a><span class="f-badge">SYSADMIN</span></li>
-                        <li><a href="/sieci">Sieci &amp; VLAN</a><span class="f-badge">MIKROTIK / CISCO</span></li>
-                        <li><a href="/sprzet">Sprzęt &amp; Komputery</a><span class="f-badge">HARDWARE</span></li>
-                        <li><a href="/benchmarks">Testy &amp; Benchmarki</a><span class="f-badge">POMIARY</span></li>
+                        <li><a href="{{ '/homelab/' | relative_url }}">HomeLab &amp; RACK</a><span class="f-badge">PVE / RACK</span></li>
+                        <li><a href="{{ '/linux/' | relative_url }}">Linux &amp; Serwery</a><span class="f-badge">SYSADMIN</span></li>
+                        <li><a href="{{ '/sieci/' | relative_url }}">Sieci &amp; VLAN</a><span class="f-badge">MIKROTIK / CISCO</span></li>
+                        <li><a href="{{ '/sprzet/' | relative_url }}">Sprzęt &amp; Komputery</a><span class="f-badge">HARDWARE</span></li>
+                        <li><a href="{{ '/benchmarks/' | relative_url }}">Testy &amp; Benchmarki</a><span class="f-badge">POMIARY</span></li>
                     </ul>
                 </div>
 
@@ -2258,12 +2255,12 @@
                     <h3>Narzędzia &amp; CLI</h3>
                     <p>Skrypty, narzędzia dyskowe, programy CLI i silniki automatyzacji.</p>
                     <ul class="f-link-list">
-                        <li><a href="/narzedzia">Katalog Narzędzi</a><span class="f-badge">TOOLS</span></li>
-                        <li><a href="/script" class="notranslate" translate="no">ScriptCraft CLI</a><span class="f-badge">AUTOMATION</span></li>
-                        <li><a href="/dinstall" class="notranslate" translate="no">devlab-installer</a><span class="f-badge">DEBIAN/PVE</span></li>
-                        <li><a href="/pulse" class="notranslate" translate="no">Pulse Lang</a><span class="f-badge">RUST DSL</span></li>
-                        <li><a href="/disk">Dyski &amp; Formatowanie</a><span class="f-badge">STORAGE</span></li>
-                        <li><a href="/phone">Mobile &amp; Telefonia</a><span class="f-badge">MOBILE</span></li>
+                        <li><a href="{{ '/narzedzia/' | relative_url }}">Katalog Narzędzi</a><span class="f-badge">TOOLS</span></li>
+                        <li><a href="{{ '/script/' | relative_url }}" class="notranslate" translate="no">ScriptCraft CLI</a><span class="f-badge">AUTOMATION</span></li>
+                        <li><a href="{{ '/dinstall/' | relative_url }}" class="notranslate" translate="no">devlab-installer</a><span class="f-badge">DEBIAN/PVE</span></li>
+                        <li><a href="{{ '/pulse/' | relative_url }}" class="notranslate" translate="no">Pulse Lang</a><span class="f-badge">RUST DSL</span></li>
+                        <li><a href="{{ '/disk/' | relative_url }}">Dyski &amp; Formatowanie</a><span class="f-badge">STORAGE</span></li>
+                        <li><a href="{{ '/phone/' | relative_url }}">Mobile &amp; Telefonia</a><span class="f-badge">MOBILE</span></li>
                     </ul>
                 </div>
 
@@ -2271,24 +2268,24 @@
                     <h3>Usługi &amp; O nas</h3>
                     <p>Rozwiązania webowe, panel zarządzania oraz informacje o ekosystemie.</p>
                     <ul class="f-link-list">
-                        <li><a href="/uslugi/">Oferta Usług &amp; WebCraft</a><span class="f-badge">OFERTA</span></li>
-                        <li><a href="/orbit" class="notranslate" translate="no">Orbit</a><span class="f-badge">PANEL</span></li>
-                        <li><a href="/blog">Dziennik &amp; Poradniki</a><span class="f-badge">WPISY</span></li>
-                        <li><a href="/devlabstudy/">O DevLabStudy &amp; autorze</a><span class="f-badge">INFO</span></li>
-                        <li><a href="/updates">Changelog</a><span class="f-badge">ZMIANY</span></li>
+                        <li><a href="{{ '/uslugi/' | relative_url }}">Oferta Usług &amp; WebCraft</a><span class="f-badge">OFERTA</span></li>
+                        <li><a href="{{ '/orbit/' | relative_url }}" class="notranslate" translate="no">Orbit</a><span class="f-badge">PANEL</span></li>
+                        <li><a href="{{ '/blog/' | relative_url }}">Dziennik &amp; Poradniki</a><span class="f-badge">WPISY</span></li>
+                        <li><a href="{{ '/devlabstudy/' | relative_url }}">O DevLabStudy &amp; autorze</a><span class="f-badge">INFO</span></li>
+                        <li><a href="{{ '/updates/' | relative_url }}">Changelog</a><span class="f-badge">ZMIANY</span></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom-bar">
                 <div class="footer-legal-nav">
-                    <a href="/sitemap.xml">Sitemap XML</a>
+                    <a href="{{ '/sitemap.xml' | relative_url }}">Sitemap XML</a>
                     <span>·</span>
-                    <a href="/polityka-prywatnosci">Polityka prywatności</a>
+                    <a href="{{ '/polityka-prywatnosci/' | relative_url }}">Polityka prywatności</a>
                     <span>·</span>
-                    <a href="/regulamin.html">Regulamin</a>
+                    <a href="{{ '/regulamin.html' | relative_url }}">Regulamin</a>
                     <span>·</span>
-                    <a href="/cookies.md" download="cookies.md">Cookies Policy (.md)</a>
+                    <a href="{{ '/cookies.md' | relative_url }}" download="cookies.md">Cookies Policy (.md)</a>
                     <span>·</span>
                     <a href="#" id="openCookieSettings">Ustawienia Cookies</a>
                     <span>·</span>
@@ -2297,8 +2294,8 @@
 
                 <div class="footer-meta-info notranslate" translate="no">
                     <div>Updated: <span>24.11.2026</span></div>
-                    <div>Author: <a href="/tobiasz/">Tobiasz Kajzer</a></div>
-                    <div>Project: <a href="/devlabstudy/">DevLabStudy</a></div>
+                    <div>Author: <a href="{{ '/tobiasz/' | relative_url }}">Tobiasz Kajzer</a></div>
+                    <div>Project: <a href="{{ '/devlabstudy/' | relative_url }}">DevLabStudy</a></div>
                 </div>
             </div>
         </div>
@@ -2471,7 +2468,13 @@
                 });
             });
 
+            // Pozwalamy linkom w dropdownach (a[href]) działać bez blokowania domyślnej nawigacji
             document.addEventListener('click', (e) => {
+                const clickedLink = e.target.closest('a[href]');
+                if (clickedLink) {
+                    closeAllDropdowns();
+                    return;
+                }
                 if (topbarWrap && !topbarWrap.contains(e.target)) {
                     closeMobileMenu();
                 } else {
