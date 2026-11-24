@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="{{ page.description | default: 'DevLabStudy - Dokumentacja homelabu, klastrów Proxmox oraz projektów programistycznych.' }}">
+    <meta name="description" content="{{ page.description | default: 'DevLabStudy - Dokumentacja homelabu, klastrów Proxmox, sieci LAN/VLAN, poradników oraz projektów programistycznych.' }}">
     <meta name="author" content="Tobiasz Kajzer" translate="no">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
     <link rel="ai-catalog" type="application/json" href="{{ '/.well-known/ai-catalog.json' | relative_url }}">
@@ -292,18 +292,6 @@
             }
         }
 
-        @keyframes liveBlink {
-            0%, 100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-
-            50% {
-                opacity: 0.45;
-                transform: scale(0.85);
-            }
-        }
-
         [data-anim] {
             opacity: 0;
             transform: translate3d(0, 22px, 0);
@@ -321,8 +309,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .wa-float-btn::before,
-            .wa-rotating-bubble,
-            .status-dot-live {
+            .wa-rotating-bubble {
                 animation: none !important;
             }
 
@@ -443,6 +430,7 @@
             position: relative;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 2px;
             padding: 4px;
             border-radius: 999px;
@@ -534,8 +522,8 @@
             transform: translate3d(-50%, 0, 0);
             transform-origin: top center;
             width: max-content;
-            min-width: 316px;
-            max-width: min(370px, calc(100vw - 32px));
+            min-width: 340px;
+            max-width: min(470px, calc(100vw - 32px));
             padding: 8px;
             border-radius: 18px;
             background: color-mix(in srgb, var(--card-bg) 97%, transparent);
@@ -545,7 +533,7 @@
             box-shadow: 0 24px 52px -12px rgba(15, 23, 42, 0.42), 0 0 0 1px color-mix(in srgb, var(--accent-primary) 12%, transparent);
             z-index: 1400;
             flex-direction: column;
-            gap: 3px;
+            gap: 4px;
         }
 
             .nav-dropdown::before {
@@ -557,30 +545,19 @@
                 height: 16px;
             }
 
+        .nav-dropdown-pair {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 4px;
+        }
+
         .nav-group.is-open > .nav-dropdown {
             display: flex;
             animation: slideDownMenu 0.24s var(--ease-smooth) both;
         }
 
-            .nav-group.is-open > .nav-dropdown > a,
-            .nav-group.is-open > .nav-dropdown > .nav-dropdown-sep {
+            .nav-group.is-open > .nav-dropdown .dd-anim-item {
                 animation: itemSlideIn 0.24s var(--ease-drawer) both;
-            }
-
-            .nav-group.is-open > .nav-dropdown > *:nth-child(1) {
-                animation-delay: 0.02s;
-            }
-
-            .nav-group.is-open > .nav-dropdown > *:nth-child(2) {
-                animation-delay: 0.045s;
-            }
-
-            .nav-group.is-open > .nav-dropdown > *:nth-child(3) {
-                animation-delay: 0.07s;
-            }
-
-            .nav-group.is-open > .nav-dropdown > *:nth-child(4) {
-                animation-delay: 0.095s;
             }
 
         .nav-dropdown a {
@@ -591,7 +568,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 11px;
+            gap: 9px;
             color: var(--text-main);
             -webkit-tap-highlight-color: transparent;
             transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, transform 0.2s var(--ease-smooth);
@@ -606,13 +583,13 @@
             .nav-dropdown a .dd-left {
                 display: flex;
                 align-items: center;
-                gap: 11px;
+                gap: 10px;
                 min-width: 0;
             }
 
             .nav-dropdown a .dd-icon {
-                width: 32px;
-                height: 32px;
+                width: 30px;
+                height: 30px;
                 border-radius: 9px;
                 display: inline-flex;
                 align-items: center;
@@ -625,7 +602,7 @@
             }
 
             .nav-dropdown a .dd-title {
-                font-size: 0.82rem;
+                font-size: 0.8rem;
                 font-weight: 700;
                 display: block;
                 transition: color 0.18s ease;
@@ -633,7 +610,7 @@
 
             .nav-dropdown a .dd-sub {
                 font-family: 'JetBrains Mono', monospace;
-                font-size: 0.65rem;
+                font-size: 0.62rem;
                 color: var(--text-muted);
                 display: block;
                 margin-top: 2px;
@@ -644,9 +621,9 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                width: 24px;
-                height: 24px;
-                border-radius: 8px;
+                width: 20px;
+                height: 20px;
+                border-radius: 7px;
                 color: var(--text-muted);
                 opacity: 0.55;
                 flex-shrink: 0;
@@ -768,30 +745,14 @@
                 display: none !important;
             }
 
+            .nav-dropdown-pair {
+                grid-template-columns: 1fr;
+            }
+
             .topbar-wrap.menu-open .header-nav {
                 display: flex;
                 animation: slideDownMobile 0.28s var(--ease-spring) both;
             }
-
-                .topbar-wrap.menu-open .header-nav > .nav-group {
-                    animation: itemSlideIn 0.25s var(--ease-drawer) both;
-                }
-
-                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(2) {
-                        animation-delay: 0.03s;
-                    }
-
-                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(3) {
-                        animation-delay: 0.06s;
-                    }
-
-                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(4) {
-                        animation-delay: 0.09s;
-                    }
-
-                    .topbar-wrap.menu-open .header-nav > .nav-group:nth-child(5) {
-                        animation-delay: 0.12s;
-                    }
 
             .nav-group {
                 flex-direction: column;
@@ -885,46 +846,6 @@
 
         .settings-modal.is-open .settings-modal-dialog {
             transform: scale(1) translate3d(0, 0, 0);
-        }
-
-        .settings-modal.is-open .theme-choice-card,
-        .settings-modal.is-open .lang-choice-card {
-            animation: popReveal 0.28s var(--ease-spring) both;
-        }
-
-        .settings-modal.is-open .themes-grid > button:nth-child(2),
-        .settings-modal.is-open .languages-grid > button:nth-child(2) {
-            animation-delay: 0.03s;
-        }
-
-        .settings-modal.is-open .themes-grid > button:nth-child(3),
-        .settings-modal.is-open .languages-grid > button:nth-child(3) {
-            animation-delay: 0.06s;
-        }
-
-        .settings-modal.is-open .themes-grid > button:nth-child(4),
-        .settings-modal.is-open .languages-grid > button:nth-child(4) {
-            animation-delay: 0.09s;
-        }
-
-        .settings-modal.is-open .themes-grid > button:nth-child(5),
-        .settings-modal.is-open .languages-grid > button:nth-child(5) {
-            animation-delay: 0.12s;
-        }
-
-        .settings-modal.is-open .themes-grid > button:nth-child(6),
-        .settings-modal.is-open .languages-grid > button:nth-child(6) {
-            animation-delay: 0.15s;
-        }
-
-        .settings-modal.is-open .themes-grid > button:nth-child(7),
-        .settings-modal.is-open .languages-grid > button:nth-child(7) {
-            animation-delay: 0.18s;
-        }
-
-        .settings-modal.is-open .themes-grid > button:nth-child(8),
-        .settings-modal.is-open .languages-grid > button:nth-child(8) {
-            animation-delay: 0.21s;
         }
 
         .modal-header {
@@ -1100,77 +1021,25 @@
             animation: popReveal 0.45s var(--ease-smooth) both;
         }
 
-        /* ==================== NOWA STOPKA (LAB DECK) ==================== */
+        /* ==================== POPRAWIONA STOPKA ==================== */
         .site-footer {
             width: 100%;
             max-width: 1520px;
-            margin: 52px auto 28px;
+            margin: 56px auto 28px;
             padding: 0 22px;
         }
 
-        .footer-deck {
-            position: relative;
-            background: color-mix(in srgb, var(--card-bg) 94%, transparent);
+        .footer-surface {
+            background: color-mix(in srgb, var(--card-bg) 95%, transparent);
             border: 1px solid var(--border-strong);
-            border-radius: 26px;
+            border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.34);
+            box-shadow: 0 18px 44px -16px rgba(15, 23, 42, 0.28);
         }
 
-            .footer-deck::before {
-                content: "";
-                position: absolute;
-                inset: 0 0 auto 0;
-                height: 3px;
-                background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-contrast), var(--accent-primary));
-                background-size: 240% 240%;
-                animation: barSweep 8s ease infinite;
-            }
-
-        .footer-status-strip {
-            padding: 12px 28px;
-            background: color-mix(in srgb, var(--bg-body) 86%, var(--card-bg));
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-        }
-
-        .status-pills {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .status-pill-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .status-dot-live {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #10b981;
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.75);
-            animation: liveBlink 2.2s ease-in-out infinite;
-        }
-
-        .status-pill-item strong {
-            color: var(--text-main);
-            font-weight: 800;
-        }
-
-        .footer-hero-banner {
-            padding: 28px 32px;
-            background: radial-gradient(circle at 8% 20%, color-mix(in srgb, var(--accent-primary) 15%, transparent), transparent 45%), radial-gradient(circle at 92% 80%, color-mix(in srgb, var(--accent-secondary) 13%, transparent), transparent 45%), color-mix(in srgb, var(--card-bg) 96%, transparent);
+        .footer-cta-banner {
+            padding: 32px;
+            background: linear-gradient(125deg, color-mix(in srgb, var(--accent-primary) 11%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 8%, var(--card-bg)));
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -1179,31 +1048,34 @@
             flex-wrap: wrap;
         }
 
-        .footer-brand-title {
-            margin: 0 0 7px 0;
+        .footer-kicker {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.32rem;
-            font-weight: 900;
-            letter-spacing: -0.4px;
-            color: var(--text-main);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+            display: block;
         }
 
-            .footer-brand-title .prompt-arrow {
-                color: var(--accent-primary);
-            }
+        .footer-headline {
+            margin: 0 0 8px 0;
+            font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
 
-        .footer-hero-desc {
+        .footer-subcopy {
             margin: 0;
-            max-width: 64ch;
-            font-size: 0.88rem;
+            max-width: 60ch;
+            font-size: 0.9rem;
             line-height: 1.62;
             color: var(--text-muted);
         }
 
-        .footer-action-cluster {
+        .footer-actions-group {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
@@ -1220,7 +1092,7 @@
         .soc-pill {
             width: 36px;
             height: 36px;
-            border-radius: 11px;
+            border-radius: 10px;
             border: 1px solid var(--border-strong);
             background: color-mix(in srgb, var(--bg-body) 84%, var(--card-bg));
             color: var(--text-main);
@@ -1236,25 +1108,25 @@
                 flex-shrink: 0;
             }
 
-        .footer-cta-row {
+        .footer-btn-row {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .f-btn {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.73rem;
+            font-size: 0.74rem;
             font-weight: 800;
-            padding: 9px 15px;
-            border-radius: 11px;
+            padding: 10px 16px;
+            border-radius: 12px;
             border: 1px solid var(--border-strong);
-            background: color-mix(in srgb, var(--bg-body) 75%, var(--card-bg));
+            background: var(--card-bg);
             color: var(--text-main);
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             transition: transform 0.22s var(--ease-spring), box-shadow 0.2s ease, border-color 0.18s ease, color 0.18s ease;
         }
 
@@ -1265,135 +1137,69 @@
                 box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent-primary) 50%, transparent);
             }
 
-        .footer-columns {
+        .footer-nav-columns {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0;
             border-bottom: 1px solid var(--border);
         }
 
-        .f-col {
-            padding: 26px 30px;
+        .f-column {
+            padding: 28px 32px;
             border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            transition: background-color 0.22s ease;
         }
 
-            .f-col:hover {
-                background: color-mix(in srgb, var(--accent-primary) 2.5%, transparent);
-            }
-
-            .f-col:last-child {
+            .f-column:last-child {
                 border-right: none;
             }
 
-        .f-col-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-            .f-col-head h3 {
-                margin: 0;
+            .f-column h3 {
+                margin: 0 0 14px 0;
                 font-family: 'JetBrains Mono', monospace;
-                font-size: 0.76rem;
+                font-size: 0.75rem;
                 font-weight: 800;
                 text-transform: uppercase;
                 letter-spacing: 0.85px;
                 color: var(--accent-primary);
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
             }
 
-                .f-col-head h3::before {
-                    content: "";
-                    width: 8px;
-                    height: 8px;
-                    border-radius: 2.5px;
-                    background: currentColor;
-                    transform: rotate(45deg);
-                    transition: transform 0.26s var(--ease-spring);
-                }
+            .f-column:nth-child(2) h3 {
+                color: var(--accent-secondary);
+            }
 
-        .f-col:hover .f-col-head h3::before {
-            transform: rotate(135deg) scale(1.15);
-        }
+            .f-column:nth-child(3) h3 {
+                color: var(--accent-contrast);
+            }
 
-        .f-col:nth-child(2) .f-col-head h3 {
-            color: var(--accent-secondary);
-        }
-
-        .f-col:nth-child(3) .f-col-head h3 {
-            color: var(--accent-contrast);
-        }
-
-        .f-col-index {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.66rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            padding: 2px 8px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: color-mix(in srgb, var(--bg-body) 75%, transparent);
-        }
-
-        .f-col-desc {
+        .f-plain-list {
             margin: 0;
-            font-size: 0.82rem;
-            line-height: 1.54;
-            color: var(--text-muted);
-        }
-
-        .f-tile-list {
-            margin: 2px 0 0 0;
             padding: 0;
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 10px;
         }
 
-            .f-tile-list li a {
-                display: flex;
+            .f-plain-list li a {
+                display: inline-flex;
                 align-items: center;
-                justify-content: space-between;
-                gap: 10px;
-                padding: 9px 12px;
-                border-radius: 12px;
-                border: 1px solid var(--border);
-                background: color-mix(in srgb, var(--bg-body) 65%, var(--card-bg));
-                color: var(--text-main);
-                font-size: 0.84rem;
+                gap: 8px;
+                font-size: 0.88rem;
                 font-weight: 600;
-                -webkit-tap-highlight-color: transparent;
-                transition: transform 0.22s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.2s ease;
+                color: var(--text-main);
+                transition: color 0.16s ease, transform 0.2s var(--ease-spring);
             }
 
-                .f-tile-list li a:active {
-                    transform: scale(0.985);
-                    border-color: var(--accent-primary);
+                .f-plain-list li a::before {
+                    content: "→";
+                    font-family: 'JetBrains Mono', monospace;
+                    font-size: 0.78rem;
+                    color: var(--text-muted);
+                    transition: transform 0.2s var(--ease-spring), color 0.16s ease;
                 }
 
-        .f-tile-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.62rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            padding: 3px 7px;
-            border-radius: 7px;
-            background: color-mix(in srgb, var(--text-main) 5%, transparent);
-            white-space: nowrap;
-            transition: color 0.18s ease, background-color 0.18s ease;
-        }
-
-        .footer-bottom-strip {
-            padding: 15px 30px;
-            background: color-mix(in srgb, var(--bg-body) 84%, var(--card-bg));
+        .footer-base-bar {
+            padding: 16px 32px;
+            background: color-mix(in srgb, var(--bg-body) 82%, var(--card-bg));
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -1401,23 +1207,22 @@
             gap: 14px;
         }
 
-        .footer-legal-links {
+        .footer-legal-row {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 6px 12px;
+            gap: 6px 14px;
             font-size: 0.78rem;
             color: var(--text-muted);
         }
 
-            .footer-legal-links a {
+            .footer-legal-row a {
                 color: var(--text-muted);
                 font-weight: 500;
-                transition: color 0.16s ease, transform 0.2s var(--ease-spring);
-                display: inline-block;
+                transition: color 0.16s ease;
             }
 
-        .footer-sys-meta {
+        .footer-meta-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 14px;
@@ -1426,7 +1231,7 @@
             color: var(--text-muted);
         }
 
-            .footer-sys-meta span, .footer-sys-meta a {
+            .footer-meta-bar span, .footer-meta-bar a {
                 color: var(--text-main);
                 font-weight: 700;
             }
@@ -1685,10 +1490,6 @@
                     transform: translate3d(3px, 0, 0);
                 }
 
-            .nav-dropdown a:active {
-                transform: scale(0.988);
-            }
-
             .ctrl-btn:hover, .theme-choice-card:hover, .lang-choice-card:hover {
                 border-color: var(--accent-primary);
                 color: var(--accent-primary);
@@ -1707,21 +1508,18 @@
                 box-shadow: 0 12px 24px -6px color-mix(in srgb, var(--accent-primary) 60%, transparent);
             }
 
-            .f-tile-list li a:hover {
-                border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border-strong));
-                background: color-mix(in srgb, var(--accent-primary) 7%, var(--card-bg));
+            .f-plain-list li a:hover {
+                color: var(--accent-primary);
                 transform: translate3d(4px, 0, 0);
-                box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.25);
             }
 
-                .f-tile-list li a:hover .f-tile-tag {
-                    background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+                .f-plain-list li a:hover::before {
                     color: var(--accent-primary);
+                    transform: translate3d(2px, 0, 0);
                 }
 
-            .footer-legal-links a:hover {
+            .footer-legal-row a:hover {
                 color: var(--accent-primary);
-                transform: translate3d(0, -1px, 0);
             }
 
             .soc-pill:hover {
@@ -1753,20 +1551,20 @@
         }
 
         @media (max-width: 1020px) {
-            .footer-columns {
+            .footer-nav-columns {
                 grid-template-columns: 1fr;
             }
 
-            .f-col {
+            .f-column {
                 border-right: none;
                 border-bottom: 1px solid var(--border);
             }
 
-                .f-col:last-child {
+                .f-column:last-child {
                     border-bottom: none;
                 }
 
-            .footer-action-cluster {
+            .footer-actions-group {
                 align-items: flex-start;
             }
         }
@@ -1783,9 +1581,8 @@
                 background: var(--card-bg);
             }
 
-            .footer-status-strip, .footer-hero-banner, .f-col, .footer-bottom-strip {
-                padding-left: 18px;
-                padding-right: 18px;
+            .footer-cta-banner, .f-column, .footer-base-bar {
+                padding: 20px 18px;
             }
 
             .wa-rotating-bubble {
@@ -1837,48 +1634,72 @@
                     <a href="{{ '/poradniki' | relative_url }}" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
                 </div>
 
-                <!-- Usługi & Skrypty -->
+                <!-- Usługi, Projekty i Narzędzia -->
                 <div class="nav-group" id="dropdownServices">
-                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'script' or page.url contains 'pulse' %}is-active{% endif %}" aria-expanded="false" aria-controls="servicesSubmenu">
-                        <span>Usługi</span>
+                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'script' or page.url contains 'pulse' or page.url contains 'projekty' %}is-active{% endif %}" aria-expanded="false" aria-controls="servicesSubmenu">
+                        <span>Usługi i projekty</span>
                         <span class="nav-chevron" aria-hidden="true">
                             <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
                         </span>
                     </button>
                     <div class="nav-dropdown" id="servicesSubmenu" role="menu">
-                        <a href="{{ '/uslugi' | relative_url }}" role="menuitem">
+                        <a href="{{ '/uslugi' | relative_url }}" class="dd-anim-item" role="menuitem">
                             <div class="dd-left">
-                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span>
                                 <div><span class="dd-title">Oferta usług</span><span class="dd-sub">Konfiguracje, sieci i wdrożenia</span></div>
                             </div>
-                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="{{ '/webcraft' | relative_url }}" role="menuitem">
-                            <div class="dd-left">
-                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></span>
-                                <div><span class="dd-title notranslate" translate="no">WebCraft</span><span class="dd-sub">Projektowanie i tworzenie stron WWW</span></div>
-                            </div>
-                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                        </a>
+
+                        <div class="nav-dropdown-pair dd-anim-item">
+                            <a href="{{ '/webcraft' | relative_url }}" role="menuitem">
+                                <div class="dd-left">
+                                    <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></span>
+                                    <div><span class="dd-title notranslate" translate="no">WebCraft</span><span class="dd-sub">Strony WWW</span></div>
+                                </div>
+                                <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                            </a>
+
+                            <a href="{{ '/script' | relative_url }}" role="menuitem">
+                                <div class="dd-left">
+                                    <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
+                                    <div><span class="dd-title notranslate" translate="no">Script</span><span class="dd-sub">Skrypty i automatyzacja</span></div>
+                                </div>
+                                <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                            </a>
+                        </div>
+
                         <div class="nav-dropdown-sep"></div>
-                        <a href="{{ '/script' | relative_url }}" role="menuitem">
+
+                        <div class="nav-dropdown-pair dd-anim-item">
+                            <a href="{{ '/pulse' | relative_url }}" role="menuitem">
+                                <div class="dd-left">
+                                    <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+                                    <div><span class="dd-title notranslate" translate="no">Pulse</span><span class="dd-sub">Reguły plików</span></div>
+                                </div>
+                                <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                            </a>
+
+                            <a href="{{ '/projekty' | relative_url }}" role="menuitem">
+                                <div class="dd-left">
+                                    <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>
+                                    <div><span class="dd-title">Projekty</span><span class="dd-sub">Homelab i kod</span></div>
+                                </div>
+                                <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                            </a>
+                        </div>
+
+                        <a href="{{ '/poradniki' | relative_url }}" class="dd-anim-item" role="menuitem">
                             <div class="dd-left">
-                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
-                                <div><span class="dd-title notranslate" translate="no">Script</span><span class="dd-sub">Skrypty i automatyzacja</span></div>
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
+                                <div><span class="dd-title">Poradniki</span><span class="dd-sub">Instrukcje krok po kroku i konfiguracje</span></div>
                             </div>
-                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                        </a>
-                        <a href="{{ '/pulse' | relative_url }}" role="menuitem">
-                            <div class="dd-left">
-                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
-                                <div><span class="dd-title notranslate" translate="no">Pulse</span><span class="dd-sub">Język reguł i sortowania plików</span></div>
-                            </div>
-                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                     </div>
                 </div>
 
-                <!-- O projekcie -->
+                <!-- O nas -->
                 <div class="nav-group" id="dropdownAbout">
                     <button type="button" class="nav-trigger dropbtn {% if page.url contains 'tobiasz' or page.url contains 'sponsors' %}is-active{% endif %}" aria-expanded="false" aria-controls="aboutSubmenu">
                         <span>O nas</span>
@@ -1887,19 +1708,19 @@
                         </span>
                     </button>
                     <div class="nav-dropdown" id="aboutSubmenu" role="menu">
-                        <a href="{{ '/tobiasz' | relative_url }}" role="menuitem">
+                        <a href="{{ '/tobiasz' | relative_url }}" class="dd-anim-item" role="menuitem">
                             <div class="dd-left">
-                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
                                 <div><span class="dd-title">O autorze</span><span class="dd-sub">Tobiasz Kajzer</span></div>
                             </div>
-                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
-                        <a href="{{ '/sponsors' | relative_url }}" role="menuitem">
+                        <a href="{{ '/sponsors' | relative_url }}" class="dd-anim-item" role="menuitem">
                             <div class="dd-left">
-                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
                                 <div><span class="dd-title">Partnerzy</span><span class="dd-sub">Współprace i wsparcie projektu</span></div>
                             </div>
-                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                            <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
                     </div>
                 </div>
@@ -2159,7 +1980,7 @@
         <div>
             <div id="cookieBannerTitle" style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 6px; font-weight: 800;">// Prywatność i pliki cookies</div>
             <p style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; margin: 0; font-family: 'Inter', sans-serif;">
-                Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics i Microsoft Clarity. Szczegóły znajdziesz w <a href="{{ '/polityka-prywatnosci.md' | relative_url }}" style="color: var(--accent-primary); text-decoration: underline;">Polityce prywatności</a>[cite: 12].
+                Używamy plików cookies w celu zapewnienia prawidłowego działania strony oraz do zbierania analityki ruchu przez Google Analytics i Microsoft Clarity. Szczegóły znajdziesz w <a href="{{ '/polityka-prywatnosci.md' | relative_url }}" style="color: var(--accent-primary); text-decoration: underline;">Polityce prywatności</a>.
             </p>
         </div>
         <div class="cookie-actions">
@@ -2169,31 +1990,19 @@
         </div>
     </div>
 
-    <!-- NOWA STOPKA (LAB DECK) -->
+    <!-- POPRAWIONA STOPKA -->
     <footer class="site-footer" id="mainFooter" role="contentinfo" data-anim="scale">
-        <div class="footer-deck">
-            <!-- Górny pasek stanu -->
-            <div class="footer-status-strip notranslate" translate="no">
-                <div class="status-pills">
-                    <span class="status-pill-item"><span class="status-dot-live"></span> <strong>DEVLABSTUDY</strong></span>
-                    <span class="status-pill-item">WĘZEŁ: <strong>GITHUB PAGES / LAB</strong></span>
-                    <span class="status-pill-item">LOKALIZACJA: <strong>CIESZYN</strong></span>
-                </div>
-                <div class="status-pills">
-                    <span class="status-pill-item">KONTAKT: <a href="mailto:contact@devlabstudy.ovh" style="color: var(--accent-primary); font-weight: 700;">contact@devlabstudy.ovh</a></span>
-                </div>
-            </div>
-
-            <!-- Główny pas podsumowania i akcji -->
-            <div class="footer-hero-banner">
+        <div class="footer-surface">
+            <div class="footer-cta-banner">
                 <div>
-                    <h2 class="footer-brand-title notranslate" translate="no"><span class="prompt-arrow">&gt;_</span> DevLabStudy — Tobiasz Kajzer</h2>
-                    <p class="footer-hero-desc">
-                        Praktyczne materiały z budowy i utrzymania środowiska sieciowo-serwerowego, poradniki krok po kroku, projekty skryptów i reguł oraz realizacje stron internetowych.
+                    <span class="footer-kicker notranslate" translate="no">DevLabStudy • Tobiasz Kajzer</span>
+                    <h2 class="footer-headline">Masz pytanie o homelab, skrypt albo stronę WWW?</h2>
+                    <p class="footer-subcopy">
+                        Poradniki sieciowo-serwerowe, narzędzia oraz realizacje internetowe zebrane w jednym miejscu. Napisz wiadomość – odpowiadam na pytania techniczne i propozycje współpracy.
                     </p>
                 </div>
 
-                <div class="footer-action-cluster">
+                <div class="footer-actions-group">
                     <div class="social-dock" aria-label="Media społecznościowe">
                         <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="soc-pill" title="GitHub" aria-label="GitHub">
                             <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
@@ -2218,62 +2027,49 @@
                         </a>
                     </div>
 
-                    <div class="footer-cta-row">
-                        <a href="{{ '/sponsors' | relative_url }}" class="f-btn">Partnerzy</a>
+                    <div class="footer-btn-row">
+                        <a href="mailto:contact@devlabstudy.ovh" class="f-btn notranslate" translate="no">contact@devlabstudy.ovh</a>
                         <a href="{{ '/kontakt' | relative_url }}" class="f-btn primary">
-                            <span>Kontakt</span>
+                            <span>Formularz kontaktowy</span>
                             <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Trzy kolumny kafelków -->
-            <div class="footer-columns">
-                <div class="f-col">
-                    <div class="f-col-head">
-                        <h3>Wiedza i materiały</h3>
-                        <span class="f-col-index">01</span>
-                    </div>
-                    <p class="f-col-desc">Wpisy z bloga oraz praktyczne poradniki krok po kroku.</p>
-                    <ul class="f-tile-list">
-                        <li><a href="{{ '/' | relative_url }}"><span>Strona główna</span><span class="f-tile-tag">GŁÓWNA</span></a></li>
-                        <li><a href="{{ '/blog' | relative_url }}"><span>Blog</span><span class="f-tile-tag">WPISY</span></a></li>
-                        <li><a href="{{ '/poradniki' | relative_url }}"><span>Poradniki</span><span class="f-tile-tag">PORADNIKI</span></a></li>
+            <div class="footer-nav-columns">
+                <div class="f-column">
+                    <h3>Wiedza i materiały</h3>
+                    <ul class="f-plain-list">
+                        <li><a href="{{ '/' | relative_url }}">Strona główna</a></li>
+                        <li><a href="{{ '/blog' | relative_url }}">Blog</a></li>
+                        <li><a href="{{ '/poradniki' | relative_url }}">Poradniki</a></li>
                     </ul>
                 </div>
 
-                <div class="f-col">
-                    <div class="f-col-head">
-                        <h3>Usługi i projekty</h3>
-                        <span class="f-col-index">02</span>
-                    </div>
-                    <p class="f-col-desc">Oferta usług, budowa stron WWW, skrypty oraz narzędzia.</p>
-                    <ul class="f-tile-list">
-                        <li><a href="{{ '/uslugi' | relative_url }}"><span>Oferta usług</span><span class="f-tile-tag">USŁUGI</span></a></li>
-                        <li><a href="{{ '/webcraft' | relative_url }}" class="notranslate" translate="no"><span>WebCraft</span><span class="f-tile-tag">STRONY WWW</span></a></li>
-                        <li><a href="{{ '/script' | relative_url }}" class="notranslate" translate="no"><span>Script</span><span class="f-tile-tag">SKRYPTY</span></a></li>
-                        <li><a href="{{ '/pulse' | relative_url }}" class="notranslate" translate="no"><span>Pulse</span><span class="f-tile-tag">REGUŁY</span></a></li>
+                <div class="f-column">
+                    <h3>Usługi i projekty</h3>
+                    <ul class="f-plain-list">
+                        <li><a href="{{ '/uslugi' | relative_url }}">Oferta usług</a></li>
+                        <li><a href="{{ '/webcraft' | relative_url }}" class="notranslate" translate="no">WebCraft</a></li>
+                        <li><a href="{{ '/script' | relative_url }}" class="notranslate" translate="no">Script</a></li>
+                        <li><a href="{{ '/pulse' | relative_url }}" class="notranslate" translate="no">Pulse</a></li>
+                        <li><a href="{{ '/projekty' | relative_url }}">Projekty</a></li>
                     </ul>
                 </div>
 
-                <div class="f-col">
-                    <div class="f-col-head">
-                        <h3>Informacje i kontakt</h3>
-                        <span class="f-col-index">03</span>
-                    </div>
-                    <p class="f-col-desc">Informacje o autorze, partnerach oraz dane kontaktowe.</p>
-                    <ul class="f-tile-list">
-                        <li><a href="{{ '/tobiasz' | relative_url }}"><span>O autorze</span><span class="f-tile-tag">AUTOR</span></a></li>
-                        <li><a href="{{ '/sponsors' | relative_url }}"><span>Partnerzy</span><span class="f-tile-tag">PARTNERZY</span></a></li>
-                        <li><a href="{{ '/kontakt' | relative_url }}"><span>Kontakt</span><span class="f-tile-tag">KONTAKT</span></a></li>
+                <div class="f-column">
+                    <h3>Informacje i kontakt</h3>
+                    <ul class="f-plain-list">
+                        <li><a href="{{ '/tobiasz' | relative_url }}">O autorze</a></li>
+                        <li><a href="{{ '/sponsors' | relative_url }}">Partnerzy</a></li>
+                        <li><a href="{{ '/kontakt' | relative_url }}">Kontakt</a></li>
                     </ul>
                 </div>
             </div>
 
-            <!-- Dolny pasek prawny i metryka -->
-            <div class="footer-bottom-strip">
-                <div class="footer-legal-links">
+            <div class="footer-base-bar">
+                <div class="footer-legal-row">
                     <a href="{{ '/sitemap.xml' | relative_url }}">Mapa strony XML</a>
                     <span>·</span>
                     <a href="{{ '/polityka-prywatnosci.md' | relative_url }}">Polityka prywatności</a>
@@ -2285,7 +2081,7 @@
                     <a href="#top" id="scrollTopBtn">↑ Na górę</a>
                 </div>
 
-                <div class="footer-sys-meta notranslate" translate="no">
+                <div class="footer-meta-bar notranslate" translate="no">
                     <div>Aktualizacja: <span>24.11.2026</span></div>
                     <div>Autor: <a href="{{ '/tobiasz' | relative_url }}">Tobiasz Kajzer</a></div>
                     <div>Projekt: <a href="{{ '/' | relative_url }}">DevLabStudy</a></div>
@@ -2330,7 +2126,7 @@
                 const width = Math.round(elRect.width * 100) / 100;
 
                 const distance = lastBubbleX !== null ? Math.abs(x - lastBubbleX) : 0;
-                const stretch = !prefersReduced && distance > 45 ? 1.05 : 1.015;
+                const stretch = !prefersReduced && distance > 45 ? 1.04 : 1.01;
                 lastBubbleX = x;
 
                 navBubble.style.width = `${width}px`;
@@ -2341,7 +2137,7 @@
                 window.clearTimeout(navBubble._settleTimer);
                 navBubble._settleTimer = window.setTimeout(() => {
                     navBubble.style.transform = `translate3d(${x}px, 0, 0) scaleX(1)`;
-                }, 140);
+                }, 130);
             }
 
             function resetBubbleToActive() {
@@ -2376,7 +2172,7 @@
                 });
             }
 
-            resetBubbleToActive();
+            requestAnimationFrame(resetBubbleToActive);
             if (document.fonts && document.fonts.ready) {
                 document.fonts.ready.then(() => requestAnimationFrame(resetBubbleToActive));
             }
