@@ -145,7 +145,8 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-body);
-            background-image: radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent-primary) 13%, transparent) 0%, transparent 45%), radial-gradient(circle at 88% 88%, color-mix(in srgb, var(--accent-secondary) 11%, transparent) 0%, transparent 45%);
+            background-image: radial-gradient(circle at 14% 10%, color-mix(in srgb, var(--accent-primary) 16%, transparent) 0%, transparent 45%), radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--accent-secondary) 13%, transparent) 0%, transparent 42%), radial-gradient(circle at 50% 92%, color-mix(in srgb, var(--accent-contrast) 10%, transparent) 0%, transparent 48%), linear-gradient(to right, color-mix(in srgb, var(--text-main) 3.2%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--text-main) 3.2%, transparent) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
             color: var(--text-main);
             margin: 0;
             min-height: 100vh;
@@ -233,7 +234,7 @@
         @keyframes popReveal {
             0% {
                 opacity: 0;
-                transform: translate3d(0, 10px, 0) scale(0.975);
+                transform: translate3d(0, 12px, 0) scale(0.985);
             }
 
             100% {
@@ -292,14 +293,24 @@
             }
         }
 
+        @keyframes shimmerSheen {
+            0% {
+                transform: translateX(-120%) skewX(-18deg);
+            }
+
+            60%, 100% {
+                transform: translateX(260%) skewX(-18deg);
+            }
+        }
+
         [data-anim] {
             opacity: 0;
-            transform: translate3d(0, 22px, 0);
+            transform: translate3d(0, 20px, 0);
             transition: opacity 0.52s var(--ease-smooth), transform 0.6s var(--ease-drawer);
         }
 
         [data-anim="scale"] {
-            transform: translate3d(0, 16px, 0) scale(0.975);
+            transform: translate3d(0, 16px, 0) scale(0.98);
         }
 
         [data-anim].is-inview {
@@ -335,13 +346,14 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 2.5px;
+            height: 3px;
             z-index: 1500;
             transform-origin: 0% 50%;
             transform: scaleX(0);
             background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-contrast));
             background-size: 200% 200%;
             animation: barSweep 6s ease infinite;
+            box-shadow: 0 0 14px color-mix(in srgb, var(--accent-primary) 55%, transparent);
             pointer-events: none;
         }
 
@@ -379,8 +391,8 @@
         }
 
         .topbar-wrap.is-scrolled .site-topbar {
-            border-color: color-mix(in srgb, var(--accent-primary) 36%, var(--border-strong));
-            box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.36);
+            border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border-strong));
+            box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.38);
         }
 
         .brand-link {
@@ -397,6 +409,8 @@
             }
 
         .brand-badge {
+            position: relative;
+            overflow: hidden;
             width: 30px;
             height: 30px;
             border-radius: 9px;
@@ -407,9 +421,18 @@
             justify-content: center;
             font-weight: 900;
             font-size: 0.76rem;
-            box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--accent-primary) 45%, transparent);
+            box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--accent-primary) 55%, transparent);
             transition: transform 0.3s var(--ease-spring);
         }
+
+            .brand-badge::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                width: 55%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+                animation: shimmerSheen 4.8s ease-in-out infinite;
+            }
 
         .brand-link:hover .brand-badge {
             transform: rotate(-8deg) scale(1.08);
@@ -1003,23 +1026,35 @@
             border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
         }
 
+        /* ---------- ROZSTAW PODSTRON ---------- */
         .workspace-outer {
             width: 100%;
             max-width: 1520px;
-            margin: 22px auto 0;
+            margin: 24px auto 0;
             padding: 0 22px;
             flex: 1;
         }
 
         .dashboard {
             width: 100%;
-            padding: 32px;
-            background: color-mix(in srgb, var(--card-bg) 82%, transparent);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            box-shadow: var(--card-shadow);
+            padding: 34px;
+            background: color-mix(in srgb, var(--card-bg) 86%, transparent);
+            border: 1px solid var(--border-strong);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow), inset 0 1px 0 color-mix(in srgb, #ffffff 22%, transparent);
             animation: popReveal 0.45s var(--ease-smooth) both;
         }
+
+            .dashboard.is-home {
+                padding: 26px;
+                background: color-mix(in srgb, var(--card-bg) 74%, transparent);
+            }
+
+            .dashboard.is-article {
+                max-width: 1120px;
+                margin: 0 auto;
+                padding: 38px 42px;
+            }
 
         /* ==================== POPRAWIONA STOPKA ==================== */
         .site-footer {
@@ -1030,16 +1065,27 @@
         }
 
         .footer-surface {
+            position: relative;
             background: color-mix(in srgb, var(--card-bg) 95%, transparent);
             border: 1px solid var(--border-strong);
             border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 18px 44px -16px rgba(15, 23, 42, 0.28);
+            box-shadow: 0 20px 48px -16px rgba(15, 23, 42, 0.32);
         }
+
+            .footer-surface::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-contrast));
+            }
 
         .footer-cta-banner {
             padding: 32px;
-            background: linear-gradient(125deg, color-mix(in srgb, var(--accent-primary) 11%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 8%, var(--card-bg)));
+            background: linear-gradient(125deg, color-mix(in srgb, var(--accent-primary) 13%, var(--card-bg)), color-mix(in srgb, var(--accent-secondary) 10%, var(--card-bg)));
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -1056,8 +1102,19 @@
             letter-spacing: 0.8px;
             color: var(--accent-primary);
             margin-bottom: 8px;
-            display: block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
+
+            .footer-kicker::before {
+                content: "";
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: var(--accent-secondary);
+                box-shadow: 0 0 10px var(--accent-secondary);
+            }
 
         .footer-headline {
             margin: 0 0 8px 0;
@@ -1146,7 +1203,12 @@
         .f-column {
             padding: 28px 32px;
             border-right: 1px solid var(--border);
+            transition: background-color 0.22s ease;
         }
+
+            .f-column:hover {
+                background: color-mix(in srgb, var(--accent-primary) 2.5%, transparent);
+            }
 
             .f-column:last-child {
                 border-right: none;
@@ -1575,8 +1637,8 @@
                 margin-top: 18px;
             }
 
-            .dashboard {
-                padding: 16px 12px;
+            .dashboard, .dashboard.is-home, .dashboard.is-article {
+                padding: 16px 14px;
                 border-radius: 16px;
                 background: var(--card-bg);
             }
@@ -1627,16 +1689,16 @@
                 </div>
 
                 <div class="nav-group">
-                    <a href="{{ '/blog' | relative_url }}" class="nav-trigger {% if page.url contains 'blog' %}is-active{% endif %}">Blog</a>
+                    <a href="{{ '/poradniki' | relative_url }}" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
                 </div>
 
                 <div class="nav-group">
-                    <a href="{{ '/poradniki' | relative_url }}" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
+                    <a href="{{ '/homelab' | relative_url }}" class="nav-trigger {% if page.url contains 'homelab' %}is-active{% endif %}">Homelab</a>
                 </div>
 
                 <!-- Usługi, Projekty i Narzędzia -->
                 <div class="nav-group" id="dropdownServices">
-                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'script' or page.url contains 'pulse' or page.url contains 'projekty' %}is-active{% endif %}" aria-expanded="false" aria-controls="servicesSubmenu">
+                    <button type="button" class="nav-trigger dropbtn {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'script' or page.url contains 'pulse' or page.url contains 'dinstall' or page.url contains 'orbit' or page.url contains 'projekty' %}is-active{% endif %}" aria-expanded="false" aria-controls="servicesSubmenu">
                         <span>Usługi i projekty</span>
                         <span class="nav-chevron" aria-hidden="true">
                             <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -1675,24 +1737,24 @@
                             <a href="{{ '/pulse' | relative_url }}" role="menuitem">
                                 <div class="dd-left">
                                     <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
-                                    <div><span class="dd-title notranslate" translate="no">Pulse</span><span class="dd-sub">Reguły plików</span></div>
+                                    <div><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">Reguły plików</span></div>
                                 </div>
                                 <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                             </a>
 
-                            <a href="{{ '/projekty' | relative_url }}" role="menuitem">
+                            <a href="{{ '/dinstall' | relative_url }}" role="menuitem">
                                 <div class="dd-left">
-                                    <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></span>
-                                    <div><span class="dd-title">Projekty</span><span class="dd-sub">Homelab i kod</span></div>
+                                    <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></span>
+                                    <div><span class="dd-title notranslate" translate="no">dinstall</span><span class="dd-sub">Debian &amp; PVE</span></div>
                                 </div>
                                 <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                             </a>
                         </div>
 
-                        <a href="{{ '/poradniki' | relative_url }}" class="dd-anim-item" role="menuitem">
+                        <a href="{{ '/orbit' | relative_url }}" class="dd-anim-item" role="menuitem">
                             <div class="dd-left">
-                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
-                                <div><span class="dd-title">Poradniki</span><span class="dd-sub">Instrukcje krok po kroku i konfiguracje</span></div>
+                                <span class="dd-icon" aria-hidden="true"><svg class="svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg></span>
+                                <div><span class="dd-title notranslate" translate="no">Orbit</span><span class="dd-sub">Zarządzanie kontenerami i środowiskiem</span></div>
                             </div>
                             <span class="dd-arr" aria-hidden="true"><svg class="svg-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                         </a>
@@ -1938,7 +2000,7 @@
     </div>
 
     <div class="workspace-outer">
-        <main class="dashboard" id="main-content" role="main" tabindex="-1">
+        <main class="dashboard {% if page.url == '/' or page.url == '/index.html' %}is-home{% elsif page.url contains 'poradniki' %}is-article{% endif %}" id="main-content" role="main" tabindex="-1">
             {{ content }}
         </main>
     </div>
@@ -1996,9 +2058,9 @@
             <div class="footer-cta-banner">
                 <div>
                     <span class="footer-kicker notranslate" translate="no">DevLabStudy • Tobiasz Kajzer</span>
-                    <h2 class="footer-headline">Masz pytanie o homelab, skrypt albo stronę WWW?</h2>
+                    <h2 class="footer-headline">Masz pytanie o homelab, Rust CLI albo stronę WWW?</h2>
                     <p class="footer-subcopy">
-                        Poradniki sieciowo-serwerowe, narzędzia oraz realizacje internetowe zebrane w jednym miejscu. Napisz wiadomość – odpowiadam na pytania techniczne i propozycje współpracy.
+                        Konfiguracje sieci VLAN, klaster Proxmox VE, poradniki Linux/Cisco oraz autorskie narzędzia zebrane w jednym hubie. Napisz — odpowiadam na pytania techniczne i propozycje współpracy.
                     </p>
                 </div>
 
@@ -2039,27 +2101,28 @@
 
             <div class="footer-nav-columns">
                 <div class="f-column">
-                    <h3>Wiedza i materiały</h3>
+                    <h3>Infrastruktura i wiedza</h3>
                     <ul class="f-plain-list">
                         <li><a href="{{ '/' | relative_url }}">Strona główna</a></li>
-                        <li><a href="{{ '/blog' | relative_url }}">Blog</a></li>
-                        <li><a href="{{ '/poradniki' | relative_url }}">Poradniki</a></li>
+                        <li><a href="{{ '/homelab' | relative_url }}">Homelab &amp; VLAN</a></li>
+                        <li><a href="{{ '/poradniki' | relative_url }}">Poradniki Linux / Cisco</a></li>
                     </ul>
                 </div>
 
                 <div class="f-column">
-                    <h3>Usługi i projekty</h3>
+                    <h3>Usługi, kod i projekty</h3>
                     <ul class="f-plain-list">
                         <li><a href="{{ '/uslugi' | relative_url }}">Oferta usług</a></li>
                         <li><a href="{{ '/webcraft' | relative_url }}" class="notranslate" translate="no">WebCraft</a></li>
                         <li><a href="{{ '/script' | relative_url }}" class="notranslate" translate="no">Script</a></li>
-                        <li><a href="{{ '/pulse' | relative_url }}" class="notranslate" translate="no">Pulse</a></li>
-                        <li><a href="{{ '/projekty' | relative_url }}">Projekty</a></li>
+                        <li><a href="{{ '/pulse' | relative_url }}" class="notranslate" translate="no">Pulse Lang</a></li>
+                        <li><a href="{{ '/dinstall' | relative_url }}" class="notranslate" translate="no">dinstall</a></li>
+                        <li><a href="{{ '/orbit' | relative_url }}" class="notranslate" translate="no">Orbit</a></li>
                     </ul>
                 </div>
 
                 <div class="f-column">
-                    <h3>Informacje i kontakt</h3>
+                    <h3>Autor i partnerzy</h3>
                     <ul class="f-plain-list">
                         <li><a href="{{ '/tobiasz' | relative_url }}">O autorze</a></li>
                         <li><a href="{{ '/sponsors' | relative_url }}">Partnerzy</a></li>
@@ -2236,6 +2299,13 @@
                 }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
                 animTargets.forEach(el => observer.observe(el));
+                requestAnimationFrame(() => {
+                    animTargets.forEach(el => {
+                        if (el.getBoundingClientRect().top < window.innerHeight * 0.98) {
+                            el.classList.add('is-inview');
+                        }
+                    });
+                });
             }
 
             if (mobileMenuBtn && topbarWrap) {
