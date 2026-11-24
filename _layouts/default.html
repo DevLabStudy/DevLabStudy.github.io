@@ -129,6 +129,41 @@
             vertical-align: middle;
         }
 
+        /* ===== ANIMACJA WCHODZENIA TREŚCI ===== */
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard {
+            padding: 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 6px 22px -6px rgba(28,25,23,.08);
+            animation: pageEnter 0.45s var(--ease) both;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+            .dashboard.is-leaving {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+        @media (prefers-reduced-motion: reduce) {
+            .dashboard {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
         /* ===== TOPBAR ===== */
         .topbar-wrap {
             position: sticky;
@@ -222,7 +257,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 14px;
+            padding: 7px 13px;
             border-radius: 999px;
             background: transparent;
             border: none;
@@ -249,6 +284,7 @@
             transform: rotate(180deg);
         }
 
+        /* ===== DROPDOWNY (UPORZĄDKOWANE) ===== */
         .nav-dropdown {
             position: absolute;
             top: calc(100% + 14px);
@@ -256,15 +292,15 @@
             transform: translateX(-50%);
             display: none;
             flex-direction: column;
-            gap: 2px;
-            padding: 8px;
+            gap: 4px;
+            padding: 12px;
             width: max-content;
-            min-width: 320px;
-            max-width: min(480px, calc(100vw - 32px));
+            min-width: 260px;
+            max-width: min(560px, calc(100vw - 32px));
             background: var(--surface);
             border: 1px solid var(--border-strong);
-            border-radius: 16px;
-            box-shadow: 0 24px 50px -14px rgba(15,23,42,.35);
+            border-radius: 18px;
+            box-shadow: 0 24px 50px -14px rgba(15,23,42,.38);
             z-index: 1400;
         }
 
@@ -276,10 +312,26 @@
 
         .nav-group.is-open > .nav-dropdown {
             display: flex;
-            animation: ddIn .22s var(--ease) both;
+            animation: ddInCenter .22s var(--ease) both;
         }
 
-        @keyframes ddIn {
+            .nav-group.is-open > .nav-dropdown.dd-right {
+                animation: ddInRight .22s var(--ease) both;
+            }
+
+        @keyframes ddInCenter {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @keyframes ddInRight {
             from {
                 opacity: 0;
                 transform: translateY(-6px);
@@ -287,8 +339,20 @@
 
             to {
                 opacity: 1;
-                transform: none;
+                transform: translateY(0);
             }
+        }
+
+        .dd-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .dd-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
         }
 
         .dd-section-title {
@@ -298,29 +362,36 @@
             text-transform: uppercase;
             letter-spacing: .8px;
             color: var(--primary);
-            padding: 8px 10px 4px;
+            padding: 4px 10px 6px;
         }
 
         .dd-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2px;
+            gap: 3px;
         }
 
         .nav-dropdown a.dd-item {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 9px 10px;
+            padding: 8px 10px;
             border-radius: 11px;
             border: 1px solid transparent;
             color: var(--text);
             transition: background-color .15s, border-color .15s;
         }
 
-            .nav-dropdown a.dd-item:hover {
-                background: color-mix(in srgb, var(--primary) 9%, var(--surface));
-                border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+            .nav-dropdown a.dd-item:hover,
+            .nav-dropdown a.dd-item.is-active {
+                background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+                border-color: color-mix(in srgb, var(--primary) 32%, transparent);
+            }
+
+            .nav-dropdown a.dd-item.dd-featured {
+                background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 11%, var(--surface)), color-mix(in srgb, var(--secondary) 8%, var(--surface)));
+                border-color: color-mix(in srgb, var(--primary) 26%, var(--border));
+                margin-bottom: 4px;
             }
 
         .dd-icon {
@@ -331,20 +402,21 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: color-mix(in srgb, var(--text) 6%, transparent);
-            color: var(--muted);
+            background: color-mix(in srgb, var(--primary) 12%, transparent);
+            color: var(--primary);
         }
 
         .dd-title {
             display: block;
             font-size: .8rem;
             font-weight: 700;
+            line-height: 1.2;
         }
 
         .dd-sub {
             display: block;
             font-family: 'JetBrains Mono',monospace;
-            font-size: .6rem;
+            font-size: .61rem;
             color: var(--muted);
             margin-top: 2px;
         }
@@ -352,7 +424,7 @@
         .dd-sep {
             height: 1px;
             background: var(--border);
-            margin: 6px 8px;
+            margin: 6px 4px;
         }
 
         .header-controls {
@@ -397,7 +469,7 @@
             cursor: pointer;
         }
 
-        @media (max-width: 1120px) {
+        @media (max-width: 1180px) {
             .mobile-toggle {
                 display: inline-flex;
             }
@@ -420,6 +492,8 @@
                 background: var(--surface);
                 border: 1px solid var(--border-strong);
                 box-shadow: 0 22px 44px -12px rgba(15,23,42,.35);
+                max-height: calc(100vh - 90px);
+                overflow-y: auto;
             }
 
             .topbar-wrap.menu-open .header-nav {
@@ -439,7 +513,7 @@
 
             .nav-dropdown {
                 position: static;
-                transform: none;
+                transform: none !important;
                 min-width: 0;
                 width: 100%;
                 max-width: none;
@@ -448,13 +522,15 @@
                 margin-top: 4px;
             }
 
-            .nav-group.is-open > .nav-dropdown {
+            .nav-group.is-open > .nav-dropdown,
+            .nav-group.is-open > .nav-dropdown.dd-right {
                 display: flex;
                 animation: none;
             }
 
-            .dd-grid {
+            .dd-columns, .dd-grid {
                 grid-template-columns: 1fr;
+                gap: 4px;
             }
         }
 
@@ -643,30 +719,22 @@
             flex: 1;
         }
 
-        .dashboard {
-            padding: 32px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            box-shadow: 0 6px 22px -6px rgba(28,25,23,.08);
-        }
-
         @media (max-width: 720px) {
             .workspace {
                 padding: 0 10px;
             }
 
             .dashboard {
-                padding: 16px 12px;
+                padding: 18px 14px;
                 border-radius: 16px;
             }
         }
 
-        /* ===== STOPKA ===== */
+        /* ===== STOPKA (NAPRAWIONA) ===== */
         .site-footer {
             max-width: 1520px;
             width: 100%;
-            margin: 56px auto 24px;
+            margin: 48px auto 24px;
             padding: 0 20px;
         }
 
@@ -703,7 +771,7 @@
             .footer-cta h2 {
                 margin: 6px 0 4px;
                 font-family: 'JetBrains Mono',monospace;
-                font-size: 1.25rem;
+                font-size: 1.2rem;
                 font-weight: 900;
                 letter-spacing: -.02em;
             }
@@ -760,21 +828,29 @@
 
                 .fbtn.primary:hover {
                     color: #fff;
+                    opacity: .94;
                 }
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
             gap: 28px;
-            padding: 26px 32px;
+            padding: 28px 32px;
+        }
+
+        .footer-brand-head {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-family: 'JetBrains Mono',monospace;
         }
 
         .footer-brand p {
-            margin: 10px 0 0;
+            margin: 12px 0 0;
             font-size: .85rem;
             line-height: 1.6;
             color: var(--muted);
-            max-width: 40ch;
+            max-width: 38ch;
         }
 
         .footer-grid h3 {
@@ -784,7 +860,7 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: .8px;
-            color: var(--muted);
+            color: var(--primary);
         }
 
         .footer-grid ul {
@@ -797,14 +873,16 @@
         }
 
         .footer-grid a {
-            font-size: .86rem;
+            font-size: .85rem;
             font-weight: 600;
-            transition: color .15s, padding-left .15s;
+            color: var(--text);
+            transition: color .15s, transform .15s;
+            display: inline-block;
         }
 
             .footer-grid a:hover {
                 color: var(--primary);
-                padding-left: 3px;
+                transform: translateX(3px);
             }
 
         .footer-bottom {
@@ -812,16 +890,25 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
-            padding: 16px 32px;
+            gap: 16px;
+            padding: 18px 32px;
             border-top: 1px solid var(--border);
+            background: color-mix(in srgb, var(--bg) 45%, var(--surface));
             font-family: 'JetBrains Mono',monospace;
             font-size: .7rem;
             color: var(--muted);
         }
 
+        .footer-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
         .socials {
             display: flex;
+            flex-wrap: wrap;
             gap: 6px;
         }
 
@@ -830,6 +917,7 @@
             height: 34px;
             border-radius: 10px;
             border: 1px solid var(--border-strong);
+            background: var(--surface);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -852,7 +940,8 @@
         .legal {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px 14px;
+            align-items: center;
+            gap: 8px 16px;
         }
 
             .legal a:hover {
@@ -865,14 +954,26 @@
             }
         }
 
-        @media (max-width: 520px) {
+        @media (max-width: 720px) {
+            .site-footer {
+                padding: 0 10px;
+            }
+        }
+
+        @media (max-width: 560px) {
             .footer-grid {
                 grid-template-columns: 1fr;
+                gap: 22px;
             }
 
             .footer-cta, .footer-grid, .footer-bottom {
-                padding-left: 20px;
-                padding-right: 20px;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
 
@@ -893,7 +994,12 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 10px 24px -6px rgba(21,128,61,.55);
+            transition: transform .2s var(--ease);
         }
+
+            .wa-fab:hover {
+                transform: scale(1.06);
+            }
 
             .wa-fab svg {
                 width: 24px;
@@ -917,6 +1023,7 @@
 
             .wa-box.is-open {
                 display: block;
+                animation: pageEnter .22s var(--ease) both;
             }
 
         .wa-box-head {
@@ -974,6 +1081,7 @@
 
             #cookieBanner.is-visible {
                 display: flex;
+                animation: pageEnter .25s var(--ease) both;
             }
 
         .cookie-actions {
@@ -1042,56 +1150,82 @@
                     <a href="{{ '/poradniki' | relative_url }}" class="nav-trigger {% if page.url contains 'poradniki' %}is-active{% endif %}">Poradniki</a>
                 </div>
 
+                <!-- KATEGORIA 1: HOMELAB I SPRZĘT -->
+                {% assign homelab_active = false %}
+                {% if page.url contains 'homelab' or page.url contains 'benchmarks' or page.url contains 'garmin' or page.url contains 'disk' or page.url contains 'dinstall' %}
+                {% assign homelab_active = true %}
+                {% endif %}
                 <div class="nav-group" data-dropdown>
-                    <button type="button" class="nav-trigger dropbtn" aria-expanded="false" aria-controls="ddServices">
-                        <span>Usługi i projekty</span>
+                    <button type="button" class="nav-trigger dropbtn {% if homelab_active %}is-active{% endif %}" aria-expanded="false" aria-controls="ddHomelab">
+                        <span>Homelab i sprzęt</span>
                         <span class="nav-chevron"><svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
                     </button>
-                    <div class="nav-dropdown" id="ddServices" role="menu">
-                        <a href="{{ '/uslugi' | relative_url }}" class="dd-item" role="menuitem">
-                            <span class="dd-icon"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg></span>
-                            <span><span class="dd-title">Oferta usług</span><span class="dd-sub">Konfiguracje, sieci i wdrożenia</span></span>
+                    <div class="nav-dropdown" id="ddHomelab" role="menu">
+                        <a href="{{ '/homelab' | relative_url }}" class="dd-item dd-featured {% if page.url == '/homelab' or page.url == '/homelab/' %}is-active{% endif %}" role="menuitem">
+                            <span class="dd-icon"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="1" /><rect x="2" y="14" width="20" height="7" rx="1" /><line x1="6" y1="6.5" x2="6.01" y2="6.5" /><line x1="6" y1="17.5" x2="6.01" y2="17.5" /></svg></span>
+                            <span><span class="dd-title">Infrastruktura Homelab</span><span class="dd-sub">Racki 10"/19", Proxmox, VLAN</span></span>
                         </a>
-                        <div class="dd-sep"></div>
-                        <div class="dd-section-title">Aplikacje</div>
+                        <div class="dd-section-title">Narzędzia i testy</div>
                         <div class="dd-grid">
-                            <a href="{{ '/webcraft' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title notranslate" translate="no">WebCraft</span><span class="dd-sub">Strony WWW</span></span></a>
-                            <a href="{{ '/script' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title notranslate" translate="no">Script</span><span class="dd-sub">Skrypty i automatyzacja</span></span></a>
-                            <a href="{{ '/pulse' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title notranslate" translate="no">Pulse</span><span class="dd-sub">Reguły plików</span></span></a>
-                            <a href="{{ '/orbit' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title notranslate" translate="no">Orbit</span><span class="dd-sub">Aplikacja</span></span></a>
-                            <a href="{{ '/phone' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Phone</span><span class="dd-sub">Aplikacja mobilna</span></span></a>
-                            <a href="{{ '/apps' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Aplikacje</span><span class="dd-sub">Wszystkie narzędzia</span></span></a>
-                        </div>
-                        <div class="dd-sep"></div>
-                        <div class="dd-section-title">Homelab i sprzęt</div>
-                        <div class="dd-grid">
-                            <a href="{{ '/homelab' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Homelab</span><span class="dd-sub">Infrastruktura</span></span></a>
-                            <a href="{{ '/homelab-cc' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Homelab CC</span><span class="dd-sub">Konfiguracja</span></span></a>
-                            <a href="{{ '/benchmarks' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Benchmarki</span><span class="dd-sub">Wyniki testów</span></span></a>
-                            <a href="{{ '/garmin' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Garmin</span><span class="dd-sub">Dane i integracje</span></span></a>
-                            <a href="{{ '/disk' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Dyski</span><span class="dd-sub">Zarządzanie pamięcią</span></span></a>
-                            <a href="{{ '/dinstall' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">DInstall</span><span class="dd-sub">Instalacje</span></span></a>
-                        </div>
-                        <div class="dd-sep"></div>
-                        <div class="dd-grid">
-                            <a href="{{ '/projekty' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Projekty</span><span class="dd-sub">Homelab i kod</span></span></a>
-                            <a href="{{ '/narzedzia' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Narzędzia</span><span class="dd-sub">Przydatne linki</span></span></a>
-                            <a href="{{ '/linux' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Linux</span><span class="dd-sub">Poradniki Linux</span></span></a>
-                            <a href="{{ '/poradniki' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Poradniki</span><span class="dd-sub">Krok po kroku</span></span></a>
+                            <a href="{{ '/homelab-cc' | relative_url }}" class="dd-item {% if page.url contains 'homelab-cc' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Homelab CC</span><span class="dd-sub">Konfigurator</span></span></a>
+                            <a href="{{ '/benchmarks' | relative_url }}" class="dd-item {% if page.url contains 'benchmarks' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Benchmarki</span><span class="dd-sub">Wyniki testów</span></span></a>
+                            <a href="{{ '/disk' | relative_url }}" class="dd-item {% if page.url contains 'disk' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Dyski i DAS</span><span class="dd-sub">Pamięć masowa</span></span></a>
+                            <a href="{{ '/dinstall' | relative_url }}" class="dd-item {% if page.url contains 'dinstall' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">DInstall</span><span class="dd-sub">CLI dla Debiana</span></span></a>
+                            <a href="{{ '/garmin' | relative_url }}" class="dd-item {% if page.url contains 'garmin' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">Garmin</span><span class="dd-sub">Connect IQ i dane</span></span></a>
                         </div>
                     </div>
                 </div>
 
+                <!-- KATEGORIA 2: PROJEKTY I USŁUGI -->
+                {% assign proj_active = false %}
+                {% if page.url contains 'uslugi' or page.url contains 'webcraft' or page.url contains 'script' or page.url contains 'pulse' or page.url contains 'orbit' or page.url contains 'phone' or page.url contains 'apps' or page.url contains 'projekty' or page.url contains 'narzedzia' or page.url contains 'linux' %}
+                {% assign proj_active = true %}
+                {% endif %}
                 <div class="nav-group" data-dropdown>
-                    <button type="button" class="nav-trigger dropbtn" aria-expanded="false" aria-controls="ddAbout">
-                        <span>O nas</span>
+                    <button type="button" class="nav-trigger dropbtn {% if proj_active %}is-active{% endif %}" aria-expanded="false" aria-controls="ddServices">
+                        <span>Projekty i usługi</span>
+                        <span class="nav-chevron"><svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                    </button>
+                    <div class="nav-dropdown" id="ddServices" role="menu">
+                        <a href="{{ '/uslugi' | relative_url }}" class="dd-item dd-featured {% if page.url contains 'uslugi' %}is-active{% endif %}" role="menuitem">
+                            <span class="dd-icon"><svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg></span>
+                            <span><span class="dd-title">Oferta usług</span><span class="dd-sub">Konfiguracje sieci, serwerów i WWW</span></span>
+                        </a>
+                        <div class="dd-columns">
+                            <div class="dd-col">
+                                <div class="dd-section-title">Aplikacje</div>
+                                <a href="{{ '/webcraft' | relative_url }}" class="dd-item {% if page.url contains 'webcraft' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">WebCraft</span><span class="dd-sub">Strony WWW</span></span></a>
+                                <a href="{{ '/pulse' | relative_url }}" class="dd-item {% if page.url contains 'pulse' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">Pulse Lang</span><span class="dd-sub">Sortowanie plików (Rust)</span></span></a>
+                                <a href="{{ '/orbit' | relative_url }}" class="dd-item {% if page.url contains 'orbit' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">Orbit</span><span class="dd-sub">Zarządzanie Dockerem</span></span></a>
+                                <a href="{{ '/script' | relative_url }}" class="dd-item {% if page.url contains 'script' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">DiskScript</span><span class="dd-sub">Automatyzacja dysków</span></span></a>
+                                <a href="{{ '/phone' | relative_url }}" class="dd-item {% if page.url contains 'phone' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Phone / WearOS</span><span class="dd-sub">Aplikacje mobilne</span></span></a>
+                            </div>
+                            <div class="dd-col">
+                                <div class="dd-section-title">Zasoby i katalogi</div>
+                                <a href="{{ '/apps' | relative_url }}" class="dd-item {% if page.url contains 'apps' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Wszystkie aplikacje</span><span class="dd-sub">Pełny przegląd narzędzi</span></span></a>
+                                <a href="{{ '/projekty' | relative_url }}" class="dd-item {% if page.url contains 'projekty' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Projekty</span><span class="dd-sub">Repozytoria i wdrożenia</span></span></a>
+                                <a href="{{ '/narzedzia' | relative_url }}" class="dd-item {% if page.url contains 'narzedzia' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Narzędzia</span><span class="dd-sub">Przydatne linki i CLI</span></span></a>
+                                <a href="{{ '/linux' | relative_url }}" class="dd-item {% if page.url contains 'linux' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Linux</span><span class="dd-sub">Debian, Ubuntu, Proxmox</span></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KATEGORIA 3: O NAS -->
+                {% assign about_active = false %}
+                {% if page.url contains 'tobiasz' or page.url contains 'devlabstudy' or page.url contains 'updates' or page.url contains 'sponsors' %}
+                {% assign about_active = true %}
+                {% endif %}
+                <div class="nav-group" data-dropdown>
+                    <button type="button" class="nav-trigger dropbtn {% if about_active %}is-active{% endif %}" aria-expanded="false" aria-controls="ddAbout">
+                        <span>O projekcie</span>
                         <span class="nav-chevron"><svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
                     </button>
                     <div class="nav-dropdown dd-right" id="ddAbout" role="menu">
-                        <a href="{{ '/tobiasz' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">O autorze</span><span class="dd-sub">Tobiasz Kajzer</span></span></a>
-                        <a href="{{ '/devlabstudy' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title notranslate" translate="no">DevLabStudy</span><span class="dd-sub">O projekcie</span></span></a>
-                        <a href="{{ '/updates' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Aktualizacje</span><span class="dd-sub">Co nowego</span></span></a>
-                        <a href="{{ '/sponsors' | relative_url }}" class="dd-item" role="menuitem"><span><span class="dd-title">Partnerzy</span><span class="dd-sub">Współprace i wsparcie</span></span></a>
+                        <a href="{{ '/tobiasz' | relative_url }}" class="dd-item {% if page.url contains 'tobiasz' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">O autorze</span><span class="dd-sub">Tobiasz Kajzer</span></span></a>
+                        <a href="{{ '/devlabstudy' | relative_url }}" class="dd-item {% if page.url contains 'devlabstudy' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title notranslate" translate="no">DevLabStudy</span><span class="dd-sub">Misja i ekosystem</span></span></a>
+                        <a href="{{ '/updates' | relative_url }}" class="dd-item {% if page.url contains 'updates' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Aktualizacje</span><span class="dd-sub">Dziennik zmian</span></span></a>
+                        <a href="{{ '/sponsors' | relative_url }}" class="dd-item {% if page.url contains 'sponsors' %}is-active{% endif %}" role="menuitem"><span><span class="dd-title">Partnerzy</span><span class="dd-sub">Współprace sprzętowe</span></span></a>
                     </div>
                 </div>
 
@@ -1218,13 +1352,16 @@
 
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <span class="brand-text notranslate" translate="no">DEVLAB<span>STUDY</span></span>
-                    <p>Dokumentuję działający homelab, konfiguracje sieci i narzędzia CLI w Rust. Wszystko sprawdzone na własnym sprzęcie.</p>
+                    <div class="footer-brand-head notranslate" translate="no">
+                        <span class="brand-badge">DL</span>
+                        <span class="brand-text">DEVLAB<span>STUDY</span></span>
+                    </div>
+                    <p>Dokumentuję działający homelab, konfiguracje sieci LAN/VLAN i narzędzia CLI w Rust. Wszystko przetestowane na własnym sprzęcie.</p>
                 </div>
                 <div>
-                    <h3>Wiedza</h3>
+                    <h3>Wiedza i lab</h3>
                     <ul>
-                        <li><a href="{{ '/' | relative_url }}">Strona główna</a></li>
+                        <li><a href="{{ '/homelab' | relative_url }}">Infrastruktura Homelab</a></li>
                         <li><a href="{{ '/blog' | relative_url }}">Blog</a></li>
                         <li><a href="{{ '/poradniki' | relative_url }}">Poradniki</a></li>
                         <li><a href="{{ '/linux' | relative_url }}">Linux</a></li>
@@ -1235,8 +1372,8 @@
                     <ul>
                         <li><a href="{{ '/uslugi' | relative_url }}">Oferta usług</a></li>
                         <li><a href="{{ '/webcraft' | relative_url }}" class="notranslate" translate="no">WebCraft</a></li>
-                        <li><a href="{{ '/script' | relative_url }}" class="notranslate" translate="no">Script</a></li>
-                        <li><a href="{{ '/projekty' | relative_url }}">Projekty</a></li>
+                        <li><a href="{{ '/pulse' | relative_url }}" class="notranslate" translate="no">Pulse Lang</a></li>
+                        <li><a href="{{ '/projekty' | relative_url }}">Wszystkie projekty</a></li>
                     </ul>
                 </div>
                 <div>
@@ -1251,24 +1388,25 @@
             </div>
 
             <div class="footer-bottom">
-                <div class="socials">
-                    <a class="soc" href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg></a>
-                    <a class="soc" href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a>
-                    <a class="soc" href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg></a>
-                    <a class="soc" href="https://www.facebook.com/devlabstudy" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a>
-                    <a class="soc" href="https://www.instagram.com/devlabstudy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" /></svg></a>
-                    <a class="soc" href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z" /></svg></a>
+                <div class="footer-meta">
+                    <div class="socials">
+                        <a class="soc" href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg></a>
+                        <a class="soc" href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a>
+                        <a class="soc" href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg></a>
+                        <a class="soc" href="https://www.facebook.com/devlabstudy" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a>
+                        <a class="soc" href="https://www.instagram.com/devlabstudy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" /></svg></a>
+                        <a class="soc" href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z" /></svg></a>
+                    </div>
+                    <span>•</span>
+                    <span>Aktualizacja: {{ site.time | date: '%d.%m.%Y' }} · Tobiasz Kajzer</span>
                 </div>
                 <div class="legal">
-                    <a href="{{ '/polityka-prywatnosci.md' | relative_url }}">Polityka prywatności</a>
+                    <a href="{{ '/polityka-prywatnosci' | relative_url }}">Polityka prywatności</a>
                     <a href="{{ '/regulamin' | relative_url }}">Regulamin</a>
                     <a href="{{ '/sitemap.xml' | relative_url }}">Mapa strony</a>
                     <a href="#" id="openCookieSettings">Cookies</a>
                     <a href="#top">↑ Na górę</a>
                 </div>
-            </div>
-            <div class="footer-bottom" style="border-top:none;padding-top:0">
-                <span>Aktualizacja: 24.11.2026 · Autor: Tobiasz Kajzer</span>
             </div>
         </div>
     </footer>
@@ -1288,7 +1426,7 @@
     <!-- ===== COOKIES ===== -->
     <div id="cookieBanner" role="dialog" aria-label="Ustawienia cookies">
         <div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--primary);font-weight:800;text-transform:uppercase;">// Prywatność i cookies</div>
-        <p style="margin:0;font-size:.8rem;color:var(--muted);line-height:1.5">Używamy cookies do działania strony oraz analityki (Google Analytics, Microsoft Clarity). Szczegóły w <a href="{{ '/polityka-prywatnosci.md' | relative_url }}" style="color:var(--primary);text-decoration:underline">Polityce prywatności</a>.</p>
+        <p style="margin:0;font-size:.8rem;color:var(--muted);line-height:1.5">Używamy cookies do działania strony oraz analityki (Google Analytics, Microsoft Clarity). Szczegóły w <a href="{{ '/polityka-prywatnosci' | relative_url }}" style="color:var(--primary);text-decoration:underline">Polityce prywatności</a>.</p>
         <div class="cookie-actions">
             <button type="button" id="btnNecessary">Tylko wymagane</button>
             <button type="button" id="btnReject">Odrzuć</button>
@@ -1307,8 +1445,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const bubble = document.getElementById('navBubble');
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const groups = document.querySelectorAll('[data-dropdown]');
-    const isDesktop = () => window.innerWidth > 1120;
+    const mainContent = document.getElementById('main-content');
+    const isDesktop = () => window.innerWidth > 1180;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ----- Płynne przejścia między podstronami ----- */
+    if (!reduce && mainContent) {
+        document.querySelectorAll('a[href]').forEach(link => {
+            link.addEventListener('click', e => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || link.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey) return;
+                if (link.origin === window.location.origin && link.pathname !== window.location.pathname) {
+                    e.preventDefault();
+                    mainContent.classList.add('is-leaving');
+                    setTimeout(() => { window.location.href = link.href; }, 160);
+                }
+            });
+        });
+        window.addEventListener('pageshow', e => {
+            if (e.persisted) mainContent.classList.remove('is-leaving');
+        });
+    }
 
     /* ----- Bańka nawigacji podążająca za kursorem ----- */
     let lastX = null;
@@ -1399,7 +1556,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Zapis wyboru motywu i języka (działa także bez zewnętrznego theme-lang.js)
     document.querySelectorAll('[data-set-theme]').forEach(b => b.addEventListener('click', () => {
         const theme = b.dataset.setTheme;
         try { localStorage.setItem('devlab_theme', theme); } catch (_) {}
