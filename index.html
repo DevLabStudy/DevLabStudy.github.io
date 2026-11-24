@@ -1573,7 +1573,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
     })();
 
-    /* GLOBALNA WYSZUKIWARKA PO CAŁYM PORTALU (BEZ STRON GŁÓWNYCH / KATEGORII) */
+    /* GLOBALNA WYSZUKIWARKA — TYLKO KONKRETNE MATERIAŁY/WPISY, BEZ STRON GŁÓWNYCH I KATEGORII */
     (function () {
         var wrap = document.getElementById('globalSearchWrap');
         var form = document.getElementById('globalSearchForm');
@@ -1582,84 +1582,85 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         var resultsBox = document.getElementById('globalSearchResults');
         if (!wrap || !input || !resultsBox) return;
 
-        // Wykluczone strony główne oraz indeksy sekcji / kategorii
-        var BLOCKED_PATHS = new Set([
-            '/',
-            '/index',
-            '/index.html',
-            '/blog',
-            '/poradniki',
-            '/homelab',
-            '/homelab-cc',
-            '/linux',
-            '/hardware',
-            '/benchmarks',
-            '/testy',
-            '/narzedzia',
-            '/script',
-            '/dinstall',
-            '/pulse',
-            '/disk',
-            '/phone',
-            '/garmin',
-            '/apps',
-            '/uslugi',
-            '/webcraft',
-            '/orbit',
-            '/devlabstudy',
-            '/tobiasz',
-            '/sponsors',
-            '/updates',
-            '/kontakt',
-            '/regulamin',
-            '/polityka-prywatnosci'
+        // Lista stron głównych i indeksów działów, które zawsze wykluczamy
+        var BLOCKED_ROOTS = new Set([
+            '',
+            'index',
+            'blog',
+            'poradniki',
+            'homelab',
+            'homelab-cc',
+            'linux',
+            'hardware',
+            'benchmarks',
+            'testy',
+            'narzedzia',
+            'script',
+            'dinstall',
+            'pulse',
+            'disk',
+            'phone',
+            'garmin',
+            'apps',
+            'uslugi',
+            'webcraft',
+            'orbit',
+            'devlabstudy',
+            'tobiasz',
+            'sponsors',
+            'updates',
+            'kontakt',
+            'regulamin',
+            'polityka-prywatnosci',
+            'search'
         ]);
 
-        function cleanPath(urlStr) {
-            if (!urlStr) return '';
-            try {
-                var parsed = new URL(urlStr, window.location.origin);
-                if (parsed.origin !== window.location.origin) {
-                    return urlStr.trim();
-                }
-                var hasTrailingSlash = /\/$/.test(parsed.pathname) && parsed.pathname !== '/';
-                var p = parsed.pathname.replace(/\/+$/, '') || '/';
-                p = p.replace(/\.html$/i, '');
-                if (hasTrailingSlash && p !== '/') p += '/';
-                return p + (parsed.search || '') + (parsed.hash || '');
-            } catch (_) {
-                return String(urlStr || '').trim() || '/';
-            }
-        }
-
-        function isBlockedMainPage(rawItem) {
-            if (!rawItem || !rawItem.url) return true;
-            var u = String(rawItem.url).trim();
+        function getLocalPath(urlStr) {
+            if (!urlStr) return null;
+            var u = String(urlStr).trim();
             if (/^https?:\/\//i.test(u)) {
                 try {
                     var parsed = new URL(u);
                     if (parsed.origin !== window.location.origin) {
-                        return false;
+                        return { external: true, href: u, path: null };
                     }
-                    u = parsed.pathname + (parsed.search || '');
+                    return { external: false, href: parsed.pathname + (parsed.search || '') + (parsed.hash || ''), path: parsed.pathname };
                 } catch (_) {
-                    return true;
+                    return null;
                 }
             }
-            var normPath = u.split('?')[0].split('#')[0].replace(/\/+$/, '').replace(/\.html$/i, '') || '/';
-            if (BLOCKED_PATHS.has(normPath)) return true;
+            var rel = u.startsWith('/') ? u : '/' + u;
+            return { external: false, href: rel, path: rel.split('?')[0].split('#')[0] };
+        }
+
+        function isExcludedPage(rawItem) {
+            if (!rawItem || !rawItem.url) return true;
+            var info = getLocalPath(rawItem.url);
+            if (!info) return true;
+            if (info.external) return false;
+
+            var cleanP = String(info.path || '/')
+                .replace(/\.html$/i, '')
+                .replace(/\/+$/, '')
+                .replace(/^\/+/, '')
+                .toLowerCase();
+
+            // Jeśli ścieżka jest pusta ('/') lub jednosegmentowa (np. '/poradniki', '/blog', '/homelab') -> to jest strona główna lub strona działu
+            if (BLOCKED_ROOTS.has(cleanP)) return true;
+            if (cleanP.indexOf('/') === -1) return true;
 
             var typeUp = String(rawItem.type || rawItem.collection || '').toUpperCase().trim();
-            if (typeUp === 'STRONA' || typeUp === 'PAGE' || typeUp === 'HUB' || typeUp === 'MAIN' || typeUp === 'INDEX') {
+            if (typeUp === 'STRONA' || typeUp === 'PAGE' || typeUp === 'MAIN' || typeUp === 'HOME' || typeUp === 'HUB' || typeUp === 'CATEGORY') {
                 return true;
             }
+
             return false;
         }
 
-        var fallbackIndex = [
+        var fallbackArticles = [
             {
                 title: 'Jak szybko skonfigurować serwer DHCP na routerze Cisco IOS w Packet Tracerze?',
-                url: '/poradniki/cisco-ios-dhcp-packet-tracer/',
+                url: '/poradniki/2026-11-19_Poradnik_DHCP_Cisco_IOS/',
                 type: 'PORADNIK',
                 category: 'CISCO',
                 tags: ['cisco', 'cisco-ios', 'dhcp', 'packet-tracer', 'sieci', 'inf02', 'router0', 'test2'],
@@ -1672,61 +1673,54 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                 category: 'LINUX',
                 tags: ['ftp', 'vsftpd', 'debian', 'windows-11', 'chroot', 'linux', 'pdf'],
                 desc: 'Kompleksowy poradnik krok po kroku: instalacja vsftpd, konfiguracja uprawnień chroot, zmiana statycznego IP oraz montowanie udziału FTP na Windows 11.'
-            },
-            {
-                title: 'DiskScript — Repozytorium narzędzia dyskowego CLI w Rust',
-                url: 'https://github.com/DevLabStudy/DiskScript',
-                type: 'GITHUB',
-                category: 'Rust CLI',
-                tags: ['rust', 'cli', 'diskscript', 'dyski', 'linux', 'storage'],
-                desc: 'Kod źródłowy narzędzia CLI w języku Rust do inspekcji i automatyzacji operacji na dyskach oraz pamięciach masowych w Linuksie.'
             }
         ];
 
-        var searchIndex = fallbackIndex.filter(function (it) { return !isBlockedMainPage(it); });
+        var searchIndex = fallbackArticles.filter(function (it) { return !isExcludedPage(it); });
         var fetched = false;
 
         function normalizeItem(raw) {
-            if (!raw || !raw.url || isBlockedMainPage(raw)) return null;
+            if (!raw || !raw.url || isExcludedPage(raw)) return null;
+            var info = getLocalPath(raw.url);
+            if (!info) return null;
+
             var tagsArr = Array.isArray(raw.tags)
                 ? raw.tags
                 : (typeof raw.tags === 'string' ? raw.tags.split(/[,\s]+/) : []);
-            var cleanedUrl = cleanPath(raw.url);
-            if (isBlockedMainPage({ url: cleanedUrl, type: raw.type || raw.collection })) return null;
 
             return {
                 title: String(raw.title || '').trim(),
-                url: cleanedUrl,
-                type: String(raw.type || raw.collection || 'PORADNIK').toUpperCase(),
+                url: info.href,
+                external: info.external,
+                type: String(raw.type || raw.collection || 'WPIS').toUpperCase(),
                 category: String(raw.category || '').trim(),
                 tags: tagsArr.filter(Boolean),
                 desc: String(raw.desc || raw.description || raw.excerpt || '').trim()
             };
         }
 
-        function ensureFullIndex() {
+        function loadSearchJson() {
             if (fetched) return;
             fetched = true;
             fetch('{{ "/search.json" | relative_url }}', { cache: 'no-store' })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .then(function (data) {
                     if (!Array.isArray(data) || !data.length) return;
-                    var byUrl = {};
-                    searchIndex.forEach(function (item) {
-                        if (item && item.url) byUrl[item.url.replace(/\/+$/, '')] = item;
-                    });
+                    var parsedList = [];
+                    var seen = {};
                     data.forEach(function (raw) {
                         var norm = normalizeItem(raw);
                         if (!norm || !norm.url) return;
-                        var key = norm.url.replace(/\/+$/, '');
-                        if (byUrl[key]) {
-                            byUrl[key] = Object.assign({}, byUrl[key], norm);
-                        } else {
-                            byUrl[key] = norm;
-                            searchIndex.push(norm);
+                        var key = norm.url.replace(/\/+$/, '').toLowerCase();
+                        if (!seen[key]) {
+                            seen[key] = true;
+                            parsedList.push(norm);
                         }
                     });
-                    if (input.value.trim()) renderResults(input.value);
+                    if (parsedList.length > 0) {
+                        searchIndex = parsedList;
+                        if (input.value.trim()) renderResults(input.value);
+                    }
                 })
                 .catch(function () {});
         }
@@ -1767,7 +1761,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
             var scored = [];
             searchIndex.forEach(function (item) {
-                if (isBlockedMainPage(item)) return;
+                if (!item || isExcludedPage(item)) return;
                 var titleLow = (item.title || '').toLowerCase();
                 var catLow = (item.category || '').toLowerCase();
                 var tagsLow = (Array.isArray(item.tags) ? item.tags.join(' ') : '').toLowerCase();
@@ -1796,7 +1790,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                 html += '<div style="padding:12px; font-size:0.78rem; color:var(--text-muted); font-family:\'JetBrains Mono\', monospace;">Brak dopasowań wśród poradników i wpisów dla „' + escapeHtml(trimmed) + '”.</div>';
             } else {
                 matches.forEach(function (m) {
-                    var ext = /^https?:\/\//.test(m.url) ? ' target="_blank" rel="noopener noreferrer"' : '';
+                    var ext = m.external ? ' target="_blank" rel="noopener noreferrer"' : '';
                     var metaParts = [];
                     if (m.category) metaParts.push(m.category);
                     if (Array.isArray(m.tags) && m.tags.length) metaParts.push('#' + m.tags.slice(0, 4).join(' #'));
@@ -1804,7 +1798,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                     html += '<a href="' + escapeHtml(m.url) + '"' + ext + ' class="sr-item">' +
                         '<div class="sr-item-top">' +
                             '<span class="sr-item-title">' + highlightText(m.title, terms) + '</span>' +
-                            '<span class="block-tag">' + escapeHtml(m.type || 'PORADNIK') + '</span>' +
+                            '<span class="block-tag">' + escapeHtml(m.type || 'WPIS') + '</span>' +
                         '</div>' +
                         '<span class="sr-item-desc">' + highlightText(m.desc || '', terms) + '</span>' +
                         (metaParts.length ? '<span class="sr-item-meta">' + highlightText(metaParts.join(' · '), terms) + '</span>' : '') +
@@ -1819,7 +1813,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         if (form) {
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
-                ensureFullIndex();
+                loadSearchJson();
                 renderResults(input.value);
             });
         }
@@ -1835,12 +1829,12 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
 
         input.addEventListener('focus', function () {
-            ensureFullIndex();
+            loadSearchJson();
             if (input.value.trim()) renderResults(input.value);
         });
 
         input.addEventListener('input', function () {
-            ensureFullIndex();
+            loadSearchJson();
             renderResults(input.value);
         });
 
@@ -1853,7 +1847,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         document.addEventListener('keydown', function (e) {
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                 e.preventDefault();
-                ensureFullIndex();
+                loadSearchJson();
                 input.focus();
                 input.select();
             } else if (e.key === 'Escape') {
@@ -1861,7 +1855,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
             }
         });
 
-        ensureFullIndex();
+        loadSearchJson();
 
         var urlParams = new URLSearchParams(window.location.search);
         var initialQ = urlParams.get('q');
