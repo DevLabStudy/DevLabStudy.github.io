@@ -1573,7 +1573,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         }
     })();
 
-    /* GLOBALNA WYSZUKIWARKA PO CAŁYM PORTALU (WPISY, PORADNIKI, TAGI, STRONY) */
+    /* GLOBALNA WYSZUKIWARKA PO CAŁYM PORTALU (BEZ STRON GŁÓWNYCH / KATEGORII) */
     (function () {
         var wrap = document.getElementById('globalSearchWrap');
         var form = document.getElementById('globalSearchForm');
@@ -1582,36 +1582,122 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
         var resultsBox = document.getElementById('globalSearchResults');
         if (!wrap || !input || !resultsBox) return;
 
+        // Wykluczone strony główne oraz indeksy sekcji / kategorii
+        var BLOCKED_PATHS = new Set([
+            '/',
+            '/index',
+            '/index.html',
+            '/blog',
+            '/poradniki',
+            '/homelab',
+            '/homelab-cc',
+            '/linux',
+            '/hardware',
+            '/benchmarks',
+            '/testy',
+            '/narzedzia',
+            '/script',
+            '/dinstall',
+            '/pulse',
+            '/disk',
+            '/phone',
+            '/garmin',
+            '/apps',
+            '/uslugi',
+            '/webcraft',
+            '/orbit',
+            '/devlabstudy',
+            '/tobiasz',
+            '/sponsors',
+            '/updates',
+            '/kontakt',
+            '/regulamin',
+            '/polityka-prywatnosci'
+        ]);
+
+        function cleanPath(urlStr) {
+            if (!urlStr) return '';
+            try {
+                var parsed = new URL(urlStr, window.location.origin);
+                if (parsed.origin !== window.location.origin) {
+                    return urlStr.trim();
+                }
+                var hasTrailingSlash = /\/$/.test(parsed.pathname) && parsed.pathname !== '/';
+                var p = parsed.pathname.replace(/\/+$/, '') || '/';
+                p = p.replace(/\.html$/i, '');
+                if (hasTrailingSlash && p !== '/') p += '/';
+                return p + (parsed.search || '') + (parsed.hash || '');
+            } catch (_) {
+                return String(urlStr || '').trim() || '/';
+            }
+        }
+
+        function isBlockedMainPage(rawItem) {
+            if (!rawItem || !rawItem.url) return true;
+            var u = String(rawItem.url).trim();
+            if (/^https?:\/\//i.test(u)) {
+                try {
+                    var parsed = new URL(u);
+                    if (parsed.origin !== window.location.origin) {
+                        return false;
+                    }
+                    u = parsed.pathname + (parsed.search || '');
+                } catch (_) {
+                    return true;
+                }
+            }
+            var normPath = u.split('?')[0].split('#')[0].replace(/\/+$/, '').replace(/\.html$/i, '') || '/';
+            if (BLOCKED_PATHS.has(normPath)) return true;
+
+            var typeUp = String(rawItem.type || rawItem.collection || '').toUpperCase().trim();
+            if (typeUp === 'STRONA' || typeUp === 'PAGE' || typeUp === 'HUB' || typeUp === 'MAIN' || typeUp === 'INDEX') {
+                return true;
+            }
+            return false;
+        }
+
         var fallbackIndex = [
-            { title: 'Jak szybko skonfigurować serwer DHCP na routerze Cisco IOS w Packet Tracerze?', url: '/poradniki/cisco-ios-dhcp-packet-tracer/', type: 'PORADNIK', category: 'CISCO', tags: ['cisco', 'cisco-ios', 'dhcp', 'packet-tracer', 'sieci', 'inf02'], desc: 'Praktyczny poradnik krok po kroku: konfiguracja interfejsu routera, utworzenie puli DHCP i test klienta w Packet Tracerze.' },
-            { title: 'HomeLab & RACK (Proxmox VE, MikroTik, Cisco)', url: '/homelab', type: 'STRONA', category: 'Infrastruktura', tags: ['homelab', 'rack', 'proxmox', 'mikrotik', 'cisco', 'vlan', 'dhcp'], desc: 'Dokumentacja klastra Proxmox VE, szaf RACK 10"/19" oraz segmentacji VLAN.' },
-            { title: 'Poradniki & Dokumentacja PDF (Serwer FTP na Debianie)', url: '/poradniki', type: 'PORADNIK', category: 'Linux', tags: ['poradniki', 'pdf', 'ftp', 'debian', 'vsftpd', 'cisco', 'dhcp'], desc: 'Poradniki techniczne (w tym Cisco IOS DHCP oraz serwer FTP na Debianie) i materiały PDF.' },
-            { title: 'DiskScript — Narzędzie dyskowe CLI w Rust', url: 'https://github.com/DevLabStudy/DiskScript', type: 'NARZĘDZIE', category: 'Rust CLI', tags: ['rust', 'cli', 'diskscript', 'dyski', 'linux', 'storage'], desc: 'Inspekcja i automatyzacja operacji na dyskach i partycjach w Linuksie.' },
-            { title: 'Pulse Lang — Język reguł w Rust', url: '/pulse', type: 'PROJEKT', category: 'Rust DSL', tags: ['rust', 'dsl', 'pulse', 'reguły', 'pliki'], desc: 'Autorski język dziedzinowy (DSL) do sortowania i filtrowania plików.' },
-            { title: 'devlab-installer (dinstall)', url: '/dinstall', type: 'PROJEKT', category: 'Debian/PVE', tags: ['dinstall', 'debian', 'proxmox', 'instalator', 'cli'], desc: 'Instalator pakietów i profili konfiguracyjnych dla Debiana i Proxmox VE.' },
-            { title: 'ScriptCraft CLI', url: '/script', type: 'PROJEKT', category: 'Automatyzacja', tags: ['cli', 'rust', 'bash', 'automatyzacja'], desc: 'Zestaw narzędzi i skryptów wiersza poleceń w Rust i Bash.' },
-            { title: 'Testy & Benchmarki sprzętowe', url: '/benchmarks', type: 'STRONA', category: 'Hardware', tags: ['benchmarki', 'testy', 'sprzęt', 'wydajność'], desc: 'Pomiary wydajności, temperatur i stabilności podzespołów z test bencha.' },
-            { title: 'Linux & Administracja Serwerami', url: '/linux', type: 'STRONA', category: 'SysAdmin', tags: ['linux', 'serwery', 'debian', 'sysadmin'], desc: 'Konfiguracja usług, powłoki, bezpieczeństwa i sieci w Linuksie.' },
-            { title: 'Dyski & Pamięć masowa (NAS / DAS / Fygo OS)', url: '/disk', type: 'STRONA', category: 'Storage', tags: ['dyski', 'nas', 'das', 'fygo', 'storage'], desc: 'Macierze dyskowe, partycjonowanie, kopie zapasowe i systemy plików.' },
-            { title: 'Orbit — Panel zarządzania i monitoring', url: '/orbit', type: 'PROJEKT', category: 'Aplikacja', tags: ['orbit', 'monitoring', 'kontenery', 'panel'], desc: 'Panel zarządzania kontenerami, usługami i stanem środowiska.' },
-            { title: 'WebCraft Studio — Tworzenie stron WWW', url: '/webcraft', type: 'USŁUGA', category: 'Web', tags: ['webcraft', 'strony', 'www', 'web'], desc: 'Projektowanie i wdrażanie szybkich stron internetowych.' },
-            { title: 'O autorze — Tobiasz Kajzer', url: '/tobiasz/', type: 'INFO', category: 'Profil', tags: ['tobiasz kajzer', 'autor', 'certyfikaty', 'media kit'], desc: 'Kim jestem, historia labu DevLabStudy, certyfikaty oraz Media Kit.' },
-            { title: 'Partnerzy i Współpraca', url: '/sponsors', type: 'INFO', category: 'Współpraca', tags: ['partnerzy', 'lanberg', 'fygo', 'współpraca'], desc: 'Partnerzy projektu (Lanberg, Fygo OS) i możliwości współpracy testowej.' },
-            { title: 'Blog i Dziennik Techniczny', url: '/blog', type: 'BLOG', category: 'Wpisy', tags: ['blog', 'wpisy', 'notatki', 'lab'], desc: 'Wszystkie wpisy, aktualizacje prac i notatki z labu.' }
+            {
+                title: 'Jak szybko skonfigurować serwer DHCP na routerze Cisco IOS w Packet Tracerze?',
+                url: '/poradniki/cisco-ios-dhcp-packet-tracer/',
+                type: 'PORADNIK',
+                category: 'CISCO',
+                tags: ['cisco', 'cisco-ios', 'dhcp', 'packet-tracer', 'sieci', 'inf02', 'router0', 'test2'],
+                desc: 'Praktyczny poradnik krok po kroku: konfiguracja interfejsu routera, utworzenie puli DHCP (test2) dla sieci 10.0.0.0/24 oraz weryfikacja pobrania adresu IP na PC1.'
+            },
+            {
+                title: 'Jak skonfigurować bezpieczny serwer FTP (vsftpd) na Debianie i podłączyć go do Windowsa 11?',
+                url: '/poradniki/2026-11-17_Poradnik_FTP_Debian/',
+                type: 'PORADNIK',
+                category: 'LINUX',
+                tags: ['ftp', 'vsftpd', 'debian', 'windows-11', 'chroot', 'linux', 'pdf'],
+                desc: 'Kompleksowy poradnik krok po kroku: instalacja vsftpd, konfiguracja uprawnień chroot, zmiana statycznego IP oraz montowanie udziału FTP na Windows 11.'
+            },
+            {
+                title: 'DiskScript — Repozytorium narzędzia dyskowego CLI w Rust',
+                url: 'https://github.com/DevLabStudy/DiskScript',
+                type: 'GITHUB',
+                category: 'Rust CLI',
+                tags: ['rust', 'cli', 'diskscript', 'dyski', 'linux', 'storage'],
+                desc: 'Kod źródłowy narzędzia CLI w języku Rust do inspekcji i automatyzacji operacji na dyskach oraz pamięciach masowych w Linuksie.'
+            }
         ];
 
-        var searchIndex = fallbackIndex.slice();
+        var searchIndex = fallbackIndex.filter(function (it) { return !isBlockedMainPage(it); });
         var fetched = false;
 
         function normalizeItem(raw) {
-            if (!raw || !raw.url) return null;
+            if (!raw || !raw.url || isBlockedMainPage(raw)) return null;
             var tagsArr = Array.isArray(raw.tags)
                 ? raw.tags
                 : (typeof raw.tags === 'string' ? raw.tags.split(/[,\s]+/) : []);
+            var cleanedUrl = cleanPath(raw.url);
+            if (isBlockedMainPage({ url: cleanedUrl, type: raw.type || raw.collection })) return null;
+
             return {
                 title: String(raw.title || '').trim(),
-                url: String(raw.url || '').trim(),
-                type: String(raw.type || raw.collection || 'PORTAL').toUpperCase(),
+                url: cleanedUrl,
+                type: String(raw.type || raw.collection || 'PORADNIK').toUpperCase(),
                 category: String(raw.category || '').trim(),
                 tags: tagsArr.filter(Boolean),
                 desc: String(raw.desc || raw.description || raw.excerpt || '').trim()
@@ -1627,15 +1713,16 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                     if (!Array.isArray(data) || !data.length) return;
                     var byUrl = {};
                     searchIndex.forEach(function (item) {
-                        if (item && item.url) byUrl[item.url] = item;
+                        if (item && item.url) byUrl[item.url.replace(/\/+$/, '')] = item;
                     });
                     data.forEach(function (raw) {
                         var norm = normalizeItem(raw);
                         if (!norm || !norm.url) return;
-                        if (byUrl[norm.url]) {
-                            byUrl[norm.url] = Object.assign({}, byUrl[norm.url], norm);
+                        var key = norm.url.replace(/\/+$/, '');
+                        if (byUrl[key]) {
+                            byUrl[key] = Object.assign({}, byUrl[key], norm);
                         } else {
-                            byUrl[norm.url] = norm;
+                            byUrl[key] = norm;
                             searchIndex.push(norm);
                         }
                     });
@@ -1680,6 +1767,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
             var scored = [];
             searchIndex.forEach(function (item) {
+                if (isBlockedMainPage(item)) return;
                 var titleLow = (item.title || '').toLowerCase();
                 var catLow = (item.category || '').toLowerCase();
                 var tagsLow = (Array.isArray(item.tags) ? item.tags.join(' ') : '').toLowerCase();
@@ -1705,7 +1793,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
 
             var html = '<div class="sr-header"><span>WYNIKI W PORTALU (' + matches.length + ')</span><span>ESC aby zamknąć</span></div>';
             if (!matches.length) {
-                html += '<div style="padding:12px; font-size:0.78rem; color:var(--text-muted); font-family:\'JetBrains Mono\', monospace;">Brak dopasowań dla „' + escapeHtml(trimmed) + '”. Sprawdź <a href="/poradniki" style="color:var(--accent-primary); text-decoration:underline;">poradniki</a> lub <a href="/blog" style="color:var(--accent-primary); text-decoration:underline;">archiwum wpisów</a>.</div>';
+                html += '<div style="padding:12px; font-size:0.78rem; color:var(--text-muted); font-family:\'JetBrains Mono\', monospace;">Brak dopasowań wśród poradników i wpisów dla „' + escapeHtml(trimmed) + '”.</div>';
             } else {
                 matches.forEach(function (m) {
                     var ext = /^https?:\/\//.test(m.url) ? ' target="_blank" rel="noopener noreferrer"' : '';
@@ -1716,7 +1804,7 @@ keywords: "Tobiasz Kajzer, DevLabStudy, homelab, Proxmox VE, Rust, DiskScript, P
                     html += '<a href="' + escapeHtml(m.url) + '"' + ext + ' class="sr-item">' +
                         '<div class="sr-item-top">' +
                             '<span class="sr-item-title">' + highlightText(m.title, terms) + '</span>' +
-                            '<span class="block-tag">' + escapeHtml(m.type || 'PORTAL') + '</span>' +
+                            '<span class="block-tag">' + escapeHtml(m.type || 'PORADNIK') + '</span>' +
                         '</div>' +
                         '<span class="sr-item-desc">' + highlightText(m.desc || '', terms) + '</span>' +
                         (metaParts.length ? '<span class="sr-item-meta">' + highlightText(metaParts.join(' · '), terms) + '</span>' : '') +
