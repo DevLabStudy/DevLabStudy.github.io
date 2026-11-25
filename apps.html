@@ -1,289 +1,47 @@
 ---
 layout: default
-title: Apps | DevLabStudy
-permalink: /apps/
+title: Aplikacje i projekty
+permalink: /apps.html
 ---
 
-<style>
-    :root {
-        --ap-mx: 50%;
-        --ap-my: 30%;
-        --ap-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --ap-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --ap-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .catalog-page {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 10px 8px 24px;
-        box-sizing: border-box;
-        width: 100%;
-    }
-
-    .catalog-header {
-        position: relative;
-        overflow: hidden;
-        background: radial-gradient(520px circle at var(--ap-mx) var(--ap-my), var(--ap-glow), transparent 65%), var(--card-bg);
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        padding: 28px 32px;
-        margin-bottom: 20px;
-        box-shadow: var(--card-shadow);
-    }
-
-    .catalog-header-inner {
-        position: relative;
-        z-index: 2;
-    }
-
-    .catalog-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--accent-primary);
-        font: 800 0.72rem 'JetBrains Mono', monospace;
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-    }
-
-    .ap-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .catalog-header h1 {
-        margin: 0 0 10px;
-        color: var(--text-main);
-        font: 900 clamp(1.85rem, 4.4vw, 2.85rem) 'JetBrains Mono', monospace;
-        letter-spacing: -0.025em;
-        line-height: 1.08;
-    }
-
-    .catalog-header p {
-        max-width: 76ch;
-        color: var(--text-muted);
-        font-size: 0.98rem;
-        line-height: 1.68;
-        margin: 0;
-    }
-
-    .catalog-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 18px;
-    }
-
-    .catalog-card {
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        padding: 22px 24px;
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 16px;
-        background: var(--card-bg);
-        box-shadow: var(--card-shadow);
-        transition: transform 0.18s var(--ap-ease), border-color 0.18s var(--ap-ease), box-shadow 0.18s var(--ap-ease);
-    }
-
-        .catalog-card:nth-child(even) {
-            border-left-color: var(--accent-secondary);
-        }
-
-        .catalog-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(260px circle at var(--ap-mx) var(--ap-my), var(--ap-glow), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--ap-ease);
-            pointer-events: none;
-        }
-
-        .catalog-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-primary);
-            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
-        }
-
-            .catalog-card:hover::after {
-                opacity: 1;
-            }
-
-        .catalog-card > * {
-            position: relative;
-            z-index: 2;
-        }
-
-    .catalog-card-label {
-        color: var(--accent-primary);
-        font: 800 0.7rem 'JetBrains Mono', monospace;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .catalog-card:nth-child(even) .catalog-card-label {
-        color: var(--accent-secondary);
-    }
-
-    .catalog-card h2 {
-        margin: 10px 0 8px;
-        color: var(--text-main);
-        font: 800 1.15rem 'JetBrains Mono', monospace;
-    }
-
-    .catalog-card p {
-        flex: 1;
-        margin: 0 0 18px;
-        color: var(--text-muted);
-        font-size: 0.9rem;
-        line-height: 1.62;
-    }
-
-    .catalog-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        align-self: flex-start;
-        padding: 9px 15px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
-        border-radius: 9px;
-        color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-        font: 800 0.74rem 'JetBrains Mono', monospace;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-        text-decoration: none;
-        transition: transform 0.16s var(--ap-ease), background-color 0.16s var(--ap-ease), color 0.16s var(--ap-ease), border-color 0.16s var(--ap-ease);
-    }
-
-        .catalog-button:hover {
-            color: #ffffff;
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            transform: translateX(3px);
-        }
-
-    .catalog-status {
-        align-self: flex-start;
-        padding: 7px 11px;
-        border: 1px solid color-mix(in srgb, var(--accent-secondary) 30%, transparent);
-        border-radius: 8px;
-        color: var(--accent-secondary);
-        background: color-mix(in srgb, var(--accent-secondary) 10%, transparent);
-        font: 800 0.68rem 'JetBrains Mono', monospace;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-    }
-
-    @media (max-width: 768px) {
-        .catalog-page {
-            padding: 6px 2px 16px;
-        }
-
-        .catalog-header, .catalog-card {
-            padding: 20px 18px;
-            border-radius: 14px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<section class="catalog-page">
-    <header class="catalog-header" id="apHero">
-        <div class="catalog-header-inner">
-            <span class="catalog-kicker"><span class="ap-dot" aria-hidden="true"></span> <span class="notranslate" translate="no">DevLabStudy // Apps</span></span>
-            <h1>Aplikacje i projekty</h1>
-            <p>Katalog narzędzi, aplikacji oraz projektów open-source. Wybierz pozycję, aby zobaczyć opis, dokumentację lub informacje o dostępności.</p>
-        </div>
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow">KATALOG</p>
+        <h1>Aplikacje i projekty</h1>
+        <p>Narzędzia, aplikacje i projekty open-source. Wybierz pozycję, aby zobaczyć opis lub dokumentację.</p>
     </header>
 
-    <div class="catalog-grid">
-        <article class="catalog-card ap-fx">
-            <span class="catalog-card-label notranslate" translate="no">Homelab // Docker</span>
-            <h2 class="notranslate" translate="no">Orbit</h2>
-            <p>Panel do zarządzania kontenerami <span class="notranslate" translate="no">Docker</span> z interfejsem webowym, <span class="notranslate" translate="no">API</span> oraz klientami desktopowymi i mobilnymi.</p>
-            <a class="catalog-button" href="{{ '/orbit/' | relative_url }}">Przejdź do <span class="notranslate" translate="no">Orbit</span> →</a>
-        </article>
-
-        <article class="catalog-card ap-fx">
-            <span class="catalog-card-label notranslate" translate="no">Windows // Administracja</span>
-            <h2 class="notranslate" translate="no">Homelab Control Center</h2>
-            <p>Narzędzie administracyjne dla <span class="notranslate" translate="no">Windows</span> do sesji <span class="notranslate" translate="no">SSH</span>, podglądu parametrów sprzętu i diagnostyki sieciowej.</p>
-            <span class="catalog-status">W trakcie testów / oczekiwanie na certyfikat</span>
-        </article>
-
-        <article class="catalog-card ap-fx">
-            <span class="catalog-card-label notranslate" translate="no">Linux // CLI / TUI</span>
-            <h2 class="notranslate" translate="no">dinstall</h2>
-            <p>Wielodystrybucyjne narzędzie <span class="notranslate" translate="no">CLI/TUI</span> do instalacji pakietów i przygotowania systemów <span class="notranslate" translate="no">Linux</span> oraz środowisk homelabowych.</p>
-            <a class="catalog-button" href="{{ '/dinstall/' | relative_url }}">Przejdź do <span class="notranslate" translate="no">dinstall</span> →</a>
-        </article>
-
-        <article class="catalog-card ap-fx">
-            <span class="catalog-card-label notranslate" translate="no">Rust // DSL</span>
-            <h2 class="notranslate" translate="no">Pulse</h2>
-            <p>Język dziedzinowy w <span class="notranslate" translate="no">Rust</span> do definiowania reguł i automatycznego sortowania plików.</p>
-            <a class="catalog-button" href="{{ '/pulse/' | relative_url }}">Przejdź do <span class="notranslate" translate="no">Pulse</span> →</a>
-        </article>
-
-        <article class="catalog-card ap-fx">
-            <span class="catalog-card-label notranslate" translate="no">Windows // Grafika</span>
-            <h2 class="notranslate" translate="no">ScriptDisk</h2>
-            <p>Graficzne narzędzie do przeglądania nośników i formatowania dysków z poziomu <span class="notranslate" translate="no">Windows</span>.</p>
-            <a class="catalog-button" href="{{ '/disk/' | relative_url }}">Przejdź do <span class="notranslate" translate="no">ScriptDisk</span> →</a>
-        </article>
-
-        <article class="catalog-card ap-fx">
-            <span class="catalog-card-label notranslate" translate="no">Wearables // Monkey C</span>
-            <h2 class="notranslate" translate="no">Garmin Connect Apps</h2>
-            <p>Aplikacje i tarcze zegarków na platformę <span class="notranslate" translate="no">Garmin</span> tworzone w języku <span class="notranslate" translate="no">Monkey C</span>.</p>
-            <span class="catalog-status">W trakcie testów</span>
-        </article>
-
-        <article class="catalog-card ap-fx">
-            <span class="catalog-card-label notranslate" translate="no">Android // Narzędzia sieciowe</span>
-            <h2 class="notranslate" translate="no">DevLab Network Toolkit</h2>
-            <p>Mobilne narzędzia diagnostyczne na <span class="notranslate" translate="no">Android</span>, obejmujące m.in. <span class="notranslate" translate="no">traceroute</span> oraz skaner <span class="notranslate" translate="no">LAN</span>.</p>
-            <a class="catalog-button" href="{{ '/phone/' | relative_url }}">Przejdź do aplikacji →</a>
-        </article>
+    <div class="grid-3">
+        <a href="{{ '/orbit.html' | relative_url }}" class="card">
+            <span class="tag notranslate" translate="no">Docker</span>
+            <h2 class="section-title" style="margin-top:14px"><span class="notranslate" translate="no">Orbit</span></h2>
+            <p class="muted" style="margin:0;font-size:.9rem">Panel do zarządzania kontenerami Docker z interfejsem webowym i API.</p>
+        </a>
+        <a href="{{ '/dinstall.html' | relative_url }}" class="card">
+            <span class="tag notranslate" translate="no">Linux · CLI/TUI</span>
+            <h2 class="section-title" style="margin-top:14px"><span class="notranslate" translate="no">dinstall</span></h2>
+            <p class="muted" style="margin:0;font-size:.9rem">Wielodystrybucyjne narzędzie do instalacji pakietów i przygotowania środowisk homelabowych.</p>
+        </a>
+        <a href="{{ '/pulse.html' | relative_url }}" class="card">
+            <span class="tag notranslate" translate="no">Rust · DSL</span>
+            <h2 class="section-title" style="margin-top:14px"><span class="notranslate" translate="no">Pulse</span></h2>
+            <p class="muted" style="margin:0;font-size:.9rem">Język dziedzinowy do definiowania reguł i automatycznego sortowania plików.</p>
+        </a>
+        <a href="{{ '/disk.html' | relative_url }}" class="card">
+            <span class="tag notranslate" translate="no">Windows</span>
+            <h2 class="section-title" style="margin-top:14px"><span class="notranslate" translate="no">ScriptDisk</span></h2>
+            <p class="muted" style="margin:0;font-size:.9rem">Graficzne narzędzie do przeglądania nośników i formatowania dysków.</p>
+        </a>
+        <a href="{{ '/phone.html' | relative_url }}" class="card">
+            <span class="tag">Android</span>
+            <h2 class="section-title" style="margin-top:14px" class="notranslate"><span class="notranslate" translate="no">DevLab Network Toolkit</span></h2>
+            <p class="muted" style="margin:0;font-size:.9rem">Narzędzia diagnostyczne: skaner LAN, traceroute i kalkulator podsieci.</p>
+        </a>
+        <div class="card">
+            <span class="status">W trakcie testów</span>
+            <h2 class="section-title" style="margin-top:14px"><span class="notranslate" translate="no">Homelab Control Center</span></h2>
+            <p class="muted" style="margin:0 0 10px;font-size:.9rem">Narzędzie dla Windows do sesji SSH, podglądu sprzętu i diagnostyki sieciowej.</p>
+            <a href="{{ '/homelab-cc.html' | relative_url }}" class="mono" style="color:var(--accent);font-size:.86rem">Szczegóły →</a>
+        </div>
     </div>
-</section>
-
-<script>
-    (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hero = document.getElementById('apHero');
-        const cards = Array.from(document.querySelectorAll('.ap-fx'));
-
-        if (hero && !reduced) {
-            hero.addEventListener('pointermove', (e) => {
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--ap-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                hero.style.setProperty('--ap-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        }
-
-        cards.forEach((card) => {
-            if (reduced) return;
-            card.addEventListener('pointermove', (e) => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--ap-mx', (e.clientX - r.left) + 'px');
-                card.style.setProperty('--ap-my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
-        });
-    })();
-</script>
+</div>

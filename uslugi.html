@@ -1,245 +1,28 @@
 ---
 layout: default
-title: Usługi | DevLabStudy
-permalink: /uslugi/
+title: Usługi
+permalink: /uslugi.html
 ---
 
-<style>
-    :root {
-        --us-mx: 50%;
-        --us-my: 30%;
-        --us-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --us-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --us-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .catalog-page {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 10px 8px 32px;
-        box-sizing: border-box;
-        width: 100%;
-    }
-
-    .catalog-header {
-        position: relative;
-        overflow: hidden;
-        padding: 28px 32px;
-        margin-bottom: 20px;
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        background: radial-gradient(520px circle at var(--us-mx) var(--us-my), var(--us-glow), transparent 65%), var(--card-bg);
-        box-shadow: var(--card-shadow);
-    }
-
-    .catalog-header-inner {
-        position: relative;
-        z-index: 2;
-    }
-
-    .catalog-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--accent-primary);
-        font: 800 0.72rem 'JetBrains Mono', monospace;
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-    }
-
-    .us-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .catalog-header h1 {
-        margin: 10px 0 8px;
-        color: var(--text-main);
-        font: 900 clamp(1.85rem, 4.4vw, 2.8rem) 'JetBrains Mono', monospace;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
-    }
-
-        .catalog-header h1 span {
-            color: var(--accent-primary);
-        }
-
-    .catalog-header p {
-        max-width: 760px;
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 0.96rem;
-        line-height: 1.65;
-    }
-
-    .catalog-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-        gap: 18px;
-    }
-
-    .catalog-card {
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        padding: 22px 24px;
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 16px;
-        background: var(--card-bg);
-        box-shadow: var(--card-shadow);
-        transition: transform 0.18s var(--us-ease), border-color 0.18s var(--us-ease), box-shadow 0.18s var(--us-ease);
-    }
-
-        .catalog-card:nth-child(2) {
-            border-left-color: var(--accent-secondary);
-        }
-
-        .catalog-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(300px circle at var(--us-mx) var(--us-my), var(--us-glow), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--us-ease);
-            pointer-events: none;
-        }
-
-        .catalog-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-primary);
-            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
-        }
-
-            .catalog-card:hover::after {
-                opacity: 1;
-            }
-
-        .catalog-card > * {
-            position: relative;
-            z-index: 2;
-        }
-
-    .catalog-card-label {
-        color: var(--accent-secondary);
-        font: 800 0.72rem 'JetBrains Mono', monospace;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-    }
-
-    .catalog-card h2 {
-        margin: 10px 0 8px;
-        color: var(--text-main);
-        font: 800 1.2rem 'JetBrains Mono', monospace;
-        letter-spacing: -0.02em;
-    }
-
-    .catalog-card p {
-        flex: 1;
-        margin: 0 0 20px;
-        color: var(--text-muted);
-        font-size: 0.9rem;
-        line-height: 1.65;
-    }
-
-    .catalog-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        align-self: flex-start;
-        padding: 9px 15px;
-        border: 1px solid var(--border-strong);
-        border-radius: 10px;
-        color: var(--accent-primary);
-        background: var(--us-well);
-        font: 800 0.76rem 'JetBrains Mono', monospace;
-        text-decoration: none;
-        transition: transform 0.16s var(--us-ease), color 0.16s var(--us-ease), background-color 0.16s var(--us-ease), border-color 0.16s var(--us-ease);
-    }
-
-        .catalog-button:hover {
-            color: #ffffff;
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            transform: translateX(2px);
-        }
-
-    @media (max-width: 768px) {
-        .catalog-page {
-            padding: 6px 2px 20px;
-        }
-
-        .catalog-header {
-            padding: 20px 18px;
-            border-radius: 14px;
-        }
-
-        .catalog-card {
-            padding: 18px 16px;
-            border-radius: 14px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<section class="catalog-page">
-    <header class="catalog-header" id="usHero">
-        <div class="catalog-header-inner">
-            <span class="catalog-kicker"><span class="us-dot" aria-hidden="true"></span> <span class="notranslate" translate="no">DevLabStudy // Usługi</span></span>
-            <h1><span>Usługi</span></h1>
-            <p>Wybierz obszar i przejdź do właściwej podstrony projektu.</p>
-        </div>
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow">USŁUGI</p>
+        <h1>Co robię</h1>
+        <p>Wybierz obszar i przejdź do podstrony projektu.</p>
     </header>
 
-    <div class="catalog-grid">
-        <article class="catalog-card">
-            <span class="catalog-card-label">Projektowanie stron i aplikacji</span>
-            <h2 class="notranslate" translate="no">WebCraft Studio</h2>
-            <p>Strony internetowe i aplikacje webowe z naciskiem na wydajność, <span class="notranslate" translate="no">SEO</span> i przejrzysty układ.</p>
-            <a class="catalog-button" href="{{ '/webcraft' | relative_url }}">Przejdź do <span class="notranslate" translate="no">WebCraft</span> →</a>
-        </article>
-
-        <article class="catalog-card">
-            <span class="catalog-card-label"><span class="notranslate" translate="no">CLI</span> i automatyzacja</span>
-            <h2 class="notranslate" translate="no">ScriptCraft</h2>
-            <p>Narzędzia wiersza poleceń, skrypty automatyzujące i projekty developerskie w <span class="notranslate" translate="no">Rust</span> oraz <span class="notranslate" translate="no">Pythonie</span>.</p>
-            <a class="catalog-button" href="{{ '/script' | relative_url }}">Przejdź do <span class="notranslate" translate="no">ScriptCraft</span> →</a>
-        </article>
+    <div class="grid-2">
+        <a href="{{ '/webcraft.html' | relative_url }}" class="card">
+            <span class="tag">Strony i aplikacje</span>
+            <h2 class="section-title" style="margin-top:14px">WebCraft Studio</h2>
+            <p class="muted" style="margin:0 0 16px;font-size:.92rem">Strony internetowe i aplikacje webowe z naciskiem na wydajność, SEO i przejrzysty układ.</p>
+            <span class="mono" style="color:var(--accent);font-size:.86rem">Przejdź do WebCraft →</span>
+        </a>
+        <a href="{{ '/script.html' | relative_url }}" class="card">
+            <span class="tag">CLI i automatyzacja</span>
+            <h2 class="section-title" style="margin-top:14px">Script</h2>
+            <p class="muted" style="margin:0 0 16px;font-size:.92rem">Narzędzia wiersza poleceń, skrypty automatyzujące i projekty developerskie w Rust oraz Pythonie.</p>
+            <span class="mono" style="color:var(--accent);font-size:.86rem">Przejdź do Script →</span>
+        </a>
     </div>
-</section>
-
-<script>
-    (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hero = document.getElementById('usHero');
-        const cards = Array.from(document.querySelectorAll('.catalog-card'));
-
-        if (hero && !reduced) {
-            hero.addEventListener('pointermove', (e) => {
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--us-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                hero.style.setProperty('--us-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        }
-
-        cards.forEach((card) => {
-            if (reduced) return;
-            card.addEventListener('pointermove', (e) => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--us-mx', (e.clientX - r.left) + 'px');
-                card.style.setProperty('--us-my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
-        });
-    })();
-</script>
+</div>

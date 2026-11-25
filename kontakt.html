@@ -1,426 +1,61 @@
 ---
 layout: default
 title: Kontakt
+permalink: /kontakt.html
 ---
 
-<style>
-    :root {
-        --ct-mx: 50%;
-        --ct-my: 30%;
-        --ct-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --ct-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --ct-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .contact-shell {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 10px 8px 28px;
-        box-sizing: border-box;
-        width: 100%;
-    }
-
-    /* HERO NAGŁÓWEK */
-    .contact-intro {
-        position: relative;
-        overflow: hidden;
-        background: radial-gradient(520px circle at var(--ct-mx) var(--ct-my), var(--ct-glow), transparent 65%), var(--card-bg);
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        padding: 28px 32px;
-        margin-bottom: 20px;
-        box-shadow: var(--card-shadow);
-    }
-
-    .contact-intro-inner {
-        position: relative;
-        z-index: 2;
-    }
-
-    .section-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        color: var(--accent-primary);
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        font-weight: 800;
-        margin-bottom: 10px;
-    }
-
-    .ct-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .contact-intro h1 {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.85rem, 4.4vw, 2.85rem);
-        color: var(--text-main);
-        margin: 0 0 10px 0;
-        font-weight: 900;
-        letter-spacing: -0.02em;
-        line-height: 1.08;
-    }
-
-        .contact-intro h1 span {
-            color: var(--accent-primary);
-        }
-
-    .contact-intro p {
-        color: var(--text-muted);
-        font-size: 0.96rem;
-        line-height: 1.65;
-        margin: 0;
-        max-width: 72ch;
-        font-family: 'Inter', sans-serif;
-    }
-
-    /* UKŁAD DWUKOLUMNOWY */
-    .contact-grid {
-        display: grid;
-        grid-template-columns: minmax(270px, 0.9fr) minmax(0, 1.35fr);
-        gap: 20px;
-        align-items: start;
-    }
-
-    .contact-card, .contact-aside {
-        position: relative;
-        overflow: hidden;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 16px;
-        padding: 24px 26px;
-        box-shadow: var(--card-shadow);
-        transition: border-color 0.18s var(--ct-ease), box-shadow 0.18s var(--ct-ease);
-    }
-
-    .contact-aside {
-        border-left-color: var(--accent-secondary);
-    }
-
-        .contact-card::after, .contact-aside::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(300px circle at var(--ct-mx) var(--ct-my), var(--ct-glow), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--ct-ease);
-            pointer-events: none;
-        }
-
-        .contact-card:hover, .contact-aside:hover {
-            border-color: var(--accent-primary);
-            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
-        }
-
-            .contact-card:hover::after, .contact-aside:hover::after {
-                opacity: 1;
-            }
-
-        .contact-card > *, .contact-aside > * {
-            position: relative;
-            z-index: 2;
-        }
-
-    .contact-category {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        color: var(--accent-primary);
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        font-weight: 800;
-        margin-bottom: 6px;
-    }
-
-    .contact-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 1.3rem;
-        color: var(--text-main);
-        margin: 0 0 8px 0;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-    }
-
-    .contact-desc {
-        color: var(--text-muted);
-        font-size: 0.88rem;
-        line-height: 1.58;
-        margin: 0 0 18px 0;
-        font-family: 'Inter', sans-serif;
-    }
-
-    /* KAFELKI SZYBKIEGO WYBORU DZIAŁU */
-    .dept-list {
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-    }
-
-    .dept-pill {
-        width: 100%;
-        text-align: left;
-        background: var(--ct-well);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 12px 14px;
-        cursor: pointer;
-        transition: transform 0.16s var(--ct-ease), border-color 0.16s var(--ct-ease), background-color 0.16s var(--ct-ease);
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-    }
-
-        .dept-pill:hover {
-            transform: translateX(3px);
-            border-color: var(--accent-primary);
-        }
-
-        .dept-pill.is-active {
-            border-color: var(--accent-primary);
-            background: color-mix(in srgb, var(--accent-primary) 10%, var(--card-bg));
-        }
-
-        .dept-pill strong {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .dept-pill.is-active strong {
-            color: var(--accent-primary);
-        }
-
-        .dept-pill span {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--text-muted);
-        }
-
-    .active-route-box {
-        margin-top: 16px;
-        padding: 12px 14px;
-        border-radius: 12px;
-        background: var(--ct-well);
-        border: 1px dashed var(--border-strong);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
-        color: var(--text-muted);
-    }
-
-        .active-route-box b {
-            display: block;
-            margin-top: 4px;
-            color: var(--accent-secondary);
-            font-size: 0.8rem;
-            word-break: break-all;
-        }
-
-    /* FORMULARZ */
-    .contact-form label {
-        display: block;
-        font-size: 0.74rem;
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 6px;
-        color: var(--text-main);
-    }
-
-    .contact-form input[type="text"],
-    .contact-form input[type="email"],
-    .contact-form textarea,
-    .contact-form select {
-        width: 100%;
-        background: var(--ct-well);
-        color: var(--text-main);
-        border: 1px solid var(--border-strong);
-        border-radius: 10px;
-        padding: 11px 14px;
-        font-family: 'Inter', sans-serif;
-        font-size: 0.88rem;
-        box-sizing: border-box;
-        transition: border-color 0.16s var(--ct-ease), background-color 0.16s var(--ct-ease);
-    }
-
-    .contact-form select {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        font-weight: 700;
-    }
-
-        .contact-form input[type="text"]:focus,
-        .contact-form input[type="email"]:focus,
-        .contact-form textarea:focus,
-        .contact-form select:focus {
-            outline: none;
-            background: var(--card-bg);
-            border-color: var(--accent-primary);
-        }
-
-    .contact-form textarea {
-        resize: vertical;
-        min-height: 145px;
-    }
-
-    .row-inputs {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        margin-bottom: 14px;
-    }
-
-    .btn-submit {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        width: 100%;
-        background: var(--accent-primary);
-        color: #ffffff;
-        border: none;
-        padding: 12px 20px;
-        border-radius: 10px;
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 800;
-        font-size: 0.78rem;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        cursor: pointer;
-        transition: transform 0.16s var(--ct-ease), opacity 0.16s var(--ct-ease);
-    }
-
-        .btn-submit:hover {
-            transform: translateY(-2px);
-            opacity: 0.94;
-        }
-
-        .btn-submit:active {
-            transform: scale(0.99);
-        }
-
-    @media (max-width: 860px) {
-        .contact-shell {
-            padding: 6px 2px 18px;
-        }
-
-        .contact-intro {
-            padding: 20px 18px;
-            border-radius: 14px;
-        }
-
-        .contact-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .contact-card, .contact-aside {
-            padding: 20px 16px;
-            border-radius: 14px;
-        }
-
-        .row-inputs {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<div class="contact-shell">
-    <header class="contact-intro" id="ctHero">
-        <div class="contact-intro-inner">
-            <span class="section-tag"><span class="ct-dot" aria-hidden="true"></span> // CENTRUM KOMUNIKACJI</span>
-            <h1>Kanały <span>Kontaktowe</span></h1>
-            <p>
-                Wybierz odpowiedni dział lub temat zgłoszenia i wyślij wiadomość bezpośrednio przez formularz kontaktowy.
-            </p>
-        </div>
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow">KONTAKT</p>
+        <h1>Napisz do DevLabStudy</h1>
+        <p>Wybierz dział, a adres docelowy ustawi się w formularzu.</p>
     </header>
 
-    <div class="contact-grid">
-        <aside class="contact-aside ct-fx">
-            <div class="contact-category">// SZYBKI ROUTING</div>
-            <h2 class="contact-title" style="font-size:1.12rem;">Wybierz dział</h2>
-            <p class="contact-desc" style="margin-bottom:14px;">Kliknięcie kafelka ustawia temat i adres docelowy w formularzu.</p>
-
-            <div class="dept-list" id="deptButtons">
-                <button type="button" class="dept-pill is-active" data-topic="business">
-                    <strong>Współpraca &amp; Biznes</strong>
-                    <span class="notranslate" translate="no">contact@devlabstudy.ovh</span>
-                </button>
-                <button type="button" class="dept-pill" data-topic="tech">
-                    <strong>Portal &amp; Technikalia</strong>
-                    <span class="notranslate" translate="no">devlabstudy@devlabstudy.ovh</span>
-                </button>
-                <button type="button" class="dept-pill" data-topic="privacy">
-                    <strong>Prywatność &amp; RODO</strong>
-                    <span class="notranslate" translate="no">privacy@devlabstudy.ovh</span>
-                </button>
-                <button type="button" class="dept-pill" data-topic="community">
-                    <strong>Widzowie &amp; Społeczność</strong>
-                    <span class="notranslate" translate="no">widzowie@devlabstudy.ovh</span>
-                </button>
-            </div>
-
-            <div class="active-route-box">
-                // Aktywny cel routingowy:
-                <b id="activeTargetDisplay" class="notranslate" translate="no">contact@devlabstudy.ovh</b>
+    <div class="grid-2" style="grid-template-columns: minmax(240px, .8fr) minmax(0, 1.4fr); align-items: start">
+        <aside class="card">
+            <p class="muted" style="margin:0 0 14px;font-size:.9rem">Dział</p>
+            <div class="chips" id="depts" style="flex-direction:column;flex-wrap:nowrap;gap:8px">
+                <button type="button" class="chip is-active" data-topic="business" style="text-align:left;border-radius:10px;padding:11px 13px">Współpraca i biznes<br><small class="notranslate" translate="no">contact@devlabstudy.ovh</small></button>
+                <button type="button" class="chip" data-topic="tech" style="text-align:left;border-radius:10px;padding:11px 13px">Portal i technikalia<br><small class="notranslate" translate="no">devlabstudy@devlabstudy.ovh</small></button>
+                <button type="button" class="chip" data-topic="privacy" style="text-align:left;border-radius:10px;padding:11px 13px">Prywatność i RODO<br><small class="notranslate" translate="no">privacy@devlabstudy.ovh</small></button>
+                <button type="button" class="chip" data-topic="community" style="text-align:left;border-radius:10px;padding:11px 13px">Widzowie i społeczność<br><small class="notranslate" translate="no">widzowie@devlabstudy.ovh</small></button>
             </div>
         </aside>
 
-        <section class="contact-card ct-fx">
-            <div>
-                <div class="contact-category">&gt;_ Formularz Zgłoszeniowy</div>
-                <h2 class="contact-title">Napisz do <span class="notranslate" translate="no">DevLabStudy</span></h2>
-                <p class="contact-desc">Zapytania dotyczące współpracy, kwestii technicznych, prywatności oraz społeczności obsługiwane są przez ten formularz.</p>
-            </div>
-
-            <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" id="contactForm">
+        <section class="card">
+            <form action="https://api.web3forms.com/submit" method="POST" id="contactForm" style="display:flex;flex-direction:column;gap:14px">
                 <input type="hidden" name="access_key" value="df7bd377-380f-4c44-b323-35672c45dd0f">
                 <input type="hidden" name="subject" id="formSubject" value="[Biznes] Nowa wiadomość z formularza DevLabStudy">
                 <input type="hidden" name="to_email" id="formToEmail" value="contact@devlabstudy.ovh">
 
-                <div style="margin-bottom: 14px;">
-                    <label for="contactTopic">Temat zgłoszenia</label>
-                    <select id="contactTopic" class="ui-select" required>
-                        <option value="business" data-email="contact@devlabstudy.ovh" data-subject="[Biznes] Nowa wiadomość z formularza DevLabStudy">Współpraca &amp; Biznes (contact@devlabstudy.ovh)</option>
-                        <option value="tech" data-email="devlabstudy@devlabstudy.ovh" data-subject="[Portal/Tech] Zgłoszenie techniczne DevLabStudy">Portal &amp; Technikalia (devlabstudy@devlabstudy.ovh)</option>
-                        <option value="privacy" data-email="privacy@devlabstudy.ovh" data-subject="[RODO/Prywatność] Zapytanie prawno-prywatnościowe">Prywatność &amp; RODO (privacy@devlabstudy.ovh)</option>
-                        <option value="community" data-email="widzowie@devlabstudy.ovh" data-subject="[Społeczność] Wiadomość od widzów DevLabStudy">Widzowie &amp; Społeczność (widzowie@devlabstudy.ovh)</option>
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:.88rem">
+                    Temat
+                    <select id="topic" required style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit">
+                        <option value="business" data-email="contact@devlabstudy.ovh" data-subject="[Biznes] Nowa wiadomość z formularza DevLabStudy">Współpraca i biznes</option>
+                        <option value="tech" data-email="devlabstudy@devlabstudy.ovh" data-subject="[Portal/Tech] Zgłoszenie techniczne DevLabStudy">Portal i technikalia</option>
+                        <option value="privacy" data-email="privacy@devlabstudy.ovh" data-subject="[RODO/Prywatność] Zapytanie prawno-prywatnościowe">Prywatność i RODO</option>
+                        <option value="community" data-email="widzowie@devlabstudy.ovh" data-subject="[Społeczność] Wiadomość od widzów DevLabStudy">Widzowie i społeczność</option>
                     </select>
+                </label>
+
+                <div class="grid-2" style="gap:14px">
+                    <label style="display:flex;flex-direction:column;gap:6px;font-size:.88rem">
+                        Imię lub pseudonim
+                        <input type="text" name="name" required style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit">
+                    </label>
+                    <label style="display:flex;flex-direction:column;gap:6px;font-size:.88rem">
+                        E-mail
+                        <input type="email" name="email" required style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit">
+                    </label>
                 </div>
 
-                <div class="row-inputs">
-                    <div>
-                        <label for="contactName">Imię lub pseudonim</label>
-                        <input type="text" id="contactName" name="name" required placeholder="Twoje Imię / Pseudonim">
-                    </div>
-                    <div>
-                        <label for="contactEmail">Adres e-mail</label>
-                        <input type="email" id="contactEmail" name="email" required placeholder="Adres E-mail">
-                    </div>
-                </div>
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:.88rem">
+                    Wiadomość
+                    <textarea name="message" required rows="6" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;resize:vertical"></textarea>
+                </label>
 
-                <div style="margin-bottom: 16px;">
-                    <label for="contactMessage">Treść wiadomości</label>
-                    <textarea id="contactMessage" name="message" required placeholder="Treść wiadomości..."></textarea>
-                </div>
-
-                <button type="submit" class="btn-submit">Wyślij wiadomość →</button>
+                <button type="submit" class="btn primary" style="justify-content:center">Wyślij wiadomość →</button>
+                <p class="muted" style="margin:0;font-size:.82rem">Wysyłając formularz, akceptujesz <a href="{{ '/polityka-prywatnosci.md' | relative_url }}" style="color:var(--accent)">politykę prywatności</a>.</p>
             </form>
         </section>
     </div>
@@ -428,64 +63,18 @@ title: Kontakt
 
 <script>
     (function () {
-        const init = () => {
-            const topicSelect = document.getElementById('contactTopic');
-            const subjectInput = document.getElementById('formSubject');
-            const emailInput = document.getElementById('formToEmail');
-            const targetDisplay = document.getElementById('activeTargetDisplay');
-            const deptPills = Array.from(document.querySelectorAll('.dept-pill'));
-            const hero = document.getElementById('ctHero');
-            const panels = Array.from(document.querySelectorAll('.ct-fx'));
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            if (!topicSelect || !subjectInput || !emailInput) return;
-
-            if (hero && !reduced) {
-                hero.addEventListener('pointermove', (e) => {
-                    const r = hero.getBoundingClientRect();
-                    hero.style.setProperty('--ct-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                    hero.style.setProperty('--ct-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-                }, { passive: true });
-            }
-
-            panels.forEach((panel) => {
-                if (reduced) return;
-                panel.addEventListener('pointermove', (e) => {
-                    const r = panel.getBoundingClientRect();
-                    panel.style.setProperty('--ct-mx', (e.clientX - r.left) + 'px');
-                    panel.style.setProperty('--ct-my', (e.clientY - r.top) + 'px');
-                }, { passive: true });
-            });
-
-            function updateFormTarget() {
-                const selectedOption = topicSelect.options[topicSelect.selectedIndex];
-                if (!selectedOption) return;
-                const email = selectedOption.getAttribute('data-email') || '';
-                const subject = selectedOption.getAttribute('data-subject') || '';
-                emailInput.value = email;
-                subjectInput.value = subject;
-                if (targetDisplay) targetDisplay.textContent = email;
-
-                deptPills.forEach((pill) => {
-                    pill.classList.toggle('is-active', pill.getAttribute('data-topic') === topicSelect.value);
-                });
-            }
-
-            deptPills.forEach((pill) => {
-                pill.addEventListener('click', () => {
-                    topicSelect.value = pill.getAttribute('data-topic');
-                    updateFormTarget();
-                });
-            });
-
-            topicSelect.addEventListener('change', updateFormTarget);
-            updateFormTarget();
-        };
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init);
-        } else {
-            init();
+        const sel = document.getElementById('topic');
+        const subj = document.getElementById('formSubject');
+        const to = document.getElementById('formToEmail');
+        const pills = [...document.querySelectorAll('#depts .chip')];
+        function sync() {
+            const o = sel.options[sel.selectedIndex];
+            subj.value = o.dataset.subject;
+            to.value = o.dataset.email;
+            pills.forEach(p => p.classList.toggle('is-active', p.dataset.topic === sel.value));
         }
+        pills.forEach(p => p.addEventListener('click', () => { sel.value = p.dataset.topic; sync(); }));
+        sel.addEventListener('change', sync);
+        sync();
     })();
 </script>

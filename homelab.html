@@ -1,868 +1,116 @@
 ---
 layout: default
-title: HomeLab Inventory
+title: Homelab — inwentarz
+permalink: /homelab.html
 ---
 
-<style>
-    :root {
-        --hl-mx: 50%;
-        --hl-my: 30%;
-        --hl-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --hl-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --hl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    /* HERO NAGŁÓWEK */
-    .hero-homelab {
-        position: relative;
-        overflow: hidden;
-        background: radial-gradient(520px circle at var(--hl-mx) var(--hl-my), var(--hl-glow), transparent 65%), var(--card-bg);
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        padding: 28px 32px;
-        margin-bottom: 20px;
-        box-shadow: var(--card-shadow);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-
-    .hero-text {
-        position: relative;
-        z-index: 2;
-        text-align: left;
-    }
-
-    .hl-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        margin-bottom: 8px;
-    }
-
-    .hl-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .hero-homelab h2 {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.85rem, 4.2vw, 2.75rem);
-        margin: 0 0 8px 0;
-        color: var(--text-main);
-        font-weight: 900;
-        letter-spacing: -0.025em;
-        line-height: 1.08;
-    }
-
-        .hero-homelab h2 span {
-            color: var(--accent-primary);
-        }
-
-    .hero-homelab p {
-        color: var(--accent-secondary);
-        font-size: 0.86rem;
-        font-family: 'JetBrains Mono', monospace;
-        margin: 0;
-        font-weight: 700;
-        letter-spacing: 0.4px;
-    }
-
-    .hl-stats-strip {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
-    .hl-stat-box {
-        background: var(--hl-well);
-        border: 1px solid var(--border-strong);
-        border-radius: 14px;
-        padding: 12px 16px;
-        font-family: 'JetBrains Mono', monospace;
-        min-width: 110px;
-    }
-
-        .hl-stat-box b {
-            display: block;
-            font-size: 1.35rem;
-            font-weight: 900;
-            line-height: 1;
-            color: var(--accent-primary);
-        }
-
-        .hl-stat-box.sec b {
-            color: var(--accent-secondary);
-        }
-
-        .hl-stat-box small {
-            font-size: 0.65rem;
-            font-weight: 800;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-    /* PASEK WYSZUKIWANIA */
-    .hl-toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 13px 18px;
-        margin-bottom: 18px;
-        border-radius: 14px;
-        background: var(--hl-well);
-        border: 1px solid var(--border);
-    }
-
-    .hl-toolbar-label {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .hl-search-wrap {
-        position: relative;
-        flex: 0 1 340px;
-        min-width: 220px;
-    }
-
-        .hl-search-wrap span {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            font-weight: 900;
-            color: var(--accent-primary);
-            pointer-events: none;
-        }
-
-    .hl-search-input {
-        width: 100%;
-        padding: 9px 14px 9px 30px;
-        border-radius: 10px;
-        border: 1px solid var(--border-strong);
-        background: var(--card-bg);
-        color: var(--text-main);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
-        outline: none;
-        transition: border-color 0.16s var(--hl-ease);
-    }
-
-        .hl-search-input:focus {
-            border-color: var(--accent-primary);
-        }
-
-    .section-title {
-        font-family: 'JetBrains Mono', monospace;
-        color: var(--text-main);
-        border-left: 4px solid var(--accent-secondary);
-        padding-left: 14px;
-        margin: 36px 0 18px 0;
-        font-size: 1.12rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-        .section-title::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-        .section-title[hidden] {
-            display: none;
-        }
-
-    .nodes-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 18px;
-        margin-bottom: 24px;
-    }
-
-        .nodes-grid[hidden] {
-            display: none;
-        }
-
-    /* KARTA WĘZŁA — SPLIT-RAIL + POŚWIATA */
-    .node-card {
-        position: relative;
-        overflow: hidden;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        display: grid;
-        grid-template-columns: 4px minmax(0, 1fr);
-        transition: transform 0.18s var(--hl-ease), border-color 0.18s var(--hl-ease), box-shadow 0.18s var(--hl-ease);
-        box-shadow: var(--card-shadow);
-    }
-
-        .node-card[hidden] {
-            display: none;
-        }
-
-        .node-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(260px circle at var(--hl-mx) var(--hl-my), var(--hl-glow), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--hl-ease);
-            pointer-events: none;
-        }
-
-        .node-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-primary);
-            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
-        }
-
-            .node-card:hover::after {
-                opacity: 1;
-            }
-
-    .node-rail {
-        background: var(--accent-primary);
-    }
-
-    .node-card:nth-child(even) .node-rail {
-        background: var(--accent-secondary);
-    }
-
-    .node-body {
-        position: relative;
-        z-index: 2;
-        padding: 20px 22px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        min-width: 0;
-    }
-
-    /* Status Badge */
-    .status-badge {
-        position: absolute;
-        top: 18px;
-        right: 18px;
-        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
-        color: var(--accent-primary);
-        padding: 4px 10px;
-        border-radius: 999px;
-        font-weight: 800;
-        font-size: 0.68rem;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
-        text-transform: uppercase;
-        font-family: 'JetBrains Mono', monospace;
-    }
-
-        .status-badge.inactive {
-            background: color-mix(in srgb, var(--accent-contrast) 11%, transparent);
-            color: var(--accent-contrast);
-            border-color: color-mix(in srgb, var(--accent-contrast) 26%, transparent);
-        }
-
-        .status-badge.migration {
-            background: rgba(217, 119, 6, 0.12);
-            color: #d97706;
-            border-color: rgba(217, 119, 6, 0.28);
-        }
-
-        .status-badge.mobile {
-            background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
-            color: var(--accent-secondary);
-            border-color: color-mix(in srgb, var(--accent-secondary) 28%, transparent);
-        }
-
-        .status-badge.phone {
-            background: rgba(147, 51, 234, 0.12);
-            color: #9333ea;
-            border-color: rgba(147, 51, 234, 0.28);
-        }
-
-    .node-name {
-        font-size: 1.08rem;
-        font-weight: 800;
-        margin-bottom: 16px;
-        display: block;
-        padding-right: 92px;
-        color: var(--text-main);
-        font-family: 'JetBrains Mono', monospace;
-        letter-spacing: -0.02em;
-        line-height: 1.3;
-    }
-
-    .spec-line {
-        display: flex;
-        align-items: baseline;
-        gap: 10px;
-        margin-bottom: 8px;
-        padding-bottom: 8px;
-        border-bottom: 1px dashed var(--border);
-        font-size: 0.82rem;
-        font-family: 'JetBrains Mono', monospace;
-        color: var(--text-main);
-    }
-
-        .spec-line:last-of-type {
-            margin-bottom: 0;
-        }
-
-    .spec-label {
-        color: var(--text-muted);
-        width: 96px;
-        font-weight: 700;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
-        flex-shrink: 0;
-    }
-
-    .card-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 16px;
-        padding: 8px 14px;
-        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-        color: var(--accent-primary);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
-        border-radius: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
-        font-weight: 800;
-        text-decoration: none;
-        transition: transform 0.16s var(--hl-ease), background-color 0.16s var(--hl-ease), color 0.16s var(--hl-ease);
-        align-self: flex-start;
-    }
-
-        .card-btn:hover {
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            color: #ffffff;
-            transform: translateX(3px);
-        }
-
-    .hl-empty {
-        display: none;
-        padding: 24px;
-        border-radius: 14px;
-        border: 1px dashed var(--border-strong);
-        background: var(--hl-well);
-        text-align: center;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.82rem;
-        color: var(--text-muted);
-    }
-
-        .hl-empty.is-shown {
-            display: block;
-        }
-
-    @media (max-width: 768px) {
-        .hero-homelab {
-            padding: 20px 18px;
-            border-radius: 14px;
-        }
-
-        .hl-search-wrap {
-            flex: 1 1 100%;
-            min-width: 0;
-        }
-
-        .nodes-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .node-body {
-            padding: 18px 16px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<section class="hero-homelab" id="hlHero">
-    <div class="hero-text">
-        <span class="hl-kicker"><span class="hl-dot" aria-hidden="true"></span> RACK, COMPUTE, MOBILE &amp; CLOUD</span>
-        <h2>Infrastructure &amp; <span class="notranslate" translate="no">HomeLab</span></h2>
-        <p class="notranslate" translate="no">&gt;_ Current Network Backbone, Compute Nodes &amp; Cloud</p>
-    </div>
-    <div class="hl-stats-strip">
-        <div class="hl-stat-box">
-            <b class="notranslate" id="hlTotalNodes">0</b>
-            <small>Węzły &amp; sprzęt</small>
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow notranslate" translate="no">RACK · COMPUTE · MOBILE · CLOUD</p>
+        <h1>Infrastruktura <span class="notranslate" translate="no">HomeLab</span></h1>
+        <p>Aktualny inwentarz: szkielet sieciowy, węzły obliczeniowe, sprzęt testowy i chmura.</p>
+        <div class="stat" style="margin-top:8px">
+            <div><b id="total">0</b><small>Węzły i sprzęt</small></div>
+            <div><b id="visible">0</b><small>Widoczne</small></div>
         </div>
-        <div class="hl-stat-box sec">
-            <b class="notranslate" id="hlVisibleNodes">0</b>
-            <small>Widoczne</small>
+    </header>
+
+    <label class="search" style="max-width:420px">
+        <input type="search" id="q" placeholder="Szukaj węzła, CPU, VLAN, OS…" aria-label="Szukaj w inwentarzu">
+    </label>
+    <p class="empty" id="empty">Brak urządzeń pasujących do wpisanej frazy.</p>
+
+    <div class="inv-group" data-group>
+        <h2 class="section-title notranslate" translate="no">Rack 19" — szafa główna</h2>
+        <div class="grid-3">
+            <a href="{{ '/hardware/mikrotik-hex-gr3/' | relative_url }}" class="card item"><span class="status ok">Gateway</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">MikroTik hEX gr3</h3><p class="spec">Model: <b>RB750Gr3 (880 MHz, dual-core)</b></p><p class="spec">Rola: <b>Główny router / RouterOS</b></p><p class="spec">Porty: <b>5x 1GbE, sprzętowe szyfrowanie</b></p></a>
+            <a href="{{ '/hardware/lanberg-rsge-24p/' | relative_url }}" class="card item"><span class="status ok">PoE Switch</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Lanberg RSGE-24P-2GE-2S-250</h3><p class="spec">Rola: <b>24-portowy PoE+ core switch</b></p><p class="spec">Budżet PoE: <b>250 W</b></p><p class="spec">Uplinki: <b>2x 1GbE combo + 2x SFP</b></p></a>
+            <a href="{{ '/hardware/cisco-catalyst-2960c/' | relative_url }}" class="card item"><span class="status ok">Managed</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Cisco Catalyst 2960C-8TC-L</h3><p class="spec">Rola: <b>Kompaktowy switch dostępowy / VLAN</b></p><p class="spec">Funkcje: <b>LAN Base IOS, bezwentylatorowy</b></p></a>
         </div>
     </div>
-</section>
 
-<div class="hl-toolbar">
-    <span class="hl-toolbar-label">// Szybkie filtrowanie inwentarza</span>
-    <div class="hl-search-wrap">
-        <span>/</span>
-        <input type="search" id="hlSearchInput" class="hl-search-input" placeholder="Szukaj węzła, CPU, VLAN, IP/OS..." aria-label="Szukaj w inwentarzu HomeLab">
+    <div class="inv-group" data-group>
+        <h2 class="section-title notranslate" translate="no">Rack 10" — szafka pomocnicza</h2>
+        <div class="grid-3">
+            <a href="{{ '/hardware/lanberg-8port-10/' | relative_url }}" class="card item"><span class="status">Unmanaged</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Lanberg 8-Port Switch</h3><p class="spec">Rola: <b>Pomocniczy switch 10"</b></p><p class="spec">Porty: <b>8x 1GbE</b></p></a>
+            <a href="{{ '/hardware/fujitsu-futro-s520-1/' | relative_url }}" class="card item"><span class="status ok">Small</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Fujitsu Futro S520 (#1)</h3><p class="spec">CPU: <b>AMD GX-212ZC</b></p><p class="spec">RAM: <b>4GB DDR3L</b></p><p class="spec">Lokalizacja: <b>szafka 10" (wall)</b></p></a>
+            <a href="{{ '/hardware/fujitsu-futro-s520-2/' | relative_url }}" class="card item"><span class="status ok">Small</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Fujitsu Futro S520 (#2)</h3><p class="spec">CPU: <b>AMD GX-212ZC</b></p><p class="spec">RAM: <b>4GB DDR3L</b></p><p class="spec">Lokalizacja: <b>szafka 10" (wall)</b></p></a>
+            <a href="{{ '/hardware/tp-link-archer-c6-alt/' | relative_url }}" class="card item"><span class="status">Secondary AP</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">TP-Link Archer C6 v2 (#2)</h3><p class="spec">OS: <b>OpenWrt</b></p><p class="spec">Uplink: <b>Lanberg 8-port (10")</b></p></a>
+        </div>
     </div>
-</div>
 
-<div class="hl-empty" id="hlEmpty">
-    // Brak urządzeń pasujących do wpisanej frazy.
-</div>
+    <div class="inv-group" data-group>
+        <h2 class="section-title notranslate" translate="no">Rack 10" — otwarte szafki (2x 6U)</h2>
+        <div class="grid-3">
+            <a href="{{ '/hardware/lanberg-8port-open1/' | relative_url }}" class="card item"><span class="status">Unmanaged</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Lanberg 8-Port Switch (Open #1)</h3><p class="spec">Rola: <b>Switch pomocniczy</b></p><p class="spec">Porty: <b>8x 1GbE</b></p></a>
+            <a href="{{ '/hardware/lanberg-8port-open2/' | relative_url }}" class="card item"><span class="status">Unmanaged</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Lanberg 8-Port Switch (Open #2)</h3><p class="spec">Rola: <b>Switch pomocniczy</b></p><p class="spec">Porty: <b>8x 1GbE</b></p></a>
+            <a href="{{ '/hardware/intel-nuc/' | relative_url }}" class="card item"><span class="status ok">Proxmox #1</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Intel NUC</h3><p class="spec">CPU: <b>i5-5250U</b></p><p class="spec">RAM: <b>16GB DDR3L</b></p><p class="spec">Rola: <b>Węzeł Proxmox VE #1</b></p></a>
+        </div>
+    </div>
 
-<h3 class="section-title notranslate" translate="no">Rack 19" Main Cabinet</h3>
-<div class="nodes-grid">
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Gateway</span>
-                <span class="node-name notranslate" translate="no">MikroTik hEX gr3</span>
-                <div class="spec-line"><span class="spec-label">Model:</span><span class="notranslate" translate="no">RB750Gr3 (Dual-Core 880MHz)</span></div>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Main Gateway / RouterOS</span></div>
-                <div class="spec-line"><span class="spec-label">Ports:</span><span class="notranslate" translate="no">5x 1GbE / Hardware Crypto</span></div>
-            </div>
-            <a href="{{ '/hardware/mikrotik-hex-gr3/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
+    <div class="inv-group" data-group>
+        <h2 class="section-title notranslate" translate="no">Punkty dostępu i urządzenia peryferyjne</h2>
+        <div class="grid-3">
+            <a href="{{ '/hardware/tp-link-archer-c6/' | relative_url }}" class="card item"><span class="status ok">Primary AP</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">TP-Link Archer C6 v2 (#1)</h3><p class="spec">OS: <b>OpenWrt</b></p><p class="spec">Uplink: <b>Lanberg 24-port core</b></p></a>
+            <a href="{{ '/hardware/tp-link-wr1043nd/' | relative_url }}" class="card item"><span class="status">Legacy</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">TP-Link WR1043ND v2.1</h3><p class="spec">Rola: <b>Zapasowe Wi-Fi / mobilny lab</b></p></a>
+            <a href="{{ '/hardware/canon-ts705a/' | relative_url }}" class="card item"><span class="status">Drukarka</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Canon Pixma TS705a</h3><p class="spec">Połączenie: <b>LAN / Wi-Fi</b></p></a>
         </div>
     </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">PoE Switch</span>
-                <span class="node-name notranslate" translate="no">Lanberg RSGE-24P-2GE-2S-250</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">24-Port Gigabit PoE+ Core Switch</span></div>
-                <div class="spec-line"><span class="spec-label">PoE Budget:</span><span class="notranslate" translate="no">250W (IEEE 802.3af/at)</span></div>
-                <div class="spec-line"><span class="spec-label">Uplinks:</span><span class="notranslate" translate="no">2x 1GbE Combo + 2x SFP</span></div>
-            </div>
-            <a href="{{ '/hardware/lanberg-rsge-24p/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge notranslate" translate="no">Managed</span>
-                <span class="node-name notranslate" translate="no">Cisco Catalyst 2960C-8TC-L</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Compact Access / VLAN Switch</span></div>
-                <div class="spec-line"><span class="spec-label">Features:</span><span class="notranslate" translate="no">LAN Base IOS (Fanless)</span></div>
-            </div>
-            <a href="{{ '/hardware/cisco-catalyst-2960c/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-</div>
 
-<h3 class="section-title notranslate" translate="no">Rack 10" Auxiliary Wall Cabinet</h3>
-<div class="nodes-grid">
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Unmanaged</span>
-                <span class="node-name notranslate" translate="no">Lanberg 8-Port Switch</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Auxiliary 10" Cabinet Switch</span></div>
-                <div class="spec-line"><span class="spec-label">Ports:</span><span class="notranslate" translate="no">8x 1GbE</span></div>
-            </div>
-            <a href="{{ '/hardware/lanberg-8port-10/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
+    <div class="inv-group" data-group>
+        <h2 class="section-title notranslate" translate="no">Warstwa obliczeniowa — węzły i stacje</h2>
+        <div class="grid-3">
+            <a href="{{ '/hardware/dell-vostro-sff/' | relative_url }}" class="card item"><span class="status">Proxmox #2</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Dell Vostro SFF</h3><p class="spec">CPU: <b>i5-7400</b></p><p class="spec">RAM: <b>8GB DDR4</b></p><p class="spec">Dysk: <b>ADATA SU900 SSD</b></p><p class="spec">Rola: <b>Węzeł Proxmox VE #2 (24/7)</b></p></a>
+            <a href="{{ '/hardware/hp-8200-usdt/' | relative_url }}" class="card item"><span class="status">Proxmox #3</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">HP Compaq Elite 8200 USDT</h3><p class="spec">CPU: <b>i5-2400S</b></p><p class="spec">RAM: <b>8GB DDR3</b></p><p class="spec">Dysk: <b>256GB SSD + 1TB HDD</b></p></a>
+            <a href="{{ '/hardware/hp-6300-diagnostyka/' | relative_url }}" class="card item"><span class="status">Test Bench</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">HP Compaq Pro 6300 SFF</h3><p class="spec">CPU: <b>i5-3470</b></p><p class="spec">RAM: <b>16GB DDR3</b></p><p class="spec">Rola: <b>Stacja testowa i serwisowa</b></p></a>
+            <a href="{{ '/hardware/fujitsu-futro-s720/' | relative_url }}" class="card item"><span class="status">Desk Node</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Fujitsu Futro S720</h3><p class="spec">CPU: <b>AMD GX-217GA</b></p><p class="spec">Chłodzenie: <b>wentylator USB 5V</b></p></a>
+            <a href="{{ '/hardware/gamingowy-host/' | relative_url }}" class="card item"><span class="status ok">Main PC</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Gamingowy Host</h3><p class="spec">CPU: <b>Ryzen 5 3600</b></p><p class="spec">RAM: <b>16GB DDR4</b></p><p class="spec">GPU: <b>Radeon RX 7600 8GB</b></p></a>
         </div>
     </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge notranslate" translate="no">Small</span>
-                <span class="node-name notranslate" translate="no">Fujitsu Futro S520 (#1)</span>
-                <div class="spec-line"><span class="spec-label">CPU:</span><span class="notranslate" translate="no">AMD GX-212ZC</span></div>
-                <div class="spec-line"><span class="spec-label">RAM:</span><span class="notranslate" translate="no">4GB DDR3L</span></div>
-                <div class="spec-line"><span class="spec-label">Location:</span><span class="notranslate" translate="no">10" Wall Cabinet Node</span></div>
-            </div>
-            <a href="{{ '/hardware/fujitsu-futro-s520-1/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge notranslate" translate="no">Small</span>
-                <span class="node-name notranslate" translate="no">Fujitsu Futro S520 (#2)</span>
-                <div class="spec-line"><span class="spec-label">CPU:</span><span class="notranslate" translate="no">AMD GX-212ZC</span></div>
-                <div class="spec-line"><span class="spec-label">RAM:</span><span class="notranslate" translate="no">4GB DDR3L</span></div>
-                <div class="spec-line"><span class="spec-label">Location:</span><span class="notranslate" translate="no">10" Wall Cabinet Node</span></div>
-            </div>
-            <a href="{{ '/hardware/fujitsu-futro-s520-2/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Secondary AP</span>
-                <span class="node-name notranslate" translate="no">TP-Link Archer C6 v2 (#2)</span>
-                <div class="spec-line"><span class="spec-label">OS:</span><span class="notranslate" translate="no">OpenWrt Firmware</span></div>
-                <div class="spec-line"><span class="spec-label">Uplink:</span><span class="notranslate" translate="no">Lanberg 8-Port Switch (10")</span></div>
-                <div class="spec-line"><span class="spec-label">Standard:</span><span class="notranslate" translate="no">AC1200 Dual-Band</span></div>
-            </div>
-            <a href="{{ '/hardware/tp-link-archer-c6-alt/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-</div>
 
-<h3 class="section-title notranslate" translate="no">Rack 10" Open-Rack Cabinets (2x 6U)</h3>
-<div class="nodes-grid">
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Unmanaged</span>
-                <span class="node-name notranslate" translate="no">Lanberg 8-Port Switch (Open #1)</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Auxiliary Switch (Open-Rack 10" #1)</span></div>
-                <div class="spec-line"><span class="spec-label">Ports:</span><span class="notranslate" translate="no">8x 1GbE</span></div>
-            </div>
-            <a href="{{ '/hardware/lanberg-8port-open1/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
+    <div class="inv-group" data-group>
+        <h2 class="section-title notranslate" translate="no">Telefony i laboratorium testowe</h2>
+        <div class="grid-3">
+            <a href="{{ '/hardware/motorola-g35-5g/' | relative_url }}" class="card item"><span class="status ok">Primary</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Motorola G35 5G</h3><p class="spec">Rola: <b>Telefon główny</b></p><p class="spec">SIM 1 / eSIM: <b>fizyczna + eSIM</b></p></a>
+            <a href="{{ '/hardware/nokia-8-sirocco/' | relative_url }}" class="card item"><span class="status">Nokia</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Nokia 8 Sirocco</h3><p class="spec">Rola: <b>Klient FRP / węzeł tunelowy</b></p><p class="spec">Usługi: <b>FRP, Uptime Kuma</b></p></a>
+            <a href="{{ '/hardware/samsung-galaxy-s5-neo/' | relative_url }}" class="card item"><span class="status">Samsung</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Samsung Galaxy S5 Neo</h3><p class="spec">Rola: <b>Test bench / legacy</b></p></a>
+            <a href="{{ '/hardware/samsung-galaxy-s5/' | relative_url }}" class="card item"><span class="status">Samsung</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Samsung Galaxy S5</h3><p class="spec">Rola: <b>Test bench / legacy</b></p></a>
+            <a href="{{ '/hardware/samsung-galaxy-s4/' | relative_url }}" class="card item"><span class="status">Samsung</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Samsung Galaxy S4</h3><p class="spec">Rola: <b>Test bench / legacy</b></p></a>
+            <a href="{{ '/hardware/htc-desire-510/' | relative_url }}" class="card item"><span class="status">HTC</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">HTC Desire 510</h3><p class="spec">Rola: <b>Test bench / legacy</b></p></a>
+            <a href="{{ '/hardware/htc-one-m9e/' | relative_url }}" class="card item"><span class="status">HTC</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">HTC One M9e</h3><p class="spec">Rola: <b>Test bench / legacy</b></p></a>
         </div>
     </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Unmanaged</span>
-                <span class="node-name notranslate" translate="no">Lanberg 8-Port Switch (Open #2)</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Auxiliary Switch (Open-Rack 10" #2)</span></div>
-                <div class="spec-line"><span class="spec-label">Ports:</span><span class="notranslate" translate="no">8x 1GbE</span></div>
-            </div>
-            <a href="{{ '/hardware/lanberg-8port-open2/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Proxmox #1</span>
-                <span class="node-name notranslate" translate="no">Intel NUC</span>
-                <div class="spec-line"><span class="spec-label">CPU:</span><span class="notranslate" translate="no">i5-5250U</span></div>
-                <div class="spec-line"><span class="spec-label">RAM:</span><span class="notranslate" translate="no">16GB DDR3L</span></div>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Proxmox VE Node #1</span></div>
-                <div class="spec-line"><span class="spec-label">Location:</span><span class="notranslate" translate="no">Open-Rack 10" #2 Node</span></div>
-            </div>
-            <a href="{{ '/hardware/intel-nuc/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-</div>
 
-<h3 class="section-title notranslate" translate="no">Wireless Access Points &amp; Peripherals</h3>
-<div class="nodes-grid">
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Primary AP</span>
-                <span class="node-name notranslate" translate="no">TP-Link Archer C6 v2 (#1)</span>
-                <div class="spec-line"><span class="spec-label">OS:</span><span class="notranslate" translate="no">OpenWrt Firmware</span></div>
-                <div class="spec-line"><span class="spec-label">Uplink:</span><span class="notranslate" translate="no">Lanberg 24-Port Core Switch</span></div>
-                <div class="spec-line"><span class="spec-label">Standard:</span><span class="notranslate" translate="no">AC1200 Dual-Band</span></div>
-            </div>
-            <a href="{{ '/hardware/tp-link-archer-c6/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge migration notranslate" translate="no">Legacy</span>
-                <span class="node-name notranslate" translate="no">TP-Link WR1043ND v2.1</span>
-                <div class="spec-line"><span class="spec-label">OS:</span><span class="notranslate" translate="no">Factory / OpenWrt</span></div>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Secondary / Mobile Lab Wi-Fi</span></div>
-            </div>
-            <a href="{{ '/hardware/tp-link-wr1043nd/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Printer</span>
-                <span class="node-name notranslate" translate="no">Canon Pixma TS705a</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Network Inkjet Printer</span></div>
-                <div class="spec-line"><span class="spec-label">Conn:</span><span class="notranslate" translate="no">LAN / Wi-Fi</span></div>
-            </div>
-            <a href="{{ '/hardware/canon-ts705a/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-</div>
-
-<h3 class="section-title notranslate" translate="no">Compute Layer (Desk Nodes &amp; Workstations)</h3>
-<div class="nodes-grid">
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Proxmox #2</span>
-                <span class="node-name notranslate" translate="no">Dell Vostro SFF</span>
-                <div class="spec-line"><span class="spec-label">CPU:</span><span class="notranslate" translate="no">i5-7400</span></div>
-                <div class="spec-line"><span class="spec-label">RAM:</span><span class="notranslate" translate="no">8GB DDR4</span></div>
-                <div class="spec-line"><span class="spec-label">Storage:</span><span class="notranslate" translate="no">ADATA SU900 SSD (MLC)</span></div>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Proxmox VE Node #2 (24/7)</span></div>
-            </div>
-            <a href="{{ '/hardware/dell-vostro-sff/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Proxmox #3</span>
-                <span class="node-name notranslate" translate="no">HP Compaq Elite 8200 USDT</span>
-                <div class="spec-line"><span class="spec-label">CPU:</span><span class="notranslate" translate="no">i5-2400S</span></div>
-                <div class="spec-line"><span class="spec-label">RAM:</span><span class="notranslate" translate="no">8GB DDR3</span></div>
-                <div class="spec-line"><span class="spec-label">Storage:</span><span class="notranslate" translate="no">256GB SSD + 1TB HDD</span></div>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Proxmox VE Node #3</span></div>
-            </div>
-            <a href="{{ '/hardware/hp-8200-usdt/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge migration notranslate" translate="no">Test Bench</span>
-                <span class="node-name notranslate" translate="no">HP Compaq Pro 6300 SFF</span>
-                <div class="spec-line"><span class="spec-label">CPU:</span><span class="notranslate" translate="no">i5-3470</span></div>
-                <div class="spec-line"><span class="spec-label">RAM:</span><span class="notranslate" translate="no">16GB DDR3</span></div>
-                <div class="spec-line"><span class="spec-label">Storage:</span><span class="notranslate" translate="no">320GB HDD</span></div>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Service Workstation</span></div>
-            </div>
-            <a href="{{ '/hardware/hp-6300-diagnostyka/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Desk Node</span>
-                <span class="node-name notranslate" translate="no">Fujitsu Futro S720</span>
-                <div class="spec-line"><span class="spec-label">CPU:</span><span class="notranslate" translate="no">AMD GX-217GA</span></div>
-                <div class="spec-line"><span class="spec-label">Cooling:</span><span class="notranslate" translate="no">5V USB Fan Pad Assisted</span></div>
-                <div class="spec-line"><span class="spec-label">Location:</span><span class="notranslate" translate="no">Desk Node (24/7 Passive/Active)</span></div>
-            </div>
-            <a href="{{ '/hardware/fujitsu-futro-s720/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge notranslate" translate="no">Main PC</span>
-                <span class="node-name">Gamingowy Host</span>
-                <div class="spec-line"><span class="spec-label">CPU:</span><span class="notranslate" translate="no">Ryzen 5 3600</span></div>
-                <div class="spec-line"><span class="spec-label">RAM:</span><span class="notranslate" translate="no">16GB DDR4</span></div>
-                <div class="spec-line"><span class="spec-label">GPU:</span><span class="notranslate" translate="no">Radeon RX 7600 8GB</span></div>
-            </div>
-            <a href="{{ '/hardware/gamingowy-host/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-</div>
-
-<h3 class="section-title notranslate" translate="no">Mobile Devices &amp; Test Lab</h3>
-<div class="nodes-grid">
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Primary</span>
-                <span class="node-name notranslate" translate="no">Motorola G35 5G</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Daily Driver / Main Phone</span></div>
-                <div class="spec-line"><span class="spec-label">SIM 1:</span><span class="notranslate" translate="no">T-Mobile Physical SIM</span></div>
-                <div class="spec-line"><span class="spec-label">SIM 2:</span><span class="notranslate" translate="no">Play eSIM</span></div>
-            </div>
-            <a href="{{ '/hardware/motorola-g35-5g/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">Nokia</span>
-                <span class="node-name notranslate" translate="no">Nokia 8 Sirocco</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">FRP Client / Tunneling Node</span></div>
-                <div class="spec-line"><span class="spec-label">Services:</span><span class="notranslate" translate="no">FRP, Uptime Kuma</span></div>
-                <div class="spec-line"><span class="spec-label">Type:</span><span class="notranslate" translate="no">ARM64 Architecture</span></div>
-            </div>
-            <a href="{{ '/hardware/nokia-8-sirocco/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge phone notranslate" translate="no">Samsung</span>
-                <span class="node-name notranslate" translate="no">Samsung Galaxy S5 Neo</span>
-                <div class="spec-line"><span class="spec-label">Storage:</span><span class="notranslate" translate="no">32GB MicroSD</span></div>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Legacy Lab</span></div>
-            </div>
-            <a href="{{ '/hardware/samsung-galaxy-s5-neo/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge phone notranslate" translate="no">Samsung</span>
-                <span class="node-name notranslate" translate="no">Samsung Galaxy S5</span>
-                <div class="spec-line"><span class="spec-label">Storage:</span><span class="notranslate" translate="no">32GB MicroSD</span></div>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Legacy Lab</span></div>
-            </div>
-            <a href="{{ '/hardware/samsung-galaxy-s5/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge phone notranslate" translate="no">Samsung</span>
-                <span class="node-name notranslate" translate="no">Samsung Galaxy S4</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Legacy Lab</span></div>
-            </div>
-            <a href="{{ '/hardware/samsung-galaxy-s4/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge phone notranslate" translate="no">HTC</span>
-                <span class="node-name notranslate" translate="no">HTC Desire 510</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Legacy Lab</span></div>
-            </div>
-            <a href="{{ '/hardware/htc-desire-510/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge phone notranslate" translate="no">HTC</span>
-                <span class="node-name notranslate" translate="no">HTC One M9e</span>
-                <div class="spec-line"><span class="spec-label">Role:</span><span class="notranslate" translate="no">Test Bench / Legacy Lab</span></div>
-            </div>
-            <a href="{{ '/hardware/htc-one-m9e/' | relative_url }}" class="card-btn">Szczegóły urządzenia →</a>
-        </div>
-    </div>
-</div>
-
-<h3 class="section-title notranslate" translate="no">Cloud Infrastructure</h3>
-<div class="nodes-grid">
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge inactive notranslate" translate="no">Off</span>
-                <span class="node-name notranslate" translate="no">Ubuntu Droplet (FRA1)</span>
-                <div class="spec-line"><span class="spec-label">Provider:</span><span class="notranslate" translate="no">DigitalOcean</span></div>
-                <div class="spec-line"><span class="spec-label">Status:</span><span class="notranslate" translate="no">Decommissioned / Disabled</span></div>
-            </div>
-        </div>
-    </div>
-    <div class="node-card">
-        <div class="node-rail" aria-hidden="true"></div>
-        <div class="node-body">
-            <div>
-                <span class="status-badge mobile notranslate" translate="no">OCI</span>
-                <span class="node-name notranslate" translate="no">Oracle Cloud Instance</span>
-                <div class="spec-line"><span class="spec-label">Status:</span><span class="notranslate" translate="no">In Production / Active</span></div>
-                <div class="spec-line"><span class="spec-label">Tier:</span><span class="notranslate" translate="no">Free Tier (Always On Setup)</span></div>
-            </div>
+    <div class="inv-group" data-group>
+        <h2 class="section-title notranslate" translate="no">Infrastruktura chmurowa</h2>
+        <div class="grid-2">
+            <div class="card item"><span class="status">Wyłączona</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Ubuntu Droplet (FRA1)</h3><p class="spec">Dostawca: <b>DigitalOcean</b></p><p class="spec">Status: <b>wycofany / wyłączony</b></p></div>
+            <div class="card item"><span class="status ok">Aktywna</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Oracle Cloud Instance</h3><p class="spec">Status: <b>w produkcji</b></p><p class="spec">Plan: <b>Free Tier (zawsze włączony)</b></p></div>
         </div>
     </div>
 </div>
 
 <script>
     (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hero = document.getElementById('hlHero');
-        const cards = Array.from(document.querySelectorAll('.node-card'));
-        const grids = Array.from(document.querySelectorAll('.nodes-grid'));
-        const searchInput = document.getElementById('hlSearchInput');
-        const emptyEl = document.getElementById('hlEmpty');
-        const totalEl = document.getElementById('hlTotalNodes');
-        const visibleEl = document.getElementById('hlVisibleNodes');
-
-        if (totalEl) totalEl.textContent = String(cards.length);
-        if (visibleEl) visibleEl.textContent = String(cards.length);
-
-        if (hero && !reduced) {
-            hero.addEventListener('pointermove', (e) => {
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--hl-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                hero.style.setProperty('--hl-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        }
-
-        cards.forEach((card) => {
-            if (reduced) return;
-            card.addEventListener('pointermove', (e) => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--hl-mx', (e.clientX - r.left) + 'px');
-                card.style.setProperty('--hl-my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
-        });
-
-        if (searchInput) {
-            searchInput.addEventListener('input', () => {
-                const q = (searchInput.value || '').trim().toLowerCase();
-                let shown = 0;
-
-                cards.forEach((card) => {
-                    const hay = (card.textContent || '').toLowerCase();
-                    const match = !q || hay.includes(q);
-                    card.hidden = !match;
-                    if (match) shown++;
-                });
-
-                grids.forEach((grid) => {
-                    const anyCard = Array.from(grid.querySelectorAll('.node-card')).some((c) => !c.hidden);
-                    grid.hidden = !anyCard;
-                    const title = grid.previousElementSibling;
-                    if (title && title.classList && title.classList.contains('section-title')) {
-                        title.hidden = !anyCard;
-                    }
-                });
-
-                if (visibleEl) visibleEl.textContent = String(shown);
-                if (emptyEl) emptyEl.classList.toggle('is-shown', shown === 0);
+        const q = document.getElementById('q');
+        const items = [...document.querySelectorAll('.item')];
+        const groups = [...document.querySelectorAll('[data-group]')];
+        const total = document.getElementById('total');
+        const visible = document.getElementById('visible');
+        const empty = document.getElementById('empty');
+        total.textContent = items.length;
+        visible.textContent = items.length;
+        q.addEventListener('input', () => {
+            const term = q.value.trim().toLowerCase();
+            let shown = 0;
+            items.forEach(el => {
+                const ok = !term || el.textContent.toLowerCase().includes(term);
+                el.hidden = !ok;
+                if (ok) shown++;
             });
-        }
+            groups.forEach(g => g.hidden = ![...g.querySelectorAll('.item')].some(i => !i.hidden));
+            visible.textContent = shown;
+            empty.classList.toggle('show', shown === 0);
+        });
     })();
 </script>

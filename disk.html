@@ -1,338 +1,45 @@
 ---
 layout: default
-title: ScriptDisk - DevLabStudy
+title: ScriptDisk
+permalink: /disk.html
 ---
 
-<style>
-    :root {
-        --sd-mx: 50%;
-        --sd-my: 30%;
-        --sd-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --sd-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --sd-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .disk-page {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 10px 8px 24px;
-        box-sizing: border-box;
-        width: 100%;
-    }
-
-    /* HERO NAGŁÓWEK */
-    .sd-hero {
-        position: relative;
-        overflow: hidden;
-        background: radial-gradient(520px circle at var(--sd-mx) var(--sd-my), var(--sd-glow), transparent 65%), var(--card-bg);
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        padding: 28px 32px;
-        margin-bottom: 20px;
-        box-shadow: var(--card-shadow);
-    }
-
-    .sd-hero-inner {
-        position: relative;
-        z-index: 2;
-    }
-
-    .disk-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--accent-primary);
-        font: 800 0.72rem 'JetBrains Mono', monospace;
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-    }
-
-    .sd-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .disk-page h1 {
-        margin: 0 0 10px;
-        color: var(--text-main);
-        font: 900 clamp(1.9rem, 4.6vw, 2.9rem) 'JetBrains Mono', monospace;
-        letter-spacing: -0.025em;
-        line-height: 1.08;
-    }
-
-        .disk-page h1 span {
-            color: var(--accent-primary);
-        }
-
-    .disk-lead {
-        max-width: 76ch;
-        color: var(--text-muted);
-        font-size: 0.98rem;
-        line-height: 1.68;
-        margin: 0;
-    }
-
-    /* SEKCJE */
-    .disk-section {
-        position: relative;
-        overflow: hidden;
-        margin-top: 18px;
-        padding: 24px 28px;
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 16px;
-        background: var(--card-bg);
-        box-shadow: var(--card-shadow);
-        transition: border-color 0.18s var(--sd-ease), box-shadow 0.18s var(--sd-ease);
-    }
-
-        .disk-section:nth-of-type(even) {
-            border-left-color: var(--accent-secondary);
-        }
-
-        .disk-section::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(300px circle at var(--sd-mx) var(--sd-my), var(--sd-glow), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--sd-ease);
-            pointer-events: none;
-        }
-
-        .disk-section:hover {
-            border-color: var(--accent-primary);
-            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
-        }
-
-            .disk-section:hover::after {
-                opacity: 1;
-            }
-
-        .disk-section > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        .disk-section h2 {
-            margin: 0 0 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
-            color: var(--text-main);
-            font: 800 1.15rem 'JetBrains Mono', monospace;
-        }
-
-        .disk-section p {
-            color: var(--text-muted);
-            line-height: 1.68;
-            margin: 0;
-        }
-
-    /* PODGLĄD APLIKACJI */
-    .disk-preview {
-        margin-top: 18px;
-        overflow: hidden;
-        border: 1px solid var(--border-strong);
-        border-radius: 14px;
-        background: var(--sd-well);
-    }
-
-        .disk-preview img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-    .disk-caption {
-        margin: 0;
-        padding: 10px 14px;
-        color: var(--text-muted);
-        border-top: 1px solid var(--border);
-        font: 700 0.74rem 'JetBrains Mono', monospace;
-    }
-
-    /* SIATKA MOŻLIWOŚCI */
-    .disk-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-        gap: 14px;
-        margin-top: 16px;
-    }
-
-    .disk-feature {
-        position: relative;
-        overflow: hidden;
-        padding: 18px;
-        border: 1px solid var(--border);
-        border-top: 3px solid var(--accent-primary);
-        border-radius: 12px;
-        background: var(--sd-well);
-        transition: transform 0.16s var(--sd-ease), border-color 0.16s var(--sd-ease);
-    }
-
-        .disk-feature:nth-child(2) {
-            border-top-color: var(--accent-secondary);
-        }
-
-        .disk-feature:nth-child(3) {
-            border-top-color: var(--accent-primary);
-        }
-
-        .disk-feature:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-primary);
-        }
-
-        .disk-feature h3 {
-            margin: 0 0 6px;
-            color: var(--text-main);
-            font: 800 0.92rem 'JetBrains Mono', monospace;
-        }
-
-        .disk-feature p {
-            margin: 0;
-            font-size: 0.88rem;
-            line-height: 1.6;
-        }
-
-    /* PRZYCISKI AKCJI */
-    .disk-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 18px;
-    }
-
-    .disk-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 11px 18px;
-        border: 1px solid var(--accent-primary);
-        border-radius: 10px;
-        color: #ffffff;
-        background: var(--accent-primary);
-        font: 800 0.76rem 'JetBrains Mono', monospace;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-        text-decoration: none;
-        transition: transform 0.16s var(--sd-ease), opacity 0.16s var(--sd-ease);
-    }
-
-        .disk-button:hover {
-            color: #ffffff;
-            transform: translateY(-2px);
-            opacity: 0.94;
-        }
-
-        .disk-button.secondary {
-            border-color: var(--border-strong);
-            color: var(--text-main);
-            background: var(--sd-well);
-        }
-
-            .disk-button.secondary:hover {
-                border-color: var(--accent-primary);
-                color: var(--accent-primary);
-                opacity: 1;
-            }
-
-    @media (max-width: 768px) {
-        .disk-page {
-            padding: 6px 2px 16px;
-        }
-
-        .sd-hero {
-            padding: 20px 18px;
-            border-radius: 14px;
-        }
-
-        .disk-section {
-            padding: 18px 16px;
-            border-radius: 14px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<div class="disk-page">
-    <header class="sd-hero" id="sdHero">
-        <div class="sd-hero-inner">
-            <span class="disk-kicker"><span class="sd-dot" aria-hidden="true"></span> <span class="notranslate" translate="no">DevLabStudy // Apps // Windows</span></span>
-            <h1 class="notranslate" translate="no">Script<span>Disk</span></h1>
-            <p class="disk-lead">Narzędzie z interfejsem graficznym do formatowania dysków, rozwijane w ramach projektu <strong class="notranslate" translate="no">DiskScript</strong>. Łączy podgląd nośników z szybkim dostępem do operacji formatowania.</p>
-        </div>
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow notranslate" translate="no">APPS · WINDOWS</p>
+        <h1 class="notranslate" translate="no">ScriptDisk</h1>
+        <p>Narzędzie z interfejsem graficznym do formatowania dysków, rozwijane w ramach projektu DiskScript. Łączy podgląd nośników z szybkim dostępem do formatowania.</p>
     </header>
 
-    <section class="disk-section sd-fx">
-        <h2>Panel programu</h2>
-        <p>Widok przedstawia główny panel <strong class="notranslate" translate="no">ScriptDisk</strong> z listą wykrytych dysków, pojemnością, systemem plików oraz stanem nośnika przed rozpoczęciem formatowania.</p>
-        <figure class="disk-preview">
-            <img src="{{ '/assets/images/discscript.webp' | relative_url }}" alt="Panel programu ScriptDisk z listą dysków i przyciskiem formatowania" loading="lazy">
-            <figcaption class="disk-caption">Podgląd panelu <span class="notranslate" translate="no">ScriptDisk</span></figcaption>
+    <section>
+        <h2 class="section-title">Panel programu</h2>
+        <figure style="margin:0">
+            <img src="{{ '/assets/images/discscript.webp' | relative_url }}" alt="Panel programu ScriptDisk z listą dysków" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px">
+            <figcaption class="muted" style="font-size:.84rem;margin-top:8px">Podgląd panelu ScriptDisk</figcaption>
         </figure>
     </section>
 
-    <section class="disk-section sd-fx">
-        <h2>Najważniejsze możliwości</h2>
-        <div class="disk-grid">
-            <article class="disk-feature">
-                <h3>Lista dysków</h3>
-                <p>Podgląd podłączonych nośników wraz z pojemnością, systemem plików i statusem.</p>
-            </article>
-            <article class="disk-feature">
-                <h3>Formatowanie</h3>
-                <p>Graficzny wybór nośnika i przygotowanie operacji formatowania bez pracy wyłącznie w konsoli.</p>
-            </article>
-            <article class="disk-feature">
-                <h3>Czytelny interfejs</h3>
-                <p>Przejrzysty układ ułatwiający identyfikację właściwego dysku przed wykonaniem akcji.</p>
-            </article>
+    <section>
+        <h2 class="section-title">Możliwości</h2>
+        <div class="grid-3">
+            <div class="card"><b>Lista dysków</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Pojemność, system plików i status każdego nośnika.</p></div>
+            <div class="card"><b>Formatowanie</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Wybór nośnika i przygotowanie operacji bez pracy w konsoli.</p></div>
+            <div class="card"><b>Czytelny interfejs</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Układ ułatwia wskazanie właściwego dysku przed akcją.</p></div>
         </div>
     </section>
 
-    <section class="disk-section sd-fx">
-        <h2>Projekt <span class="notranslate" translate="no">DiskScript</span></h2>
-        <p><strong class="notranslate" translate="no">ScriptDisk</strong> jest rozwijany jako otwarty projekt. W repozytorium znajduje się kod źródłowy, konfiguracja oraz przykłady skryptów. Formatowanie może usunąć dane, dlatego zawsze zweryfikuj wybrany dysk i wykonaj kopię zapasową.</p>
-        <div class="disk-actions">
-            <a class="disk-button" href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer">Przejdź do repozytorium <span class="notranslate" translate="no">ScriptDisk</span> ↗</a>
-            <a class="disk-button secondary" href="{{ '/apps/' | relative_url }}">Wróć do katalogu <span class="notranslate" translate="no">Apps</span></a>
+    <section class="notice warn">
+        <strong>Uwaga:</strong> formatowanie usuwa dane. Zawsze sprawdź wybrany dysk i wykonaj kopię zapasową.
+    </section>
+
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+        <div>
+            <b>Projekt DiskScript</b>
+            <p class="muted" style="margin:4px 0 0;font-size:.9rem">Kod źródłowy, konfiguracja i przykłady skryptów w repozytorium.</p>
+        </div>
+        <div class="chips">
+            <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer" class="btn primary">Repozytorium ↗</a>
+            <a href="{{ '/apps.html' | relative_url }}" class="btn">Wszystkie aplikacje</a>
         </div>
     </section>
 </div>
-
-<script>
-    (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hero = document.getElementById('sdHero');
-        const sections = Array.from(document.querySelectorAll('.sd-fx'));
-
-        if (hero && !reduced) {
-            hero.addEventListener('pointermove', (e) => {
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--sd-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                hero.style.setProperty('--sd-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        }
-
-        sections.forEach((sec) => {
-            if (reduced) return;
-            sec.addEventListener('pointermove', (e) => {
-                const r = sec.getBoundingClientRect();
-                sec.style.setProperty('--sd-mx', (e.clientX - r.left) + 'px');
-                sec.style.setProperty('--sd-my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
-        });
-    })();
-</script>

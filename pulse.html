@@ -1,410 +1,73 @@
 ---
 layout: default
-title: Pulse Language (DSL) - Dokumentacja
+title: Pulse Language — dokumentacja
+permalink: /pulse.html
 ---
 
-<style>
-    :root {
-        --pl-mx: 50%;
-        --pl-my: 30%;
-        --pl-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --pl-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --pl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .pulse-page {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 10px 8px 24px;
-        box-sizing: border-box;
-        width: 100%;
-    }
-
-    /* HERO NAGŁÓWEK */
-    .pl-hero {
-        position: relative;
-        overflow: hidden;
-        padding: 28px 32px;
-        margin-bottom: 20px;
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        background: radial-gradient(520px circle at var(--pl-mx) var(--pl-my), var(--pl-glow), transparent 65%), var(--card-bg);
-        box-shadow: var(--card-shadow);
-    }
-
-    .pl-hero-inner {
-        position: relative;
-        z-index: 2;
-    }
-
-    .pl-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        margin-bottom: 8px;
-    }
-
-    .pl-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .pulse-title {
-        font-size: clamp(1.85rem, 4vw, 2.75rem);
-        font-weight: 900;
-        font-family: 'JetBrains Mono', monospace;
-        margin: 0 0 10px;
-        color: var(--text-main);
-        letter-spacing: -0.02em;
-        line-height: 1.12;
-    }
-
-        .pulse-title span {
-            color: var(--accent-primary);
-        }
-
-    .pulse-desc {
-        color: var(--text-muted);
-        font-size: 0.98rem;
-        margin: 0;
-        max-width: 74ch;
-        line-height: 1.7;
-    }
-
-    /* KARTY */
-    .pulse-card {
-        position: relative;
-        overflow: hidden;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 16px;
-        padding: 24px 28px;
-        margin-bottom: 18px;
-        box-shadow: var(--card-shadow);
-        transition: border-color 0.18s var(--pl-ease), box-shadow 0.18s var(--pl-ease);
-    }
-
-        .pulse-card:nth-of-type(even) {
-            border-left-color: var(--accent-secondary);
-        }
-
-        .pulse-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(300px circle at var(--pl-mx) var(--pl-my), var(--pl-glow), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--pl-ease);
-            pointer-events: none;
-        }
-
-        .pulse-card:hover {
-            border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
-            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
-        }
-
-            .pulse-card:hover::after {
-                opacity: 1;
-            }
-
-        .pulse-card > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        .pulse-card h3 {
-            color: var(--text-main);
-            margin: 0 0 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 800;
-            font-size: 1.15rem;
-        }
-
-        .pulse-card p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            line-height: 1.7;
-            margin: 0 0 14px;
-        }
-
-    .pulse-list {
-        color: var(--text-muted);
-        font-size: 0.9rem;
-        padding-left: 0;
-        list-style: none;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-    }
-
-        .pulse-list li {
-            padding: 11px 15px;
-            border-radius: 12px;
-            background: var(--pl-well);
-            border: 1px solid var(--border);
-            line-height: 1.6;
-            transition: border-color 0.16s var(--pl-ease);
-        }
-
-            .pulse-list li:hover {
-                border-color: color-mix(in srgb, var(--accent-primary) 36%, var(--border));
-            }
-
-        .pulse-list strong {
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-    .pulse-card code {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.83em;
-        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
-        color: var(--accent-primary);
-        padding: 2px 6px;
-        border-radius: 6px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, transparent);
-    }
-
-    .pl-code-toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.7rem;
-        font-weight: 800;
-        color: var(--text-muted);
-        text-transform: uppercase;
-    }
-
-    .pl-copy-btn {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.68rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-        padding: 4px 10px;
-        border-radius: 8px;
-        border: 1px solid var(--border-strong);
-        background: var(--pl-well);
-        color: var(--text-muted);
-        cursor: pointer;
-        transition: color 0.16s var(--pl-ease), border-color 0.16s var(--pl-ease), background-color 0.16s var(--pl-ease);
-    }
-
-        .pl-copy-btn:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .pl-copy-btn.is-copied {
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            color: #ffffff;
-        }
-
-    .pulse-code {
-        background: var(--pl-well);
-        border: 1px solid var(--border-strong);
-        border-left: 3px solid var(--accent-secondary);
-        border-radius: 12px;
-        padding: 16px 18px;
-        overflow-x: auto;
-        color: var(--accent-secondary);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.84rem;
-        line-height: 1.65;
-        margin: 0;
-    }
-
-        .pulse-code code {
-            background: none;
-            border: none;
-            padding: 0;
-            color: inherit;
-            font-size: inherit;
-        }
-
-    .pulse-code-run {
-        color: var(--text-main);
-    }
-
-    .pulse-link {
-        color: var(--accent-primary);
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 700;
-        text-decoration: none;
-    }
-
-        .pulse-link:hover {
-            text-decoration: underline;
-        }
-
-    @media (max-width: 768px) {
-        .pulse-page {
-            padding: 6px 2px 16px;
-        }
-
-        .pl-hero {
-            padding: 20px 18px;
-            border-radius: 14px;
-        }
-
-        .pulse-card {
-            padding: 18px 16px;
-            border-radius: 14px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<div class="pulse-page">
-    <header class="pl-hero" id="plHero">
-        <div class="pl-hero-inner">
-            <span class="pl-kicker"><span class="pl-dot" aria-hidden="true"></span> <span class="notranslate" translate="no">RUST DSL // AST &amp; AUTOMATION ENGINE</span></span>
-            <h1 class="pulse-title">
-                <span class="notranslate" translate="no">Pulse Language</span> <span>// Pro DSL</span>
-            </h1>
-            <p class="pulse-desc">
-                <strong class="notranslate" translate="no">Pulse</strong> to autorski język dziedzinowy (<span class="notranslate" translate="no">DSL</span>) napisany w języku <span class="notranslate" translate="no">Rust</span>, wyposażony we własny lekser, parser <span class="notranslate" translate="no">AST</span> oraz silnik automatyzacji i sortowania plików.
-            </p>
-        </div>
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow notranslate" translate="no">RUST DSL · AST · AUTOMATION ENGINE</p>
+        <h1><span class="notranslate" translate="no">Pulse Language</span></h1>
+        <p>Autorski język dziedzinowy (DSL) napisany w Rust, z własnym leksrem, parserem AST i silnikiem sortowania plików.</p>
     </header>
 
-    <!-- Sekcja Architektury -->
-    <section class="pulse-card pl-fx">
-        <h3>Architektura i kompilacja</h3>
-        <p>
-            Kod źródłowy w języku <span class="notranslate" translate="no">Pulse</span> przechodzi przez kolejne etapy przetwarzania przed wykonaniem operacji na plikach:
-        </p>
-        <ul class="pulse-list">
-            <li><strong>Lekser (<code class="notranslate" translate="no">lexer.rs</code>):</strong> Analizuje strumień wejściowy i tokenizuje słowa kluczowe (np. <code class="notranslate" translate="no">rule</code>, <code class="notranslate" translate="no">match</code>, <code class="notranslate" translate="no">extension</code>, <code class="notranslate" translate="no">fallback</code>).</li>
-            <li><strong>Parser <span class="notranslate" translate="no">AST</span> (<code class="notranslate" translate="no">parser.rs</code>):</strong> Buduje strukturalne drzewo składniowe opisujące reguły dopasowania oraz przypisane akcje.</li>
-            <li><strong>Silnik wykonawczy (<code class="notranslate" translate="no">main.rs</code>):</strong> Przetwarza pliki w katalogu źródłowym i tworzy strukturę folderów docelowych.</li>
-        </ul>
+    <section>
+        <h2 class="section-title">Architektura</h2>
+        <div class="list">
+            <div><div><b>Lekser <span class="notranslate" translate="no">(lexer.rs)</span></b><small>Tokenizuje słowa kluczowe: rule, match, extension, fallback.</small></div></div>
+            <div><div><b>Parser AST <span class="notranslate" translate="no">(parser.rs)</span></b><small>Buduje drzewo składniowe reguł dopasowania i akcji.</small></div></div>
+            <div><div><b>Silnik <span class="notranslate" translate="no">(main.rs)</span></b><small>Przetwarza pliki w katalogu źródłowym i tworzy foldery docelowe.</small></div></div>
+        </div>
     </section>
 
-    <!-- Przykładowy Skrypt -->
-    <section class="pulse-card pl-fx">
-        <h3>Składnia przykładowego skryptu</h3>
-        <p>
-            Plik konfiguracyjny <span class="notranslate" translate="no">Pulse</span> pozwala łączyć dopasowanie po nazwie i rozszerzeniu ze ścieżką domyślną:
-        </p>
-        <div class="pl-code-toolbar">
-            <span>// przykładowy skrypt .pulse</span>
-            <button type="button" class="pl-copy-btn" data-pl-copy="pl-script-sample">Kopiuj</button>
-        </div>
-        <pre class="pulse-code"><code id="pl-script-sample" class="notranslate" translate="no">source "./pobrane_pliki"
+    <section>
+        <h2 class="section-title">Przykładowy skrypt</h2>
+        <div class="code-bar"><span class="muted" style="font-size:.9rem">plik .pulse</span><button type="button" class="btn sm copy" data-copy="ex">Kopiuj</button></div>
+        <pre class="code notranslate" translate="no" id="ex">source "./pobrane_pliki"
 
 rule "Zakupy i Faktury" {
     match name_contains ["Allegro", "zakup", "faktura", "paragon"]
     move to "./Dokumenty/Zakupy"
 }
 
-rule "Inteligentne Dokumenty" {
+rule "Dokumenty" {
     match extension ["pdf", "txt", "docx", "md", "pptx"]
     move to "./Dokumenty"
 }
 
-rule "Inteligentne Grafiki" {
+rule "Grafiki" {
     match extension ["png", "jpg", "jpeg", "webp", "svg"]
     move to "./Grafiki"
 }
 
 fallback {
     move to "./Inne_Formaty"
-}</code></pre>
+}</pre>
     </section>
 
-    <!-- Instrukcja Uruchomienia -->
-    <section class="pulse-card pl-fx">
-        <h3>Instrukcja uruchomienia (<span class="notranslate" translate="no">Quickstart</span>)</h3>
-        <p>
-            Zainstaluj środowisko <span class="notranslate" translate="no">Rust</span> oraz menedżer pakietów <span class="notranslate" translate="no">Cargo</span> ze strony <a href="https://rustup.rs" target="_blank" rel="noopener noreferrer" class="pulse-link notranslate" translate="no">rustup.rs</a>, a następnie uruchom projekt w terminalu:
-        </p>
-        <div class="pl-code-toolbar">
-            <span>// terminal</span>
-            <button type="button" class="pl-copy-btn" data-pl-copy="pl-quickstart-cmd">Kopiuj</button>
-        </div>
-        <pre class="pulse-code pulse-code-run"><code id="pl-quickstart-cmd" class="notranslate" translate="no"># 1. Sklonuj repozytorium projektu
+    <section>
+        <h2 class="section-title">Uruchomienie</h2>
+        <p class="muted" style="font-size:.94rem">Zainstaluj Rust i Cargo ze strony <a href="https://rustup.rs" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">rustup.rs</a>, a następnie:</p>
+        <div class="code-bar"><span class="muted" style="font-size:.9rem">terminal</span><button type="button" class="btn sm copy" data-copy="qs">Kopiuj</button></div>
+        <pre class="code notranslate" translate="no" id="qs"># 1. Sklonuj repozytorium
 git clone https://github.com/DevLabStudy/pulse-lang.git
 
-# 2. Przejdź do katalogu projektu
+# 2. Przejdź do katalogu
 cd pulse-lang
 
-# 3. Uruchom kompilator i silnik sortujący
-cargo run</code></pre>
+# 3. Uruchom silnik
+cargo run</pre>
     </section>
 </div>
 
 <script>
-    (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hero = document.getElementById('plHero');
-        const cards = Array.from(document.querySelectorAll('.pl-fx'));
-
-        if (hero && !reduced) {
-            hero.addEventListener('pointermove', (e) => {
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--pl-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                hero.style.setProperty('--pl-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        }
-
-        cards.forEach((card) => {
-            if (reduced) return;
-            card.addEventListener('pointermove', (e) => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--pl-mx', (e.clientX - r.left) + 'px');
-                card.style.setProperty('--pl-my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
+    document.querySelectorAll('.copy').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const el = document.getElementById(btn.dataset.copy);
+            try { await navigator.clipboard.writeText(el.textContent); } catch (_) { }
+            const prev = btn.textContent;
+            btn.textContent = 'Skopiowano';
+            setTimeout(() => btn.textContent = prev, 1400);
         });
-
-        document.querySelectorAll('[data-pl-copy]').forEach((btn) => {
-            btn.addEventListener('click', async () => {
-                const targetId = btn.getAttribute('data-pl-copy');
-                const target = targetId ? document.getElementById(targetId) : null;
-                if (!target) return;
-                const txt = target.textContent || '';
-                const done = () => {
-                    const prev = btn.textContent;
-                    btn.textContent = 'SKOPIOWANO ✓';
-                    btn.classList.add('is-copied');
-                    setTimeout(() => {
-                        btn.textContent = prev;
-                        btn.classList.remove('is-copied');
-                    }, 1600);
-                };
-                try {
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        await navigator.clipboard.writeText(txt);
-                    }
-                    done();
-                } catch (_) {
-                    done();
-                }
-            });
-        });
-    })();
+    });
 </script>

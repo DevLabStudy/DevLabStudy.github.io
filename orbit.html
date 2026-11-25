@@ -1,707 +1,113 @@
 ---
 layout: default
 title: Orbit™ Control
-permalink: /orbit/
+permalink: /orbit.html
 ---
 
-<style>
-    :root {
-        --ob-mx: 50%;
-        --ob-my: 30%;
-        --ob-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --ob-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --ob-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .orbit-page {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 10px 8px 28px;
-        box-sizing: border-box;
-        width: 100%;
-    }
-
-    .orbit-hero {
-        position: relative;
-        overflow: hidden;
-        padding: 32px 36px;
-        margin-bottom: 18px;
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        background: radial-gradient(520px circle at var(--ob-mx) var(--ob-my), var(--ob-glow), transparent 65%), var(--card-bg);
-        box-shadow: var(--card-shadow);
-    }
-
-        .orbit-hero::after {
-            content: "◌";
-            position: absolute;
-            right: 36px;
-            top: 8px;
-            color: var(--accent-primary);
-            opacity: 0.1;
-            font-size: 13rem;
-            line-height: 1;
-            pointer-events: none;
-        }
-
-    .orbit-hero-inner {
-        position: relative;
-        z-index: 2;
-    }
-
-    .orbit-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--accent-primary);
-        font: 800 0.72rem 'JetBrains Mono', monospace;
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-    }
-
-    .ob-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .orbit-hero h1 {
-        position: relative;
-        z-index: 1;
-        max-width: 720px;
-        margin: 12px 0 12px;
-        color: var(--text-main);
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 900;
-        font-size: clamp(2rem, 4.6vw, 3.4rem);
-        line-height: 1.06;
-        letter-spacing: -0.025em;
-    }
-
-        .orbit-hero h1 span {
-            color: var(--accent-primary);
-        }
-
-    .orbit-hero p {
-        position: relative;
-        z-index: 1;
-        max-width: 660px;
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 0.98rem;
-        line-height: 1.68;
-    }
-
-    .orbit-actions {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 22px;
-    }
-
-    .orbit-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 16px;
-        border: 1px solid var(--border-strong);
-        border-radius: 10px;
-        color: var(--accent-primary);
-        background: var(--ob-well);
-        font: 800 0.76rem 'JetBrains Mono', monospace;
-        text-decoration: none;
-        cursor: pointer;
-        transition: transform 0.16s var(--ob-ease), background-color 0.16s var(--ob-ease), color 0.16s var(--ob-ease), border-color 0.16s var(--ob-ease);
-    }
-
-        .orbit-btn:hover {
-            color: #ffffff;
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            transform: translateY(-2px);
-        }
-
-        .orbit-btn.primary {
-            border-color: var(--accent-primary);
-            color: #ffffff;
-            background: var(--accent-primary);
-        }
-
-            .orbit-btn.primary:hover {
-                color: #ffffff;
-                opacity: 0.94;
-            }
-
-    .orbit-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 18px;
-        color: var(--text-muted);
-        font: 700 0.74rem 'JetBrains Mono', monospace;
-    }
-
-        .orbit-status i {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #16a34a;
-        }
-
-    .orbit-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-        margin-bottom: 18px;
-    }
-
-    .orbit-stat, .orbit-card {
-        position: relative;
-        overflow: hidden;
-        padding: 20px 24px;
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 16px;
-        background: var(--card-bg);
-        box-shadow: var(--card-shadow);
-        transition: transform 0.18s var(--ob-ease), border-color 0.18s var(--ob-ease), box-shadow 0.18s var(--ob-ease);
-    }
-
-        .orbit-stat:nth-child(2) {
-            border-left-color: var(--accent-secondary);
-        }
-
-        .orbit-stat::after, .orbit-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(280px circle at var(--ob-mx) var(--ob-my), var(--ob-glow), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--ob-ease);
-            pointer-events: none;
-        }
-
-        .orbit-stat:hover, .orbit-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-primary);
-            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
-        }
-
-            .orbit-stat:hover::after, .orbit-card:hover::after {
-                opacity: 1;
-            }
-
-        .orbit-stat > *, .orbit-card > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        .orbit-stat strong {
-            display: block;
-            color: var(--accent-primary);
-            font: 900 1.55rem 'JetBrains Mono', monospace;
-        }
-
-        .orbit-stat:nth-child(2) strong {
-            color: var(--accent-secondary);
-        }
-
-        .orbit-stat span {
-            display: block;
-            margin-top: 6px;
-            color: var(--text-muted);
-            font-size: 0.84rem;
-            line-height: 1.5;
-        }
-
-    .orbit-layout {
-        display: grid;
-        grid-template-columns: 1.35fr 0.85fr;
-        gap: 18px;
-        align-items: start;
-    }
-
-    .orbit-card {
-        margin-bottom: 16px;
-    }
-
-        .orbit-card h2 {
-            margin: 0 0 10px;
-            color: var(--text-main);
-            font: 800 1.12rem 'JetBrains Mono', monospace;
-        }
-
-            .orbit-card h2:before {
-                content: "// ";
-                color: var(--accent-secondary);
-            }
-
-        .orbit-card p, .orbit-card li {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.68;
-            margin: 0 0 10px;
-        }
-
-            .orbit-card p:last-child {
-                margin-bottom: 0;
-            }
-
-        .orbit-card ul {
-            margin: 0;
-            padding-left: 20px;
-        }
-
-    .orbit-feature-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        margin-top: 12px;
-    }
-
-    .orbit-feature {
-        padding: 13px 15px;
-        border: 1px solid var(--border);
-        border-top: 3px solid var(--accent-primary);
-        border-radius: 12px;
-        background: var(--ob-well);
-        transition: border-color 0.16s var(--ob-ease);
-    }
-
-        .orbit-feature:nth-child(2),
-        .orbit-feature:nth-child(3) {
-            border-top-color: var(--accent-secondary);
-        }
-
-        .orbit-feature:hover {
-            border-color: var(--accent-primary);
-        }
-
-        .orbit-feature strong {
-            display: block;
-            margin-bottom: 4px;
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.84rem;
-        }
-
-        .orbit-feature span {
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            line-height: 1.5;
-            display: block;
-        }
-
-    .ob-code-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        margin-top: 10px;
-        margin-bottom: 6px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.68rem;
-        font-weight: 800;
-        color: var(--text-muted);
-        text-transform: uppercase;
-    }
-
-    .ob-copy-btn {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.66rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        padding: 3px 9px;
-        border-radius: 7px;
-        border: 1px solid var(--border-strong);
-        background: var(--card-bg);
-        color: var(--text-muted);
-        cursor: pointer;
-        transition: color 0.16s var(--ob-ease), border-color 0.16s var(--ob-ease), background-color 0.16s var(--ob-ease);
-    }
-
-        .ob-copy-btn:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-        .ob-copy-btn.is-copied {
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            color: #ffffff;
-        }
-
-    .orbit-code {
-        padding: 14px 16px;
-        overflow-x: auto;
-        border: 1px solid var(--border-strong);
-        border-left: 3px solid var(--accent-secondary);
-        border-radius: 12px;
-        color: var(--text-main);
-        background: var(--ob-well);
-        font: 0.76rem/1.68 'JetBrains Mono', monospace;
-    }
-
-    .orbit-links {
-        display: grid;
-        gap: 8px;
-    }
-
-        .orbit-links a {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 11px 14px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: var(--ob-well);
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: transform 0.16s var(--ob-ease), border-color 0.16s var(--ob-ease), color 0.16s var(--ob-ease);
-        }
-
-            .orbit-links a:hover {
-                border-color: var(--accent-primary);
-                color: var(--accent-primary);
-                transform: translateX(3px);
-            }
-
-    .orbit-note {
-        padding: 16px 18px;
-        border: 1px dashed var(--border-strong);
-        border-left: 4px solid var(--accent-secondary);
-        border-radius: 14px;
-        color: var(--text-muted);
-        background: var(--ob-well);
-        font-size: 0.84rem;
-        line-height: 1.62;
-    }
-
-    .orbit-docs-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 1000;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        background: rgba(2, 6, 12, 0.82);
-    }
-
-        .orbit-docs-backdrop.is-open {
-            display: flex;
-        }
-
-    .orbit-docs-modal {
-        position: relative;
-        width: min(940px, 100%);
-        max-height: min(88vh, 900px);
-        overflow-y: auto;
-        padding: 28px;
-        border: 1px solid var(--border-strong);
-        border-radius: 18px;
-        color: var(--text-muted);
-        background: var(--card-bg);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-        .orbit-docs-modal h2, .orbit-docs-modal h3 {
-            color: var(--text-main);
-        }
-
-        .orbit-docs-modal h2 {
-            margin: 0 42px 8px 0;
-            font: 800 1.38rem 'JetBrains Mono', monospace;
-        }
-
-        .orbit-docs-modal h3 {
-            margin: 22px 0 8px;
-            font-size: 1rem;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .orbit-docs-modal p, .orbit-docs-modal li {
-            font-size: 0.9rem;
-            line-height: 1.68;
-        }
-
-        .orbit-docs-modal ul {
-            padding-left: 20px;
-        }
-
-        .orbit-docs-modal code {
-            padding: 2px 6px;
-            border-radius: 5px;
-            color: var(--accent-primary);
-            background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8em;
-        }
-
-    .orbit-docs-close {
-        position: absolute;
-        top: 14px;
-        right: 16px;
-        width: 36px;
-        height: 36px;
-        border: 1px solid var(--border-strong);
-        border-radius: 50%;
-        color: var(--text-main);
-        background: var(--ob-well);
-        font-size: 1.3rem;
-        cursor: pointer;
-        transition: border-color 0.16s var(--ob-ease), color 0.16s var(--ob-ease);
-    }
-
-        .orbit-docs-close:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-    .orbit-docs-modal .orbit-code {
-        margin: 10px 0 14px;
-    }
-
-    @media (max-width: 800px) {
-        .orbit-page {
-            padding: 6px 2px 18px;
-        }
-
-        .orbit-hero {
-            padding: 22px 18px;
-            border-radius: 14px;
-        }
-
-            .orbit-hero:after {
-                right: -25px;
-                font-size: 8.5rem;
-            }
-
-        .orbit-grid, .orbit-layout {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (max-width: 500px) {
-        .orbit-feature-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .orbit-actions a {
-            width: 100%;
-        }
-
-        .orbit-docs-modal {
-            padding: 20px 16px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<div class="orbit-page">
-    <section class="orbit-hero" id="obHero">
-        <div class="orbit-hero-inner">
-            <div class="orbit-kicker"><span class="ob-dot" aria-hidden="true"></span> <span class="notranslate" translate="no">DevLabStudy / Infrastructure Platform</span></div>
-            <h1>Control your homelab <span>from orbit.</span></h1>
-            <p><strong class="notranslate" translate="no">Orbit</strong> to lekki panel do zarządzania <span class="notranslate" translate="no">Dockerem</span>, który łączy panel webowy, <span class="notranslate" translate="no">API</span> oraz aplikacje desktopowe i mobilne w jeden ekosystem dla homelabu.</p>
-            <div class="orbit-actions">
-                <a class="orbit-btn primary" href="https://github.com/DevLabStudy/orbit" target="_blank" rel="noopener noreferrer">Kod źródłowy ↗</a>
-                <a class="orbit-btn" href="#orbit-documentation" data-orbit-docs-open>Dokumentacja</a>
-                <a class="orbit-btn" href="https://github.com/DevLabStudy/HomelabControlCenter" target="_blank" rel="noopener noreferrer">Aplikacja PC ↗</a>
-            </div>
-
-            <div class="orbit-docs-backdrop" id="orbit-documentation" role="dialog" aria-modal="true" aria-labelledby="orbit-docs-title">
-                <article class="orbit-docs-modal">
-                    <button class="orbit-docs-close" type="button" aria-label="Zamknij dokumentację" data-orbit-docs-close>&times;</button>
-                    <h2 id="orbit-docs-title" class="notranslate" translate="no">Orbit Control — dokumentacja</h2>
-                    <p><strong class="notranslate" translate="no">Orbit</strong> to lekki panel webowy do zarządzania <span class="notranslate" translate="no">Dockerem</span>. Udostępnia interfejs przeglądarkowy oraz wersjonowane <span class="notranslate" translate="no">API</span> dla klientów desktopowych i mobilnych.</p>
-
-                    <h3>1. Wymagania</h3>
-                    <ul>
-                        <li><span class="notranslate" translate="no">Docker Engine</span> oraz <span class="notranslate" translate="no">Docker Compose v2</span>.</li>
-                        <li>Dostęp do <span class="notranslate" translate="no">Docker socket</span>: <code class="notranslate" translate="no">/var/run/docker.sock</code> na <span class="notranslate" translate="no">Linuxie</span>.</li>
-                        <li>Wolny port <code class="notranslate" translate="no">5001</code> dla panelu webowego.</li>
-                    </ul>
-
-                    <h3>2. Uruchomienie</h3>
-                    <p>Skopiuj repozytorium i uruchom usługę:</p>
-                    <div class="ob-code-head"><span>// komendy startowe</span><button type="button" class="ob-copy-btn" data-ob-copy="ob-modal-run">Kopiuj</button></div>
-                    <div class="orbit-code notranslate" translate="no" id="ob-modal-run">git clone https://github.com/DevLabStudy/orbit.git<br>cd orbit<br>cp .env.example .env<br>docker compose up -d --build</div>
-                    <p>Panel będzie dostępny pod adresem <code class="notranslate" translate="no">http://localhost:5001</code>. Przy pierwszym uruchomieniu utwórz konto administratora.</p>
-
-                    <h3>3. Konfiguracja sekretu</h3>
-                    <p>W pliku <code class="notranslate" translate="no">.env</code> ustaw losowy sekret:</p>
-                    <div class="ob-code-head"><span>// .env</span><button type="button" class="ob-copy-btn" data-ob-copy="ob-modal-env">Kopiuj</button></div>
-                    <div class="orbit-code notranslate" translate="no" id="ob-modal-env">ORBIT_SECRET_KEY=zmien-na-losowy-sekret<br>ORBIT_PORT=5001</div>
-                    <p>Nie publikuj pliku <code class="notranslate" translate="no">.env</code> i nie udostępniaj <span class="notranslate" translate="no">Docker socketu</span> poza zaufaną siecią bez dodatkowego zabezpieczenia.</p>
-
-                    <h3>4. Najważniejsze funkcje</h3>
-                    <ul>
-                        <li><strong>Kontenery:</strong> lista, status, start, stop, restart, logi i konfiguracja.</li>
-                        <li><strong>Porty:</strong> podgląd mapowań oraz przejście do wystawionych usług.</li>
-                        <li><strong>Obrazy:</strong> przeglądanie, pobieranie i usuwanie obrazów.</li>
-                        <li><strong>Sieci i volume:</strong> podgląd zasobów <span class="notranslate" translate="no">Dockera</span>.</li>
-                        <li><strong>Stacki <span class="notranslate" translate="no">Compose</span>:</strong> zarządzanie usługami.</li>
-                        <li><strong><span class="notranslate" translate="no">API</span>:</strong> integracja z klientem <span class="notranslate" translate="no">PC</span> i aplikacją mobilną.</li>
-                    </ul>
-
-                    <h3>5. <span class="notranslate" translate="no">API</span></h3>
-                    <p><span class="notranslate" translate="no">API</span> działa pod prefiksem <code class="notranslate" translate="no">/api/v1</code> i wymaga tokenu <span class="notranslate" translate="no">Bearer</span> wygenerowanego w panelu.</p>
-                    <div class="orbit-code notranslate" translate="no">Authorization: Bearer &lt;TWÓJ_TOKEN&gt;<br><br>GET  /api/v1/containers<br>POST /api/v1/containers/&lt;id&gt;/start<br>POST /api/v1/containers/&lt;id&gt;/stop<br>POST /api/v1/containers/&lt;id&gt;/restart</div>
-                    <p>Szczegóły endpointów znajdują się w repozytorium projektu. Tokenów nie przechowuj w repozytorium ani w publicznych logach.</p>
-
-                    <h3>6. Rozwiązywanie problemów</h3>
-                    <ul>
-                        <li>Sprawdź stan usługi poleceniami <code class="notranslate" translate="no">docker compose ps</code> oraz <code class="notranslate" translate="no">docker compose logs -f</code>.</li>
-                        <li>Upewnij się, że kontener <span class="notranslate" translate="no">Orbit</span> ma zamontowany <span class="notranslate" translate="no">Docker socket</span>.</li>
-                        <li>W razie konfliktu portu zmień mapowanie w <code class="notranslate" translate="no">docker-compose.yml</code>, np. na <code class="notranslate" translate="no">5002:5001</code>.</li>
-                        <li>Po modyfikacji <code class="notranslate" translate="no">.env</code> odtwórz usługę przez <code class="notranslate" translate="no">docker compose up -d --force-recreate</code>.</li>
-                    </ul>
-
-                    <h3>7. Projekt i wsparcie</h3>
-                    <p><span class="notranslate" translate="no">Orbit</span> jest rozwijany w ramach <span class="notranslate" translate="no">DevLabStudy</span>. Zgłoszenia i propozycje można przesyłać przez <span class="notranslate" translate="no">GitHub</span> projektu.</p>
-                </article>
-            </div>
-
-            <script>
-                (() => {
-                    const modal = document.getElementById('orbit-documentation');
-                    if (!modal) return;
-                    const open = () => {
-                        modal.classList.add('is-open');
-                        document.body.style.overflow = 'hidden';
-                    };
-                    const close = () => {
-                        modal.classList.remove('is-open');
-                        document.body.style.overflow = '';
-                    };
-                    document.querySelectorAll('[data-orbit-docs-open]').forEach((button) => {
-                        button.addEventListener('click', (event) => {
-                            event.preventDefault();
-                            open();
-                        });
-                    });
-                    modal.querySelector('[data-orbit-docs-close]').addEventListener('click', close);
-                    modal.addEventListener('click', (event) => {
-                        if (event.target === modal) close();
-                    });
-                    document.addEventListener('keydown', (event) => {
-                        if (event.key === 'Escape' && modal.classList.contains('is-open')) close();
-                    });
-                })();
-            </script>
-            <div class="orbit-status"><i></i> Projekt aktywnie rozwijany · <span class="notranslate" translate="no">Docker Control Layer</span></div>
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow">DOCKER CONTROL LAYER</p>
+        <h1><span class="notranslate" translate="no">Orbit™</span> Control</h1>
+        <p>Panel webowy i API do zarządzania kontenerami, obrazami i stackami Docker Compose z jednego widoku.</p>
+        <div class="chips" style="margin-top:6px">
+            <a href="https://github.com/DevLabStudy/orbit" target="_blank" rel="noopener noreferrer" class="btn primary">GitHub Orbit ↗</a>
+            <a href="#dokumentacja" class="btn">Dokumentacja</a>
+        </div>
+    </header>
+
+    <section class="grid-3">
+        <div class="card"><b>Kontenery</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Start, stop, restart, logi i podgląd portów.</p></div>
+        <div class="card"><b>Obrazy i stacki</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Pobieranie, budowanie z Dockerfile i zarządzanie usługami Compose.</p></div>
+        <div class="card"><b>API v1</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Wspólny backend dla panelu, klienta PC i aplikacji mobilnej.</p></div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Szybki start</h2>
+        <div class="code-bar"><span class="muted" style="font-size:.9rem">Terminal</span><button type="button" class="btn sm copy" data-copy="quick">Kopiuj</button></div>
+        <pre class="code notranslate" translate="no" id="quick">git clone https://github.com/DevLabStudy/orbit.git
+cd orbit
+docker compose up -d --build</pre>
+    </section>
+
+    <section>
+        <h2 class="section-title">Jak działa ekosystem</h2>
+        <pre class="code notranslate" translate="no">[ Desktop / Mobile ]
+        │
+        ▼
+   Orbit API v1
+        │
+        ▼
+ Docker Engine / Compose
+        │
+        ▼
+ Containers & Services</pre>
+        <p class="muted" style="margin:12px 0 0;font-size:.92rem">Panel webowy i API korzystają z tego samego zaplecza, więc klienci pracują na spójnych danych.</p>
+    </section>
+
+    <section id="dokumentacja">
+        <h2 class="section-title">Dokumentacja</h2>
+        <div style="display:flex;flex-direction:column;gap:10px">
+            <details>
+                <summary>1. Instalacja</summary>
+                <p class="muted" style="font-size:.92rem">Wymagany Docker z pluginem Compose. Sklonuj repozytorium i uruchom usługę poleceniem <code class="notranslate" translate="no">docker compose up -d --build</code>.</p>
+            </details>
+            <details>
+                <summary>2. Pierwsze uruchomienie</summary>
+                <p class="muted" style="font-size:.92rem">Panel działa domyślnie na porcie 5001. Otwórz adres serwera w przeglądarce i zaloguj się skonfigurowanym kontem.</p>
+            </details>
+            <details>
+                <summary>3. Konfiguracja <span class="notranslate" translate="no">.env</span></summary>
+                <pre class="code notranslate" translate="no" style="margin-top:12px">ORBIT_SECRET_KEY=zmien-na-losowy-sekret
+ORBIT_PORT=5001</pre>
+                <p class="muted" style="font-size:.92rem">Nie publikuj pliku <code class="notranslate" translate="no">.env</code> i nie udostępniaj Docker socketu poza zaufaną siecią.</p>
+            </details>
+            <details>
+                <summary>4. API</summary>
+                <p class="muted" style="font-size:.92rem">Prefiks <code class="notranslate" translate="no">/api/v1</code>, uwierzytelnianie tokenem <code class="notranslate" translate="no">Bearer</code> wygenerowanym w panelu.</p>
+                <pre class="code notranslate" translate="no">Authorization: Bearer &lt;TWÓJ_TOKEN&gt;
+
+GET  /api/v1/containers
+POST /api/v1/containers/&lt;id&gt;/start
+POST /api/v1/containers/&lt;id&gt;/stop
+POST /api/v1/containers/&lt;id&gt;/restart</pre>
+                <p class="muted" style="font-size:.92rem">Tokenów nie przechowuj w repozytorium ani w publicznych logach.</p>
+            </details>
+            <details>
+                <summary>5. Rozwiązywanie problemów</summary>
+                <ul class="muted" style="font-size:.92rem;padding-left:18px">
+                    <li>Sprawdź stan poleceniem <code class="notranslate" translate="no">docker compose ps</code> i <code class="notranslate" translate="no">docker compose logs -f</code>.</li>
+                    <li>Upewnij się, że kontener ma zamontowany Docker socket.</li>
+                    <li>Przy konflikcie portu zmień mapowanie w <code class="notranslate" translate="no">docker-compose.yml</code>, np. na <code class="notranslate" translate="no">5002:5001</code>.</li>
+                    <li>Po zmianie <code class="notranslate" translate="no">.env</code> uruchom <code class="notranslate" translate="no">docker compose up -d --force-recreate</code>.</li>
+                </ul>
+            </details>
         </div>
     </section>
 
-    <div class="orbit-grid">
-        <div class="orbit-stat"><strong class="notranslate" translate="no">Docker</strong><span>Kontenery, obrazy, sieci, volume i stacki <span class="notranslate" translate="no">Compose</span></span></div>
-        <div class="orbit-stat"><strong class="notranslate" translate="no">API v1</strong><span>Warstwa komunikacji dla desktopu i mobile</span></div>
-        <div class="orbit-stat"><strong class="notranslate" translate="no">with Orbit</strong><span>Wspólny backend dla narzędzi <span class="notranslate" translate="no">DevLabStudy</span></span></div>
-    </div>
-
-    <div class="orbit-layout">
-        <main>
-            <section class="orbit-card ob-fx">
-                <h2>Co daje <span class="notranslate" translate="no">Orbit</span>?</h2>
-                <p><strong class="notranslate" translate="no">Orbit</strong> porządkuje codzienne operacje na kontenerach i usługach, skupiając najważniejsze akcje w jednym widoku.</p>
-                <div class="orbit-feature-grid">
-                    <div class="orbit-feature"><strong>Kontenery</strong><span>Start, stop, restart, logi oraz podgląd portów.</span></div>
-                    <div class="orbit-feature"><strong>Obrazy</strong><span>Pobieranie, budowanie z <span class="notranslate" translate="no">Dockerfile</span> i czyszczenie.</span></div>
-                    <div class="orbit-feature"><strong>Stacki <span class="notranslate" translate="no">Compose</span></strong><span>Zarządzanie zestawami usług i ich stanem.</span></div>
-                    <div class="orbit-feature"><strong>Bezpieczne <span class="notranslate" translate="no">API</span></strong><span>Wersjonowane endpointy i tokeny <span class="notranslate" translate="no">Bearer</span>.</span></div>
-                </div>
-            </section>
-
-            <section class="orbit-card ob-fx">
-                <h2>Jak działa ekosystem</h2>
-                <div class="orbit-code notranslate" translate="no">[ Desktop / Mobile ]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Orbit API v1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼<br>&nbsp;&nbsp;Docker Engine / Compose<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼<br>&nbsp;&nbsp;Containers &amp; Services</div>
-                <p>Panel webowy i <span class="notranslate" translate="no">API</span> korzystają z tego samego zaplecza, dzięki czemu klienci zewnętrzni pracują na spójnych danych.</p>
-            </section>
-        </main>
-
-        <aside>
-            <section class="orbit-card ob-fx">
-                <h2>Szybki start</h2>
-                <p>Uruchom <span class="notranslate" translate="no">Orbit</span> lokalnie, skonfiguruj sekret i podłącz <span class="notranslate" translate="no">Docker socket</span>.</p>
-                <div class="ob-code-head"><span>// terminal</span><button type="button" class="ob-copy-btn" data-ob-copy="ob-quick-start">Kopiuj</button></div>
-                <div class="orbit-code notranslate" translate="no" id="ob-quick-start">git clone https://github.com/DevLabStudy/orbit.git<br>cd orbit<br>docker compose up -d --build</div>
-            </section>
-            <section class="orbit-card ob-fx">
-                <h2>Linki projektu</h2>
-                <div class="orbit-links">
-                    <a href="https://github.com/DevLabStudy/orbit" target="_blank" rel="noopener noreferrer"><span class="notranslate" translate="no">GitHub Orbit</span> <span>↗</span></a>
-                    <a href="https://github.com/DevLabStudy/HomelabControlCenter" target="_blank" rel="noopener noreferrer">Klient <span class="notranslate" translate="no">PC</span> <span>↗</span></a>
-                    <a href="{{ '/homelab-cc/' | relative_url }}"><span class="notranslate" translate="no">Homelab Control Center</span> <span>→</span></a>
-                    <a href="{{ '/polityka-prywatnosci/' | relative_url }}">Prywatność <span>→</span></a>
-                </div>
-            </section>
-            <div class="orbit-note"><strong class="notranslate" translate="no">Orbit</strong> jest rozwijany w ramach <span class="notranslate" translate="no">DevLabStudy</span>. Sugestie i błędy można zgłaszać w <span class="notranslate" translate="no">GitHub Issues</span>.</div>
-        </aside>
-    </div>
+    <section class="grid-2" style="align-items:start">
+        <div class="card">
+            <h3 style="margin:0 0 10px;font-size:1.02rem">Linki</h3>
+            <div class="list" style="border:0">
+                <div style="padding:10px 0"><a href="https://github.com/DevLabStudy/orbit" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Repozytorium Orbit ↗</a></div>
+                <div style="padding:10px 0"><a href="https://github.com/DevLabStudy/HomelabControlCenter" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Klient PC ↗</a></div>
+                <div style="padding:10px 0"><a href="{{ '/homelab-cc.html' | relative_url }}" style="color:var(--accent)">Homelab Control Center →</a></div>
+            </div>
+        </div>
+        <div class="card">
+            <p class="muted" style="margin:0;font-size:.92rem">Orbit rozwijany w ramach DevLabStudy. Zgłoszenia i propozycje przyjmujemy w GitHub Issues.</p>
+        </div>
+    </section>
 </div>
 
 <script>
-    (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hero = document.getElementById('obHero');
-        const cards = Array.from(document.querySelectorAll('.ob-fx, .orbit-stat'));
-
-        if (hero && !reduced) {
-            hero.addEventListener('pointermove', (e) => {
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--ob-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                hero.style.setProperty('--ob-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        }
-
-        cards.forEach((card) => {
-            if (reduced) return;
-            card.addEventListener('pointermove', (e) => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--ob-mx', (e.clientX - r.left) + 'px');
-                card.style.setProperty('--ob-my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
+    document.querySelectorAll('.copy').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const el = document.getElementById(btn.dataset.copy);
+            if (!el) return;
+            try { await navigator.clipboard.writeText(el.innerText); } catch (_) { }
+            const prev = btn.textContent;
+            btn.textContent = 'Skopiowano';
+            setTimeout(() => btn.textContent = prev, 1400);
         });
-
-        document.querySelectorAll('[data-ob-copy]').forEach((btn) => {
-            btn.addEventListener('click', async () => {
-                const targetId = btn.getAttribute('data-ob-copy');
-                const target = targetId ? document.getElementById(targetId) : null;
-                if (!target) return;
-                const txt = (target.innerText || target.textContent || '').replace(/\n\n+/g, '\n');
-                const done = () => {
-                    const prev = btn.textContent;
-                    btn.textContent = 'SKOPIOWANO ✓';
-                    btn.classList.add('is-copied');
-                    setTimeout(() => {
-                        btn.textContent = prev;
-                        btn.classList.remove('is-copied');
-                    }, 1500);
-                };
-                try {
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        await navigator.clipboard.writeText(txt);
-                    }
-                    done();
-                } catch (_) {
-                    done();
-                }
-            });
-        });
-    })();
+    });
 </script>

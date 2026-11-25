@@ -1,607 +1,93 @@
 ---
 layout: default
-title: Benchmarks & Baza Testów | DevLabStudy
-url: /benchmarks
+title: Benchmarki
+permalink: /benchmarks.html
 ---
 
-<style>
-    :root {
-        --bm-mx: 50%;
-        --bm-my: 35%;
-        --bm-glow-1: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --bm-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --bm-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow notranslate" translate="no">HARDWARE LAB</p>
+        <h1>Benchmarki</h1>
+        <p>Wydajność, temperatury, pobór mocy i wyniki w grach oraz zadaniach użytkowych. Wybierz zestaw, aby przejść do raportu.</p>
+    </header>
 
-    /* BANER HERO BENCHMARKS */
-    .bm-hero {
-        position: relative;
-        overflow: hidden;
-        border-radius: 18px;
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        background: radial-gradient(520px circle at var(--bm-mx) var(--bm-my), var(--bm-glow-1), transparent 65%), var(--card-bg);
-        padding: 28px 32px;
-        margin-bottom: 20px;
-        display: grid;
-        grid-template-columns: minmax(0, 1.35fr) auto;
-        gap: 24px;
-        align-items: center;
-        box-shadow: var(--card-shadow);
-    }
+    {% assign pcs = site.data.komputery %}
+    {% assign phones = site.data.telefony %}
 
-    .bm-hero-left, .bm-hero-stats {
-        position: relative;
-        z-index: 2;
-    }
-
-    .bm-kicker {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        letter-spacing: 0.8px;
-        text-transform: uppercase;
-        color: var(--accent-primary);
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .bm-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .bm-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.9rem, 4.4vw, 3.1rem);
-        font-weight: 900;
-        letter-spacing: -0.025em;
-        line-height: 1.06;
-        margin: 10px 0;
-        color: var(--text-main);
-    }
-
-        .bm-title span {
-            color: var(--accent-primary);
-        }
-
-    .bm-lead {
-        margin: 0;
-        color: var(--text-muted);
-        font-size: 0.96rem;
-        line-height: 1.65;
-        max-width: 62ch;
-    }
-
-    .bm-hero-stats {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(120px, 1fr));
-        gap: 12px;
-    }
-
-    .bm-stat-pill {
-        background: var(--bm-well);
-        border: 1px solid var(--border-strong);
-        border-radius: 14px;
-        padding: 14px 16px;
-        text-align: left;
-    }
-
-        .bm-stat-pill .num {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.75rem;
-            font-weight: 900;
-            line-height: 1;
-            color: var(--accent-primary);
-        }
-
-        .bm-stat-pill.sec .num {
-            color: var(--accent-secondary);
-        }
-
-        .bm-stat-pill .lbl {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            font-weight: 800;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            margin-top: 6px;
-            letter-spacing: 0.5px;
-        }
-
-    /* PASEK FILTRÓW I WYSZUKIWARKI */
-    .bm-toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 13px 18px;
-        margin-bottom: 28px;
-        border-radius: 14px;
-        background: var(--bm-well);
-        border: 1px solid var(--border);
-    }
-
-    .bm-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .bm-tab {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-        padding: 8px 14px;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        background: var(--card-bg);
-        color: var(--text-muted);
-        cursor: pointer;
-        transition: color 0.16s var(--bm-ease), border-color 0.16s var(--bm-ease), background-color 0.16s var(--bm-ease);
-    }
-
-        .bm-tab:hover {
-            border-color: var(--accent-primary);
-            color: var(--text-main);
-        }
-
-        .bm-tab.is-active {
-            background: var(--accent-primary);
-            border-color: var(--accent-primary);
-            color: #ffffff;
-        }
-
-    .bm-search-box {
-        position: relative;
-        min-width: 240px;
-        flex: 0 1 320px;
-    }
-
-        .bm-search-box input {
-            width: 100%;
-            padding: 9px 14px 9px 32px;
-            border-radius: 10px;
-            border: 1px solid var(--border-strong);
-            background: var(--card-bg);
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            outline: none;
-            transition: border-color 0.16s var(--bm-ease);
-        }
-
-            .bm-search-box input:focus {
-                border-color: var(--accent-primary);
-            }
-
-        .bm-search-box span {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 900;
-            color: var(--accent-primary);
-            pointer-events: none;
-        }
-
-    /* SEKCJE KATEGORII */
-    .category-section {
-        margin-bottom: 36px;
-    }
-
-        .category-section[hidden] {
-            display: none;
-        }
-
-    .category-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.86rem;
-        color: var(--accent-primary);
-        text-transform: uppercase;
-        margin-bottom: 16px;
-        font-weight: 800;
-        letter-spacing: 0.8px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-        .category-title.sec {
-            color: var(--accent-secondary);
-        }
-
-        .category-title::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
-
-    .devices-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 18px;
-    }
-
-    /* KARTA URZĄDZENIA — SPLIT-RAIL + SPOTLIGHT */
-    .device-card {
-        position: relative;
-        overflow: hidden;
-        display: grid;
-        grid-template-columns: 4px minmax(0, 1fr);
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        box-shadow: var(--card-shadow);
-        transition: transform 0.18s var(--bm-ease), border-color 0.18s var(--bm-ease), box-shadow 0.18s var(--bm-ease);
-    }
-
-        .device-card[hidden] {
-            display: none;
-        }
-
-        .device-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(260px circle at var(--bm-mx) var(--bm-my), var(--bm-glow-1), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--bm-ease);
-            pointer-events: none;
-        }
-
-        .device-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-primary);
-            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
-        }
-
-            .device-card:hover::after {
-                opacity: 1;
-            }
-
-    .device-rail {
-        background: var(--accent-primary);
-    }
-
-        .device-rail.mobile-rail {
-            background: var(--accent-secondary);
-        }
-
-    .device-body {
-        position: relative;
-        z-index: 2;
-        padding: 20px 22px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 14px;
-    }
-
-    .device-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 10px;
-    }
-
-    .device-name {
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 800;
-        color: var(--text-main);
-        font-size: 1.12rem;
-        line-height: 1.25;
-    }
-
-    .status-tag {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.68rem;
-        font-weight: 800;
-        padding: 4px 9px;
-        border-radius: 6px;
-        white-space: nowrap;
-        color: var(--accent-secondary);
-        background: color-mix(in srgb, var(--accent-secondary) 12%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-secondary) 28%, transparent);
-    }
-
-        .status-tag.mobile {
-            color: var(--accent-primary);
-            background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
-            border-color: color-mix(in srgb, var(--accent-primary) 28%, transparent);
-        }
-
-    .device-spec {
-        color: var(--text-muted);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        line-height: 1.6;
-        margin: 0;
-        padding: 10px 12px;
-        border-radius: 10px;
-        background: var(--bm-well);
-        border: 1px solid var(--border);
-    }
-
-    .btn-open-test {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        background: var(--accent-primary);
-        color: #ffffff;
-        padding: 10px 16px;
-        border-radius: 10px;
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 800;
-        font-size: 0.74rem;
-        letter-spacing: 0.4px;
-        text-transform: uppercase;
-        text-decoration: none;
-        text-align: center;
-        transition: transform 0.16s var(--bm-ease), opacity 0.16s var(--bm-ease);
-    }
-
-        .btn-open-test:hover {
-            color: #ffffff;
-            transform: translateY(-2px);
-            opacity: 0.94;
-        }
-
-    .bm-empty-msg {
-        display: none;
-        padding: 26px;
-        border-radius: 14px;
-        border: 1px dashed var(--border-strong);
-        background: var(--bm-well);
-        text-align: center;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.82rem;
-        color: var(--text-muted);
-        margin-bottom: 20px;
-    }
-
-        .bm-empty-msg.is-shown {
-            display: block;
-        }
-
-    @media (max-width: 860px) {
-        .bm-hero {
-            grid-template-columns: 1fr;
-            padding: 20px 18px;
-            border-radius: 14px;
-        }
-
-        .bm-search-box {
-            flex: 1 1 100%;
-            min-width: 0;
-        }
-
-        .devices-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<section class="bm-hero" id="bmHero">
-    <div class="bm-hero-left">
-        <span class="bm-kicker"><span class="bm-dot" aria-hidden="true"></span> <span class="notranslate" translate="no">HARDWARE LAB // BENCHMARKS</span></span>
-        <h1 class="bm-title notranslate" translate="no">BENCH<span>MARKS</span></h1>
-        <p class="bm-lead">
-            Zestawienie testów wydajności, temperatur, poboru mocy oraz wyników w grach i zadaniach użytkowych. Wybierz platformę, aby przejść do szczegółowego raportu.
-        </p>
-    </div>
-
-    <div class="bm-hero-stats">
-        <div class="bm-stat-pill">
-            <div class="num notranslate" id="statPcCount">1</div>
-            <div class="lbl">Zestawy PC</div>
+    <div class="filters">
+        <div class="chips" id="chips">
+            <button type="button" class="chip is-active" data-type="all">Wszystkie</button>
+            <button type="button" class="chip" data-type="pc">Komputery</button>
+            <button type="button" class="chip" data-type="mobile">Telefony</button>
         </div>
-        <div class="bm-stat-pill sec">
-            <div class="num notranslate" id="statPhoneCount">1</div>
-            <div class="lbl">Smartfony</div>
+        <label class="search"><input type="search" id="q" placeholder="Szukaj modelu, CPU, GPU…" aria-label="Szukaj"></label>
+    </div>
+
+    <section data-section="pc">
+        <h2 class="section-title">Komputery</h2>
+        <div class="list">
+            {% if pcs %}
+            {% for pc in pcs %}
+            <a href="{{ pc.url | relative_url }}" data-type="pc" data-text="{{ pc.title | downcase }} {{ pc.totalCost }}">
+                <div><b class="notranslate" translate="no">{{ pc.title }}</b><small>Koszt całkowity: <span class="notranslate" translate="no">{{ pc.totalCost }} PLN</span></small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            {% endfor %}
+            {% else %}
+            <a href="{{ '/testy/komputery/pc-1-ryzen-rx570/' | relative_url }}" data-type="pc" data-text="pc #1 budget 1080p ryzen 5 1600af rx 570 4gb 16gb ddr4">
+                <div><b class="notranslate" translate="no">PC #1: Budget 1080p</b><small class="notranslate" translate="no">Ryzen 5 1600AF · RX 570 4GB · 16GB DDR4</small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            {% endif %}
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- FILTRY I WYSZUKIWARKA -->
-<div class="bm-toolbar">
-    <div class="bm-tabs" role="tablist" aria-label="Filtr kategorii testów">
-        <button type="button" class="bm-tab is-active" data-filter="all">Wszystkie</button>
-        <button type="button" class="bm-tab" data-filter="pc">Komputery PC</button>
-        <button type="button" class="bm-tab" data-filter="mobile">Telefony &amp; Mobile</button>
-    </div>
+    <section data-section="mobile">
+        <h2 class="section-title">Telefony</h2>
+        <div class="list">
+            {% if phones %}
+            {% for phone in phones %}
+            {% assign phone_path = '/testy/telefony/' | append: phone.id | append: '/' %}
+            <a href="{{ phone_path | relative_url }}" data-type="mobile" data-text="{{ phone.title | downcase }} {{ phone.cpu | downcase }} {{ phone.ram | downcase }} {{ phone.os | downcase }}">
+                <div><b class="notranslate" translate="no">{{ phone.title }}</b><small class="notranslate" translate="no">{{ phone.cpu }} · {{ phone.ram }} RAM · {{ phone.os }}</small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            {% endfor %}
+            {% else %}
+            <a href="{{ '/testy/telefony/moto-g35-5g/' | relative_url }}" data-type="mobile" data-text="moto g35 5g unisoc t760 mali-g57 8 gb ram android 16">
+                <div><b class="notranslate" translate="no">Moto G35 5G</b><small class="notranslate" translate="no">Unisoc T760 · Mali-G57 · 8 GB RAM · Android 16</small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            {% endif %}
+        </div>
+    </section>
 
-    <div class="bm-search-box">
-        <span>/</span>
-        <input type="search" id="bmSearchInput" placeholder="Szukaj modelu, CPU, GPU..." aria-label="Szukaj w bazie testów">
-    </div>
-</div>
-
-<div class="bm-empty-msg" id="bmEmptyMsg">
-    // Brak raportów spełniających kryteria wyszukiwania.
-</div>
-
-<!-- KATEGORIA 1: KOMPUTERY PC -->
-<div class="category-section" data-section="pc">
-    <div class="category-title">// 1. KOMPUTERY PC &amp; ZESTAWY CUSTOM</div>
-    <div class="devices-grid">
-
-        {% if site.data.komputery %}
-        {% for pc in site.data.komputery %}
-        <article class="device-card" data-type="pc" data-search="{{ pc.title | downcase }} {{ pc.totalCost }}">
-            <div class="device-rail" aria-hidden="true"></div>
-            <div class="device-body">
-                <div>
-                    <div class="device-head">
-                        <span class="device-name notranslate" translate="no">{{ pc.title }}</span>
-                        <span class="status-tag">[ZAKOŃCZONY]</span>
-                    </div>
-                    <p class="device-spec">
-                        Koszt całkowity: <strong class="notranslate" translate="no">{{ pc.totalCost }} PLN</strong>
-                    </p>
-                </div>
-                <a href="{{ pc.url | relative_url }}" class="btn-open-test">
-                    Otwórz Raport Z Testów PC →
-                </a>
-            </div>
-        </article>
-        {% endfor %}
-        {% else %}
-        <article class="device-card" data-type="pc" data-search="pc #1 budget 1080p ryzen 5 1600af rx 570 4gb 16gb ddr4">
-            <div class="device-rail" aria-hidden="true"></div>
-            <div class="device-body">
-                <div>
-                    <div class="device-head">
-                        <span class="device-name notranslate" translate="no">PC #1: BUDGET 1080P</span>
-                        <span class="status-tag">[ZAKOŃCZONY]</span>
-                    </div>
-                    <p class="device-spec notranslate" translate="no">
-                        Ryzen 5 1600AF | RX 570 4GB | 16GB DDR4
-                    </p>
-                </div>
-                <a href="{{ '/testy/komputery/pc-1-ryzen-rx570/' | relative_url }}" class="btn-open-test">
-                    Otwórz Raport Z Testów PC #1 →
-                </a>
-            </div>
-        </article>
-        {% endif %}
-
-    </div>
-</div>
-
-<!-- KATEGORIA 2: TELEFONY & MOBILE -->
-<div class="category-section" data-section="mobile">
-    <div class="category-title sec">// 2. TELEFONY &amp; URZĄDZENIA MOBILNE</div>
-    <div class="devices-grid">
-
-        {% if site.data.telefony %}
-        {% for phone in site.data.telefony %}
-        <article class="device-card" data-type="mobile" data-search="{{ phone.title | downcase }} {{ phone.cpu | downcase }} {{ phone.ram | downcase }} {{ phone.os | downcase }}">
-            <div class="device-rail mobile-rail" aria-hidden="true"></div>
-            <div class="device-body">
-                <div>
-                    <div class="device-head">
-                        <span class="device-name notranslate" translate="no">{{ phone.title }}</span>
-                        <span class="status-tag mobile">[PRZETESTOWANY]</span>
-                    </div>
-                    <p class="device-spec notranslate" translate="no">
-                        {{ phone.cpu }} | {{ phone.ram }} RAM | {{ phone.os }}
-                    </p>
-                </div>
-                {% assign phone_path = '/testy/telefony/' | append: phone.id | append: '/' %}
-                <a href="{{ phone_path | relative_url }}" class="btn-open-test">
-                    Otwórz Raport Z Testów Telefonu →
-                </a>
-            </div>
-        </article>
-        {% endfor %}
-        {% else %}
-        <article class="device-card" data-type="mobile" data-search="moto g35 5g unisoc t760 mali-g57 8 gb ram android 16">
-            <div class="device-rail mobile-rail" aria-hidden="true"></div>
-            <div class="device-body">
-                <div>
-                    <div class="device-head">
-                        <span class="device-name notranslate" translate="no">MOTO G35 5G</span>
-                        <span class="status-tag mobile">[PRZETESTOWANY]</span>
-                    </div>
-                    <p class="device-spec notranslate" translate="no">
-                        Unisoc T760 | Mali-G57 | 8 GB RAM | Android 16
-                    </p>
-                </div>
-                <a href="{{ '/testy/telefony/moto-g35-5g/' | relative_url }}" class="btn-open-test">
-                    Otwórz Raport Z Testów Telefonu →
-                </a>
-            </div>
-        </article>
-        {% endif %}
-
-    </div>
+    <p class="empty" id="empty">Brak raportów spełniających kryteria.</p>
 </div>
 
 <script>
     (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const cards = Array.from(document.querySelectorAll('.device-card'));
-        const sections = Array.from(document.querySelectorAll('.category-section'));
-        const tabs = Array.from(document.querySelectorAll('.bm-tab'));
-        const searchInput = document.getElementById('bmSearchInput');
-        const emptyMsg = document.getElementById('bmEmptyMsg');
-        const hero = document.getElementById('bmHero');
-
-        const pcStat = document.getElementById('statPcCount');
-        const mobStat = document.getElementById('statPhoneCount');
-        if (pcStat) pcStat.textContent = String(cards.filter((c) => c.dataset.type === 'pc').length);
-        if (mobStat) mobStat.textContent = String(cards.filter((c) => c.dataset.type === 'mobile').length);
-
-        if (hero && !reduced) {
-            hero.addEventListener('pointermove', (e) => {
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--bm-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                hero.style.setProperty('--bm-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        }
-
-        cards.forEach((card) => {
-            if (reduced) return;
-            card.addEventListener('pointermove', (e) => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--bm-mx', (e.clientX - r.left) + 'px');
-                card.style.setProperty('--bm-my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
-        });
-
-        let activeType = 'all';
-        function applyFilters() {
-            const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-            let visibleTotal = 0;
-
-            cards.forEach((card) => {
-                const matchType = activeType === 'all' || card.dataset.type === activeType;
-                const hay = (card.dataset.search || card.textContent || '').toLowerCase();
-                const matchQuery = !q || hay.includes(q);
-                const show = matchType && matchQuery;
-                card.hidden = !show;
-                if (show) visibleTotal++;
+        const chips = [...document.querySelectorAll('#chips .chip')];
+        const rows = [...document.querySelectorAll('[data-type]')];
+        const sections = [...document.querySelectorAll('[data-section]')];
+        const q = document.getElementById('q');
+        const empty = document.getElementById('empty');
+        let type = 'all';
+        function apply() {
+            const term = q.value.trim().toLowerCase();
+            rows.forEach(r => {
+                const ok = (type === 'all' || r.dataset.type === type) && (!term || r.dataset.text.includes(term));
+                r.hidden = !ok;
             });
-
-            sections.forEach((sec) => {
-                const anyVisible = Array.from(sec.querySelectorAll('.device-card')).some((c) => !c.hidden);
-                sec.hidden = !anyVisible;
-            });
-
-            if (emptyMsg) emptyMsg.classList.toggle('is-shown', visibleTotal === 0);
+            sections.forEach(s => s.hidden = ![...s.querySelectorAll('[data-type]')].some(r => !r.hidden));
+            empty.classList.toggle('show', rows.every(r => r.hidden));
         }
-
-        tabs.forEach((tab) => {
-            tab.addEventListener('click', () => {
-                tabs.forEach((t) => t.classList.remove('is-active'));
-                tab.classList.add('is-active');
-                activeType = tab.dataset.filter || 'all';
-                applyFilters();
-            });
-        });
-
-        if (searchInput) {
-            searchInput.addEventListener('input', applyFilters);
-        }
+        chips.forEach(ch => ch.addEventListener('click', () => {
+            chips.forEach(c => c.classList.remove('is-active'));
+            ch.classList.add('is-active');
+            type = ch.dataset.type;
+            apply();
+        }));
+        q.addEventListener('input', apply);
     })();
 </script>

@@ -1,9 +1,8 @@
 ---
 layout: default
-title: "Tobiasz Kajzer — Administracja Sieci, Programowanie & Twórca DevLabStudy"
-description: "Tobiasz Kajzer (Cieszyn) — uczeń technikum informatycznego przygotowujący się do kwalifikacji INF.02, administrator domowego klastra Proxmox VE, programista Rust i C#/.NET, twórca DevLabStudy oraz PC HUB."
-author: "Tobiasz Kajzer"
-permalink: /tobiasz/
+title: Tobiasz Kajzer
+description: "Tobiasz Kajzer (Cieszyn) — administrator domowego klastra Proxmox VE, programista Rust i C#/.NET, twórca DevLabStudy."
+permalink: /tobiasz.html
 ---
 
 <script type="application/ld+json">
@@ -16,476 +15,69 @@ permalink: /tobiasz/
         "name": "Tobiasz Kajzer",
         "alternateName": "DevLabStudy",
         "url": "https://www.devlabstudy.ovh/tobiasz/",
-        "homeLocation": {
-          "@type": "Place",
-          "name": "Cieszyn, Polska"
-        },
+        "homeLocation": { "@type": "Place", "name": "Cieszyn, Polska" },
         "jobTitle": "Założyciel DevLabStudy / Uczeń Technikum Informatycznego",
-        "knowsAbout": [
-          "Administracja sieciami komputerowymi",
-          "MikroTik RouterOS",
-          "Cisco IOS",
-          "Proxmox VE",
-          "Linux System Administration",
-          "Rust Programming",
-          "C# / WPF",
-          "Cyberbezpieczeństwo",
-          "Modelowanie 3D Autodesk"
-        ],
-        "hasCredential": [
-          {
-            "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "Certyfikat",
-            "name": "Certyfikat Cyberbezpieczeństwa Securitum"
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "Certyfikat",
-            "name": "Certyfikat Modelowania 3D Autodesk"
-          }
-        ]
+        "knowsAbout": ["Administracja sieciami komputerowymi", "MikroTik RouterOS", "Cisco IOS", "Proxmox VE", "Linux", "Rust", "C# / WPF", "Cyberbezpieczeństwo", "Modelowanie 3D"]
       }
     }
 </script>
 
-<style>
-    :root {
-        --tk-mx: 50%;
-        --tk-my: 30%;
-        --tk-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --tk-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --tk-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .profile-page {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 10px 8px 32px;
-        box-sizing: border-box;
-        width: 100%;
-    }
-
-    .profile-hero {
-        position: relative;
-        overflow: hidden;
-        background: radial-gradient(520px circle at var(--tk-mx) var(--tk-my), var(--tk-glow), transparent 65%), var(--card-bg);
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        padding: 30px 34px;
-        margin-bottom: 20px;
-        box-shadow: var(--card-shadow);
-    }
-
-    .profile-hero-inner {
-        position: relative;
-        z-index: 2;
-    }
-
-    .profile-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
-        padding: 4px 11px;
-        border-radius: 999px;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        margin-bottom: 12px;
-    }
-
-    .tk-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .profile-hero h1 {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.85rem, 4.2vw, 2.8rem);
-        font-weight: 900;
-        color: var(--text-main);
-        margin: 0 0 12px 0;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
-    }
-
-        .profile-hero h1 span {
-            color: var(--accent-primary);
-        }
-
-    .profile-lead {
-        color: var(--text-muted);
-        font-size: 0.98rem;
-        line-height: 1.7;
-        margin: 0 0 18px 0;
-        max-width: 75ch;
-    }
-
-        .profile-lead strong {
-            color: var(--text-main);
-        }
-
-    .profile-meta-bar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
-    }
-
-    .profile-meta-pill {
-        background: var(--tk-well);
-        border: 1px solid var(--border-strong);
-        color: var(--text-main);
-        padding: 6px 12px;
-        border-radius: 9px;
-        font-weight: 700;
-    }
-
-    .profile-grid {
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 18px;
-        margin-bottom: 20px;
-        align-items: start;
-    }
-
-    .profile-card {
-        position: relative;
-        overflow: hidden;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 16px;
-        padding: 24px 28px;
-        box-shadow: var(--card-shadow);
-        min-width: 0;
-        transition: border-color 0.18s var(--tk-ease), box-shadow 0.18s var(--tk-ease);
-    }
-
-        .profile-card.is-secondary {
-            border-left-color: var(--accent-secondary);
-        }
-
-        .profile-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(300px circle at var(--tk-mx) var(--tk-my), var(--tk-glow), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--tk-ease);
-            pointer-events: none;
-        }
-
-        .profile-card:hover {
-            border-color: color-mix(in srgb, var(--accent-primary) 42%, var(--border));
-            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
-        }
-
-            .profile-card:hover::after {
-                opacity: 1;
-            }
-
-        .profile-card > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        .profile-card h2 {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: var(--text-main);
-            margin: 0 0 14px 0;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .profile-card p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            line-height: 1.7;
-            margin: 0 0 12px 0;
-        }
-
-            .profile-card p:last-child {
-                margin-bottom: 0;
-            }
-
-            .profile-card p strong {
-                color: var(--text-main);
-            }
-
-    .skill-group {
-        margin-bottom: 18px;
-    }
-
-        .skill-group:last-child {
-            margin-bottom: 0;
-        }
-
-    .skill-group-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        margin-bottom: 9px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
-    }
-
-    .skill-tag {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.73rem;
-        font-weight: 700;
-        color: var(--text-main);
-        background: var(--tk-well);
-        border: 1px solid var(--border-strong);
-        padding: 5px 11px;
-        border-radius: 8px;
-        transition: border-color 0.16s var(--tk-ease), color 0.16s var(--tk-ease);
-    }
-
-        .skill-tag:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-    .cert-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .cert-item {
-        padding: 12px 14px;
-        background: var(--tk-well);
-        border: 1px solid var(--border);
-        border-left: 3px solid var(--accent-primary);
-        border-radius: 12px;
-        transition: border-color 0.16s var(--tk-ease);
-    }
-
-        .cert-item:nth-child(2) {
-            border-left-color: var(--accent-secondary);
-        }
-
-        .cert-item:hover {
-            border-color: var(--accent-primary);
-        }
-
-        .cert-item strong {
-            display: block;
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.88rem;
-            margin-bottom: 4px;
-        }
-
-        .cert-item span {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            display: block;
-        }
-
-    .profile-links-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 12px;
-    }
-
-    .profile-link-btn {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 13px 16px;
-        background: var(--card-bg);
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 12px;
-        color: var(--text-main);
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
-        font-weight: 800;
-        text-decoration: none;
-        box-shadow: var(--card-shadow);
-        transition: transform 0.16s var(--tk-ease), border-color 0.16s var(--tk-ease), color 0.16s var(--tk-ease);
-    }
-
-        .profile-link-btn:nth-child(even) {
-            border-left-color: var(--accent-secondary);
-        }
-
-        .profile-link-btn:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-    @media (max-width: 820px) {
-        .profile-page {
-            padding: 6px 2px 20px;
-        }
-
-        .profile-hero {
-            padding: 20px 18px;
-            border-radius: 14px;
-        }
-
-        .profile-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .profile-card {
-            padding: 18px 16px;
-            border-radius: 14px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<div class="profile-page">
-    <header class="profile-hero" id="tkHero">
-        <div class="profile-hero-inner">
-            <span class="profile-kicker"><span class="tk-dot" aria-hidden="true"></span> // Profil Techniczny &amp; O Mnie</span>
-            <h1 class="notranslate" translate="no">Tobiasz <span>Kajzer</span></h1>
-            <p class="profile-lead">
-                Administracja sieciami, systemy <span class="notranslate" translate="no">Linux</span> oraz niskopoziomowe programowanie. Założyciel <strong class="notranslate" translate="no">DevLabStudy</strong> oraz inicjatywy sprzętowej <strong class="notranslate" translate="no">PC HUB</strong>. Buduję i automatyzuję domową infrastrukturę serwerową od warstwy fizycznej (<span class="notranslate" translate="no">RACK 10"/19"</span>) po własne narzędzia w <span class="notranslate" translate="no">Rust</span> i <span class="notranslate" translate="no">C#</span>.
-            </p>
-            <div class="profile-meta-bar">
-                <span class="profile-meta-pill">Lokalizacja: <span class="notranslate" translate="no">Cieszyn, Polska</span></span>
-                <span class="profile-meta-pill">Kierunek: Technik Informatyk (w trakcie nauki — kwalifikacja <span class="notranslate" translate="no">INF.02</span>)</span>
-                <span class="profile-meta-pill">Obszar: <span class="notranslate" translate="no">Homelab &amp; Open-Source</span></span>
-            </div>
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow">PROFIL TECHNICZNY</p>
+        <h1>Tobiasz Kajzer</h1>
+        <p>Administracja sieciami, systemy Linux i niskopoziomowe programowanie. Założyciel <span class="notranslate" translate="no">DevLabStudy</span> oraz inicjatywy sprzętowej <span class="notranslate" translate="no">PC HUB</span>. Buduję i automatyzuję domową infrastrukturę od warstwy fizycznej (RACK 10"/19") po własne narzędzia w Rust i C#.</p>
+        <div class="chips" style="margin-top:6px">
+            <span class="tag">Cieszyn, Polska</span>
+            <span class="tag">Technik Informatyk · INF.02 w trakcie</span>
+            <span class="tag">Homelab &amp; open-source</span>
         </div>
     </header>
 
-    <div class="profile-grid">
-        <section class="profile-card tk-fx">
-            <h2>// Podejście i praktyka</h2>
-            <p>
-                Naukę opieram na praktycznym wdrażaniu rozwiązań od podstaw. Utrzymuję własne środowiska labowe i testowe — od routingu brzegowego na <span class="notranslate" translate="no">MikroTik RouterOS</span> i segmentacji <span class="notranslate" translate="no">VLAN</span> na przełącznikach <span class="notranslate" translate="no">Cisco</span>, po wielowęzłowe klastry wirtualizacji <span class="notranslate" translate="no">Proxmox VE</span>.
-            </p>
-            <p>
-                Równolegle tworzę własne narzędzia dla administratorów: parsery języków dziedzinowych (<strong class="notranslate" translate="no">Pulse Lang</strong>) i narzędzia dyskowe <span class="notranslate" translate="no">CLI</span> (<strong class="notranslate" translate="no">DiskScript</strong>) w języku <span class="notranslate" translate="no">Rust</span>, aplikacje desktopowe <span class="notranslate" translate="no">WPF</span> do zarządzania infrastrukturą (<strong class="notranslate" translate="no">Homelab Control Center</strong>), webowe panele dla <span class="notranslate" translate="no">Dockera</span> (<strong class="notranslate" translate="no">Orbit</strong>) oraz aplikacje na zegarki <span class="notranslate" translate="no">Garmin</span> w <span class="notranslate" translate="no">Monkey C</span>.
-            </p>
-            <p>
-                Poza serwerownią składam, optymalizuję i testuję zestawy komputerowe (<span class="notranslate" translate="no">PC HUB</span>), gram w szachy turniejowe oraz trenuję siatkówkę i biegi górskie.
-            </p>
-        </section>
-
-        <aside class="profile-card is-secondary tk-fx">
-            <h2>// Certyfikaty i ścieżka nauki</h2>
-            <ul class="cert-list">
-                <li class="cert-item">
-                    <strong class="notranslate" translate="no">Securitum — Cyberbezpieczeństwo</strong>
-                    <span>Ukończone szkolenie i certyfikat z bezpieczeństwa systemów i sieci</span>
-                </li>
-                <li class="cert-item">
-                    <strong class="notranslate" translate="no">Autodesk — Modelowanie 3D</strong>
-                    <span>Certyfikat z zakresu projektowania <span class="notranslate" translate="no">CAD</span> i modelowania <span class="notranslate" translate="no">3D</span></span>
-                </li>
-                <li class="cert-item">
-                    <strong>Kwalifikacje Zawodowe <span class="notranslate" translate="no">IT</span> (w trakcie)</strong>
-                    <span>Obecnie przygotowuję się do egzaminu zawodowego <span class="notranslate" translate="no">INF.02</span></span>
-                </li>
-            </ul>
-        </aside>
-    </div>
-
-    <section class="profile-card tk-fx" style="margin-bottom: 20px;">
-        <h2>// Stos technologiczny</h2>
-        <div class="skill-group">
-            <div class="skill-group-title">Sieci i infrastruktura</div>
-            <div class="skill-tags">
-                <span class="skill-tag notranslate" translate="no">MikroTik RouterOS</span>
-                <span class="skill-tag notranslate" translate="no">Cisco IOS</span>
-                <span class="skill-tag notranslate" translate="no">VLAN / 802.1Q</span>
-                <span class="skill-tag notranslate" translate="no">NAT / Firewall</span>
-                <span class="skill-tag notranslate" translate="no">Kea DHCP &amp; BIND9</span>
-                <span class="skill-tag notranslate" translate="no">Pi-hole + Unbound</span>
-                <span class="skill-tag notranslate" translate="no">Cloudflare</span>
-            </div>
+    <section class="grid-2" style="align-items:start">
+        <div class="card">
+            <h2 class="section-title">Podejście i praktyka</h2>
+            <p class="muted" style="font-size:.94rem">Naukę opieram na praktycznym wdrażaniu rozwiązań od podstaw. Utrzymuję własne środowiska labowe: od routingu na <span class="notranslate" translate="no">MikroTik RouterOS</span> i segmentacji <span class="notranslate" translate="no">VLAN</span> na przełącznikach <span class="notranslate" translate="no">Cisco</span>, po wielowęzłowe klastry <span class="notranslate" translate="no">Proxmox VE</span>.</p>
+            <p class="muted" style="font-size:.94rem">Tworzę narzędzia dla administratorów: <span class="notranslate" translate="no">Pulse Lang</span> i <span class="notranslate" translate="no">DiskScript</span> w Rust, aplikację <span class="notranslate" translate="no">WPF</span> <span class="notranslate" translate="no">Homelab Control Center</span>, panel dla Dockera (<span class="notranslate" translate="no">Orbit</span>) oraz aplikacje na zegarki Garmin w Monkey C.</p>
+            <p class="muted" style="font-size:.94rem;margin-bottom:0">Poza serwerownią składam i testuję zestawy komputerowe (<span class="notranslate" translate="no">PC HUB</span>), gram w szachy turniejowe i trenuję siatkówkę oraz biegi górskie.</p>
         </div>
-        <div class="skill-group">
-            <div class="skill-group-title">Wirtualizacja i systemy operacyjne</div>
-            <div class="skill-tags">
-                <span class="skill-tag notranslate" translate="no">Proxmox VE</span>
-                <span class="skill-tag notranslate" translate="no">Docker &amp; Compose</span>
-                <span class="skill-tag notranslate" translate="no">LXC Containers</span>
-                <span class="skill-tag notranslate" translate="no">Debian / Ubuntu</span>
-                <span class="skill-tag notranslate" translate="no">Windows Server</span>
-                <span class="skill-tag notranslate" translate="no">ZFS / RAID</span>
-            </div>
-        </div>
-        <div class="skill-group">
-            <div class="skill-group-title">Programowanie i narzędzia</div>
-            <div class="skill-tags">
-                <span class="skill-tag notranslate" translate="no">Rust</span>
-                <span class="skill-tag notranslate" translate="no">C# / WPF (.NET)</span>
-                <span class="skill-tag notranslate" translate="no">Python</span>
-                <span class="skill-tag notranslate" translate="no">Bash Scripting</span>
-                <span class="skill-tag notranslate" translate="no">Monkey C (Garmin IQ)</span>
-                <span class="skill-tag notranslate" translate="no">HTML / CSS / Jekyll</span>
-                <span class="skill-tag notranslate" translate="no">Git &amp; GitHub Actions</span>
+
+        <div class="card">
+            <h2 class="section-title">Certyfikaty i ścieżka nauki</h2>
+            <div class="list" style="border:0">
+                <div style="padding:12px 0"><div><b class="notranslate" translate="no">Securitum — Cyberbezpieczeństwo</b><small>Szkolenie i certyfikat z bezpieczeństwa systemów i sieci</small></div></div>
+                <div style="padding:12px 0"><div><b class="notranslate" translate="no">Autodesk — Modelowanie 3D</b><small>Certyfikat z projektowania CAD i modelowania 3D</small></div></div>
+                <div style="padding:12px 0"><div><b>Kwalifikacje zawodowe IT (w trakcie)</b><small>Przygotowanie do egzaminu zawodowego INF.02</small></div></div>
             </div>
         </div>
     </section>
 
     <section>
-        <div class="profile-links-grid">
-            <a href="{{ '/devlabstudy/' | relative_url }}" class="profile-link-btn">O projekcie <span class="notranslate" translate="no">DevLabStudy</span> <span>→</span></a>
-            <a href="{{ '/kontakt' | relative_url }}" class="profile-link-btn">Kontakt bezpośredni <span>→</span></a>
+        <h2 class="section-title">Stos technologiczny</h2>
+        <div class="card" style="display:flex;flex-direction:column;gap:18px">
+            <div>
+                <p class="muted" style="margin:0 0 8px;font-size:.8rem;font-family:'JetBrains Mono',monospace">Sieci i infrastruktura</p>
+                <div class="chips notranslate" translate="no">
+                    <span class="tag">MikroTik RouterOS</span><span class="tag">Cisco IOS</span><span class="tag">VLAN / 802.1Q</span><span class="tag">NAT / Firewall</span><span class="tag">Kea DHCP &amp; BIND9</span><span class="tag">Pi-hole + Unbound</span><span class="tag">Cloudflare</span>
+                </div>
+            </div>
+            <div>
+                <p class="muted" style="margin:0 0 8px;font-size:.8rem;font-family:'JetBrains Mono',monospace">Wirtualizacja i systemy</p>
+                <div class="chips notranslate" translate="no">
+                    <span class="tag">Proxmox VE</span><span class="tag">Docker &amp; Compose</span><span class="tag">LXC</span><span class="tag">Debian / Ubuntu</span><span class="tag">Windows Server</span><span class="tag">ZFS / RAID</span>
+                </div>
+            </div>
+            <div>
+                <p class="muted" style="margin:0 0 8px;font-size:.8rem;font-family:'JetBrains Mono',monospace">Programowanie i narzędzia</p>
+                <div class="chips notranslate" translate="no">
+                    <span class="tag">Rust</span><span class="tag">C# / WPF (.NET)</span><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">Monkey C</span><span class="tag">HTML / CSS / Jekyll</span><span class="tag">Git &amp; GitHub Actions</span>
+                </div>
+            </div>
         </div>
     </section>
+
+    <section class="grid-2">
+        <a href="{{ '/devlabstudy.html' | relative_url }}" class="card"><b class="notranslate" translate="no">O projekcie DevLabStudy →</b></a>
+        <a href="{{ '/kontakt.html' | relative_url }}" class="card"><b>Kontakt bezpośredni →</b></a>
+    </section>
 </div>
-
-<script>
-    (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hero = document.getElementById('tkHero');
-        const cards = Array.from(document.querySelectorAll('.tk-fx'));
-
-        if (hero && !reduced) {
-            hero.addEventListener('pointermove', (e) => {
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--tk-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                hero.style.setProperty('--tk-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        }
-
-        cards.forEach((card) => {
-            if (reduced) return;
-            card.addEventListener('pointermove', (e) => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--tk-mx', (e.clientX - r.left) + 'px');
-                card.style.setProperty('--tk-my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
-        });
-    })();
-</script>
