@@ -13,8 +13,7 @@
     <meta property="og:image" content="{{ '/assets/images/social-preview.webp' | absolute_url }}">
     <meta property="og:type" content="website">
 
-    <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M20 16V48M20 16H30A16 16 0 0 1 30 48H20' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M38 16V48H50' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='51' cy='13' r='5' fill='%23facc15'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -172,10 +171,6 @@
                         transform: scaleX(1);
                     }
 
-                .nav-btn::before {
-                    content: "";
-                }
-
         /* ===== MENU ROZWIJANE ===== */
         .nav-group {
             position: relative;
@@ -247,10 +242,6 @@
                 transition-delay: .18s;
             }
 
-            .nav-group.open .nav-menu a:nth-child(7) {
-                transition-delay: .21s;
-            }
-
         .nav-menu a:hover {
             background: color-mix(in srgb, var(--accent) 10%, transparent);
             transform: translateX(3px);
@@ -307,6 +298,7 @@
             max-width: var(--content-w);
             margin: 0 auto;
             padding: 48px 24px 72px;
+            animation: rise .6s var(--ease) both;
         }
 
         /* ===== STOPKA ===== */
@@ -424,29 +416,22 @@
             right: 20px;
             bottom: 20px;
             z-index: 90;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #15803d;
-            color: #fff;
+            width: 52px;
+            height: 52px;
+            padding: 0;
+            margin: 0;
             border: 0;
+            border-radius: 50%;
+            background-color: #15803d;
+            color: #fff;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            line-height: 0;
             box-shadow: 0 8px 20px -8px rgba(21, 128, 61, .6);
             transition: transform .25s var(--ease);
         }
-
-            .wa::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                border-radius: 50%;
-                border: 2px solid #15803d;
-                animation: ping 2.6s ease-out infinite;
-                pointer-events: none;
-            }
 
             .wa:hover {
                 transform: scale(1.08);
@@ -457,15 +442,16 @@
             }
 
             .wa svg {
-                width: 22px;
-                height: 22px;
-                fill: currentColor;
+                width: 24px;
+                height: 24px;
+                fill: #fff;
+                display: block;
             }
 
         .wa-panel {
             position: fixed;
             right: 20px;
-            bottom: 80px;
+            bottom: 84px;
             z-index: 90;
             width: min(300px, calc(100vw - 40px));
             background: var(--surface);
@@ -561,6 +547,59 @@
                 border-color: transparent;
             }
 
+        /* ===== LIGHTBOX (powiększanie zdjęć) ===== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            background: rgba(0, 0, 0, .85);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .25s ease, visibility .25s;
+            cursor: zoom-out;
+        }
+
+            .lightbox.open {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .lightbox img {
+                max-width: 100%;
+                max-height: 100%;
+                border-radius: 10px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+                transform: scale(.96);
+                transition: transform .3s var(--ease);
+            }
+
+            .lightbox.open img {
+                transform: scale(1);
+            }
+
+        .lightbox-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, .3);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, .4);
+            color: #fff;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .prose img {
+            cursor: zoom-in;
+        }
+
         /* ===== ANIMACJE ===== */
         @keyframes dropIn {
             from {
@@ -584,22 +623,6 @@
                 opacity: 1;
                 transform: none;
             }
-        }
-
-        @keyframes ping {
-            0% {
-                transform: scale(1);
-                opacity: .6;
-            }
-
-            100% {
-                transform: scale(1.6);
-                opacity: 0;
-            }
-        }
-
-        main {
-            animation: rise .6s var(--ease) both;
         }
 
         /* ===== RESPONSYWNOŚĆ ===== */
@@ -704,7 +727,7 @@
             </a>
 
             <nav class="nav" aria-label="Główna nawigacja">
-                <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page" {% endif %}>Start</a>
+                <a href="{{ '/' | relative_url }}" {% if page.url= ='/' %}aria-current="page" {% endif %}>Start</a>
                 <a href="{{ '/poradniki.html' | relative_url }}" {% if page.url contains 'poradniki' %}aria-current="page" {% endif %}>Poradniki</a>
                 <a href="{{ '/blog.html' | relative_url }}" {% if page.url contains 'blog' %}aria-current="page" {% endif %}>Blog</a>
                 <a href="{{ '/homelab.html' | relative_url }}" {% if page.url contains 'homelab' %}aria-current="page" {% endif %}>Homelab</a>
@@ -714,9 +737,7 @@
                     <div class="nav-menu">
                         <a href="{{ '/pulse.html' | relative_url }}">Pulse Lang<small>Reguły plików w Rust</small></a>
                         <a href="{{ '/dinstall.html' | relative_url }}">dinstall<small>Wdrożenia Debian i PVE</small></a>
-                        <a href="{{ '/script.html' | relative_url }}">Script<small>Skrypty i automatyzacja</small></a>
                         <a href="{{ '/orbit.html' | relative_url }}">Orbit<small>Panel i benchmarki</small></a>
-                        <a href="{{ '/webcraft.html' | relative_url }}">WebCraft<small>Strony WWW</small></a>
                         <a href="{{ '/apps.html' | relative_url }}">Aplikacje<small>Wszystkie narzędzia</small></a>
                         <a href="{{ '/benchmarks.html' | relative_url }}">Benchmarki<small>Wyniki testów sprzętu</small></a>
                     </div>
@@ -771,7 +792,7 @@
                         <li><a href="{{ '/pulse.html' | relative_url }}">Pulse Lang</a></li>
                         <li><a href="{{ '/dinstall.html' | relative_url }}">dinstall</a></li>
                         <li><a href="{{ '/orbit.html' | relative_url }}">Orbit</a></li>
-                        <li><a href="{{ '/webcraft.html' | relative_url }}">WebCraft</a></li>
+                        <li><a href="{{ '/apps.html' | relative_url }}">Wszystkie aplikacje</a></li>
                     </ul>
                 </div>
                 <div>
@@ -818,6 +839,11 @@
         </div>
     </div>
 
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd grafiki">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Zamknij podgląd">×</button>
+        <img id="lightboxImg" alt="">
+    </div>
+
     <script>
         (function () {
             const root = document.documentElement;
@@ -860,6 +886,7 @@
                 if (e.key === 'Escape') {
                     topbar.classList.remove('open');
                     document.querySelectorAll('[data-dd]').forEach(x => x.classList.remove('open'));
+                    lightboxClose();
                 }
             });
 
@@ -881,6 +908,21 @@
             document.getElementById('ckAll').addEventListener('click', () => save('all'));
             document.getElementById('ckNone').addEventListener('click', () => save('necessary'));
             document.getElementById('cookieOpen').addEventListener('click', e => { e.preventDefault(); ck.classList.add('show'); });
+
+            /* lightbox: powiększanie zdjęć w treści poradników */
+            const lb = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lightboxImg');
+            function lightboxClose() { lb.classList.remove('open'); }
+            document.querySelectorAll('.prose img').forEach(img => {
+                img.addEventListener('click', e => {
+                    e.preventDefault();
+                    lbImg.src = img.currentSrc || img.src;
+                    lbImg.alt = img.alt || '';
+                    lb.classList.add('open');
+                });
+            });
+            lb.addEventListener('click', e => { if (e.target !== lbImg) lightboxClose(); });
+            document.getElementById('lightboxClose').addEventListener('click', lightboxClose);
 
             /* wejście elementów przy przewijaniu (klasa .rv) */
             if (!reduced && 'IntersectionObserver' in window) {
