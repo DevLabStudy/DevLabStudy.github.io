@@ -1,38 +1,82 @@
 ﻿---
 layout: default
+title: Poradniki i instrukcje PDF
+permalink: /poradniki.html
+description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki w formacie PDF."
 ---
 
 <div class="page">
-    <nav class="crumbs" aria-label="Ścieżka">
-        <ol>
-            <li><a href="{{ '/' | relative_url }}">Start</a></li>
-            <li><a href="{{ '/poradniki.html' | relative_url }}">Poradniki</a></li>
-            <li aria-current="page">{{ page.title | truncate: 50 }}</li>
-        </ol>
-    </nav>
-
     <header class="page-head">
-        <span class="tag notranslate" translate="no">{{ page.category | default: 'PORADNIK' | upcase }}</span>
-        <h1>{{ page.title }}</h1>
-        {% if page.description %}<p>{{ page.description }}</p>{% endif %}
-        <div class="chips" style="align-items:center">
-            <span class="status notranslate" translate="no">{{ page.date | date: "%d.%m.%Y" }}</span>
-            {% if page.pdf_url %}
-            <a class="btn primary sm" href="{{ page.pdf_url | relative_url }}" download>Pobierz PDF ↓</a>
-            {% endif %}
-        </div>
-        {% if page.tags and page.tags.size > 0 %}
-        <div class="chips">
-            {% for t in page.tags %}<span class="tag notranslate" translate="no">#{{ t }}</span>{% endfor %}
-        </div>
-        {% endif %}
+        <p class="eyebrow">BAZA WIEDZY</p>
+        <h1>Poradniki i instrukcje</h1>
+        <p>Praktyczne rozwiązania problemów sieciowych i homelabowych. Każdy poradnik ma wersję krok po kroku i PDF.</p>
     </header>
 
-    <article class="card prose">
-        {{ content }}
-    </article>
+    {% assign guides = site.poradniki | sort: "date" | reverse %}
 
-    <nav class="chips" aria-label="Powrót">
-        <a class="btn" href="{{ '/poradniki.html' | relative_url }}">← Wszystkie poradniki</a>
-    </nav>
+    {% assign cats = "" | split: "" %}
+    {% for g in guides %}
+    {% assign c = g.category | default: "PORADNIK" | strip | upcase %}
+    {% assign cats = cats | push: c %}
+    {% endfor %}
+    {% assign cats = cats | uniq | sort %}
+
+    <div class="filters">
+        <div class="chips" id="chips">
+            <button type="button" class="chip is-active" data-cat="all">Wszystkie ({{ guides | size }})</button>
+            {% for c in cats %}
+            <button type="button" class="chip notranslate" translate="no" data-cat="{{ c | downcase }}">{{ c }}</button>
+            {% endfor %}
+        </div>
+        <label class="search">
+            <input type="search" id="q" placeholder="Szukaj problemu…" aria-label="Szukaj poradnika">
+        </label>
+    </div>
+
+    <div class="list" id="list">
+        {% for g in guides %}
+        <a href="{{ g.url | relative_url }}"
+           data-cat="{{ g.category | default: 'PORADNIK' | strip | downcase }}"
+           data-text="{{ g.title | downcase }} {{ g.description | downcase }} {{ g.tags | join: ' ' | downcase }}">
+            <div>
+                <b>{{ g.title }}</b>
+                <small>{{ g.description }}</small>
+                <div style="margin-top:8px">
+                    <span class="tag notranslate" translate="no">{{ g.category | default: 'PORADNIK' | upcase }}</span>
+                </div>
+            </div>
+            <span class="mono muted notranslate" translate="no">PDF →</span>
+        </a>
+        {% endfor %}
+    </div>
+    <p class="empty" id="empty">Brak poradników spełniających kryteria.</p>
 </div>
+
+<script>
+    (function () {
+        const chips = [...document.querySelectorAll('#chips .chip')];
+        const rows = [...document.querySelectorAll('#list > a')];
+        const q = document.getElementById('q');
+        const empty = document.getElementById('empty');
+        let cat = 'all';
+
+        function apply() {
+            const term = q.value.trim().toLowerCase();
+            let shown = 0;
+            rows.forEach(r => {
+                const ok = (cat === 'all' || r.dataset.cat === cat) && (!term || r.dataset.text.includes(term));
+                r.hidden = !ok;
+                if (ok) shown++;
+            });
+            empty.classList.toggle('show', shown === 0);
+        }
+
+        chips.forEach(ch => ch.addEventListener('click', () => {
+            chips.forEach(c => c.classList.remove('is-active'));
+            ch.classList.add('is-active');
+            cat = ch.dataset.cat;
+            apply();
+        }));
+        q.addEventListener('input', apply);
+    })();
+</script>
