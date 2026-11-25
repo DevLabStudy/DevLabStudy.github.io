@@ -6,366 +6,374 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 ---
 
 <style>
-    .intro {
+    .hp-hero {
         display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
         gap: 48px;
-        align-items: end;
-        padding: 16px 0 8px;
-    }
-
-        .intro .kicker {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: .74rem;
-            color: var(--muted);
-            margin: 0 0 18px;
-            letter-spacing: .04em;
-        }
-
-        .intro h1 {
-            margin: 0 0 20px;
-            font-size: clamp(2.4rem, 6vw, 4rem);
-            line-height: 1;
-            letter-spacing: -.045em;
-            font-weight: 700;
-        }
-
-            .intro h1 span {
-                color: var(--accent);
-            }
-
-        .intro p {
-            margin: 0 0 28px;
-            color: var(--muted);
-            font-size: 1.05rem;
-            max-width: 52ch;
-        }
-
-        .intro .actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-    /* panel statusu zamiast efektów */
-    .status-panel {
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: var(--surface);
-        padding: 6px 0;
-    }
-
-        .status-panel .srow {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 20px;
-            font-size: .92rem;
-            border-top: 1px solid var(--line);
-        }
-
-            .status-panel .srow:first-child {
-                border-top: 0;
-            }
-
-            .status-panel .srow span:last-child {
-                font-family: 'JetBrains Mono', monospace;
-                font-size: .76rem;
-                color: var(--muted);
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-            }
-
-    .dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--accent);
-        display: inline-block;
-    }
-
-    .stats {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0;
-        margin-top: 56px;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-    }
-
-        .stats div {
-            padding: 22px 0;
-        }
-
-            .stats div + div {
-                padding-left: 24px;
-                border-left: 1px solid var(--line);
-            }
-
-        .stats b {
-            display: block;
-            font-size: 1.8rem;
-            font-weight: 600;
-            letter-spacing: -.03em;
-        }
-
-        .stats small {
-            color: var(--muted);
-            font-size: .82rem;
-        }
-
-    .head-line {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 16px;
-        flex-wrap: wrap;
-        margin: 64px 0 14px;
-    }
-
-        .head-line h2 {
-            margin: 0;
-            font-size: 1.3rem;
-            font-weight: 600;
-            letter-spacing: -.02em;
-        }
-
-        .head-line a {
-            color: var(--accent);
-            font-size: .92rem;
-        }
-
-    .projects {
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        overflow: hidden;
-        background: var(--surface);
-    }
-
-        .projects a {
-            display: grid;
-            grid-template-columns: 90px 1fr auto;
-            gap: 20px;
-            align-items: center;
-            padding: 18px 22px;
-            border-top: 1px solid var(--line);
-            transition: background .2s;
-        }
-
-            .projects a:first-child {
-                border-top: 0;
-            }
-
-            .projects a:hover {
-                background: color-mix(in srgb, var(--accent) 5%, transparent);
-            }
-
-        .projects .tag-col {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: .72rem;
-            color: var(--accent);
-        }
-
-        .projects b {
-            font-weight: 600;
-            display: block;
-        }
-
-        .projects small {
-            color: var(--muted);
-            font-size: .88rem;
-        }
-
-        .projects .arr {
-            color: var(--muted);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-    .posts {
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        overflow: hidden;
-        background: var(--surface);
-    }
-
-        .posts a {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 16px 22px;
-            border-top: 1px solid var(--line);
-            transition: background .2s;
-        }
-
-            .posts a:first-child {
-                border-top: 0;
-            }
-
-            .posts a:hover {
-                background: color-mix(in srgb, var(--accent) 5%, transparent);
-            }
-
-        .posts time {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: .8rem;
-            color: var(--muted);
-            white-space: nowrap;
-        }
-
-    .closing {
-        margin-top: 64px;
-        padding: 28px 0 0;
-        border-top: 1px solid var(--line);
-        display: flex;
-        justify-content: space-between;
         align-items: center;
-        gap: 20px;
+        padding: 24px 0 8px;
+    }
+
+    .hp-kicker {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .74rem;
+        color: var(--muted);
+        margin: 0 0 18px;
+        letter-spacing: .04em;
+    }
+
+    .hp-hero h1 {
+        margin: 0 0 22px;
+        font-size: clamp(2.5rem, 6vw, 4.2rem);
+        line-height: .98;
+        letter-spacing: -.05em;
+        font-weight: 700;
+    }
+
+        .hp-hero h1 span {
+            color: var(--accent);
+        }
+
+    .hp-hero p {
+        margin: 0 0 30px;
+        color: var(--muted);
+        font-size: 1.08rem;
+        max-width: 50ch;
+    }
+
+    .hp-actions {
+        display: flex;
+        gap: 10px;
         flex-wrap: wrap;
     }
 
-        .closing h2 {
-            margin: 0 0 4px;
-            font-size: 1.2rem;
-            font-weight: 600;
-        }
-
-        .closing p {
-            margin: 0;
-            color: var(--muted);
-        }
-
-    .btn-line {
-        padding: 10px 16px;
+    .hp-btn {
+        padding: 11px 18px;
         border-radius: 10px;
         border: 1px solid var(--line);
-        font-size: .9rem;
         background: var(--surface);
-        transition: border-color .2s;
+        font-size: .92rem;
+        transition: border-color .2s, transform .2s;
     }
 
-        .btn-line:hover {
+        .hp-btn:hover {
             border-color: var(--accent);
+            transform: translateY(-1px);
         }
 
-        .btn-line.primary {
+        .hp-btn.primary {
             background: var(--accent);
             color: var(--accent-ink);
             border-color: transparent;
         }
 
-    @media (max-width: 860px) {
-        .intro {
+    /* panel z parametrami środowiska */
+    .hp-facts {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .hp-facts-head {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--line);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .72rem;
+        color: var(--muted);
+        letter-spacing: .04em;
+    }
+
+    .hp-fact {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 16px 20px;
+        border-top: 1px solid var(--line);
+    }
+
+        .hp-fact:first-of-type {
+            border-top: 0;
+        }
+
+        .hp-fact span {
+            color: var(--muted);
+            font-size: .92rem;
+        }
+
+        .hp-fact b {
+            font-weight: 600;
+            font-size: .95rem;
+            text-align: right;
+        }
+
+    /* siatka obszarów */
+    .hp-section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin: 72px 0 20px;
+    }
+
+        .hp-section-head h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -.025em;
+        }
+
+        .hp-section-head a {
+            color: var(--accent);
+            font-size: .92rem;
+        }
+
+    .hp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .hp-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 24px;
+        min-height: 190px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        transition: border-color .2s, transform .25s;
+    }
+
+        .hp-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .hp-card .ico {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--accent) 14%, transparent);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        .hp-card h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -.01em;
+        }
+
+        .hp-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .92rem;
+            line-height: 1.55;
+        }
+
+        .hp-card .go {
+            margin-top: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        .hp-card:hover .go {
+            color: var(--accent);
+        }
+
+    /* wyróżniony wpis */
+    .hp-feature {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 24px;
+        align-items: center;
+        padding: 28px 30px;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+    }
+
+        .hp-feature .tagline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .72rem;
+            color: var(--accent);
+            margin: 0 0 8px;
+        }
+
+        .hp-feature h3 {
+            margin: 0 0 8px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: -.02em;
+        }
+
+        .hp-feature p {
+            margin: 0;
+            color: var(--muted);
+            max-width: 60ch;
+        }
+
+        .hp-feature time {
+            display: block;
+            margin-top: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .76rem;
+            color: var(--muted);
+        }
+
+    .hp-closing {
+        margin-top: 72px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+        .hp-closing h2 {
+            margin: 0 0 4px;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .hp-closing p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+    @media (max-width: 960px) {
+        .hp-hero {
             grid-template-columns: 1fr;
             gap: 32px;
         }
 
-        .stats {
-            grid-template-columns: repeat(2, 1fr);
+        .hp-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 620px) {
+        .hp-grid {
+            grid-template-columns: 1fr;
         }
 
-            .stats div:nth-child(3) {
-                border-left: 0;
-                padding-left: 0;
-            }
-
-            .stats div:nth-child(n+3) {
-                border-top: 1px solid var(--line);
-            }
-
-        .projects a {
-            grid-template-columns: 1fr auto;
-        }
-
-        .projects .tag-col {
-            display: none;
+        .hp-feature {
+            grid-template-columns: 1fr;
         }
     }
 </style>
 
-<section class="intro">
+<section class="hp-hero">
     <div>
-        <p class="kicker notranslate" translate="no">DEVLABSTUDY · CIESZYN</p>
+        <p class="hp-kicker notranslate" translate="no">DEVLABSTUDY · CIESZYN</p>
         <h1>Homelab, sieci<br>i narzędzia <span>w Rust</span></h1>
         <p>Wdrożenia Proxmox VE, segmentacja VLAN na MikroTiku i Cisco oraz własne narzędzia CLI. Wszystko sprawdzone na działającym sprzęcie.</p>
-        <div class="actions">
-            <a class="btn-line primary" href="{{ '/poradniki.html' | relative_url }}">Poradniki</a>
-            <a class="btn-line" href="{{ '/homelab.html' | relative_url }}">Inwentarz homelabu</a>
+        <div class="hp-actions">
+            <a class="hp-btn primary" href="{{ '/poradniki.html' | relative_url }}">Poradniki</a>
+            <a class="hp-btn" href="{{ '/homelab.html' | relative_url }}">Inwentarz homelabu</a>
         </div>
     </div>
 
-    <div class="status-panel">
-        <div class="srow"><span>Klaster Proxmox VE</span><span><i class="dot"></i> działa</span></div>
-        <div class="srow"><span>Segmentacja VLAN</span><span><i class="dot"></i> Main / IoT / Guest</span></div>
-        <div class="srow"><span>Router MikroTik hEX gr3</span><span><i class="dot"></i> brama</span></div>
-        <div class="srow"><span>Projekty w Rust</span><span><i class="dot"></i> aktywne</span></div>
-    </div>
+    <aside class="hp-facts" aria-label="Środowisko">
+        <div class="hp-facts-head">// ŚRODOWISKO</div>
+        <div class="hp-fact"><span>Wirtualizacja</span><b>Proxmox VE · 3 węzły</b></div>
+        <div class="hp-fact"><span>Szafy</span><b>RACK 19" + 10"</b></div>
+        <div class="hp-fact"><span>Sieć</span><b>MikroTik · Cisco · VLAN</b></div>
+        <div class="hp-fact"><span>Narzędzia</span><b>Rust · CLI</b></div>
+        <div class="hp-fact"><span>YouTube</span><b class="notranslate" translate="no">{{ site.youtube.subscribers_fallback | default: 45 }}+ subskrybentów</b></div>
+    </aside>
 </section>
 
-<div class="stats">
-    <div><b class="notranslate" translate="no">{{ site.youtube.subscribers_fallback | default: 45 }}+</b><small>subskrybentów YouTube</small></div>
-    <div><b>3</b><small>węzły Proxmox VE</small></div>
-    <div><b>4</b><small>narzędzia CLI w Rust</small></div>
-    <div><b>VLAN</b><small>segmentacja ruchu</small></div>
-</div>
-
-<div class="head-line">
-    <h2>Projekty</h2>
+<div class="hp-section-head">
+    <h2>Obszary</h2>
     <a href="{{ '/apps.html' | relative_url }}">Wszystkie aplikacje →</a>
 </div>
 
-<div class="projects">
-    <a href="{{ '/homelab.html' | relative_url }}">
-        <span class="tag-col">INFRA</span>
-        <div><b>Homelab i sieć</b><small>MikroTik, Cisco, Lanberg PoE+ i trzy węzły Proxmox VE.</small></div>
-        <span class="arr">→</span>
+<div class="hp-grid">
+    <a class="hp-card" href="{{ '/homelab.html' | relative_url }}">
+        <span class="ico">NET</span>
+        <h3>Homelab i sieć</h3>
+        <p>Brama MikroTik, switch PoE+ i segmentacja VLAN. Inwentarz wszystkich węzłów.</p>
+        <span class="go">Zobacz inwentarz →</span>
     </a>
-    <a href="{{ '/pulse.html' | relative_url }}">
-        <span class="tag-col">RUST</span>
-        <div><b>Pulse Lang</b><small>Język reguł do sortowania plików: lekser, parser AST i silnik.</small></div>
-        <span class="arr">→</span>
+
+    <a class="hp-card" href="{{ '/pulse.html' | relative_url }}">
+        <span class="ico">RS</span>
+        <h3>Pulse Lang</h3>
+        <p>Język reguł do sortowania plików, z własnym leksrem, parserem AST i silnikiem.</p>
+        <span class="go">Dokumentacja →</span>
     </a>
-    <a href="{{ '/dinstall.html' | relative_url }}">
-        <span class="tag-col">CLI</span>
-        <div><b>dinstall</b><small>Instalacja pakietów i zestawów na Debianie, Fedorze, Archu i openSUSE.</small></div>
-        <span class="arr">→</span>
+
+    <a class="hp-card" href="{{ '/dinstall.html' | relative_url }}">
+        <span class="ico">CLI</span>
+        <h3>dinstall</h3>
+        <p>Instalacja pakietów i zestawów na Debianie, Fedorze, Archu i openSUSE.</p>
+        <span class="go">Instalacja →</span>
     </a>
-    <a href="{{ '/orbit.html' | relative_url }}">
-        <span class="tag-col">DOCKER</span>
-        <div><b>Orbit Control</b><small>Panel webowy i API do kontenerów, obrazów i stacków Compose.</small></div>
-        <span class="arr">→</span>
+
+    <a class="hp-card" href="{{ '/orbit.html' | relative_url }}">
+        <span class="ico">DK</span>
+        <h3>Orbit Control</h3>
+        <p>Panel webowy i API do zarządzania kontenerami, obrazami i stackami Compose.</p>
+        <span class="go">Dokumentacja →</span>
     </a>
-    <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer">
-        <span class="tag-col">STORAGE</span>
-        <div><b class="notranslate" translate="no">DiskScript</b><small>Inspekcja dysków i automatyzacja pamięci masowej w Linuksie.</small></div>
-        <span class="arr">↗</span>
+
+    <a class="hp-card" href="{{ '/webcraft.html' | relative_url }}">
+        <span class="ico">WEB</span>
+        <h3>WebCraft</h3>
+        <p>Strony i aplikacje webowe nastawione na wydajność, SEO i czytelny interfejs.</p>
+        <span class="go">Oferta →</span>
+    </a>
+
+    <a class="hp-card" href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer">
+        <span class="ico">IO</span>
+        <h3 class="notranslate" translate="no">DiskScript</h3>
+        <p>Inspekcja dysków i automatyzacja pamięci masowej w Linuksie.</p>
+        <span class="go">Repozytorium ↗</span>
     </a>
 </div>
 
-<div class="head-line">
-    <h2>Najnowsze wpisy</h2>
+<div class="hp-section-head">
+    <h2>Najnowszy wpis</h2>
     <a href="{{ '/blog.html' | relative_url }}">Cały blog →</a>
 </div>
 
-<div class="posts">
-    {% assign recent = site.posts | sort: 'date' | reverse | limit: 3 %}
-    {% for post in recent %}
-    <a href="{{ post.url | relative_url }}">
-        <span>{{ post.title }}</span>
-        <time class="notranslate" translate="no">{{ post.date | date: "%d.%m.%Y" }}</time>
-    </a>
-    {% else %}
-    <div style="padding:16px 22px;color:var(--muted)">Wpisy pojawią się tutaj po publikacji.</div>
-    {% endfor %}
-</div>
+{% assign latest = site.posts | sort: 'date' | reverse | first %}
+{% if latest %}
+<a class="hp-feature" href="{{ latest.url | relative_url }}">
+    <div>
+        <p class="tagline notranslate" translate="no">{{ latest.category | default: 'LOG' | upcase }}</p>
+        <h3>{{ latest.title }}</h3>
+        <p>{{ latest.description | default: latest.excerpt | strip_html | truncate: 160 }}</p>
+        <time class="notranslate" translate="no">{{ latest.date | date: "%d.%m.%Y" }}</time>
+    </div>
+    <span class="hp-btn" style="white-space:nowrap">Czytaj →</span>
+</a>
+{% else %}
+<p style="color:var(--muted)">Wpisy pojawią się tutaj po publikacji.</p>
+{% endif %}
 
-<section class="closing">
+<section class="hp-closing">
     <div>
         <h2>Współpraca i testy sprzętu</h2>
         <p>Weryfikacja w działającym środowisku RACK, Proxmox VE i sieciach VLAN.</p>
     </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn-line primary" href="{{ '/sponsors.html' | relative_url }}">Zostań partnerem</a>
-        <a class="btn-line" href="{{ '/kontakt.html' | relative_url }}">Kontakt</a>
+    <div class="hp-actions">
+        <a class="hp-btn primary" href="{{ '/sponsors.html' | relative_url }}">Zostań partnerem</a>
+        <a class="hp-btn" href="{{ '/kontakt.html' | relative_url }}">Kontakt</a>
     </div>
 </section>
