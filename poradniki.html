@@ -12,57 +12,76 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
         <p>Praktyczne rozwiązania problemów sieciowych i homelabowych. Każdy poradnik ma wersję krok po kroku i PDF.</p>
     </header>
 
-    {% assign guides = site.poradniki | sort: "date" | reverse %}
-    {% assign cats = guides | map: "category" | compact | map: "upcase" | uniq | sort %}
-
     <div class="filters">
-        <div class="chips" id="chips">
-            <button type="button" class="chip is-active" data-cat="all">Wszystkie ({{ guides | size }})</button>
-            {% for c in cats %}<button type="button" class="chip notranslate" translate="no" data-cat="{{ c | downcase }}">{{ c }}</button>{% endfor %}
-        </div>
+        <div class="chips" id="chips" role="group" aria-label="Kategorie poradników"></div>
         <label class="search">
             <input type="search" id="q" placeholder="Szukaj problemu…" aria-label="Szukaj poradnika">
         </label>
     </div>
 
     <div class="list" id="list">
+        {% assign guides = site.poradniki | sort: "date" | reverse %}
         {% for g in guides %}
-        <a href="{{ g.url | relative_url }}" data-cat="{{ g.category | default: 'poradnik' | downcase }}" data-text="{{ g.title | downcase }} {{ g.description | downcase }} {{ g.tags | join: ' ' | downcase }}">
+        <a href="{{ g.url | relative_url }}"
+           data-cat="{{ g.category | default: 'PORADNIK' | strip | upcase }}"
+           data-text="{{ g.title | downcase }} {{ g.description | default: '' | downcase }}{% if g.tags %} {{ g.tags | join: ' ' | downcase }}{% endif %}">
             <div>
                 <b>{{ g.title }}</b>
                 <small>{{ g.description }}</small>
-                <div style="margin-top:8px"><span class="tag notranslate" translate="no">{{ g.category | default: 'PORADNIK' | upcase }}</span></div>
+                <div style="margin-top:8px">
+                    <span class="tag notranslate" translate="no">{{ g.category | default: 'PORADNIK' | strip | upcase }}</span>
+                </div>
             </div>
             <span class="mono muted notranslate" translate="no">PDF →</span>
         </a>
         {% endfor %}
     </div>
+
     <p class="empty" id="empty">Brak poradników spełniających kryteria.</p>
 </div>
 
 <script>
     (function () {
-        const chips = [...document.querySelectorAll('#chips .chip')];
-        const rows = [...document.querySelectorAll('#list > a')];
+        const list = document.getElementById('list');
+        const rows = Array.from(list.querySelectorAll('a'));
+        const chipsBox = document.getElementById('chips');
         const q = document.getElementById('q');
         const empty = document.getElementById('empty');
-        let cat = 'all';
+        let cat = 'ALL';
+
+        const counts = {};
+        rows.forEach(r => { const c = r.dataset.cat; counts[c] = (counts[c] || 0) + 1; });
+        const cats = Object.keys(counts).sort();
+
+        function chip(label, value, count) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip' + (value === cat ? ' is-active' : '');
+            b.dataset.cat = value;
+            b.textContent = label + ' (' + count + ')';
+            b.addEventListener('click', () => {
+                cat = value;
+                chipsBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('is-active', c.dataset.cat === cat));
+                apply();
+            });
+            return b;
+        }
+
+        chipsBox.appendChild(chip('Wszystkie', 'ALL', rows.length));
+        cats.forEach(c => chipsBox.appendChild(chip(c, c, counts[c])));
+
         function apply() {
             const term = q.value.trim().toLowerCase();
             let shown = 0;
             rows.forEach(r => {
-                const ok = (cat === 'all' || r.dataset.cat === cat) && (!term || r.dataset.text.includes(term));
+                const ok = (cat === 'ALL' || r.dataset.cat === cat) && (!term || r.dataset.text.includes(term));
                 r.hidden = !ok;
                 if (ok) shown++;
             });
             empty.classList.toggle('show', shown === 0);
         }
-        chips.forEach(ch => ch.addEventListener('click', () => {
-            chips.forEach(c => c.classList.remove('is-active'));
-            ch.classList.add('is-active');
-            cat = ch.dataset.cat;
-            apply();
-        }));
+
         q.addEventListener('input', apply);
+        apply();
     })();
 </script>
