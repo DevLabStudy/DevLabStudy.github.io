@@ -2,1127 +2,197 @@
 layout: default
 ---
 
-<style>
-    :root {
-        --ps-mx: 50%;
-        --ps-my: 20%;
-        --ps-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --ps-glow-sec: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
-        --ps-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --ps-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    /* ── BREADCRUMB ── */
-    .post-breadcrumb {
-        max-width: 1360px;
-        margin: 14px auto 0 auto;
-        padding: 0 20px;
-        box-sizing: border-box;
-    }
-
-        .post-breadcrumb ol {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 4px;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            color: var(--text-muted);
-        }
-
-        .post-breadcrumb li + li::before {
-            content: '→';
-            margin-right: 4px;
-            color: var(--accent-primary);
-            opacity: 0.65;
-        }
-
-        .post-breadcrumb a {
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: color 0.16s var(--ps-ease);
-        }
-
-            .post-breadcrumb a:hover,
-            .post-breadcrumb a:focus-visible {
-                color: var(--accent-primary);
-            }
-
-        .post-breadcrumb [aria-current="page"] {
-            color: var(--accent-primary);
-            font-weight: 700;
-            max-width: 28ch;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-    /* ── GŁÓWNY KONTENER POSTU ── */
-    .post-container {
-        max-width: 1360px;
-        margin: 18px auto 60px auto;
-        padding: 0 20px;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 310px;
-        gap: 28px;
-        align-items: start;
-        box-sizing: border-box;
-    }
-
-    .article-wrapper-card {
-        position: relative;
-        overflow: hidden;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        padding: 32px 36px;
-        min-width: 0;
-        box-shadow: var(--card-shadow);
-    }
-
-        .article-wrapper-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(440px circle at var(--ps-mx) var(--ps-my), var(--ps-glow), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--ps-ease);
-            pointer-events: none;
-        }
-
-        .article-wrapper-card:hover::after {
-            opacity: 1;
-        }
-
-        .article-wrapper-card > * {
-            position: relative;
-            z-index: 2;
-        }
-
-    /* ── NAGŁÓWEK ARTYKUŁU ── */
-    .post-article-header {
-        border-bottom: 1px dashed var(--border-strong);
-        padding-bottom: 22px;
-        margin-bottom: 28px;
-    }
-
-    .article-meta-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 14px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .article-category-pill {
-        display: inline-block;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
-        padding: 4px 12px;
-        border-radius: 999px;
-    }
-
-    .article-date {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        color: var(--text-muted);
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .article-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.6rem, 4vw, 2.35rem);
-        margin: 12px 0 10px 0;
-        font-weight: 900;
-        letter-spacing: -0.025em;
-        line-height: 1.2;
-        color: var(--text-main);
-        overflow-wrap: break-word;
-    }
-
-    .article-author {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        color: var(--text-muted);
-        margin: 0 0 10px 0;
-    }
-
-        .article-author span {
-            color: var(--accent-secondary);
-            font-weight: 700;
-        }
-
-    .article-description {
-        font-size: 0.95rem;
-        color: var(--text-muted);
-        line-height: 1.65;
-        margin: 0;
-        border-left: 3px solid var(--accent-primary);
-        padding-left: 14px;
-    }
-
-    .article-tags-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 14px;
-    }
-
-    .article-tag-chip {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: var(--text-muted);
-        background: var(--ps-well);
-        border: 1px solid var(--border);
-        padding: 3px 9px;
-        border-radius: 6px;
-    }
-
-    /* ── TREŚĆ ARTYKUŁU ── */
-    .article-content {
-        font-size: 1.02rem;
-        color: var(--text-muted);
-        line-height: 1.78;
-        overflow-wrap: break-word;
-    }
-
-        .article-content p {
-            margin-bottom: 1.5em;
-            color: var(--text-main);
-        }
-
-        .article-content h1,
-        .article-content h2,
-        .article-content h3,
-        .article-content h4 {
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            letter-spacing: -0.015em;
-            margin-top: 2em;
-            margin-bottom: 0.8em;
-            line-height: 1.3;
-            scroll-margin-top: 96px;
-        }
-
-        .article-content h2 {
-            font-size: 1.38rem;
-            font-weight: 800;
-            border-left: 3px solid var(--accent-primary);
-            padding-left: 14px;
-        }
-
-        .article-content h3 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--accent-primary);
-            border-left: 3px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
-            padding-left: 10px;
-        }
-
-        .article-content a {
-            color: var(--accent-primary);
-            text-decoration: none;
-            font-weight: 700;
-            border-bottom: 1px dashed color-mix(in srgb, var(--accent-primary) 45%, transparent);
-            transition: color 0.16s var(--ps-ease), border-color 0.16s var(--ps-ease);
-        }
-
-            .article-content a:hover {
-                color: var(--accent-secondary);
-                border-bottom-style: solid;
-            }
-
-            .article-content a:focus-visible {
-                outline: 2px solid var(--accent-primary);
-                outline-offset: 2px;
-                border-radius: 3px;
-            }
-
-        .article-content img {
-            max-width: 100% !important;
-            height: auto !important;
-            display: block;
-            margin: 26px auto;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            box-shadow: var(--card-shadow);
-            transition: border-color 0.16s var(--ps-ease);
-        }
-
-    @media (hover: hover) and (pointer: fine) {
-        .article-content img:hover {
-            border-color: var(--accent-primary);
-        }
-    }
-
-    .article-content pre {
-        max-width: 100%;
-        overflow-x: auto;
-        background: var(--ps-well);
-        border: 1px solid var(--border-strong);
-        border-left: 3px solid var(--accent-secondary);
-        padding: 16px 18px;
-        border-radius: 12px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.88rem;
-        line-height: 1.6;
-    }
-
-    .article-content code {
-        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        padding: 2px 7px;
-        border-radius: 6px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.86em;
-        color: var(--accent-primary);
-        font-weight: 600;
-    }
-
-    .article-content pre code {
-        background: none;
-        border: none;
-        padding: 0;
-        color: var(--text-main);
-        font-weight: 400;
-    }
-
-    .table-wrapper {
-        width: 100%;
-        overflow-x: auto;
-        margin: 24px 0;
-        border-radius: 12px;
-        border: 1px solid var(--border);
-        background: var(--ps-well);
-        box-shadow: var(--card-shadow);
-    }
-
-    .article-content table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.9rem;
-        line-height: 1.55;
-        text-align: left;
-    }
-
-    .article-content thead {
-        background: color-mix(in srgb, var(--accent-primary) 11%, var(--card-bg));
-        border-bottom: 2px solid color-mix(in srgb, var(--accent-primary) 30%, var(--border));
-    }
-
-    .article-content th,
-    .article-content td {
-        padding: 12px 15px;
-        border-bottom: 1px solid var(--border);
-        border-right: 1px solid var(--border);
-    }
-
-        .article-content th:last-child,
-        .article-content td:last-child {
-            border-right: none;
-        }
-
-    .article-content th {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        color: var(--accent-primary);
-        white-space: nowrap;
-    }
-
-    .article-content td {
-        color: var(--text-main);
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-        outline: 2px solid var(--accent-primary);
-        outline-offset: 2px;
-        border-radius: 4px;
-    }
-
-    /* ── SIDEBAR ── */
-    .sidebar-wrapper {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        position: sticky;
-        top: 84px;
-    }
-
-    .sidebar-toc,
-    .sidebar-support,
-    .sidebar-related {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 18px 20px;
-        box-shadow: var(--card-shadow);
-    }
-
-    .sidebar-toc {
-        border-left: 4px solid var(--accent-primary);
-    }
-
-    .sidebar-support {
-        border-left: 4px solid var(--accent-secondary);
-    }
-
-    .sidebar-related {
-        border-left: 4px solid var(--accent-primary);
-    }
-
-    .toc-title,
-    .related-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.82rem;
-        font-weight: 800;
-        color: var(--text-main);
-        margin: 0 0 12px 0;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 10px;
-    }
-
-    .toc-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-    }
-
-    .toc-item a {
-        color: var(--text-muted);
-        text-decoration: none;
-        display: block;
-        padding: 5px 9px;
-        border-radius: 7px;
-        transition: color 0.16s var(--ps-ease), background-color 0.16s var(--ps-ease), transform 0.16s var(--ps-ease);
-    }
-
-        .toc-item a:hover {
-            color: var(--accent-primary);
-            transform: translateX(3px);
-        }
-
-    .toc-item.active a {
-        color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 11%, transparent);
-        font-weight: 800;
-        border-left: 2px solid var(--accent-primary);
-        transform: translateX(3px);
-    }
-
-    .support-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
-        font-weight: 800;
-        color: var(--text-main);
-        margin: 0 0 10px 0;
-        text-transform: uppercase;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .support-desc {
-        color: var(--text-muted);
-        font-size: 0.8rem;
-        line-height: 1.55;
-        margin: 0 0 14px 0;
-    }
-
-    .support-buttons {
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-    }
-
-    .btn-patreon,
-    .btn-buymeacoffee {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        width: 100%;
-        padding: 0.74rem;
-        border-radius: 999px;
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 800;
-        font-size: 0.75rem;
-        text-decoration: none;
-        text-transform: uppercase;
-        transition: transform 0.16s var(--ps-ease), background-color 0.16s var(--ps-ease), color 0.16s var(--ps-ease);
-        box-sizing: border-box;
-    }
-
-    .btn-patreon {
-        background: color-mix(in srgb, var(--accent-primary) 12%, var(--ps-well));
-        border: 1px solid var(--accent-primary);
-        color: var(--text-main);
-    }
-
-        .btn-patreon:hover {
-            background: var(--accent-primary);
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-
-    .btn-buymeacoffee {
-        background: color-mix(in srgb, var(--accent-secondary) 12%, var(--ps-well));
-        border: 1px solid var(--accent-secondary);
-        color: var(--text-main);
-    }
-
-        .btn-buymeacoffee:hover {
-            background: var(--accent-secondary);
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-
-    .related-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-        .related-list a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 6px 9px;
-            border-radius: 7px;
-            transition: color 0.16s var(--ps-ease), background-color 0.16s var(--ps-ease), transform 0.16s var(--ps-ease);
-            border-left: 2px solid transparent;
-        }
-
-            .related-list a:hover {
-                color: var(--accent-primary);
-                background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
-                border-left-color: var(--accent-primary);
-                transform: translateX(3px);
-            }
-
-    .related-match-tag {
-        font-size: 0.65rem;
-        font-weight: 800;
-        color: var(--accent-secondary);
-        background: color-mix(in srgb, var(--accent-secondary) 11%, transparent);
-        padding: 2px 6px;
-        border-radius: 5px;
-        flex-shrink: 0;
-    }
-
-    /* ── POST INTERACTIONS ── */
-    .post-interactions {
-        margin-top: 40px;
-        padding-top: 26px;
-        border-top: 1px dashed var(--border-strong);
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-    }
-
-    .post-nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: stretch;
-        gap: 14px;
-        flex-wrap: wrap;
-        margin-top: 28px;
-    }
-
-    .post-nav-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 10%, var(--ps-well));
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
-        border-radius: 999px;
-        padding: 10px 18px;
-        text-decoration: none;
-        transition: background-color 0.16s var(--ps-ease), color 0.16s var(--ps-ease), transform 0.16s var(--ps-ease);
-        max-width: 48%;
-        text-overflow: ellipsis;
-        overflow: hidden;
-        white-space: nowrap;
-    }
-
-        .post-nav-btn:hover {
-            background: var(--accent-primary);
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-
-        .post-nav-btn.prev {
-            align-self: flex-start;
-        }
-
-        .post-nav-btn.next {
-            align-self: flex-end;
-            margin-left: auto;
-        }
-
-    .comments-section {
-        background: var(--ps-well);
-        border: 1px solid var(--border);
-        border-left: 3px solid var(--accent-primary);
-        border-radius: 14px;
-        padding: 22px;
-    }
-
-    .comments-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.92rem;
-        font-weight: 800;
-        color: var(--text-main);
-        margin: 0 0 10px 0;
-        text-transform: uppercase;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
-        .comments-title::before {
-            content: '//';
-            color: var(--accent-primary);
-        }
-
-    .comments-placeholder {
-        color: var(--text-muted);
-        font-size: 0.82rem;
-        font-family: 'JetBrains Mono', monospace;
-        margin: 0 0 16px 0;
-    }
-
-    .comment-form {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin-bottom: 20px;
-    }
-
-    .comment-input,
-    .comment-textarea {
-        background: var(--card-bg);
-        border: 1px solid var(--border-strong);
-        color: var(--text-main);
-        padding: 12px 14px;
-        border-radius: 10px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.84rem;
-        outline: none;
-        width: 100%;
-        box-sizing: border-box;
-        transition: border-color 0.16s var(--ps-ease);
-    }
-
-        .comment-input:focus,
-        .comment-textarea:focus {
-            border-color: var(--accent-primary);
-        }
-
-    .comment-textarea {
-        resize: vertical;
-        min-height: 82px;
-    }
-
-    .comment-submit {
-        background: var(--accent-primary);
-        border: none;
-        color: #ffffff;
-        padding: 10px 20px;
-        border-radius: 999px;
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 800;
-        cursor: pointer;
-        text-transform: uppercase;
-        font-size: 0.78rem;
-        align-self: flex-start;
-        transition: transform 0.16s var(--ps-ease), opacity 0.16s var(--ps-ease);
-    }
-
-        .comment-submit:hover {
-            transform: translateY(-2px);
-            opacity: 0.94;
-        }
-
-    .submitted-comments {
-        margin-top: 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .user-comment {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 14px 16px;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
-        overflow-wrap: break-word;
-    }
-
-    .comment-actions {
-        display: flex;
-        gap: 6px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
-        flex-shrink: 0;
-    }
-
-    .comment-action-btn {
-        background: var(--ps-well);
-        border: 1px solid var(--border);
-        cursor: pointer;
-        color: var(--text-muted);
-        padding: 4px 8px;
-        border-radius: 6px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 700;
-        transition: color 0.16s var(--ps-ease), border-color 0.16s var(--ps-ease), background-color 0.16s var(--ps-ease);
-    }
-
-        .comment-action-btn:hover {
-            background: color-mix(in srgb, var(--accent-primary) 10%, var(--card-bg));
-            border-color: var(--accent-primary);
-            color: var(--text-main);
-        }
-
-        .comment-action-btn.delete:hover {
-            border-color: var(--accent-secondary);
-            color: var(--accent-secondary);
-        }
-
-    @media (max-width: 1024px) {
-        .post-container {
-            grid-template-columns: 1fr;
-            padding: 0 10px;
-            margin: 10px auto 40px auto;
-        }
-
-        .sidebar-wrapper {
-            position: static;
-            order: 2;
-        }
-
-        .article-wrapper-card {
-            padding: 22px 16px;
-            border-radius: 16px;
-        }
-
-        .article-title {
-            font-size: 1.7rem;
-        }
-
-        .post-nav-btn {
-            max-width: 100%;
-        }
-    }
-
-    @media (max-width: 600px) {
-        .post-breadcrumb {
-            padding: 0 10px;
-        }
-
-        .post-nav {
-            flex-direction: column;
-        }
-
-        .post-nav-btn.next {
-            margin-left: 0;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<!-- BREADCRUMB -->
-<nav aria-label="breadcrumb" class="post-breadcrumb">
-    <ol itemscope itemtype="https://schema.org/BreadcrumbList">
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <a href="{{ '/' | relative_url }}" itemprop="item"><span itemprop="name">Strona główna</span></a>
-            <meta itemprop="position" content="1">
-        </li>
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-            <a href="{{ '/blog/' | relative_url }}" itemprop="item"><span itemprop="name">Blog</span></a>
-            <meta itemprop="position" content="2">
-        </li>
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
-            <span itemprop="name">{{ page.title | truncate: 48 }}</span>
-            <meta itemprop="position" content="3">
-        </li>
-    </ol>
-</nav>
-
-<div class="post-container">
-
-    <!-- GŁÓWNA KOLUMNA ARTYKUŁU -->
-    <main class="article-wrapper-card" id="psArticleCard">
-        <header class="post-article-header">
-            <div class="article-meta-bar">
-                <span class="article-category-pill notranslate" translate="no">{{ page.category | default: "SYSTEM" | upcase }}</span>
-                <span class="article-date notranslate" translate="no">// {{ page.date | date: "%Y.%m.%d" }}</span>
-            </div>
-            <h1 class="article-title">{{ page.title }}</h1>
-            {% if page.author %}
-            <p class="article-author">// Autor: <span class="notranslate" translate="no">{{ page.author }}</span></p>
-            {% endif %}
-            {% if page.description %}
-            <p class="article-description">{{ page.description }}</p>
-            {% endif %}
-            {% if page.tags and page.tags.size > 0 %}
-            <div class="article-tags-row" aria-label="Tagi wpisu">
-                {% for t in page.tags %}
-                <span class="article-tag-chip notranslate" translate="no">#{{ t }}</span>
-                {% endfor %}
-            </div>
-            {% endif %}
-        </header>
-
-        <!-- TREŚĆ WPISU -->
-        <article class="article-content" id="articleBody">
+<div class="page">
+    <nav class="crumbs" aria-label="Ścieżka">
+        <ol>
+            <li><a href="{{ '/' | relative_url }}">Start</a></li>
+            <li><a href="{{ '/blog.html' | relative_url }}">Blog</a></li>
+            <li aria-current="page">{{ page.title | truncate: 48 }}</li>
+        </ol>
+    </nav>
+
+    <header class="page-head">
+        <div class="chips">
+            <span class="tag notranslate" translate="no">{{ page.category | default: 'SYSTEM' | upcase }}</span>
+            <span class="status notranslate" translate="no">{{ page.date | date: "%d.%m.%Y" }}</span>
+        </div>
+        <h1>{{ page.title }}</h1>
+        {% if page.author %}
+        <p class="muted" style="font-size:.9rem">Autor: <span class="notranslate" translate="no">{{ page.author }}</span></p>
+        {% endif %}
+        {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+        {% if page.tags and page.tags.size > 0 %}
+        <div class="chips">
+            {% for t in page.tags %}<span class="tag notranslate" translate="no">#{{ t }}</span>{% endfor %}
+        </div>
+        {% endif %}
+    </header>
+
+    <div class="post-grid">
+        <article class="card prose" id="articleBody">
             {{ content }}
         </article>
 
-        <!-- NAWIGACJA PREV / NEXT -->
-        {% assign sorted_posts = site.posts | sort: 'date' | reverse %}
-        {% assign current_index = -1 %}
-        {% for post in sorted_posts %}
-        {% if post.url == page.url %}
-        {% assign current_index = forloop.index0 %}
+        <aside class="side">
+            <div class="card">
+                <b>Spis treści</b>
+                <ol class="toc" id="toc">
+                    <li class="muted" style="font-size:.8rem">Brak nagłówków</li>
+                </ol>
+            </div>
+        </aside>
+    </div>
+
+    {% assign sorted_posts = site.posts | sort: 'date' | reverse %}
+    {% assign current_index = -1 %}
+    {% for post in sorted_posts %}
+    {% if post.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+    {% endif %}
+    {% endfor %}
+    {% assign last_index = sorted_posts.size | minus: 1 %}
+
+    <nav class="post-nav" aria-label="Nawigacja między wpisami">
+        {% if current_index >= 0 and current_index < last_index %}
+        {% assign next_index = current_index | plus: 1 %}
+        {% assign next_post = sorted_posts[next_index] %}
+        <a class="card" href="{{ next_post.url | relative_url }}" rel="prev">
+            <span class="muted" style="font-size:.8rem">← Starszy wpis</span>
+            <b>{{ next_post.title | truncate: 60 }}</b>
+        </a>
         {% endif %}
-        {% endfor %}
-        <nav class="post-nav" aria-label="Nawigacja między wpisami">
-            {% if current_index >= 0 and current_index < sorted_posts.size | minus: 1 %}
-            {% assign next_index = current_index | plus: 1 %}
-            {% assign next_post = sorted_posts[next_index] %}
-            <a href="{{ next_post.url | relative_url }}" class="post-nav-btn prev" rel="prev">← {{ next_post.title | truncate: 36 }}</a>
+        {% if current_index > 0 %}
+        {% assign prev_index = current_index | minus: 1 %}
+        {% assign prev_post = sorted_posts[prev_index] %}
+        <a class="card next" href="{{ prev_post.url | relative_url }}" rel="next">
+            <span class="muted" style="font-size:.8rem">Nowszy wpis →</span>
+            <b>{{ prev_post.title | truncate: 60 }}</b>
+        </a>
+        {% endif %}
+    </nav>
+
+    <section>
+        <h2 class="section-title">Powiązane wpisy</h2>
+        {% assign rel_count = 0 %}
+        <div class="post-list">
+            {% for rp in sorted_posts %}
+            {% if rp.url != page.url and rel_count < 4 %}
+            {% assign shared = false %}
+            {% if rp.tags and page.tags %}
+            {% for t in page.tags %}
+            {% if rp.tags contains t %}{% assign shared = true %}{% endif %}
+            {% endfor %}
             {% endif %}
-            {% if current_index > 0 %}
-            {% assign prev_index = current_index | minus: 1 %}
-            {% assign prev_post = sorted_posts[prev_index] %}
-            <a href="{{ prev_post.url | relative_url }}" class="post-nav-btn next" rel="next">{{ prev_post.title | truncate: 36 }} →</a>
+            {% assign same_cat = false %}
+            {% if page.category and rp.category == page.category %}{% assign same_cat = true %}{% endif %}
+            {% if shared or same_cat %}
+            <a href="{{ rp.url | relative_url }}">
+                <span>{{ rp.title | truncate: 70 }}</span>
+                <time class="notranslate" translate="no">{{ rp.category | default: 'LOG' | upcase }}</time>
+            </a>
+            {% assign rel_count = rel_count | plus: 1 %}
             {% endif %}
-        </nav>
-
-        <!-- SEKCJA KOMENTARZY -->
-        <div class="post-interactions">
-            <div class="comments-section">
-                <h3 class="comments-title">Rejestr Komentarzy &amp; <span class="notranslate" translate="no">Feedback</span></h3>
-                <p class="comments-placeholder">// Masz pytanie lub uwagi do konfiguracji? Zostaw wpis w lokalnym buforze:</p>
-
-                <div class="comment-form">
-                    <input type="text" id="commentAuthor" class="comment-input" placeholder="Twoje imię / nick...">
-                    <textarea id="commentText" class="comment-textarea" placeholder="Treść komentarza..."></textarea>
-                    <button type="button" class="comment-submit" id="commentSubmit">Dodaj komentarz</button>
-                </div>
-
-                <div class="submitted-comments" id="commentsList"></div>
-            </div>
+            {% endif %}
+            {% endfor %}
+            {% if rel_count == 0 %}
+            <div style="padding:16px 20px;color:var(--muted)">Brak powiązanych wpisów.</div>
+            {% endif %}
         </div>
-    </main>
+    </section>
 
-    <!-- BOCZNY PANEL (SPIS TREŚCI + WSPARCIE + POWIĄZANE PO TAGACH) -->
-    <aside class="sidebar-wrapper">
-        <!-- SPIS TREŚCI -->
-        <div class="sidebar-toc">
-            <h4 class="toc-title">// Spis Treści</h4>
-            <ul class="toc-list" id="tocList"></ul>
+    <section class="card comments">
+        <h2 class="section-title">Komentarze lokalne</h2>
+        <p class="muted" style="font-size:.86rem;margin:0 0 14px">Komentarze są zapisywane tylko w tej przeglądarce.</p>
+        <div id="commentsList"></div>
+        <div style="display:grid;gap:10px;margin-top:16px">
+            <input class="field" id="commentAuthor" placeholder="Pseudonim (opcjonalnie)" maxlength="40">
+            <textarea class="field" id="commentText" rows="3" placeholder="Twój komentarz…" maxlength="600"></textarea>
+            <div><button type="button" class="btn primary" id="commentSubmit">Dodaj komentarz</button></div>
         </div>
-
-        <!-- WSPARCIE -->
-        <div class="sidebar-support">
-            <div class="support-title">
-                <span>// Wsparcie</span>
-                <span class="notranslate" translate="no" style="color: var(--accent-secondary); font-size: .68rem; font-weight: 800;">BUFOR</span>
-            </div>
-            <p class="support-desc">Wspomóż rozwój projektu <span class="notranslate" translate="no">DevLabStudy</span>:</p>
-            <div class="support-buttons">
-                <a href="https://www.patreon.com/DevStudyLab" target="_blank" rel="noopener noreferrer" class="btn-patreon notranslate" translate="no">Patreon // Wspomóż</a>
-                <a href="https://www.buymeacoffee.com/DevLabStudy" target="_blank" rel="noopener noreferrer" class="btn-buymeacoffee notranslate" translate="no">Buy Me a Coffee // Postaw kawę</a>
-            </div>
-        </div>
-
-        <!-- POWIĄZANE WPISY DOPASOWANE PO TAGACH I KATEGORII -->
-        {% assign page_cat_down = page.category | downcase %}
-        {% assign shown_urls = page.url | append: "||" %}
-        {% assign related_count = 0 %}
-
-        <div class="sidebar-related">
-            <h4 class="related-title">// Powiązane wpisy</h4>
-            <ul class="related-list" id="relatedList">
-                {% if page.tags and page.tags.size > 0 %}
-                {% for rp in sorted_posts %}
-                {% unless rp.url == page.url or related_count >= 5 %}
-                {% assign shared_tags = 0 %}
-                {% assign matched_tag_label = "" %}
-                {% for ptag in page.tags %}
-                {% assign ptag_down = ptag | downcase %}
-                {% for rtag in rp.tags %}
-                {% assign rtag_down = rtag | downcase %}
-                {% if ptag_down == rtag_down %}
-                {% assign shared_tags = shared_tags | plus: 1 %}
-                {% if matched_tag_label == "" %}
-                {% assign matched_tag_label = rtag %}
-                {% endif %}
-                {% endif %}
-                {% endfor %}
-                {% endfor %}
-
-                {% if shared_tags > 0 %}
-                {% assign marker = rp.url | append: "||" %}
-                {% unless shown_urls contains marker %}
-                <li>
-                    <a href="{{ rp.url | relative_url }}">
-                        <span>→ {{ rp.title | truncate: 40 }}</span>
-                        <span class="related-match-tag notranslate" translate="no">#{{ matched_tag_label }}</span>
-                    </a>
-                </li>
-                {% assign shown_urls = shown_urls | append: marker %}
-                {% assign related_count = related_count | plus: 1 %}
-                {% endunless %}
-                {% endif %}
-                {% endunless %}
-                {% endfor %}
-                {% endif %}
-
-                {% if related_count < 5 and page_cat_down != "" %}
-                {% for rp in sorted_posts %}
-                {% unless rp.url == page.url or related_count >= 5 %}
-                {% assign rp_cat_down = rp.category | downcase %}
-                {% if rp_cat_down == page_cat_down %}
-                {% assign marker = rp.url | append: "||" %}
-                {% unless shown_urls contains marker %}
-                <li>
-                    <a href="{{ rp.url | relative_url }}">
-                        <span>→ {{ rp.title | truncate: 40 }}</span>
-                        <span class="related-match-tag notranslate" translate="no">{{ rp.category | upcase }}</span>
-                    </a>
-                </li>
-                {% assign shown_urls = shown_urls | append: marker %}
-                {% assign related_count = related_count | plus: 1 %}
-                {% endunless %}
-                {% endif %}
-                {% endunless %}
-                {% endfor %}
-                {% endif %}
-
-                {% if related_count < 5 %}
-                {% for rp in sorted_posts %}
-                {% unless rp.url == page.url or related_count >= 5 %}
-                {% assign marker = rp.url | append: "||" %}
-                {% unless shown_urls contains marker %}
-                <li>
-                    <a href="{{ rp.url | relative_url }}">
-                        <span>→ {{ rp.title | truncate: 44 }}</span>
-                    </a>
-                </li>
-                {% assign shown_urls = shown_urls | append: marker %}
-                {% assign related_count = related_count | plus: 1 %}
-                {% endunless %}
-                {% endunless %}
-                {% endfor %}
-                {% endif %}
-            </ul>
-        </div>
-    </aside>
-
+    </section>
 </div>
 
 <script>
     (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const articleCard = document.getElementById('psArticleCard');
-        if (articleCard && !reduced) {
-            articleCard.addEventListener('pointermove', (e) => {
-                const r = articleCard.getBoundingClientRect();
-                articleCard.style.setProperty('--ps-mx', (e.clientX - r.left) + 'px');
-                articleCard.style.setProperty('--ps-my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
-        }
-    })();
-
-    document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('#articleBody img:not([loading])').forEach((img) => {
-            img.loading = 'lazy';
-            img.decoding = 'async';
-        });
-
-        document.querySelectorAll('#articleBody table').forEach((table) => {
-            if (!table.parentElement.classList.contains('table-wrapper')) {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'table-wrapper';
-                table.parentNode.insertBefore(wrapper, table);
-                wrapper.appendChild(table);
-            }
-        });
-
-        const headings = Array.from(document.querySelectorAll('#articleBody h2, #articleBody h3'));
-        const tocList = document.getElementById('tocList');
-
-        if (tocList) {
-            if (headings.length === 0) {
-                tocList.innerHTML = '<li style="color: var(--text-muted); font-family: \'JetBrains Mono\', monospace; font-size: 0.76rem;">// Brak nagłówków</li>';
-            } else {
-                headings.forEach((heading, index) => {
-                    if (!heading.id) { heading.id = 'heading-' + index; }
-                    const li = document.createElement('li');
-                    li.className = 'toc-item';
-                    li.setAttribute('data-target', heading.id);
-                    li.style.paddingLeft = heading.tagName === 'H3' ? '12px' : '0';
-                    const a = document.createElement('a');
-                    a.href = '#' + heading.id;
-                    a.textContent = '→ ' + heading.textContent;
-                    li.appendChild(a);
-                    tocList.appendChild(li);
-                });
-
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            const id = entry.target.getAttribute('id');
-                            document.querySelectorAll('.toc-item').forEach((item) => {
-                                item.classList.toggle('active', item.getAttribute('data-target') === id);
-                            });
-                        }
+        /* spis treści z nagłówków */
+        const body = document.getElementById('articleBody');
+        const toc = document.getElementById('toc');
+        const heads = Array.from(body.querySelectorAll('h2, h3'));
+        if (heads.length) {
+            toc.innerHTML = '';
+            heads.forEach((h, i) => {
+                if (!h.id) h.id = 'sec-' + i;
+                const li = document.createElement('li');
+                if (h.tagName === 'H3') li.className = 'sub';
+                const a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = h.textContent;
+                li.appendChild(a);
+                toc.appendChild(li);
+            });
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((en) => {
+                    if (!en.isIntersecting) return;
+                    toc.querySelectorAll('a').forEach((a) => {
+                        a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
                     });
-                }, { root: null, rootMargin: '0px 0px -65% 0px', threshold: 0 });
-
-                headings.forEach((h) => observer.observe(h));
-            }
+                });
+            }, { rootMargin: '0px 0px -70% 0px' });
+            heads.forEach((h) => io.observe(h));
         }
 
-        const postId = window.location.pathname;
-        const commentAuthor = document.getElementById('commentAuthor');
-        const commentText = document.getElementById('commentText');
-        const commentSubmit = document.getElementById('commentSubmit');
-        const commentsList = document.getElementById('commentsList');
-        const commentsKey = 'devlab_comments_' + postId;
-        let savedComments = JSON.parse(localStorage.getItem(commentsKey) || '[]');
+        /* komentarze w localStorage */
+        const key = 'devlab_comments_' + location.pathname;
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { }
+        const box = document.getElementById('commentsList');
+        const author = document.getElementById('commentAuthor');
+        const text = document.getElementById('commentText');
 
-        function renderComments() {
-            if (!commentsList) return;
-            commentsList.textContent = '';
+        function save() {
+            try { localStorage.setItem(key, JSON.stringify(list)); } catch (_) { }
+        }
 
-            if (savedComments.length === 0) {
-                const empty = document.createElement('div');
-                empty.style.cssText = 'color: var(--text-muted); font-size: 0.85rem; font-family: \'JetBrains Mono\', monospace;';
-                empty.textContent = '// Brak wpisów w buforze. Bądź pierwszy!';
-                commentsList.appendChild(empty);
+        function render() {
+            box.textContent = '';
+            if (!list.length) {
+                const p = document.createElement('p');
+                p.className = 'muted';
+                p.style.fontSize = '.9rem';
+                p.textContent = 'Brak komentarzy. Bądź pierwszy.';
+                box.appendChild(p);
                 return;
             }
-
-            savedComments.forEach((c, index) => {
+            list.forEach((c, i) => {
                 const div = document.createElement('div');
-                div.className = 'user-comment';
-
-                const bodyWrap = document.createElement('div');
-                bodyWrap.style.flex = '1';
-
-                const meta = document.createElement('div');
-                meta.style.cssText = 'font-family:\'JetBrains Mono\',monospace;font-size:.75rem;color:var(--accent-primary);margin-bottom:4px';
-                meta.textContent = '// ' + c.author + ' — ' + c.date;
-
-                const textEl = document.createElement('div');
-                textEl.style.cssText = 'color:var(--text-main);font-size:.95rem';
-                textEl.textContent = c.text;
-
-                bodyWrap.appendChild(meta);
-                bodyWrap.appendChild(textEl);
-
-                const actions = document.createElement('div');
-                actions.className = 'comment-actions';
-
-                const editBtn = document.createElement('button');
-                editBtn.type = 'button';
-                editBtn.className = 'comment-action-btn';
-                editBtn.textContent = 'Edytuj';
-                editBtn.addEventListener('click', () => {
-                    const newText = prompt('Edytuj treść komentarza:', c.text);
-                    if (newText !== null && newText.trim().length >= 2) {
-                        savedComments[index].text = newText.trim();
-                        localStorage.setItem(commentsKey, JSON.stringify(savedComments));
-                        renderComments();
-                    }
-                });
-
-                const delBtn = document.createElement('button');
-                delBtn.type = 'button';
-                delBtn.className = 'comment-action-btn delete';
-                delBtn.textContent = 'Usuń';
-                delBtn.addEventListener('click', () => {
-                    savedComments.splice(index, 1);
-                    localStorage.setItem(commentsKey, JSON.stringify(savedComments));
-                    renderComments();
-                });
-
-                actions.appendChild(editBtn);
-                actions.appendChild(delBtn);
-
-                div.appendChild(bodyWrap);
-                div.appendChild(actions);
-                commentsList.appendChild(div);
+                div.className = 'comment';
+                const meta = document.createElement('small');
+                meta.textContent = c.author + ' · ' + c.date;
+                const t = document.createElement('div');
+                t.textContent = c.text;
+                const del = document.createElement('button');
+                del.type = 'button';
+                del.className = 'btn sm';
+                del.style.marginTop = '8px';
+                del.textContent = 'Usuń';
+                del.addEventListener('click', () => { list.splice(i, 1); save(); render(); });
+                div.append(meta, t, del);
+                box.appendChild(div);
             });
         }
 
-        if (commentSubmit && commentAuthor && commentText) {
-            commentSubmit.addEventListener('click', () => {
-                const author = commentAuthor.value.trim() || 'Operator';
-                const text = commentText.value.trim();
-                if (text.length < 2) return;
-                const now = new Date();
-                const dateStr = now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
-                savedComments.push({ author, text, date: dateStr });
-                localStorage.setItem(commentsKey, JSON.stringify(savedComments));
-                commentText.value = '';
-                commentAuthor.value = '';
-                renderComments();
-            });
-        }
+        document.getElementById('commentSubmit').addEventListener('click', () => {
+            const msg = text.value.trim();
+            if (msg.length < 2) return;
+            const d = new Date();
+            const date = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+            list.push({ author: author.value.trim() || 'Gość', text: msg, date: date });
+            save();
+            text.value = '';
+            author.value = '';
+            render();
+        });
 
-        renderComments();
-    });
+        render();
+    })();
 </script>

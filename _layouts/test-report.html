@@ -2,255 +2,28 @@
 layout: default
 ---
 
-<style>
-    :root {
-        --rp-mx: 50%;
-        --rp-my: 25%;
-        --rp-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --rp-glow-sec: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
-        --rp-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --rp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
+<div class="page">
+    <nav class="crumbs" aria-label="Ścieżka">
+        <ol>
+            <li><a href="{{ '/' | relative_url }}">Start</a></li>
+            <li><a href="{{ '/benchmarks.html' | relative_url }}">Benchmarki</a></li>
+            <li aria-current="page">{{ page.device_name | default: page.title }}</li>
+        </ol>
+    </nav>
 
-    .report-container {
-        max-width: 1080px;
-        margin: 12px auto 56px auto;
-        padding: 0 8px;
-        box-sizing: border-box;
-        width: 100%;
-    }
+    <header class="page-head">
+        <p class="eyebrow">RAPORT WYDAJNOŚCIOWY</p>
+        <h1 class="notranslate" translate="no">{{ page.device_name | default: page.title }}</h1>
+        {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+    </header>
 
-    .back-link {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        background: var(--rp-well);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 8px 14px;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-bottom: 18px;
-        transition: transform 0.16s var(--rp-ease), border-color 0.16s var(--rp-ease), background-color 0.16s var(--rp-ease);
-    }
-
-        .back-link:hover {
-            transform: translateX(-3px);
-            border-color: var(--accent-primary);
-            background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
-        }
-
-    .report-header {
-        position: relative;
-        overflow: hidden;
-        background: radial-gradient(520px circle at var(--rp-mx) var(--rp-my), var(--rp-glow), transparent 65%), var(--card-bg);
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        padding: 28px 32px;
-        margin-bottom: 20px;
-        box-shadow: var(--card-shadow);
-    }
-
-    .report-header-inner {
-        position: relative;
-        z-index: 2;
-    }
-
-    .report-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        margin-bottom: 10px;
-    }
-
-    .rp-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .report-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.85rem, 4.4vw, 2.75rem);
-        font-weight: 900;
-        color: var(--text-main);
-        margin: 0 0 10px 0;
-        letter-spacing: -0.025em;
-        line-height: 1.1;
-    }
-
-    .report-desc {
-        color: var(--text-muted);
-        margin: 0;
-        font-size: 0.96rem;
-        line-height: 1.65;
-        max-width: 72ch;
-    }
-
-    .report-meta {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-        gap: 12px;
-        border-top: 1px dashed var(--border-strong);
-        padding-top: 18px;
-        margin-top: 18px;
-    }
-
-    .report-meta-box {
-        background: var(--rp-well);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 10px 14px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.74rem;
-        color: var(--text-muted);
-        transition: transform 0.16s var(--rp-ease), border-color 0.16s var(--rp-ease);
-    }
-
-        .report-meta-box:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-primary);
-        }
-
-        .report-meta-box span {
-            display: block;
-            color: var(--text-main);
-            font-size: 0.88rem;
-            font-weight: 800;
-            margin-top: 3px;
-            font-variant-numeric: tabular-nums;
-        }
-
-    .report-body {
-        position: relative;
-        overflow: hidden;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-secondary);
-        border-radius: 16px;
-        padding: 28px 32px;
-        box-shadow: var(--card-shadow);
-        color: var(--text-main);
-        font-family: 'Inter', sans-serif;
-        line-height: 1.75;
-    }
-
-        .report-body::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(340px circle at var(--rp-mx) var(--rp-my), var(--rp-glow-sec), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--rp-ease);
-            pointer-events: none;
-        }
-
-        .report-body:hover::after {
-            opacity: 1;
-        }
-
-        .report-body > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        .report-body h2, .report-body h3 {
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--text-main);
-            font-weight: 800;
-            margin-top: 24px;
-            margin-bottom: 10px;
-        }
-
-            .report-body h2:first-child, .report-body h3:first-child {
-                margin-top: 0;
-            }
-
-        .report-body p {
-            color: var(--text-muted);
-            margin: 0 0 14px 0;
-        }
-
-        .report-body code {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.84em;
-            background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-            color: var(--accent-primary);
-            padding: 2px 7px;
-            border-radius: 6px;
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        }
-
-    @media (max-width: 768px) {
-        .report-container {
-            padding: 0 4px;
-            margin: 8px auto 40px auto;
-        }
-
-        .report-header, .report-body {
-            padding: 20px 16px;
-            border-radius: 14px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<div class="report-container">
-    <a href="{{ '/benchmarks/' | relative_url }}" class="back-link">&larr; Powrót do Bazy <span class="notranslate" translate="no">Benchmarks</span></a>
-
-    <div class="report-header" id="rpHero">
-        <div class="report-header-inner">
-            <div class="report-kicker">
-                <span class="rp-dot" aria-hidden="true"></span>
-                <span>// RAPORT WYDAJNOŚCIOWY <span class="notranslate" translate="no">DEVLABSTUDY</span></span>
-            </div>
-            <h1 class="report-title notranslate" translate="no">{{ page.device_name }}</h1>
-            <p class="report-desc">{{ page.description }}</p>
-
-            <div class="report-meta">
-                <div class="report-meta-box">Kategoria: <span class="notranslate" translate="no">{{ page.category }}</span></div>
-                <div class="report-meta-box">Data: <span class="notranslate" translate="no">{{ page.test_date }}</span></div>
-                <div class="report-meta-box">Autor: <span class="notranslate" translate="no">{{ page.author | default: 'Tobiasz Kajzer' }}</span></div>
-            </div>
-        </div>
+    <div class="grid-3">
+        <div class="card"><span class="muted" style="font-size:.8rem">Kategoria</span><b class="notranslate" translate="no" style="display:block;margin-top:4px">{{ page.category | default: '—' }}</b></div>
+        <div class="card"><span class="muted" style="font-size:.8rem">Data testu</span><b class="notranslate" translate="no" style="display:block;margin-top:4px">{{ page.test_date | default: '—' }}</b></div>
+        <div class="card"><span class="muted" style="font-size:.8rem">Autor</span><b class="notranslate" translate="no" style="display:block;margin-top:4px">{{ page.author | default: 'Tobiasz Kajzer' }}</b></div>
     </div>
 
-    <div class="report-body" id="rpBody">
+    <article class="card prose">
         {{ content }}
-    </div>
+    </article>
 </div>
-
-<script>
-    (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hero = document.getElementById('rpHero');
-        const body = document.getElementById('rpBody');
-
-        [hero, body].forEach((el) => {
-            if (!el || reduced) return;
-            el.addEventListener('pointermove', (e) => {
-                const r = el.getBoundingClientRect();
-                el.style.setProperty('--rp-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                el.style.setProperty('--rp-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        });
-    })();
-</script>

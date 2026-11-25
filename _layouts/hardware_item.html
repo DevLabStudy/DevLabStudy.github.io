@@ -2,320 +2,37 @@
 layout: default
 ---
 
-<style>
-    :root {
-        --hw-mx: 50%;
-        --hw-my: 30%;
-        --hw-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --hw-glow-sec: color-mix(in srgb, var(--accent-secondary) 14%, transparent);
-        --hw-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --hw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
+<div class="page">
+    <nav class="crumbs" aria-label="Ścieżka">
+        <ol>
+            <li><a href="{{ '/' | relative_url }}">Start</a></li>
+            <li><a href="{{ '/homelab.html' | relative_url }}">Homelab</a></li>
+            <li aria-current="page">{{ page.title }}</li>
+        </ol>
+    </nav>
 
-    .hw-detail-container {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 12px 8px 64px;
-        box-sizing: border-box;
-        width: 100%;
-    }
+    <header class="page-head">
+        <span class="tag notranslate" translate="no">{{ page.category | default: 'SPRZĘT' | upcase }}</span>
+        <h1 class="notranslate" translate="no">{{ page.title }}</h1>
+        {% if page.role %}<p>Rola w homelabie: {{ page.role }}</p>{% endif %}
+    </header>
 
-    .hw-back-link {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.78rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        background: var(--hw-well);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 8px 14px;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-bottom: 18px;
-        transition: transform 0.16s var(--hw-ease), border-color 0.16s var(--hw-ease), background-color 0.16s var(--hw-ease);
-    }
-
-        .hw-back-link:hover {
-            transform: translateX(-3px);
-            border-color: var(--accent-primary);
-            background: color-mix(in srgb, var(--accent-primary) 8%, var(--card-bg));
-        }
-
-    .hw-header-card {
-        position: relative;
-        overflow: hidden;
-        background: radial-gradient(520px circle at var(--hw-mx) var(--hw-my), var(--hw-glow), transparent 65%), var(--card-bg);
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        padding: 28px 32px;
-        box-shadow: var(--card-shadow);
-        margin-bottom: 20px;
-    }
-
-    .hw-header-inner {
-        position: relative;
-        z-index: 2;
-    }
-
-    .hw-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
-        padding: 4px 11px;
-        border-radius: 999px;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        margin-bottom: 10px;
-    }
-
-    .hw-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .hw-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.85rem, 4.4vw, 2.75rem);
-        font-weight: 900;
-        color: var(--text-main);
-        margin: 0 0 8px 0;
-        letter-spacing: -0.025em;
-        line-height: 1.1;
-    }
-
-    .hw-role {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.84rem;
-        color: var(--accent-secondary);
-        text-transform: uppercase;
-        font-weight: 800;
-        letter-spacing: 0.4px;
-        margin-bottom: 16px;
-    }
-
-    .hw-specs-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 12px;
-        border-top: 1px dashed var(--border-strong);
-        padding-top: 18px;
-        margin-top: 14px;
-    }
-
-    .hw-spec-item {
-        background: var(--hw-well);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 12px 14px;
-        transition: transform 0.16s var(--hw-ease), border-color 0.16s var(--hw-ease);
-    }
-
-        .hw-spec-item:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-primary);
-        }
-
-        .hw-spec-item label {
-            display: block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            font-weight: 800;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-        }
-
-        .hw-spec-item span {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.88rem;
-            color: var(--text-main);
-            font-weight: 800;
-            word-break: break-word;
-        }
-
-    .hw-image-box {
-        position: relative;
-        width: 100%;
-        max-height: 430px;
-        border-radius: 16px;
-        overflow: hidden;
-        margin-bottom: 20px;
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-secondary);
-        background: var(--hw-well);
-        box-shadow: var(--card-shadow);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 14px;
-        box-sizing: border-box;
-    }
-
-        .hw-image-box img {
-            width: 100%;
-            height: auto;
-            max-height: 400px;
-            object-fit: contain;
-            border-radius: 10px;
-        }
-
-    .hw-content {
-        position: relative;
-        overflow: hidden;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 16px;
-        padding: 28px 32px;
-        box-shadow: var(--card-shadow);
-        color: var(--text-main);
-        font-family: 'Inter', sans-serif;
-        line-height: 1.75;
-    }
-
-        .hw-content::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(340px circle at var(--hw-mx) var(--hw-my), var(--hw-glow-sec), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--hw-ease);
-            pointer-events: none;
-        }
-
-        .hw-content:hover::after {
-            opacity: 1;
-        }
-
-        .hw-content > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hw-content h3 {
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--accent-primary);
-            font-size: 1.14rem;
-            font-weight: 800;
-            margin-top: 26px;
-            margin-bottom: 10px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border);
-        }
-
-            .hw-content h3:first-child {
-                margin-top: 0;
-            }
-
-        .hw-content p {
-            color: var(--text-muted);
-            margin: 0 0 14px 0;
-        }
-
-        .hw-content code {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.84em;
-            background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-            color: var(--accent-primary);
-            padding: 2px 7px;
-            border-radius: 6px;
-            border: 1px solid color-mix(in srgb, var(--accent-primary) 24%, transparent);
-        }
-
-    @media (max-width: 768px) {
-        .hw-detail-container {
-            padding: 8px 4px 52px;
-        }
-
-        .hw-header-card, .hw-content {
-            padding: 20px 16px;
-            border-radius: 14px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
-
-<div class="hw-detail-container">
-    <a href="{{ '/homelab/' | relative_url }}" class="hw-back-link">&larr; // POWRÓT DO SPISU SPRZĘTU</a>
-
-    <div class="hw-header-card" id="hwHero">
-        <div class="hw-header-inner">
-            <span class="hw-kicker"><span class="hw-dot" aria-hidden="true"></span> <span class="notranslate" translate="no">{{ page.category | default: "HARDWARE_NODE" }}</span></span>
-            <h1 class="hw-title">{{ page.title }}</h1>
-            <div class="hw-role">// Rola w <span class="notranslate" translate="no">Homelab</span>: {{ page.role }}</div>
-
-            <div class="hw-specs-grid">
-                {% if page.model %}
-                <div class="hw-spec-item">
-                    <label>Model / <span class="notranslate" translate="no">Spec</span></label>
-                    <span class="notranslate" translate="no">{{ page.model }}</span>
-                </div>
-                {% endif %}
-                {% if page.cpu %}
-                <div class="hw-spec-item">
-                    <label class="notranslate" translate="no">CPU</label>
-                    <span class="notranslate" translate="no">{{ page.cpu }}</span>
-                </div>
-                {% endif %}
-                {% if page.ram %}
-                <div class="hw-spec-item">
-                    <label class="notranslate" translate="no">RAM / Storage</label>
-                    <span class="notranslate" translate="no">{{ page.ram }}</span>
-                </div>
-                {% endif %}
-                {% if page.ports %}
-                <div class="hw-spec-item">
-                    <label>Porty / Interfejsy</label>
-                    <span class="notranslate" translate="no">{{ page.ports }}</span>
-                </div>
-                {% endif %}
-            </div>
+    <div class="grid-2" style="align-items:start">
+        <div class="list">
+            {% if page.model %}<div><span class="muted">Model</span><b class="notranslate" translate="no">{{ page.model }}</b></div>{% endif %}
+            {% if page.cpu %}<div><span class="muted">CPU</span><b class="notranslate" translate="no">{{ page.cpu }}</b></div>{% endif %}
+            {% if page.ram %}<div><span class="muted">RAM / dysk</span><b class="notranslate" translate="no">{{ page.ram }}</b></div>{% endif %}
+            {% if page.ports %}<div><span class="muted">Porty</span><b class="notranslate" translate="no">{{ page.ports }}</b></div>{% endif %}
         </div>
+
+        {% if page.image %}
+        <figure class="card" style="margin:0;padding:12px">
+            <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px">
+        </figure>
+        {% endif %}
     </div>
 
-    {% if page.image %}
-    <div class="hw-image-box">
-        <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" loading="lazy">
-    </div>
-    {% endif %}
-
-    <div class="hw-content" id="hwBody">
+    <article class="card prose">
         {{ content }}
-    </div>
+    </article>
 </div>
-
-<script>
-    (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hero = document.getElementById('hwHero');
-        const body = document.getElementById('hwBody');
-
-        [hero, body].forEach((el) => {
-            if (!el || reduced) return;
-            el.addEventListener('pointermove', (e) => {
-                const r = el.getBoundingClientRect();
-                el.style.setProperty('--hw-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                el.style.setProperty('--hw-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        });
-    })();
-</script>
