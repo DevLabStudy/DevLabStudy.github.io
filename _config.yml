@@ -28,11 +28,8 @@ collections:
     output: true
     permalink: /poradniki/:path/
 
-# YouTube Hub Configuration
 youtube:
   channel_id: "UCisFPSU_Y8hznpqrcewcJAg"
   channel_name: "DevLabStudy"
   subscribers_fallback: 44
-  # Opcjonalny zewnetrzny endpoint Cloudflare Worker / JSON (np. https://twoj-worker.workers.dev/yt-subscribers)
-  # Endpoint powinien zwracac JSON w formacie: { "subscribers": 44 } lub { "count": 44 }
-  api_endpoint: ""
+  api_endpoint: "https://yt-subs.contact-devlabstudy.workers.dev/"

@@ -1,88 +1,33 @@
 ﻿---
 layout: default
-title: Poradniki i instrukcje PDF
-permalink: /poradniki.html
-description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki w formacie PDF."
 ---
 
 <div class="page">
+    <nav class="crumbs" aria-label="Ścieżka">
+        <ol>
+            <li><a href="{{ '/' | relative_url }}">Start</a></li>
+            <li><a href="{{ '/poradniki.html' | relative_url }}">Poradniki</a></li>
+            <li aria-current="page">{{ page.title | truncate: 50 }}</li>
+        </ol>
+    </nav>
+
     <header class="page-head">
-        <p class="eyebrow">BAZA WIEDZY</p>
-        <h1>Poradniki i instrukcje</h1>
-        <p>Praktyczne rozwiązania problemów sieciowych i homelabowych. Każdy poradnik ma wersję krok po kroku i PDF.</p>
+        <span class="tag notranslate" translate="no">{{ page.category | default: 'PORADNIK' | upcase }}</span>
+        <h1>{{ page.title }}</h1>
+        {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+        <div class="chips" style="align-items:center">
+            <span class="status notranslate" translate="no">{{ page.date | date: "%d.%m.%Y" }}</span>
+            {% if page.pdf_url %}
+            <a class="btn primary sm" href="{{ page.pdf_url | relative_url }}" download>Pobierz PDF ↓</a>
+            {% endif %}
+        </div>
     </header>
 
-    <div class="filters">
-        <div class="chips" id="chips" role="group" aria-label="Kategorie poradników"></div>
-        <label class="search">
-            <input type="search" id="q" placeholder="Szukaj problemu…" aria-label="Szukaj poradnika">
-        </label>
-    </div>
+    <article class="card prose">
+        {{ content }}
+    </article>
 
-    <div class="list" id="list">
-        {% assign guides = site.poradniki | sort: "date" | reverse %}
-        {% for g in guides %}
-        <a href="{{ g.url | relative_url }}"
-           data-cat="{{ g.category | default: 'PORADNIK' | strip | upcase }}"
-           data-text="{{ g.title | downcase }} {{ g.description | default: '' | downcase }}{% if g.tags %} {{ g.tags | join: ' ' | downcase }}{% endif %}">
-            <div>
-                <b>{{ g.title }}</b>
-                <small>{{ g.description }}</small>
-                <div style="margin-top:8px">
-                    <span class="tag notranslate" translate="no">{{ g.category | default: 'PORADNIK' | strip | upcase }}</span>
-                </div>
-            </div>
-            <span class="mono muted notranslate" translate="no">PDF →</span>
-        </a>
-        {% endfor %}
-    </div>
-
-    <p class="empty" id="empty">Brak poradników spełniających kryteria.</p>
+    <nav class="chips" aria-label="Powrót">
+        <a class="btn" href="{{ '/poradniki.html' | relative_url }}">← Wszystkie poradniki</a>
+    </nav>
 </div>
-
-<script>
-    (function () {
-        const list = document.getElementById('list');
-        const rows = Array.from(list.querySelectorAll('a'));
-        const chipsBox = document.getElementById('chips');
-        const q = document.getElementById('q');
-        const empty = document.getElementById('empty');
-        let cat = 'ALL';
-
-        /* kategorie zbierane z atrybutów data-cat */
-        const counts = {};
-        rows.forEach(r => { const c = r.dataset.cat; counts[c] = (counts[c] || 0) + 1; });
-        const cats = Object.keys(counts).sort();
-
-        function makeChip(label, value, count) {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'chip' + (value === cat ? ' is-active' : '');
-            b.dataset.cat = value;
-            b.textContent = label + ' (' + count + ')';
-            b.addEventListener('click', () => {
-                cat = value;
-                chipsBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('is-active', c.dataset.cat === cat));
-                apply();
-            });
-            return b;
-        }
-
-        chipsBox.appendChild(makeChip('Wszystkie', 'ALL', rows.length));
-        cats.forEach(c => chipsBox.appendChild(makeChip(c, c, counts[c])));
-
-        function apply() {
-            const term = q.value.trim().toLowerCase();
-            let shown = 0;
-            rows.forEach(r => {
-                const ok = (cat === 'ALL' || r.dataset.cat === cat) && (!term || r.dataset.text.includes(term));
-                r.hidden = !ok;
-                if (ok) shown++;
-            });
-            empty.classList.toggle('show', shown === 0);
-        }
-
-        q.addEventListener('input', apply);
-        apply();
-    })();
-</script>
