@@ -550,11 +550,9 @@
         /* ===== LIGHTBOX (powiększanie zdjęć) ===== */
         .lightbox {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
             z-index: 3000;
+            display: flex;
             background: rgba(0, 0, 0, .88);
             opacity: 0;
             visibility: hidden;
@@ -569,24 +567,24 @@
         .lightbox-stage {
             position: absolute;
             inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             overflow: auto;
-            padding: 56px 24px 24px;
+            padding: 64px 24px 24px;
+            box-sizing: border-box;
+            display: flex;
         }
 
         .lightbox img {
             display: block;
-            width: auto;
-            height: auto;
+            margin: auto;
+            flex-shrink: 0;
             max-width: 92vw;
             max-height: 84vh;
+            width: auto;
+            height: auto;
             object-fit: contain;
             border-radius: 10px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
             cursor: zoom-in;
-            transition: width .2s var(--ease);
         }
 
         .lightbox.zoomed img {
@@ -752,7 +750,7 @@
             </a>
 
             <nav class="nav" aria-label="Główna nawigacja">
-                <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page" {% endif %}>Start</a>
+                <a href="{{ '/' | relative_url }}" {% if page.url= ='/' %}aria-current="page" {% endif %}>Start</a>
                 <a href="{{ '/poradniki.html' | relative_url }}" {% if page.url contains 'poradniki' %}aria-current="page" {% endif %}>Poradniki</a>
                 <a href="{{ '/blog.html' | relative_url }}" {% if page.url contains 'blog' %}aria-current="page" {% endif %}>Blog</a>
                 <a href="{{ '/homelab.html' | relative_url }}" {% if page.url contains 'homelab' %}aria-current="page" {% endif %}>Homelab</a>
@@ -936,6 +934,7 @@
 
             /* lightbox */
             const lb = document.getElementById('lightbox');
+            document.body.appendChild(lb);
             const stage = document.getElementById('lbStage');
             const lbImg = document.getElementById('lbImg');
             const LEVELS = [1, 1.5, 2, 3];
