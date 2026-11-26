@@ -73,14 +73,13 @@
             border-radius: 4px;
         }
 
-        /* ===== NAGŁÓWEK ===== */
+        /* ===== NAGŁÓWEK (bez animacji wejścia, żeby nie wpływać na LCP) ===== */
         .topbar {
             position: sticky;
             top: 0;
             z-index: 100;
             background: var(--bg);
             border-bottom: 1px solid var(--line);
-            animation: dropIn .5s var(--ease) both;
         }
 
         .topbar-inner {
@@ -202,7 +201,6 @@
             transform: none;
         }
 
-        /* pozycje wjeżdżają po kolei */
         .nav-menu a {
             padding: 9px 12px;
             border-radius: 8px;
@@ -291,14 +289,13 @@
             font-family: inherit;
         }
 
-        /* ===== TREŚĆ ===== */
+        /* ===== TREŚĆ (bez animacji wejścia) ===== */
         main {
             flex: 1;
             width: 100%;
             max-width: var(--content-w);
             margin: 0 auto;
             padding: 48px 24px 72px;
-            animation: rise .6s var(--ease) both;
         }
 
         /* ===== STOPKA ===== */
@@ -344,7 +341,6 @@
             gap: 9px;
         }
 
-            /* podkreślenie rysowane od lewej */
             .footer ul a {
                 color: var(--text);
                 font-size: .92rem;
@@ -506,7 +502,6 @@
 
             .cookie.show {
                 display: flex;
-                animation: rise .45s var(--ease) both;
             }
 
             .cookie a {
@@ -623,31 +618,6 @@
             cursor: zoom-in;
         }
 
-        /* ===== ANIMACJE ===== */
-        @keyframes dropIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: none;
-            }
-        }
-
-        @keyframes rise {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-
-            to {
-                opacity: 1;
-                transform: none;
-            }
-        }
-
         /* ===== RESPONSYWNOŚĆ ===== */
         @media (max-width: 860px) {
             .menu-toggle {
@@ -669,7 +639,6 @@
 
             .topbar.open .nav {
                 display: flex;
-                animation: rise .3s var(--ease) both;
             }
 
             .topbar-inner {
@@ -733,7 +702,6 @@
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
-                animation: none !important;
                 transition: none !important;
                 scroll-behavior: auto !important;
             }
@@ -1011,7 +979,7 @@
                 }
             });
 
-            /* wejście elementów przy przewijaniu (klasa .rv) */
+            /* wejście elementów przy przewijaniu (klasa .rv), tylko poniżej pierwszego ekranu */
             if (!reduced && 'IntersectionObserver' in window) {
                 const io = new IntersectionObserver(entries => entries.forEach(en => {
                     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
