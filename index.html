@@ -69,9 +69,11 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
         padding: 56px 0 0;
     }
 
+    /* nagłówki sekcji: <h2>, wyglądają jak dawne <p class="h-title"> */
     .h-title {
         font-family: 'JetBrains Mono', monospace;
         font-size: .74rem;
+        font-weight: 400;
         color: var(--muted);
         margin: 0 0 18px;
         letter-spacing: .05em;
@@ -216,7 +218,7 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 </section>
 
 <section class="h-section">
-    <p class="h-title">PROJEKTY</p>
+    <h2 class="h-title">PROJEKTY</h2>
     <ul class="h-projects">
         <li>
             <a href="{{ '/homelab.html' | relative_url }}">
@@ -272,7 +274,7 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 </section>
 
 <section class="h-section">
-    <p class="h-title">NAJNOWSZY WPIS</p>
+    <h2 class="h-title">NAJNOWSZY WPIS</h2>
     {% assign latest = site.posts | sort: 'date' | reverse | first %}
     {% if latest %}
     <a class="h-feature" href="{{ latest.url | relative_url }}">
@@ -298,30 +300,30 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 
 <script>
 (function () {
-  const endpoint = "{{ site.youtube.api_endpoint }}";
-  const el = document.getElementById('ytCount');
-  const KEY = 'devlab_yt_subs';
-  const TTL = 60 * 60 * 1000;
+    const endpoint = "{{ site.youtube.api_endpoint }}";
+    const el = document.getElementById('ytCount');
+    const KEY = 'devlab_yt_subs';
+    const TTL = 60 * 60 * 1000;
 
-  if (!el || !endpoint) return;
+    if (!el || !endpoint) return;
 
-  try {
-    const cached = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (cached && Date.now() - cached.t < TTL) {
-      el.textContent = cached.n;
-      return;
-    }
-  } catch (_) {}
+    try {
+        const cached = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (cached && Date.now() - cached.t < TTL) {
+            el.textContent = cached.n;
+            return;
+        }
+    } catch (_) {}
 
-  fetch(endpoint, { cache: 'no-store' })
-    .then(r => (r.ok ? r.json() : null))
-    .then(d => {
-      if (!d || !(d.subscribers > 0)) return;
-      el.textContent = d.subscribers;
-      try {
-        localStorage.setItem(KEY, JSON.stringify({ n: d.subscribers, t: Date.now() }));
-      } catch (_) {}
-    })
-    .catch(() => {});
+    fetch(endpoint, { cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+            if (!d || !(d.subscribers > 0)) return;
+            el.textContent = d.subscribers;
+            try {
+                localStorage.setItem(KEY, JSON.stringify({ n: d.subscribers, t: Date.now() }));
+            } catch (_) {}
+        })
+        .catch(() => {});
 })();
 </script>

@@ -18,9 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ '/assets/themes/light-tech.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/themes/dark-cyber.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/themes/crimson-oled.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/themes/themes.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}">
 
     <script>
@@ -73,7 +71,7 @@
             border-radius: 4px;
         }
 
-        /* ===== NAGŁÓWEK (bez animacji wejścia, żeby nie wpływać na LCP) ===== */
+        /* ===== NAGŁÓWEK ===== */
         .topbar {
             position: sticky;
             top: 0;
@@ -140,7 +138,6 @@
                 transition: color .2s, background .2s;
             }
 
-                /* podkreślenie wysuwające się z lewej */
                 .nav > a::after,
                 .nav-btn::after {
                     content: "";
@@ -236,10 +233,6 @@
                 transition-delay: .15s;
             }
 
-            .nav-group.open .nav-menu a:nth-child(6) {
-                transition-delay: .18s;
-            }
-
         .nav-menu a:hover {
             background: color-mix(in srgb, var(--accent) 10%, transparent);
             transform: translateX(3px);
@@ -289,7 +282,7 @@
             font-family: inherit;
         }
 
-        /* ===== TREŚĆ (bez animacji wejścia) ===== */
+        /* ===== TREŚĆ ===== */
         main {
             flex: 1;
             width: 100%;
@@ -323,7 +316,8 @@
                 max-width: 34ch;
             }
 
-        .footer h4 {
+        /* nagłówki kolumn stopki: <h2> zamiast <h4>, wygląd jak wcześniej */
+        .footer-title {
             margin: 0 0 14px;
             font-size: .74rem;
             font-weight: 600;
@@ -769,7 +763,7 @@
                     <p>Dokumentuję działający homelab, konfiguracje sieci i narzędzia w Rust. Wszystko sprawdzone na własnym sprzęcie.</p>
                 </div>
                 <div>
-                    <h4>Wiedza</h4>
+                    <h2 class="footer-title">Wiedza</h2>
                     <ul>
                         <li><a href="{{ '/poradniki.html' | relative_url }}">Poradniki</a></li>
                         <li><a href="{{ '/blog.html' | relative_url }}">Blog</a></li>
@@ -778,7 +772,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4>Projekty</h4>
+                    <h2 class="footer-title">Projekty</h2>
                     <ul>
                         <li><a href="{{ '/pulse.html' | relative_url }}">Pulse Lang</a></li>
                         <li><a href="{{ '/dinstall.html' | relative_url }}">dinstall</a></li>
@@ -787,7 +781,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4>Kontakt</h4>
+                    <h2 class="footer-title">Kontakt</h2>
                     <ul>
                         <li><a href="{{ '/kontakt.html' | relative_url }}">Formularz</a></li>
                         <li><a href="mailto:contact@devlabstudy.ovh" class="notranslate" translate="no">contact@devlabstudy.ovh</a></li>
@@ -900,86 +894,79 @@
             document.getElementById('ckNone').addEventListener('click', () => save('necessary'));
             document.getElementById('cookieOpen').addEventListener('click', e => { e.preventDefault(); ck.classList.add('show'); });
 
-            /* lightbox */
-            const lb = document.getElementById('lightbox');
-            document.body.appendChild(lb);
-            const stage = document.getElementById('lbStage');
-            const lbImg = document.getElementById('lbImg');
-            const LEVELS = [1, 1.5, 2, 3];
-            let z = 1;
+            /* lightbox: uruchamiany tylko gdy na stronie są zdjęcia w treści */
+            const proseImgs = document.querySelectorAll('.prose img');
+            if (proseImgs.length) {
+                const lb = document.getElementById('lightbox');
+                document.body.appendChild(lb);
+                const stage = document.getElementById('lbStage');
+                const lbImg = document.getElementById('lbImg');
+                const LEVELS = [1, 1.5, 2, 3];
+                let z = 1;
 
-            function applyZoom() {
-                if (z === 1) {
-                    lbImg.style.width = '';
-                    lb.classList.remove('zoomed');
-                } else {
-                    lbImg.style.width = (lbImg.naturalWidth || 1000) * z + 'px';
-                    lb.classList.add('zoomed');
+                function applyZoom() {
+                    if (z === 1) {
+                        lbImg.style.width = '';
+                        lb.classList.remove('zoomed');
+                    } else {
+                        lbImg.style.width = (lbImg.naturalWidth || 1000) * z + 'px';
+                        lb.classList.add('zoomed');
+                    }
                 }
-            }
+                function setZoom(i) {
+                    z = LEVELS[Math.max(0, Math.min(LEVELS.length - 1, i))];
+                    applyZoom();
+                }
+                function stepZoom(d) { setZoom(LEVELS.indexOf(z) + d); }
+                function openLb(src, alt) {
+                    z = 1;
+                    lbImg.src = src;
+                    lbImg.alt = alt || '';
+                    applyZoom();
+                    lb.classList.add('open');
+                    stage.scrollTop = 0;
+                    stage.scrollLeft = 0;
+                }
+                function closeLb() { lb.classList.remove('open'); }
 
-            function setZoom(i) {
-                z = LEVELS[Math.max(0, Math.min(LEVELS.length - 1, i))];
-                applyZoom();
-            }
-
-            function stepZoom(d) {
-                setZoom(LEVELS.indexOf(z) + d);
-            }
-
-            function openLb(src, alt) {
-                z = 1;
-                lbImg.src = src;
-                lbImg.alt = alt || '';
-                applyZoom();
-                lb.classList.add('open');
-                stage.scrollTop = 0;
-                stage.scrollLeft = 0;
-            }
-
-            function closeLb() {
-                lb.classList.remove('open');
-            }
-
-            document.querySelectorAll('.prose img').forEach(img => {
-                img.addEventListener('click', e => {
-                    e.preventDefault();
-                    openLb(img.currentSrc || img.src, img.alt);
+                proseImgs.forEach(img => {
+                    img.addEventListener('click', e => {
+                        e.preventDefault();
+                        openLb(img.currentSrc || img.src, img.alt);
+                    });
                 });
-            });
+                lbImg.addEventListener('click', () => {
+                    if (z < LEVELS[LEVELS.length - 1]) stepZoom(1); else setZoom(0);
+                });
+                stage.addEventListener('click', e => { if (e.target === stage) closeLb(); });
+                stage.addEventListener('wheel', e => {
+                    if (!lb.classList.contains('open')) return;
+                    e.preventDefault();
+                    stepZoom(e.deltaY < 0 ? 1 : -1);
+                }, { passive: false });
+                document.getElementById('lbIn').addEventListener('click', () => stepZoom(1));
+                document.getElementById('lbOut').addEventListener('click', () => stepZoom(-1));
+                document.getElementById('lbReset').addEventListener('click', () => setZoom(0));
+                document.getElementById('lbClose').addEventListener('click', closeLb);
 
-            lbImg.addEventListener('click', () => {
-                if (z < LEVELS[LEVELS.length - 1]) stepZoom(1); else setZoom(0);
-            });
-
-            stage.addEventListener('click', e => { if (e.target === stage) closeLb(); });
-
-            stage.addEventListener('wheel', e => {
-                if (!lb.classList.contains('open')) return;
-                e.preventDefault();
-                stepZoom(e.deltaY < 0 ? 1 : -1);
-            }, { passive: false });
-
-            document.getElementById('lbIn').addEventListener('click', () => stepZoom(1));
-            document.getElementById('lbOut').addEventListener('click', () => stepZoom(-1));
-            document.getElementById('lbReset').addEventListener('click', () => setZoom(0));
-            document.getElementById('lbClose').addEventListener('click', closeLb);
+                document.addEventListener('keydown', e => {
+                    if (lb.classList.contains('open')) {
+                        if (e.key === 'Escape') closeLb();
+                        if (e.key === '+' || e.key === '=') stepZoom(1);
+                        if (e.key === '-') stepZoom(-1);
+                        if (e.key === '0') setZoom(0);
+                    }
+                });
+            }
 
             document.addEventListener('keydown', e => {
-                if (lb.classList.contains('open')) {
-                    if (e.key === 'Escape') closeLb();
-                    if (e.key === '+' || e.key === '=') stepZoom(1);
-                    if (e.key === '-') stepZoom(-1);
-                    if (e.key === '0') setZoom(0);
-                    return;
-                }
                 if (e.key === 'Escape') {
                     topbar.classList.remove('open');
                     document.querySelectorAll('[data-dd]').forEach(x => x.classList.remove('open'));
                 }
             });
 
-            /* wejście elementów przy przewijaniu (klasa .rv), tylko poniżej pierwszego ekranu */
+            /* wejście elementów przy przewijaniu (klasa .rv) */
             if (!reduced && 'IntersectionObserver' in window) {
                 const io = new IntersectionObserver(entries => entries.forEach(en => {
                     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
