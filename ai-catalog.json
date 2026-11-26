@@ -1,0 +1,113 @@
+{
+  "version": "1.0.0",
+  "name": "DevLabStudy",
+  "description": "Ekosystem technologiczny, dokumentacja homelab (Proxmox VE, Cisco, MikroTik), benchmarki sprzętowe oraz narzędzia CLI prowadzone przez Tobiasza Kajzera.",
+  "url": "https://www.devlabstudy.ovh",
+  "llms_txt": "https://www.devlabstudy.ovh/llms.txt",
+  "sitemap": "https://www.devlabstudy.ovh/sitemap.xml",
+  "author": {
+    "name": "Tobiasz Kajzer",
+    "url": "https://www.devlabstudy.ovh/tobiasz.html"
+  },
+  "resources": [
+    {
+      "id": "hub",
+      "name": "DevLabStudy — strona główna",
+      "description": "Przegląd projektów, narzędzi sieciowych i najnowszych wpisów.",
+      "url": "https://www.devlabstudy.ovh/",
+      "type": "webpage",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "homelab-docs",
+      "name": "Inwentarz homelab",
+      "description": "Szafy rack, routery MikroTik, przełączniki Cisco Catalyst i węzły Proxmox VE.",
+      "url": "https://www.devlabstudy.ovh/homelab.html",
+      "type": "documentation",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "benchmarks",
+      "name": "Benchmarki",
+      "description": "Wyniki testów wydajnościowych podzespołów PC i serwerów.",
+      "url": "https://www.devlabstudy.ovh/benchmarks.html",
+      "type": "dataset",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "pulse-lang",
+      "name": "Pulse Lang (DSL)",
+      "description": "Język dziedzinowy napisany w Rust do automatycznego sortowania plików.",
+      "url": "https://www.devlabstudy.ovh/pulse.html",
+      "type": "software",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "scriptdisk",
+      "name": "ScriptDisk",
+      "description": "Aplikacja Windows do przeglądania nośników i formatowania dysków.",
+      "url": "https://www.devlabstudy.ovh/disk.html",
+      "type": "application",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "dinstall",
+      "name": "dinstall",
+      "description": "Narzędzie CLI do instalacji pakietów i zestawów na Debianie, Fedorze, Archu i openSUSE.",
+      "url": "https://www.devlabstudy.ovh/dinstall.html",
+      "type": "software",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "network-tools",
+      "name": "Narzędzia sieciowe",
+      "description": "Kalkulatory podsieci i narzędzia diagnostyczne dla administratorów sieci.",
+      "url": "https://www.devlabstudy.ovh/narzedzia.md",
+      "type": "tool",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "orbit-dashboard",
+      "name": "Orbit",
+      "description": "Panel do zarządzania kontenerami Docker i stackami Compose.",
+      "url": "https://www.devlabstudy.ovh/orbit.html",
+      "type": "application",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "guides",
+      "name": "Poradniki",
+      "description": "Poradniki administracyjne z zakresu Linux, sieci i sprzętu.",
+      "url": "https://www.devlabstudy.ovh/poradniki.html",
+      "type": "documentation",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "blog",
+      "name": "Blog",
+      "description": "Artykuły z wdrożeń, konfiguracji i testów sprzętu.",
+      "url": "https://www.devlabstudy.ovh/blog.html",
+      "type": "article-feed",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "updates",
+      "name": "Aktualizacje",
+      "description": "Dziennik zmian w projektach i na stronie.",
+      "url": "https://www.devlabstudy.ovh/updates.html",
+      "type": "article-feed",
+      "mimeType": "text/html",
+      "language": "pl"
+    }
+  ]
+}
