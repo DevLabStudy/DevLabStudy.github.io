@@ -13,6 +13,8 @@ timezone: "Europe/Warsaw"
 # Odblokowanie katalogu .well-known dla ai-catalog.json
 include:
   - .well-known
+  - _headers
+  - _redirects
 
 collections:
   updates:

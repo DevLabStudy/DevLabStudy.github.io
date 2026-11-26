@@ -15,9 +15,6 @@
     <meta property="og:type" content="website">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M20 16V48M20 16H30A16 16 0 0 1 30 48H20' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M38 16V48H50' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='51' cy='13' r='5' fill='%23facc15'/%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ '/assets/themes/themes.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}">
@@ -51,7 +48,7 @@
             flex-direction: column;
             background: var(--bg);
             color: var(--text);
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             font-size: 16px;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
@@ -108,7 +105,6 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-family: 'JetBrains Mono', monospace;
             font-size: .72rem;
             font-weight: 700;
             transition: transform .4s var(--ease);
@@ -263,7 +259,7 @@
                 padding: 4px 10px;
                 border-radius: 999px;
                 cursor: pointer;
-                font-family: 'JetBrains Mono', monospace;
+                font-family: inherit;
                 transition: background .25s, color .25s;
             }
 
@@ -317,7 +313,6 @@
                 max-width: 34ch;
             }
 
-        /* nagłówki kolumn stopki: <h2> zamiast <h4>, wygląd jak wcześniej */
         .footer-title {
             margin: 0 0 14px;
             font-size: .74rem;
@@ -601,7 +596,7 @@
                 background: rgba(0, 0, 0, .45);
                 color: #fff;
                 font-size: 16px;
-                font-family: 'JetBrains Mono', monospace;
+                font-family: inherit;
                 cursor: pointer;
             }
 
@@ -769,7 +764,7 @@
                         <li><a href="{{ '/poradniki.html' | relative_url }}">Poradniki</a></li>
                         <li><a href="{{ '/blog.html' | relative_url }}">Blog</a></li>
                         <li><a href="{{ '/homelab.html' | relative_url }}">Homelab</a></li>
-                        <li><a href="{{ '/linux.md' | relative_url }}">Linux</a></li>
+                        <li><a href="{{ '/linux.html' | relative_url }}">Linux</a></li>
                     </ul>
                 </div>
                 <div>
@@ -799,7 +794,7 @@
                     <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a13 13 0 0 1-2 1L17.7 21a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.4-13.6zM8.5 15.2c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z" /></svg></a>
                 </div>
                 <nav aria-label="Stopka">
-                    <a href="{{ '/polityka-prywatnosci.md' | relative_url }}">Prywatność</a>
+                    <a href="{{ '/polityka-prywatnosci.html' | relative_url }}">Prywatność</a>
                     <a href="{{ '/regulamin.html' | relative_url }}">Regulamin</a>
                     <a href="{{ '/sitemap.xml' | relative_url }}">Mapa strony</a>
                     <a href="#" id="cookieOpen">Cookies</a>
@@ -818,7 +813,7 @@
     </div>
 
     <div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookies">
-        <div>Używamy cookies do działania strony oraz analityki. Szczegóły w <a href="{{ '/polityka-prywatnosci.md' | relative_url }}">polityce prywatności</a>.</div>
+        <div>Używamy cookies do działania strony oraz analityki. Szczegóły w <a href="{{ '/polityka-prywatnosci.html' | relative_url }}">polityce prywatności</a>.</div>
         <div class="cookie-actions">
             <button type="button" id="ckNone">Tylko wymagane</button>
             <button type="button" id="ckAll" class="primary">Akceptuj</button>
@@ -895,7 +890,7 @@
             document.getElementById('ckNone').addEventListener('click', () => save('necessary'));
             document.getElementById('cookieOpen').addEventListener('click', e => { e.preventDefault(); ck.classList.add('show'); });
 
-            /* lightbox: uruchamiany tylko gdy na stronie są zdjęcia w treści */
+            /* lightbox: tylko gdy na stronie są zdjęcia w treści */
             const proseImgs = document.querySelectorAll('.prose img');
             if (proseImgs.length) {
                 const lb = document.getElementById('lightbox');
