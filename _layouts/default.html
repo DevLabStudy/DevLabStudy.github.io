@@ -729,7 +729,7 @@
             </a>
 
             <nav class="nav" aria-label="Główna nawigacja">
-                <a href="{{ '/' | relative_url }}" {% if page.url= ='/' %}aria-current="page" {% endif %}>Start</a>
+                <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page" {% endif %}>Start</a>
                 <a href="{{ '/poradniki.html' | relative_url }}" {% if page.url contains 'poradniki' %}aria-current="page" {% endif %}>Poradniki</a>
                 <a href="{{ '/blog.html' | relative_url }}" {% if page.url contains 'blog' %}aria-current="page" {% endif %}>Blog</a>
                 <a href="{{ '/homelab.html' | relative_url }}" {% if page.url contains 'homelab' %}aria-current="page" {% endif %}>Homelab</a>
