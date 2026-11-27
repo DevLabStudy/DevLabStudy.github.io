@@ -256,6 +256,10 @@
                 transition-delay: .15s
             }
 
+            .nav-group.open .nav-menu a:nth-child(6) {
+                transition-delay: .18s
+            }
+
         .nav-menu a:hover {
             background: color-mix(in srgb,var(--accent) 10%,transparent);
             transform: translateX(3px)
@@ -628,7 +632,7 @@
             cursor: zoom-in
         }
 
-        @media (max-width:860px) {
+        @media (max-width:960px) {
             .menu-toggle {
                 display: inline-block
             }
@@ -725,10 +729,12 @@
             </a>
 
             <nav class="nav" aria-label="Główna nawigacja">
-                <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page" {% endif %}>Start</a>
+                <a href="{{ '/' | relative_url }}" {% if page.url= ='/' %}aria-current="page" {% endif %}>Start</a>
                 <a href="{{ '/poradniki.html' | relative_url }}" {% if page.url contains 'poradniki' %}aria-current="page" {% endif %}>Poradniki</a>
                 <a href="{{ '/blog.html' | relative_url }}" {% if page.url contains 'blog' %}aria-current="page" {% endif %}>Blog</a>
                 <a href="{{ '/homelab.html' | relative_url }}" {% if page.url contains 'homelab' %}aria-current="page" {% endif %}>Homelab</a>
+                <a href="{{ '/linux.html' | relative_url }}" {% if page.url contains 'linux' %}aria-current="page" {% endif %}>Linux</a>
+                <a href="{{ '/narzedzia.html' | relative_url }}" {% if page.url contains 'narzedzia' %}aria-current="page" {% endif %}>Narzędzia</a>
 
                 <div class="nav-group" data-dd>
                     <button class="nav-btn" type="button" aria-expanded="false">Projekty ▾</button>
@@ -736,6 +742,7 @@
                         <a href="{{ '/pulse.html' | relative_url }}">Pulse Lang<small>Reguły plików w Rust</small></a>
                         <a href="{{ '/dinstall.html' | relative_url }}">dinstall<small>Wdrożenia Debian i PVE</small></a>
                         <a href="{{ '/orbit.html' | relative_url }}">Orbit<small>Panel i benchmarki</small></a>
+                        <a href="{{ '/narzedzia.html' | relative_url }}">NetTools<small>Kalkulatory IP i VLAN</small></a>
                         <a href="{{ '/apps.html' | relative_url }}">Aplikacje<small>Wszystkie narzędzia</small></a>
                         <a href="{{ '/benchmarks.html' | relative_url }}">Benchmarki<small>Wyniki testów sprzętu</small></a>
                     </div>
@@ -790,6 +797,7 @@
                         <li><a href="{{ '/pulse.html' | relative_url }}">Pulse Lang</a></li>
                         <li><a href="{{ '/dinstall.html' | relative_url }}">dinstall</a></li>
                         <li><a href="{{ '/orbit.html' | relative_url }}">Orbit</a></li>
+                        <li><a href="{{ '/narzedzia.html' | relative_url }}">Narzędzia sieciowe</a></li>
                         <li><a href="{{ '/apps.html' | relative_url }}">Wszystkie aplikacje</a></li>
                     </ul>
                 </div>
@@ -854,7 +862,6 @@
             const root = document.documentElement;
             const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            /* motyw */
             function setTheme(t) {
                 if (['light', 'dark', 'contrast'].indexOf(t) === -1) t = 'light';
                 root.setAttribute('data-theme', t);
@@ -866,7 +873,6 @@
             document.querySelectorAll('[data-theme-set]').forEach(b =>
                 b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
 
-            /* menu mobilne i rozwijane */
             const topbar = document.getElementById('topbar');
             document.getElementById('menuToggle').addEventListener('click', e => {
                 e.stopPropagation();
@@ -888,7 +894,6 @@
                 if (!e.target.closest('[data-dd]')) document.querySelectorAll('[data-dd]').forEach(x => x.classList.remove('open'));
             });
 
-            /* WhatsApp */
             const wa = document.getElementById('waBtn'), waP = document.getElementById('waPanel');
             wa.addEventListener('click', e => {
                 e.stopPropagation();
@@ -899,7 +904,6 @@
                 if (!waP.contains(e.target) && e.target !== wa) waP.classList.remove('open');
             });
 
-            /* cookies */
             const ck = document.getElementById('cookie');
             const save = v => { try { localStorage.setItem('devlab_cookie_consent', v); } catch (_) { } ck.classList.remove('show'); };
             if (!localStorage.getItem('devlab_cookie_consent')) ck.classList.add('show');
@@ -907,7 +911,6 @@
             document.getElementById('ckNone').addEventListener('click', () => save('necessary'));
             document.getElementById('cookieOpen').addEventListener('click', e => { e.preventDefault(); ck.classList.add('show'); });
 
-            /* lightbox: tylko gdy na stronie są zdjęcia w treści */
             const proseImgs = document.querySelectorAll('.prose img');
             if (proseImgs.length) {
                 const lb = document.getElementById('lightbox');
@@ -979,7 +982,6 @@
                 }
             });
 
-            /* wejście elementów przy przewijaniu (klasa .rv) */
             const rvEls = document.querySelectorAll('.rv');
             if (!reduced && 'IntersectionObserver' in window) {
                 const io = new IntersectionObserver(entries => entries.forEach(en => {

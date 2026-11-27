@@ -3,330 +3,7 @@ layout: default
 title: "DevLab NetTools & Hub"
 ---
 
-<style>
-    :root {
-        --nt-mx: 50%;
-        --nt-my: 30%;
-        --nt-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-        --nt-well: color-mix(in srgb, var(--bg-body) 78%, var(--card-bg));
-        --nt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .dashboard {
-        max-width: 1400px !important;
-        padding: 20px 16px 48px !important;
-    }
-
-    /* NAGŁÓWEK NARZĘDZI */
-    .blog-header {
-        position: relative;
-        overflow: hidden;
-        background:
-            radial-gradient(520px circle at var(--nt-mx) var(--nt-my), var(--nt-glow), transparent 65%),
-            var(--card-bg);
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 18px;
-        padding: 26px 30px;
-        margin-bottom: 10px;
-        box-shadow: var(--card-shadow);
-    }
-
-    .blog-header-inner {
-        position: relative;
-        z-index: 2;
-    }
-
-    .badge-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        color: var(--accent-primary);
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        font-weight: 800;
-        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
-        padding: 5px 12px;
-        border-radius: 999px;
-        border: 1px solid color-mix(in srgb, var(--accent-primary) 26%, transparent);
-    }
-
-    .nt-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 2px;
-        background: var(--accent-secondary);
-        transform: rotate(45deg);
-    }
-
-    .blog-title {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: clamp(1.8rem, 4vw, 2.75rem);
-        font-weight: 900;
-        color: var(--text-main);
-        margin: 12px 0 8px 0;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
-    }
-
-        .blog-title span {
-            color: var(--accent-primary);
-        }
-
-    .blog-subtitle {
-        color: var(--text-muted);
-        font-size: 0.8rem;
-        font-family: 'JetBrains Mono', monospace;
-        letter-spacing: 0.4px;
-    }
-
-    .tools-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        margin-top: 20px;
-    }
-
-    @media (max-width: 1024px) {
-        .tools-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    .tool-card {
-        position: relative;
-        overflow: hidden;
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-primary);
-        border-radius: 16px;
-        box-shadow: var(--card-shadow);
-        padding: 22px 24px;
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-        transition: border-color 0.18s var(--nt-ease), box-shadow 0.18s var(--nt-ease);
-    }
-
-        .tool-card:nth-child(even) {
-            border-left-color: var(--accent-secondary);
-        }
-
-        .tool-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(300px circle at var(--nt-mx) var(--nt-my), var(--nt-glow), transparent 72%);
-            opacity: 0;
-            transition: opacity 0.2s var(--nt-ease);
-            pointer-events: none;
-        }
-
-        .tool-card:hover {
-            border-color: var(--accent-primary);
-            box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.28);
-        }
-
-            .tool-card:hover::after {
-                opacity: 1;
-            }
-
-        .tool-card > * {
-            position: relative;
-            z-index: 2;
-        }
-
-    .tool-header h3 {
-        color: var(--text-main);
-        font-size: 1.16rem;
-        font-weight: 800;
-        margin: 0 0 6px 0;
-        font-family: 'JetBrains Mono', monospace;
-    }
-
-    .tool-header p {
-        color: var(--text-muted);
-        font-size: 0.86rem;
-        line-height: 1.55;
-        margin: 0;
-        font-family: 'Inter', sans-serif;
-    }
-
-    .tool-form-group {
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-    }
-
-    .tool-label {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
-        font-weight: 800;
-        color: var(--accent-primary);
-        text-transform: uppercase;
-        letter-spacing: 0.4px;
-    }
-
-    .tool-input, .tool-select {
-        background: var(--nt-well);
-        border: 1px solid var(--border-strong);
-        color: var(--text-main);
-        padding: 10px 13px;
-        border-radius: 10px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.84rem;
-        outline: none;
-        transition: border-color 0.16s var(--nt-ease), background-color 0.16s var(--nt-ease);
-    }
-
-        .tool-input:focus, .tool-select:focus {
-            background: var(--card-bg);
-            border-color: var(--accent-primary);
-        }
-
-    .nt-len-presets {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin-top: 2px;
-    }
-
-    .nt-preset-btn {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.7rem;
-        font-weight: 800;
-        padding: 5px 10px;
-        border-radius: 8px;
-        border: 1px solid var(--border-strong);
-        background: var(--nt-well);
-        color: var(--text-muted);
-        cursor: pointer;
-        transition: color 0.16s var(--nt-ease), border-color 0.16s var(--nt-ease);
-    }
-
-        .nt-preset-btn:hover {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-        }
-
-    .nt-btn-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
-
-    .tool-btn {
-        background: var(--accent-primary);
-        color: #ffffff;
-        border: none;
-        padding: 11px 16px;
-        border-radius: 10px;
-        font-family: 'JetBrains Mono', monospace;
-        font-weight: 800;
-        font-size: 0.76rem;
-        letter-spacing: 0.4px;
-        cursor: pointer;
-        text-transform: uppercase;
-        transition: transform 0.16s var(--nt-ease), opacity 0.16s var(--nt-ease);
-    }
-
-        .tool-btn:hover {
-            transform: translateY(-2px);
-            opacity: 0.94;
-        }
-
-        .tool-btn.secondary {
-            background: var(--nt-well);
-            color: var(--text-main);
-            border: 1px solid var(--border-strong);
-        }
-
-            .tool-btn.secondary:hover {
-                border-color: var(--accent-primary);
-                color: var(--accent-primary);
-                opacity: 1;
-            }
-
-            .tool-btn.secondary.is-copied {
-                background: var(--accent-primary);
-                border-color: var(--accent-primary);
-                color: #ffffff;
-            }
-
-    .tool-results {
-        background: var(--nt-well);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 14px 16px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.8rem;
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-    }
-
-    .result-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        border-bottom: 1px dashed var(--border);
-        padding-bottom: 6px;
-    }
-
-        .result-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-    .result-label {
-        color: var(--text-muted);
-    }
-
-    .result-value {
-        color: var(--accent-secondary);
-        font-weight: 800;
-        text-align: right;
-        word-break: break-word;
-    }
-
-    .tool-error {
-        color: #dc2626;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.76rem;
-        font-weight: 700;
-        min-height: 18px;
-    }
-
-    @media (max-width: 768px) {
-        .dashboard {
-            padding: 14px 10px 36px !important;
-        }
-
-        .blog-header {
-            padding: 20px 18px;
-            border-radius: 14px;
-        }
-
-        .tool-card {
-            padding: 18px 16px;
-            border-radius: 14px;
-        }
-
-        .nt-btn-row {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation: none !important;
-            transition: none !important;
-        }
-    }
-</style>
+<style>:root{--nt-mx:50%;--nt-my:30%;--nt-glow:color-mix(in srgb,var(--accent) 12%,transparent);--nt-well:color-mix(in srgb,var(--bg) 70%,var(--surface));--nt-ease:cubic-bezier(.2,.8,.2,1)}.blog-header{position:relative;overflow:hidden;background:radial-gradient(520px circle at var(--nt-mx) var(--nt-my),var(--nt-glow),transparent 65%),var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:26px 30px;margin-bottom:20px;box-shadow:var(--shadow)}.blog-header-inner{position:relative;z-index:2}.badge-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;font-weight:700;background:color-mix(in srgb,var(--accent) 10%,transparent);padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}.nt-dot{width:7px;height:7px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}.blog-title{font-family:'JetBrains Mono',monospace;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;color:var(--text);margin:12px 0 8px;letter-spacing:-.02em;line-height:1.15}.blog-title span{color:var(--accent)}.blog-subtitle{color:var(--muted);font-size:.8rem;font-family:'JetBrains Mono',monospace;letter-spacing:.4px}.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media (max-width:1024px){.tools-grid{grid-template-columns:1fr}}.tool-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;box-shadow:var(--shadow);padding:22px 24px;display:flex;flex-direction:column;gap:15px;transition:border-color .18s var(--nt-ease),box-shadow .18s var(--nt-ease)}.tool-card::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--nt-mx) var(--nt-my),var(--nt-glow),transparent 72%);opacity:0;transition:opacity .2s var(--nt-ease);pointer-events:none}.tool-card:hover{border-color:var(--accent)}.tool-card:hover::after{opacity:1}.tool-card>*{position:relative;z-index:2}.tool-header h3{color:var(--text);font-size:1.14rem;font-weight:700;margin:0 0 6px;font-family:'JetBrains Mono',monospace}.tool-header p{color:var(--muted);font-size:.88rem;line-height:1.55;margin:0}.tool-form-group{display:flex;flex-direction:column;gap:7px}.tool-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.4px}.tool-input,.tool-select{width:100%;background:var(--nt-well);border:1px solid var(--line);color:var(--text);padding:10px 13px;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:.84rem;outline:none;transition:border-color .16s var(--nt-ease),background-color .16s var(--nt-ease)}.tool-input:focus,.tool-select:focus{background:var(--surface);border-color:var(--accent)}.nt-len-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}.nt-preset-btn{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--nt-well);color:var(--muted);cursor:pointer;transition:color .16s var(--nt-ease),border-color .16s var(--nt-ease)}.nt-preset-btn:hover{border-color:var(--accent);color:var(--accent)}.nt-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tool-btn{background:var(--accent);color:var(--accent-ink);border:1px solid transparent;padding:11px 16px;border-radius:10px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.78rem;letter-spacing:.4px;cursor:pointer;text-transform:uppercase;transition:transform .16s var(--nt-ease),opacity .16s var(--nt-ease)}.tool-btn:hover{transform:translateY(-1px);opacity:.92}.tool-btn.secondary{background:var(--nt-well);color:var(--text);border:1px solid var(--line)}.tool-btn.secondary:hover{border-color:var(--accent);color:var(--accent);opacity:1}.tool-btn.secondary.is-copied{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.tool-results{background:var(--nt-well);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:.8rem;display:flex;flex-direction:column;gap:7px}.result-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px}.result-row:last-child{border-bottom:none;padding-bottom:0}.result-label{color:var(--muted)}.result-value{color:var(--accent);font-weight:700;text-align:right;word-break:break-word}.tool-error{color:#dc2626;font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:700;min-height:18px}@media (max-width:768px){.blog-header{padding:20px 18px;border-radius:14px}.tool-card{padding:18px 16px;border-radius:14px}.nt-btn-row{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}</style>
 
 <div class="blog-header" id="ntHero">
     <div class="blog-header-inner">
@@ -394,7 +71,7 @@ title: "DevLab NetTools & Hub"
         </div>
         <div class="tool-form-group">
             <label class="tool-label" for="generatedPassword">Wygenerowany ciąg:</label>
-            <input type="text" id="generatedPassword" class="tool-input notranslate" translate="no" readonly style="font-weight: 800; color: var(--accent-primary);">
+            <input type="text" id="generatedPassword" class="tool-input notranslate" translate="no" readonly style="font-weight: 700; color: var(--accent);">
         </div>
         <div class="nt-btn-row">
             <button type="button" class="tool-btn" id="genBtn">Generuj nowy klucz</button>
@@ -477,7 +154,6 @@ title: "DevLab NetTools & Hub"
             }, { passive: true });
         });
 
-        // --- 1. KALKULATOR CIDR ---
         function ipToInt(ip) {
             const parts = ip.split('.');
             if (parts.length !== 4) return NaN;
@@ -535,7 +211,6 @@ title: "DevLab NetTools & Hub"
         document.getElementById('cidrSelect').addEventListener('change', calculateSubnet);
         calculateSubnet();
 
-        // --- 2. GENERATOR HASEŁ ---
         function generatePassword() {
             const rawLen = parseInt(document.getElementById('passLength').value, 10);
             const length = isNaN(rawLen) ? 24 : Math.min(64, Math.max(8, rawLen));
@@ -579,7 +254,6 @@ title: "DevLab NetTools & Hub"
 
         generatePassword();
 
-        // --- 3. KALKULATOR VLAN ---
         function calculateVlan() {
             const rawId = parseInt(document.getElementById('vlanIdInput').value, 10);
             const vlanId = isNaN(rawId) ? 20 : Math.min(4094, Math.max(1, rawId));
@@ -601,7 +275,6 @@ title: "DevLab NetTools & Hub"
         document.getElementById('vlanBaseOctet').addEventListener('input', calculateVlan);
         calculateVlan();
 
-        // --- 4. KONWERTER TEKSTU / KODOWANIA ---
         function runConverter() {
             const mode = document.getElementById('convMode').value;
             const input = document.getElementById('convInput').value || '';
