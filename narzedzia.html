@@ -5,270 +5,430 @@ permalink: /narzedzia.html
 description: "Kalkulatory IP, VLAN, generator kluczy i konwerter kodowania."
 ---
 
-<style>:root{--nt-mx:50%;--nt-my:30%;--nt-glow:color-mix(in srgb,var(--accent) 12%,transparent);--nt-well:color-mix(in srgb,var(--bg) 70%,var(--surface));--nt-ease:cubic-bezier(.2,.8,.2,1)}.blog-header{position:relative;overflow:hidden;background:radial-gradient(520px circle at var(--nt-mx) var(--nt-my),var(--nt-glow),transparent 65%),var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:26px 30px;margin-bottom:20px;box-shadow:var(--shadow)}.blog-header-inner{position:relative;z-index:2}.badge-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;font-weight:700;background:color-mix(in srgb,var(--accent) 10%,transparent);padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}.nt-dot{width:7px;height:7px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}.blog-title{font-family:'JetBrains Mono',monospace;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;color:var(--text);margin:12px 0 8px;letter-spacing:-.02em;line-height:1.15}.blog-title span{color:var(--accent)}.blog-subtitle{color:var(--muted);font-size:.8rem;font-family:'JetBrains Mono',monospace;letter-spacing:.4px}.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media (max-width:1024px){.tools-grid{grid-template-columns:1fr}}.tool-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;box-shadow:var(--shadow);padding:22px 24px;display:flex;flex-direction:column;gap:15px;transition:border-color .18s var(--nt-ease),box-shadow .18s var(--nt-ease)}.tool-card::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--nt-mx) var(--nt-my),var(--nt-glow),transparent 72%);opacity:0;transition:opacity .2s var(--nt-ease);pointer-events:none}.tool-card:hover{border-color:var(--accent)}.tool-card:hover::after{opacity:1}.tool-card>*{position:relative;z-index:2}.tool-header h3{color:var(--text);font-size:1.14rem;font-weight:700;margin:0 0 6px;font-family:'JetBrains Mono',monospace}.tool-header p{color:var(--muted);font-size:.88rem;line-height:1.55;margin:0}.tool-form-group{display:flex;flex-direction:column;gap:7px}.tool-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.4px}.tool-input,.tool-select{width:100%;background:var(--nt-well);border:1px solid var(--line);color:var(--text);padding:10px 13px;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:.84rem;outline:none;transition:border-color .16s var(--nt-ease),background-color .16s var(--nt-ease)}.tool-input:focus,.tool-select:focus{background:var(--surface);border-color:var(--accent)}.nt-len-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}.nt-preset-btn{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--nt-well);color:var(--muted);cursor:pointer;transition:color .16s var(--nt-ease),border-color .16s var(--nt-ease)}.nt-preset-btn:hover{border-color:var(--accent);color:var(--accent)}.nt-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tool-btn{background:var(--accent);color:var(--accent-ink);border:1px solid transparent;padding:11px 16px;border-radius:10px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.78rem;letter-spacing:.4px;cursor:pointer;text-transform:uppercase;transition:transform .16s var(--nt-ease),opacity .16s var(--nt-ease)}.tool-btn:hover{transform:translateY(-1px);opacity:.92}.tool-btn.secondary{background:var(--nt-well);color:var(--text);border:1px solid var(--line)}.tool-btn.secondary:hover{border-color:var(--accent);color:var(--accent);opacity:1}.tool-btn.secondary.is-copied{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.tool-results{background:var(--nt-well);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:.8rem;display:flex;flex-direction:column;gap:7px}.result-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px}.result-row:last-child{border-bottom:none;padding-bottom:0}.result-label{color:var(--muted)}.result-value{color:var(--accent);font-weight:700;text-align:right;word-break:break-word}.tool-error{color:#dc2626;font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:700;min-height:18px}@media (max-width:768px){.blog-header{padding:20px 18px;border-radius:14px}.tool-card{padding:18px 16px;border-radius:14px}.nt-btn-row{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}</style>
+<style>
+    .nt-header {
+        padding: 26px 30px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-radius: 14px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+    }
 
-<div class="blog-header" id="ntHero">
-    <div class="blog-header-inner">
-        <span class="badge-tag"><span class="nt-dot" aria-hidden="true"></span> // NETWORK UTILITIES</span>
-        <h1 class="blog-title">Narzędzia Sieciowe &amp; <span>Admin Tools</span></h1>
-        <div class="blog-subtitle">// KALKULATORY IP, VLAN, GENERATORY KLUCZY I KONWERTERY</div>
-    </div>
+    .nt-badge {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .nt-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+        font-weight: 800;
+        margin: 0 0 8px;
+        letter-spacing: -.02em;
+        color: var(--text);
+    }
+
+    .nt-title span { color: var(--accent); }
+
+    .nt-subtitle {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .8rem;
+        color: var(--muted);
+        margin: 0;
+    }
+
+    .nt-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .nt-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .nt-card h2 {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin: 0 0 4px;
+        color: var(--text);
+    }
+
+    .nt-card p {
+        margin: 0;
+        font-size: .88rem;
+        color: var(--muted);
+        line-height: 1.5;
+    }
+
+    .nt-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .nt-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .72rem;
+        font-weight: 700;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: .04em;
+    }
+
+    .nt-input,
+    .nt-select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .84rem;
+    }
+
+    .nt-input:focus,
+    .nt-select:focus {
+        outline: none;
+        border-color: var(--accent);
+    }
+
+    .nt-presets {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .nt-btn {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .74rem;
+        font-weight: 700;
+        padding: 9px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--accent-ink);
+        cursor: pointer;
+    }
+
+    .nt-btn.secondary {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--line);
+    }
+
+    .nt-btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nt-preset {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .72rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--muted);
+        cursor: pointer;
+    }
+
+    .nt-preset:hover { color: var(--accent); border-color: var(--accent); }
+
+    .nt-btn-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .nt-results {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .nt-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px dashed var(--line);
+        padding-bottom: 5px;
+    }
+
+    .nt-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .nt-row .k { color: var(--muted); }
+    .nt-row .v { color: var(--accent); font-weight: 700; text-align: right; word-break: break-word; }
+
+    .nt-error {
+        color: #dc2626;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: .76rem;
+        font-weight: 700;
+        min-height: 16px;
+    }
+
+    @media (max-width: 900px) {
+        .nt-grid { grid-template-columns: 1fr; }
+        .nt-header { padding: 20px 18px; }
+    }
+</style>
+
+<div class="nt-header">
+    <span class="nt-badge">// Network utilities</span>
+    <h1 class="nt-title">Narzędzia sieciowe &amp; <span>Admin tools</span></h1>
+    <p class="nt-subtitle">// Kalkulatory IP, VLAN, generator kluczy i konwerter kodowania</p>
 </div>
 
-<div class="tools-grid">
-    <!-- NARZĘDZIE 1: KALKULATOR CIDR / IP -->
-    <div class="tool-card nt-fx">
-        <div class="tool-header">
-            <h3>Kalkulator Podsieci IPv4</h3>
-            <p>Wylicz adres sieci, broadcast, maskę wildcard oraz zakres użytecznych adresów IP dla podsieci i VLAN-ów.</p>
+<div class="nt-grid">
+
+    <!-- Kalkulator IPv4 -->
+    <div class="nt-card">
+        <div>
+            <h2>Kalkulator podsieci IPv4</h2>
+            <p>Adres sieci, broadcast, wildcard i zakres hostów.</p>
         </div>
-        <div class="tool-form-group">
-            <label class="tool-label" for="ipInput">Adres IP (np. 192.168.10.50)</label>
-            <input type="text" id="ipInput" class="tool-input notranslate" translate="no" value="192.168.10.50">
+        <div class="nt-field">
+            <label class="nt-label" for="ipInput">Adres IP</label>
+            <input type="text" id="ipInput" class="nt-input notranslate" translate="no" value="192.168.10.50">
         </div>
-        <div class="tool-form-group">
-            <label class="tool-label" for="cidrSelect">Maska Podsieci (CIDR)</label>
-            <select id="cidrSelect" class="tool-select notranslate" translate="no">
-                <option value="32">/32 (255.255.255.255 - 1 host)</option>
-                <option value="30">/30 (255.255.255.252 - 2 hosty)</option>
-                <option value="29">/29 (255.255.255.248 - 6 hostów)</option>
-                <option value="28">/28 (255.255.255.240 - 14 hostów)</option>
-                <option value="27">/27 (255.255.255.224 - 30 hostów)</option>
-                <option value="26">/26 (255.255.255.192 - 62 hosty)</option>
-                <option value="25">/25 (255.255.255.128 - 126 hostów)</option>
-                <option value="24" selected>/24 (255.255.255.0 - 254 hosty)</option>
-                <option value="23">/23 (255.255.254.0 - 510 hostów)</option>
-                <option value="22">/22 (255.255.252.0 - 1022 hosty)</option>
-                <option value="20">/20 (255.255.240.0 - 4094 hosty)</option>
-                <option value="16">/16 (255.255.0.0 - 65534 hosty)</option>
+        <div class="nt-field">
+            <label class="nt-label" for="cidrSelect">Maska (CIDR)</label>
+            <select id="cidrSelect" class="nt-select notranslate" translate="no">
+                <option value="32">/32 (255.255.255.255, 1 host)</option>
+                <option value="30">/30 (255.255.255.252, 2 hosty)</option>
+                <option value="29">/29 (255.255.255.248, 6 hostów)</option>
+                <option value="28">/28 (255.255.255.240, 14 hostów)</option>
+                <option value="27">/27 (255.255.255.224, 30 hostów)</option>
+                <option value="26">/26 (255.255.255.192, 62 hosty)</option>
+                <option value="25">/25 (255.255.255.128, 126 hostów)</option>
+                <option value="24" selected>/24 (255.255.255.0, 254 hosty)</option>
+                <option value="23">/23 (255.255.254.0, 510 hostów)</option>
+                <option value="22">/22 (255.255.252.0, 1022 hosty)</option>
+                <option value="20">/20 (255.255.240.0, 4094 hosty)</option>
+                <option value="16">/16 (255.255.0.0, 65534 hosty)</option>
             </select>
         </div>
-        <div class="tool-error" id="ipError" role="status" aria-live="polite"></div>
-        <button type="button" class="tool-btn" id="calcBtn">Oblicz podsieć</button>
-        <div class="tool-results notranslate" translate="no" id="calcResults">
-            <div class="result-row"><span class="result-label">Adres sieci:</span><span class="result-value" id="resNet">192.168.10.0</span></div>
-            <div class="result-row"><span class="result-label">Maska dziesiętna:</span><span class="result-value" id="resMask">255.255.255.0</span></div>
-            <div class="result-row"><span class="result-label">Wildcard mask:</span><span class="result-value" id="resWildcard">0.0.0.255</span></div>
-            <div class="result-row"><span class="result-label">Pierwszy host:</span><span class="result-value" id="resFirst">192.168.10.1</span></div>
-            <div class="result-row"><span class="result-label">Ostatni host:</span><span class="result-value" id="resLast">192.168.10.254</span></div>
-            <div class="result-row"><span class="result-label">Broadcast:</span><span class="result-value" id="resBroadcast">192.168.10.255</span></div>
-            <div class="result-row"><span class="result-label">Liczba hostów:</span><span class="result-value" id="resHosts">254</span></div>
+        <div class="nt-error" id="ipError" role="status" aria-live="polite"></div>
+        <div class="nt-results notranslate" translate="no">
+            <div class="nt-row"><span class="k">Adres sieci</span><span class="v" id="resNet"></span></div>
+            <div class="nt-row"><span class="k">Maska dziesiętna</span><span class="v" id="resMask"></span></div>
+            <div class="nt-row"><span class="k">Wildcard</span><span class="v" id="resWildcard"></span></div>
+            <div class="nt-row"><span class="k">Pierwszy host</span><span class="v" id="resFirst"></span></div>
+            <div class="nt-row"><span class="k">Ostatni host</span><span class="v" id="resLast"></span></div>
+            <div class="nt-row"><span class="k">Broadcast</span><span class="v" id="resBroadcast"></span></div>
+            <div class="nt-row"><span class="k">Liczba hostów</span><span class="v" id="resHosts"></span></div>
         </div>
     </div>
-    <!-- NARZĘDZIE 2: GENERATOR HASEŁ / KLUCZY -->
-    <div class="tool-card nt-fx">
-        <div class="tool-header">
-            <h3>Generator Haseł / Kluczy</h3>
-            <p>Generuj losowe ciągi znaków pod kontenery <span class="notranslate" translate="no">Proxmox</span>, usługi sieciowe, bazy danych lub klucze dostępu.</p>
+
+    <!-- Generator kluczy -->
+    <div class="nt-card">
+        <div>
+            <h2>Generator haseł / kluczy</h2>
+            <p>Losowe ciągi znaków do kontenerów, usług i baz danych.</p>
         </div>
-        <div class="tool-form-group">
-            <label class="tool-label" for="passLength">Długość klucza (znaki)</label>
-            <input type="number" id="passLength" class="tool-input notranslate" translate="no" value="24" min="8" max="64">
-            <div class="nt-len-presets" aria-label="Szybkie długości klucza">
-                <button type="button" class="nt-preset-btn notranslate" translate="no" data-len="16">16</button>
-                <button type="button" class="nt-preset-btn notranslate" translate="no" data-len="24">24</button>
-                <button type="button" class="nt-preset-btn notranslate" translate="no" data-len="32">32</button>
-                <button type="button" class="nt-preset-btn notranslate" translate="no" data-len="48">48</button>
+        <div class="nt-field">
+            <label class="nt-label" for="passLength">Długość (znaki)</label>
+            <input type="number" id="passLength" class="nt-input notranslate" translate="no" value="24" min="8" max="64">
+            <div class="nt-presets">
+                <button type="button" class="nt-preset notranslate" translate="no" data-len="16">16</button>
+                <button type="button" class="nt-preset notranslate" translate="no" data-len="24">24</button>
+                <button type="button" class="nt-preset notranslate" translate="no" data-len="32">32</button>
+                <button type="button" class="nt-preset notranslate" translate="no" data-len="48">48</button>
             </div>
         </div>
-        <div class="tool-form-group">
-            <label class="tool-label" for="generatedPassword">Wygenerowany ciąg:</label>
-            <input type="text" id="generatedPassword" class="tool-input notranslate" translate="no" readonly style="font-weight: 700; color: var(--accent);">
+        <div class="nt-field">
+            <label class="nt-label" for="generatedPassword">Wynik</label>
+            <input type="text" id="generatedPassword" class="nt-input notranslate" translate="no" readonly>
         </div>
         <div class="nt-btn-row">
-            <button type="button" class="tool-btn" id="genBtn">Generuj nowy klucz</button>
-            <button type="button" class="tool-btn secondary" id="copyBtn">Kopiuj do schowka</button>
+            <button type="button" class="nt-btn" id="genBtn">Generuj</button>
+            <button type="button" class="nt-btn secondary" id="copyBtn">Kopiuj</button>
         </div>
     </div>
-    <!-- NARZĘDZIE 3: KALKULATOR VLAN / 802.1Q -->
-    <div class="tool-card nt-fx">
-        <div class="tool-header">
-            <h3>Kalkulator VLAN (<span class="notranslate" translate="no">802.1Q</span>)</h3>
-            <p>Sprawdź klasę <span class="notranslate" translate="no">VLAN</span>, format tagu <span class="notranslate" translate="no">802.1Q</span> oraz typowe przypisanie podsieci w labie.</p>
+
+    <!-- Kalkulator VLAN -->
+    <div class="nt-card">
+        <div>
+            <h2>Kalkulator VLAN (802.1Q)</h2>
+            <p>Zakres VLAN, tag w HEX i przykładowa podsieć dla laba.</p>
         </div>
-        <div class="tool-form-group">
-            <label class="tool-label" for="vlanIdInput">Numer VLAN ID (1–4094)</label>
-            <input type="number" id="vlanIdInput" class="tool-input notranslate" translate="no" value="20" min="1" max="4094">
+        <div class="nt-field">
+            <label class="nt-label" for="vlanIdInput">VLAN ID (1–4094)</label>
+            <input type="number" id="vlanIdInput" class="nt-input notranslate" translate="no" value="20" min="1" max="4094">
         </div>
-        <div class="tool-form-group">
-            <label class="tool-label" for="vlanBaseOctet">Baza podsieci /24 (trzeci oktet 192.168.X.0)</label>
-            <input type="number" id="vlanBaseOctet" class="tool-input notranslate" translate="no" value="20" min="0" max="255">
+        <div class="nt-field">
+            <label class="nt-label" for="vlanBaseOctet">Trzeci oktet (192.168.X.0/24)</label>
+            <input type="number" id="vlanBaseOctet" class="nt-input notranslate" translate="no" value="20" min="0" max="255">
         </div>
-        <div class="tool-results notranslate" translate="no" id="vlanResults">
-            <div class="result-row"><span class="result-label">Zakres VLAN:</span><span class="result-value" id="vlanRange">Normalny (1–1005)</span></div>
-            <div class="result-row"><span class="result-label">Tag 802.1Q (HEX):</span><span class="result-value" id="vlanHex">0x0014</span></div>
-            <div class="result-row"><span class="result-label">Proponowana podsieć:</span><span class="result-value" id="vlanSubnet">192.168.20.0/24</span></div>
-            <div class="result-row"><span class="result-label">Brama domyślna (.1):</span><span class="result-value" id="vlanGw">192.168.20.1</span></div>
+        <div class="nt-results notranslate" translate="no">
+            <div class="nt-row"><span class="k">Zakres</span><span class="v" id="vlanRange"></span></div>
+            <div class="nt-row"><span class="k">Tag 802.1Q (HEX)</span><span class="v" id="vlanHex"></span></div>
+            <div class="nt-row"><span class="k">Podsieć</span><span class="v" id="vlanSubnet"></span></div>
+            <div class="nt-row"><span class="k">Brama (.1)</span><span class="v" id="vlanGw"></span></div>
         </div>
     </div>
-    <!-- NARZĘDZIE 4: KONWERTER TEKSTU / KODOWANIA -->
-    <div class="tool-card nt-fx">
-        <div class="tool-header">
-            <h3>Konwerter Tekstu &amp; Kodowania</h3>
-            <p>Szybka konwersja między zwykłym tekstem a formatami <span class="notranslate" translate="no">Base64</span>, <span class="notranslate" translate="no">Hex</span>, binarnym oraz <span class="notranslate" translate="no">URL</span>.</p>
+
+    <!-- Konwerter -->
+    <div class="nt-card">
+        <div>
+            <h2>Konwerter tekstu i kodowania</h2>
+            <p>Base64, Hex, binarnie i URL encode.</p>
         </div>
-        <div class="tool-form-group">
-            <label class="tool-label" for="convMode">Tryb konwersji</label>
-            <select id="convMode" class="tool-select notranslate" translate="no">
+        <div class="nt-field">
+            <label class="nt-label" for="convMode">Tryb</label>
+            <select id="convMode" class="nt-select notranslate" translate="no">
                 <option value="b64-enc">Tekst → Base64</option>
                 <option value="b64-dec">Base64 → Tekst</option>
                 <option value="hex-enc">Tekst → Hex</option>
                 <option value="hex-dec">Hex → Tekst</option>
                 <option value="bin-enc">Tekst → Binarnie (UTF-8)</option>
-                <option value="url-enc">Tekst → URL Encode</option>
+                <option value="url-enc">Tekst → URL encode</option>
             </select>
         </div>
-        <div class="tool-form-group">
-            <label class="tool-label" for="convInput">Wejście</label>
-            <input type="text" id="convInput" class="tool-input notranslate" translate="no" value="devlabstudy.ovh">
+        <div class="nt-field">
+            <label class="nt-label" for="convInput">Wejście</label>
+            <input type="text" id="convInput" class="nt-input notranslate" translate="no" value="devlabstudy.ovh">
         </div>
-        <div class="tool-form-group">
-            <label class="tool-label" for="convOutput">Wynik</label>
-            <input type="text" id="convOutput" class="tool-input notranslate" translate="no" readonly>
+        <div class="nt-field">
+            <label class="nt-label" for="convOutput">Wynik</label>
+            <input type="text" id="convOutput" class="nt-input notranslate" translate="no" readonly>
         </div>
         <div class="nt-btn-row">
-            <button type="button" class="tool-btn" id="convRunBtn">Przelicz</button>
-            <button type="button" class="tool-btn secondary" id="convCopyBtn">Kopiuj wynik</button>
+            <button type="button" class="nt-btn" id="convRunBtn">Przelicz</button>
+            <button type="button" class="nt-btn secondary" id="convCopyBtn">Kopiuj</button>
         </div>
     </div>
+
 </div>
 
 <script>
     (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const hero = document.getElementById('ntHero');
-        const cards = Array.from(document.querySelectorAll('.nt-fx'));
-
-        if (hero && !reduced) {
-            hero.addEventListener('pointermove', (e) => {
-                const r = hero.getBoundingClientRect();
-                hero.style.setProperty('--nt-mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-                hero.style.setProperty('--nt-my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-            }, { passive: true });
-        }
-
-        cards.forEach((card) => {
-            if (reduced) return;
-            card.addEventListener('pointermove', (e) => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty('--nt-mx', (e.clientX - r.left) + 'px');
-                card.style.setProperty('--nt-my', (e.clientY - r.top) + 'px');
-            }, { passive: true });
-        });
-
         function ipToInt(ip) {
-            const parts = ip.split('.');
+            var parts = ip.split('.');
             if (parts.length !== 4) return NaN;
-            let acc = 0;
-            for (let i = 0; i < 4; i++) {
+            var acc = 0;
+            for (var i = 0; i < 4; i++) {
                 if (!/^\d{1,3}$/.test(parts[i])) return NaN;
-                const oct = parseInt(parts[i], 10);
-                if (oct < 0 || oct > 255) return NaN;
+                var oct = parseInt(parts[i], 10);
+                if (oct > 255) return NaN;
                 acc = ((acc * 256) + oct) >>> 0;
             }
             return acc >>> 0;
         }
 
-        function intToIp(int) {
-            return [
-                (int >>> 24) & 255,
-                (int >>> 16) & 255,
-                (int >>> 8) & 255,
-                int & 255
-            ].join('.');
+        function intToIp(n) {
+            return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
         }
 
         function calculateSubnet() {
-            const ipStr = document.getElementById('ipInput').value.trim();
-            const cidr = parseInt(document.getElementById('cidrSelect').value, 10);
-            const errEl = document.getElementById('ipError');
-            const ipInt = ipToInt(ipStr);
+            var ipInt = ipToInt(document.getElementById('ipInput').value.trim());
+            var cidr = parseInt(document.getElementById('cidrSelect').value, 10);
+            var err = document.getElementById('ipError');
 
             if (isNaN(ipInt)) {
-                if (errEl) errEl.textContent = 'Podaj poprawny adres IPv4 (np. 192.168.10.50).';
+                err.textContent = 'Podaj poprawny adres IPv4, np. 192.168.10.50.';
                 return;
             }
-            if (errEl) errEl.textContent = '';
+            err.textContent = '';
 
-            const maskInt = cidr === 0 ? 0 : ((0xFFFFFFFF << (32 - cidr)) >>> 0);
-            const wildcardInt = (~maskInt) >>> 0;
-            const netInt = (ipInt & maskInt) >>> 0;
-            const broadcastInt = (netInt | wildcardInt) >>> 0;
-
-            const firstHostInt = cidr >= 31 ? netInt : ((netInt + 1) >>> 0);
-            const lastHostInt = cidr >= 31 ? broadcastInt : ((broadcastInt > 0 ? broadcastInt - 1 : 0) >>> 0);
-            const totalHosts = cidr >= 31 ? (cidr === 32 ? 1 : 2) : (Math.pow(2, 32 - cidr) - 2);
+            var maskInt = cidr === 0 ? 0 : ((0xFFFFFFFF << (32 - cidr)) >>> 0);
+            var wildcardInt = (~maskInt) >>> 0;
+            var netInt = (ipInt & maskInt) >>> 0;
+            var broadcastInt = (netInt | wildcardInt) >>> 0;
+            var firstInt = cidr >= 31 ? netInt : ((netInt + 1) >>> 0);
+            var lastInt = cidr >= 31 ? broadcastInt : ((broadcastInt - 1) >>> 0);
+            var hosts = cidr === 32 ? 1 : (cidr === 31 ? 2 : Math.pow(2, 32 - cidr) - 2);
 
             document.getElementById('resNet').textContent = intToIp(netInt);
             document.getElementById('resMask').textContent = intToIp(maskInt);
             document.getElementById('resWildcard').textContent = intToIp(wildcardInt);
-            document.getElementById('resFirst').textContent = intToIp(firstHostInt);
-            document.getElementById('resLast').textContent = intToIp(lastHostInt);
+            document.getElementById('resFirst').textContent = intToIp(firstInt);
+            document.getElementById('resLast').textContent = intToIp(lastInt);
             document.getElementById('resBroadcast').textContent = intToIp(broadcastInt);
-            document.getElementById('resHosts').textContent = String(totalHosts);
+            document.getElementById('resHosts').textContent = String(hosts);
         }
 
-        document.getElementById('calcBtn').addEventListener('click', calculateSubnet);
         document.getElementById('ipInput').addEventListener('input', calculateSubnet);
         document.getElementById('cidrSelect').addEventListener('change', calculateSubnet);
         calculateSubnet();
 
         function generatePassword() {
-            const rawLen = parseInt(document.getElementById('passLength').value, 10);
-            const length = isNaN(rawLen) ? 24 : Math.min(64, Math.max(8, rawLen));
-            document.getElementById('passLength').value = length;
+            var raw = parseInt(document.getElementById('passLength').value, 10);
+            var len = isNaN(raw) ? 24 : Math.min(64, Math.max(8, raw));
+            document.getElementById('passLength').value = len;
 
-            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
-            let password = '';
-            const array = new Uint32Array(length);
-            window.crypto.getRandomValues(array);
-            for (let i = 0; i < length; i++) {
-                password += chars[array[i] % chars.length];
-            }
-            document.getElementById('generatedPassword').value = password;
+            var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+            var arr = new Uint32Array(len);
+            window.crypto.getRandomValues(arr);
+            var out = '';
+            for (var i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+            document.getElementById('generatedPassword').value = out;
         }
 
-        document.querySelectorAll('.nt-preset-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
+        document.querySelectorAll('.nt-preset').forEach(function (btn) {
+            btn.addEventListener('click', function () {
                 document.getElementById('passLength').value = btn.getAttribute('data-len');
                 generatePassword();
             });
         });
-
         document.getElementById('genBtn').addEventListener('click', generatePassword);
-
-        document.getElementById('copyBtn').addEventListener('click', async () => {
-            const passField = document.getElementById('generatedPassword');
-            const btn = document.getElementById('copyBtn');
-            const originalText = btn.textContent;
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(passField.value);
-                }
-            } catch (_) {}
-            btn.textContent = 'Skopiowano ✓';
-            btn.classList.add('is-copied');
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.classList.remove('is-copied');
-            }, 1500);
-        });
-
         generatePassword();
 
+        function flashCopied(btn, text) {
+            var original = btn.textContent;
+            btn.textContent = 'Skopiowano';
+            setTimeout(function () { btn.textContent = original; }, 1200);
+        }
+
+        function copyValue(id, btn) {
+            var value = document.getElementById(id).value;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(value).then(function () { flashCopied(btn); }).catch(function () {});
+            }
+        }
+
+        document.getElementById('copyBtn').addEventListener('click', function () {
+            copyValue('generatedPassword', this);
+        });
+        document.getElementById('convCopyBtn').addEventListener('click', function () {
+            copyValue('convOutput', this);
+        });
+
         function calculateVlan() {
-            const rawId = parseInt(document.getElementById('vlanIdInput').value, 10);
-            const vlanId = isNaN(rawId) ? 20 : Math.min(4094, Math.max(1, rawId));
-            const rawOct = parseInt(document.getElementById('vlanBaseOctet').value, 10);
-            const oct = isNaN(rawOct) ? vlanId % 255 : Math.min(255, Math.max(0, rawOct));
+            var rawId = parseInt(document.getElementById('vlanIdInput').value, 10);
+            var id = isNaN(rawId) ? 20 : Math.min(4094, Math.max(1, rawId));
+            var rawOct = parseInt(document.getElementById('vlanBaseOctet').value, 10);
+            var oct = isNaN(rawOct) ? id % 255 : Math.min(255, Math.max(0, rawOct));
 
-            let rangeLabel = 'Normalny (1–1005)';
-            if (vlanId === 1) rangeLabel = 'Domyślny / Management (VLAN 1)';
-            else if (vlanId >= 1002 && vlanId <= 1005) rangeLabel = 'Rezerwa legacy (1002–1005)';
-            else if (vlanId > 1005) rangeLabel = 'Rozszerzony / Extended (1006–4094)';
+            var range = 'Normalny (1–1005)';
+            if (id === 1) range = 'Domyślny / management (VLAN 1)';
+            else if (id >= 1002 && id <= 1005) range = 'Rezerwa legacy (1002–1005)';
+            else if (id > 1005) range = 'Rozszerzony (1006–4094)';
 
-            document.getElementById('vlanRange').textContent = rangeLabel;
-            document.getElementById('vlanHex').textContent = '0x' + vlanId.toString(16).toUpperCase().padStart(4, '0');
+            document.getElementById('vlanRange').textContent = range;
+            document.getElementById('vlanHex').textContent = '0x' + id.toString(16).toUpperCase().padStart(4, '0');
             document.getElementById('vlanSubnet').textContent = '192.168.' + oct + '.0/24';
             document.getElementById('vlanGw').textContent = '192.168.' + oct + '.1';
         }
@@ -278,69 +438,43 @@ description: "Kalkulatory IP, VLAN, generator kluczy i konwerter kodowania."
         calculateVlan();
 
         function runConverter() {
-            const mode = document.getElementById('convMode').value;
-            const input = document.getElementById('convInput').value || '';
-            const outEl = document.getElementById('convOutput');
-            const encoder = new TextEncoder();
-            const decoder = new TextDecoder();
+            var mode = document.getElementById('convMode').value;
+            var input = document.getElementById('convInput').value || '';
+            var out = document.getElementById('convOutput');
+            var enc = new TextEncoder();
+            var dec = new TextDecoder();
 
             try {
                 if (mode === 'b64-enc') {
-                    const bytes = encoder.encode(input);
-                    let bin = '';
-                    bytes.forEach((b) => { bin += String.fromCharCode(b); });
-                    outEl.value = btoa(bin);
+                    var bin = '';
+                    enc.encode(input).forEach(function (b) { bin += String.fromCharCode(b); });
+                    out.value = btoa(bin);
                 } else if (mode === 'b64-dec') {
-                    const bin = atob(input.trim());
-                    const bytes = new Uint8Array(bin.length);
-                    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-                    outEl.value = decoder.decode(bytes);
+                    var raw = atob(input.trim());
+                    var bytes = new Uint8Array(raw.length);
+                    for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+                    out.value = dec.decode(bytes);
                 } else if (mode === 'hex-enc') {
-                    const bytes = encoder.encode(input);
-                    outEl.value = Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join(' ');
+                    out.value = Array.from(enc.encode(input)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join(' ');
                 } else if (mode === 'hex-dec') {
-                    const clean = input.replace(/[^0-9a-fA-F]/g, '');
-                    if (clean.length % 2 !== 0) {
-                        outEl.value = 'Nieparzysta liczba znaków HEX';
-                        return;
-                    }
-                    const bytes = new Uint8Array(clean.length / 2);
-                    for (let i = 0; i < clean.length; i += 2) {
-                        bytes[i / 2] = parseInt(clean.slice(i, i + 2), 16);
-                    }
-                    outEl.value = decoder.decode(bytes);
+                    var clean = input.replace(/[^0-9a-fA-F]/g, '');
+                    if (clean.length % 2 !== 0) { out.value = 'Nieparzysta liczba znaków HEX'; return; }
+                    var hb = new Uint8Array(clean.length / 2);
+                    for (var j = 0; j < clean.length; j += 2) hb[j / 2] = parseInt(clean.slice(j, j + 2), 16);
+                    out.value = dec.decode(hb);
                 } else if (mode === 'bin-enc') {
-                    const bytes = encoder.encode(input);
-                    outEl.value = Array.from(bytes).map((b) => b.toString(2).padStart(8, '0')).join(' ');
+                    out.value = Array.from(enc.encode(input)).map(function (b) { return b.toString(2).padStart(8, '0'); }).join(' ');
                 } else if (mode === 'url-enc') {
-                    outEl.value = encodeURIComponent(input);
+                    out.value = encodeURIComponent(input);
                 }
-            } catch (_) {
-                outEl.value = 'Błąd konwersji wejścia';
+            } catch (e) {
+                out.value = 'Błąd konwersji wejścia';
             }
         }
 
         document.getElementById('convMode').addEventListener('change', runConverter);
         document.getElementById('convInput').addEventListener('input', runConverter);
         document.getElementById('convRunBtn').addEventListener('click', runConverter);
-
-        document.getElementById('convCopyBtn').addEventListener('click', async () => {
-            const outField = document.getElementById('convOutput');
-            const btn = document.getElementById('convCopyBtn');
-            const originalText = btn.textContent;
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(outField.value);
-                }
-            } catch (_) {}
-            btn.textContent = 'Skopiowano ✓';
-            btn.classList.add('is-copied');
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.classList.remove('is-copied');
-            }, 1500);
-        });
-
         runConverter();
     })();
 </script>
