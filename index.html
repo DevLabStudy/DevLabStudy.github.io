@@ -198,11 +198,11 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 
 <section class="h-intro">
     <p class="h-meta notranslate" translate="no">
-        DEVLABSTUDY · CIESZYN ·
-        <span class="live"><span id="ytCount">{{ site.youtube.subscribers_fallback | default: 45 }}</span>+ subskrybentów</span>
+        DEVLABSTUDY · CIESZYN · TOBIASZ KAJZER ·
+        <span class="live">3 węzły Proxmox · 5 projektów Rust</span>
     </p>
 
-    <h1>Homelab, sieci i <span class="accent">narzędzia w Rust.</span></h1>
+    <h1>Cześć, jestem <span class="accent">Tobiasz.</span> Homelab, sieci i narzędzia w Rust.</h1>
 
     <p>
         Konfiguruję Proxmox VE, segmentuję sieć VLAN na MikroTiku i Cisco, piszę narzędzia CLI.
@@ -298,32 +298,3 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
     </div>
 </section>
 
-<script>
-(function () {
-    const endpoint = "{{ site.youtube.api_endpoint }}";
-    const el = document.getElementById('ytCount');
-    const KEY = 'devlab_yt_subs';
-    const TTL = 60 * 60 * 1000;
-
-    if (!el || !endpoint) return;
-
-    try {
-        const cached = JSON.parse(localStorage.getItem(KEY) || 'null');
-        if (cached && Date.now() - cached.t < TTL) {
-            el.textContent = cached.n;
-            return;
-        }
-    } catch (_) {}
-
-    fetch(endpoint, { cache: 'no-store' })
-        .then(r => (r.ok ? r.json() : null))
-        .then(d => {
-            if (!d || !(d.subscribers > 0)) return;
-            el.textContent = d.subscribers;
-            try {
-                localStorage.setItem(KEY, JSON.stringify({ n: d.subscribers, t: Date.now() }));
-            } catch (_) {}
-        })
-        .catch(() => {});
-})();
-</script>
