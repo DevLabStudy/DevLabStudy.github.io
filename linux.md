@@ -1,6 +1,8 @@
 ---
 layout: default
-title: "Linux Sandbox Terminal"
+title: Linux
+permalink: /linux.md
+description: "Dokumentacja Linux i komendy dla administratorów."
 ---
 
 <style>
