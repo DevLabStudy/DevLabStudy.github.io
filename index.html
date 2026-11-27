@@ -8,82 +8,81 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 <style>
     .h-intro {
         padding: 56px 0 48px;
-        border-bottom: 1px solid var(--line);
+        border-bottom: 1px solid var(--line)
     }
 
     .h-meta {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: 'JetBrains Mono',monospace;
         font-size: .76rem;
         color: var(--muted);
         margin: 0 0 22px;
-        letter-spacing: .04em;
+        letter-spacing: .04em
     }
 
         .h-meta .live {
-            color: var(--accent);
+            color: var(--accent)
         }
 
     .h-intro h1 {
         margin: 0 0 24px;
-        font-size: clamp(2.6rem, 7vw, 5rem);
+        font-size: clamp(2.6rem,7vw,5rem);
         line-height: .96;
         letter-spacing: -.055em;
         font-weight: 700;
-        max-width: 14ch;
+        max-width: 14ch
     }
 
         .h-intro h1 .accent {
-            color: var(--accent);
+            color: var(--accent)
         }
 
     .h-intro p {
         margin: 0 0 32px;
         font-size: 1.12rem;
         color: var(--muted);
-        max-width: 50ch;
+        max-width: 50ch
     }
 
     .h-links {
         display: flex;
         gap: 22px;
         flex-wrap: wrap;
-        font-size: .95rem;
+        font-size: .95rem
     }
 
         .h-links a {
             padding-bottom: 3px;
             border-bottom: 1px solid var(--accent);
-            transition: opacity .2s;
+            transition: opacity .2s
         }
 
             .h-links a:hover {
-                opacity: .7;
+                opacity: .7
             }
 
             .h-links a.quiet {
                 border-bottom-color: var(--line);
-                color: var(--muted);
+                color: var(--muted)
             }
 
     .h-section {
-        padding: 56px 0 0;
+        padding: 56px 0 0
     }
 
-    /* nagłówki sekcji: <h2>, wyglądają jak dawne <p class="h-title"> */
     .h-title {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: 'JetBrains Mono',monospace;
         font-size: .74rem;
         font-weight: 400;
         color: var(--muted);
         margin: 0 0 18px;
-        letter-spacing: .05em;
+        letter-spacing: .05em
     }
 
     .h-projects {
         list-style: none;
         margin: 0;
         padding: 0;
-        border-top: 1px solid var(--line);
+        border-top: 1px solid var(--line)
     }
 
         .h-projects a {
@@ -93,55 +92,55 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
             gap: 16px;
             padding: 22px 0;
             border-bottom: 1px solid var(--line);
-            transition: padding-left .3s cubic-bezier(.16, 1, .3, 1), color .2s;
+            transition: padding-left .3s cubic-bezier(.16,1,.3,1),color .2s
         }
 
             .h-projects a:hover {
                 padding-left: 10px;
-                color: var(--accent);
+                color: var(--accent)
             }
 
         .h-projects .n {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'JetBrains Mono',monospace;
             font-size: .8rem;
-            color: var(--muted);
+            color: var(--muted)
         }
 
         .h-projects .name {
             display: block;
             font-size: 1.3rem;
             font-weight: 600;
-            letter-spacing: -.02em;
+            letter-spacing: -.02em
         }
 
         .h-projects .desc {
             display: block;
             margin-top: 4px;
             font-size: .92rem;
-            color: var(--muted);
+            color: var(--muted)
         }
 
         .h-projects .arrow {
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--muted);
+            font-family: 'JetBrains Mono',monospace;
+            color: var(--muted)
         }
 
     .h-feature {
         display: block;
         padding: 28px 0;
         border-bottom: 1px solid var(--line);
-        transition: opacity .2s;
+        transition: opacity .2s
     }
 
         .h-feature:hover {
-            opacity: .75;
+            opacity: .75
         }
 
         .h-feature .when {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'JetBrains Mono',monospace;
             font-size: .76rem;
             color: var(--muted);
-            margin: 0 0 10px;
+            margin: 0 0 10px
         }
 
         .h-feature h3 {
@@ -149,13 +148,13 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
             font-size: 1.5rem;
             font-weight: 600;
             letter-spacing: -.02em;
-            max-width: 30ch;
+            max-width: 30ch
         }
 
         .h-feature p {
             margin: 0;
             color: var(--muted);
-            max-width: 56ch;
+            max-width: 56ch
         }
 
     .h-close {
@@ -166,32 +165,32 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
         justify-content: space-between;
         align-items: flex-end;
         gap: 24px;
-        flex-wrap: wrap;
+        flex-wrap: wrap
     }
 
         .h-close h2 {
             margin: 0 0 6px;
             font-size: 1.4rem;
             font-weight: 600;
-            letter-spacing: -.02em;
+            letter-spacing: -.02em
         }
 
         .h-close p {
             margin: 0;
-            color: var(--muted);
+            color: var(--muted)
         }
 
-    @media (max-width: 680px) {
+    @media (max-width:680px) {
         .h-intro {
-            padding: 36px 0 32px;
+            padding: 36px 0 32px
         }
 
         .h-projects a {
-            grid-template-columns: 36px 1fr;
+            grid-template-columns: 36px 1fr
         }
 
         .h-projects .arrow {
-            display: none;
+            display: none
         }
     }
 </style>
@@ -297,4 +296,3 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
         <a class="quiet" href="{{ '/kontakt.html' | relative_url }}">Kontakt</a>
     </div>
 </section>
-
