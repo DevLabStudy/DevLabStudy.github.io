@@ -4,6 +4,117 @@ title: PC na zamówienie
 permalink: /zamow-pc.html
 ---
 
+<style>
+    .pc-order-steps {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 32px;
+    }
+
+    .pc-order-step {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+        .pc-order-step b {
+            font-size: 0.98rem;
+        }
+
+        .pc-order-step small {
+            opacity: 0.78;
+            line-height: 1.45;
+        }
+
+    .pc-order-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 12px;
+    }
+
+    .pc-order-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+        .pc-order-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .pc-order-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+        .pc-order-field span {
+            font-size: 0.88rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .pc-order-field input,
+        .pc-order-field select,
+        .pc-order-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: inherit;
+            font: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+            .pc-order-field input:focus,
+            .pc-order-field select:focus,
+            .pc-order-field textarea:focus {
+                outline: none;
+                border-color: rgba(255, 255, 255, 0.4);
+                background: rgba(255, 255, 255, 0.07);
+            }
+
+            .pc-order-field select option {
+                background: #14161a;
+                color: #f3f4f6;
+            }
+
+        .pc-order-field textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+    .pc-order-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+    }
+
+    .pc-order-submit {
+        cursor: pointer;
+        padding: 11px 20px;
+        font-weight: 600;
+    }
+
+    .pc-order-status {
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.85;
+    }
+</style>
+
 <div class="page">
     <header class="page-head">
         <p class="eyebrow notranslate" translate="no">PC HUB · CUSTOM BUILDS</p>
@@ -11,99 +122,106 @@ permalink: /zamow-pc.html
         <p>Składanie zestawów gamingowych, roboczych i domowych — od doboru części po testy obciążeniowe, kulturę pracy i konfigurację systemu.</p>
     </header>
 
-    <section class="section-block">
+    <section>
         <h2 class="section-title">Jak to wygląda w praktyce</h2>
-        <div class="list">
-            <div>
+        <div class="pc-order-steps">
+            <div class="pc-order-step">
                 <b>1. Budżet i zastosowanie</b>
                 <small>Ustalamy przeznaczenie (gry 1080p/1440p, montaż/3D, biuro, homelab) oraz widełki cenowe.</small>
             </div>
-            <div>
+            <div class="pc-order-step">
                 <b>2. Dobór części i wycena</b>
                 <small>Łączę nowe i sprawdzone używane podzespoły z sensownym stosunkiem wydajności do ceny i zasilacza.</small>
             </div>
-            <div>
+            <div class="pc-order-step">
                 <b>3. Montaż, testy i odbiór</b>
                 <small>Każdy zestaw przechodzi testy stabilności i temperatur (m.in. OCCT, FurMark), odbiór osobisty w okolicach Cieszyna lub bezpieczna wysyłka.</small>
             </div>
         </div>
     </section>
 
-    <section class="section-block">
+    <section>
         <h2 class="section-title">Formularz zapytania</h2>
-        <form id="pcOrderForm" action="https://api.web3forms.com/submit" method="POST" class="form">
-            <!-- Podmień ACCESS_KEY na swój klucz z Web3Forms -->
+        <form id="pcOrderForm" action="https://api.web3forms.com/submit" method="POST" class="pc-order-form">
             <input type="hidden" name="access_key" value="TWOJ_WEB3FORMS_ACCESS_KEY">
             <input type="hidden" name="subject" value="Nowe zapytanie: PC na zamówienie (PC HUB)">
             <input type="checkbox" name="botcheck" style="display:none">
 
-            <label class="field">
-                <span>Imię lub nazwa firmy</span>
-                <input type="text" name="name" required placeholder="np. Tobiasz / Firma XYZ">
-            </label>
+            <div class="pc-order-row">
+                <label class="pc-order-field">
+                    <span>Imię lub nazwa firmy</span>
+                    <input type="text" name="name" required placeholder="np. Jan / Firma XYZ">
+                </label>
 
-            <label class="field">
-                <span>E-mail lub kontakt (telefon / komunikator)</span>
-                <input type="text" name="contact" required placeholder="np. kontakt@domena.pl lub nr telefonu">
-            </label>
+                <label class="pc-order-field">
+                    <span>E-mail lub kontakt (telefon / komunikator)</span>
+                    <input type="text" name="contact" required placeholder="np. kontakt@domena.pl lub nr telefonu">
+                </label>
+            </div>
 
-            <label class="field">
-                <span>Planowany budżet (PLN)</span>
-                <input type="text" name="budget" placeholder="np. 1500–2500 zł">
-            </label>
+            <div class="pc-order-row">
+                <label class="pc-order-field">
+                    <span>Planowany budżet (PLN)</span>
+                    <input type="text" name="budget" placeholder="np. 1500–2500 zł">
+                </label>
 
-            <label class="field">
-                <span>Przeznaczenie i wymagania</span>
-                <select name="use_case">
-                    <option value="Gaming">Gaming (gry, FPS, konkretna rozdzielczość)</option>
-                    <option value="Praca / Tworzenie">Praca / montaż / programowanie / 3D</option>
-                    <option value="Biuro / Nauka">Codzienne użytkowanie / nauka / biuro</option>
-                    <option value="Homelab / Serwer">Homelab / serwer / wirtualizacja</option>
-                    <option value="Inne">Inne / dobór pod konkretne części</option>
-                </select>
-            </label>
+                <label class="pc-order-field">
+                    <span>Przeznaczenie i wymagania</span>
+                    <select name="use_case">
+                        <option value="Gaming">Gaming (gry, FPS, konkretna rozdzielczość)</option>
+                        <option value="Praca / Tworzenie">Praca / montaż / programowanie / 3D</option>
+                        <option value="Biuro / Nauka">Codzienne użytkowanie / nauka / biuro</option>
+                        <option value="Homelab / Serwer">Homelab / serwer / wirtualizacja</option>
+                        <option value="Inne">Inne / dobór pod konkretne części</option>
+                    </select>
+                </label>
+            </div>
 
-            <label class="field">
+            <label class="pc-order-field">
                 <span>Szczegóły (ulubione gry/programy, preferencje GPU/CPU, odbiór czy wysyłka)</span>
                 <textarea name="details" rows="5" required placeholder="Napisz, czego oczekujesz, czy masz już jakieś części albo konkretny termin."></textarea>
             </label>
 
-            <button type="submit" class="chip is-active">Wyślij zapytanie</button>
-            <p id="formStatus" class="status" aria-live="polite"></p>
+            <div class="pc-order-actions">
+                <button type="submit" class="chip is-active pc-order-submit">Wyślij zapytanie</button>
+                <p id="formStatus" class="pc-order-status" aria-live="polite"></p>
+            </div>
         </form>
     </section>
 </div>
 
-<script>(function () {
-        const form = document.getElementById('pcOrderForm');
-        const status = document.getElementById('formStatus');
-        if (!form) return;
+<script>
+        (function () {
+            const form = document.getElementById('pcOrderForm');
+            const status = document.getElementById('formStatus');
+            if (!form) return;
 
-        form.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const keyInput = form.querySelector('input[name="access_key"]');
-            if (!keyInput || keyInput.value.includes('TWOJ_WEB3FORMS')) {
-                status.textContent = 'Uzupełnij klucz Web3Forms w pliku zamow-pc.html przed publikacją formularza.';
-                return;
-            }
-
-            status.textContent = 'Wysyłanie zapytania...';
-            const data = new FormData(form);
-
-            try {
-                const res = await fetch(form.action, {
-                    method: 'POST',
-                    body: data
-                });
-                const json = await res.json();
-                if (json.success) {
-                    form.reset();
-                    status.textContent = 'Zapytanie zostało wysłane. Odezwę się z propozycją i wyceną.';
-                } else {
-                    status.textContent = 'Nie udało się wysłać formularza. Spróbuj ponownie za chwilę.';
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const keyInput = form.querySelector('input[name="access_key"]');
+                if (!keyInput || keyInput.value.includes('TWOJ_WEB3FORMS')) {
+                    status.textContent = 'Uzupełnij klucz Web3Forms w pliku zamow-pc.html przed publikacją formularza.';
+                    return;
                 }
-            } catch (_) {
-                status.textContent = 'Błąd połączenia podczas wysyłania formularza.';
-            }
-        });
-    })();</script>
+
+                status.textContent = 'Wysyłanie zapytania...';
+                const data = new FormData(form);
+
+                try {
+                    const res = await fetch(form.action, {
+                        method: 'POST',
+                        body: data
+                    });
+                    const json = await res.json();
+                    if (json.success) {
+                        form.reset();
+                        status.textContent = 'Zapytanie zostało wysłane. Odezwę się z propozycją i wyceną.';
+                    } else {
+                        status.textContent = 'Nie udało się wysłać formularza. Spróbuj ponownie za chwilę.';
+                    }
+                } catch (_) {
+                    status.textContent = 'Błąd połączenia podczas wysyłania formularza.';
+                }
+            });
+        })();
+</script>
