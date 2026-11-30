@@ -4,117 +4,6 @@ title: PC na zamówienie
 permalink: /zamow-pc.html
 ---
 
-<style>
-    .pc-order-steps {
-        display: grid;
-        gap: 12px;
-        margin-bottom: 32px;
-    }
-
-    .pc-order-step {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        padding: 14px 16px;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(255, 255, 255, 0.03);
-    }
-
-        .pc-order-step b {
-            font-size: 0.98rem;
-        }
-
-        .pc-order-step small {
-            opacity: 0.78;
-            line-height: 1.45;
-        }
-
-    .pc-order-form {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin-top: 12px;
-    }
-
-    .pc-order-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-    }
-
-    @media (max-width: 640px) {
-        .pc-order-row {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    .pc-order-field {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-    }
-
-        .pc-order-field span {
-            font-size: 0.88rem;
-            font-weight: 600;
-            opacity: 0.9;
-        }
-
-        .pc-order-field input,
-        .pc-order-field select,
-        .pc-order-field textarea {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 11px 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(255, 255, 255, 0.04);
-            color: inherit;
-            font: inherit;
-            font-size: 0.95rem;
-            transition: border-color 0.15s ease, background 0.15s ease;
-        }
-
-            .pc-order-field input:focus,
-            .pc-order-field select:focus,
-            .pc-order-field textarea:focus {
-                outline: none;
-                border-color: rgba(255, 255, 255, 0.4);
-                background: rgba(255, 255, 255, 0.07);
-            }
-
-            .pc-order-field select option {
-                background: #14161a;
-                color: #f3f4f6;
-            }
-
-        .pc-order-field textarea {
-            resize: vertical;
-            min-height: 110px;
-        }
-
-    .pc-order-actions {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        flex-wrap: wrap;
-        margin-top: 4px;
-    }
-
-    .pc-order-submit {
-        cursor: pointer;
-        padding: 11px 20px;
-        font-weight: 600;
-    }
-
-    .pc-order-status {
-        margin: 0;
-        font-size: 0.9rem;
-        opacity: 0.85;
-    }
-</style>
-
 <div class="page">
     <header class="page-head">
         <p class="eyebrow notranslate" translate="no">PC HUB · CUSTOM BUILDS</p>
@@ -122,72 +11,70 @@ permalink: /zamow-pc.html
         <p>Składanie zestawów gamingowych, roboczych i domowych — od doboru części po testy obciążeniowe, kulturę pracy i konfigurację systemu.</p>
     </header>
 
-    <section>
-        <h2 class="section-title">Jak to wygląda w praktyce</h2>
-        <div class="pc-order-steps">
-            <div class="pc-order-step">
-                <b>1. Budżet i zastosowanie</b>
-                <small>Ustalamy przeznaczenie (gry 1080p/1440p, montaż/3D, biuro, homelab) oraz widełki cenowe.</small>
+    <div class="grid-2" style="grid-template-columns: minmax(240px, .85fr) minmax(0, 1.35fr); align-items: start; gap: 18px">
+        <aside class="card" style="display:flex;flex-direction:column;gap:14px">
+            <p class="muted" style="margin:0;font-size:.9rem">Jak to działa</p>
+            <div>
+                <b style="display:block;font-size:.95rem;margin-bottom:3px">1. Budżet i zastosowanie</b>
+                <small class="muted">Ustalamy przeznaczenie (gry 1080p/1440p, montaż/3D, biuro, homelab) oraz widełki cenowe.</small>
             </div>
-            <div class="pc-order-step">
-                <b>2. Dobór części i wycena</b>
-                <small>Łączę nowe i sprawdzone używane podzespoły z sensownym stosunkiem wydajności do ceny i zasilacza.</small>
+            <div>
+                <b style="display:block;font-size:.95rem;margin-bottom:3px">2. Dobór części i wycena</b>
+                <small class="muted">Łączę nowe i sprawdzone używane podzespoły z sensownym stosunkiem wydajności do ceny.</small>
             </div>
-            <div class="pc-order-step">
-                <b>3. Montaż, testy i odbiór</b>
-                <small>Każdy zestaw przechodzi testy stabilności i temperatur (m.in. OCCT, FurMark), odbiór osobisty w okolicach Cieszyna lub bezpieczna wysyłka.</small>
+            <div>
+                <b style="display:block;font-size:.95rem;margin-bottom:3px">3. Montaż, testy i odbiór</b>
+                <small class="muted">Testy stabilności i temperatur (OCCT, FurMark), odbiór osobisty w okolicach Cieszyna lub bezpieczna wysyłka.</small>
             </div>
-        </div>
-    </section>
+        </aside>
 
-    <section>
-        <h2 class="section-title">Formularz zapytania</h2>
-        <form id="pcOrderForm" action="https://api.web3forms.com/submit" method="POST" class="pc-order-form">
-            <input type="hidden" name="access_key" value="TWOJ_WEB3FORMS_ACCESS_KEY">
-            <input type="hidden" name="subject" value="Nowe zapytanie: PC na zamówienie (PC HUB)">
-            <input type="checkbox" name="botcheck" style="display:none">
+        <section class="card">
+            <form action="https://api.web3forms.com/submit" method="POST" id="pcOrderForm" style="display:flex;flex-direction:column;gap:14px">
+                <input type="hidden" name="access_key" value="df7bd377-380f-4c44-b323-35672c45dd0f">
+                <input type="hidden" name="subject" value="[PC HUB] Nowe zapytanie: PC na zamówienie">
+                <input type="hidden" name="to_email" value="contact@devlabstudy.ovh">
+                <input type="checkbox" name="botcheck" style="display:none">
 
-            <div class="pc-order-row">
-                <label class="pc-order-field">
-                    <span>Imię lub nazwa firmy</span>
-                    <input type="text" name="name" required placeholder="np. Jan / Firma XYZ">
+                <div class="grid-2" style="gap:14px">
+                    <label style="display:flex;flex-direction:column;gap:6px;font-size:.88rem">
+                        Imię lub nazwa firmy
+                        <input type="text" name="name" required placeholder="np. Jan / Firma XYZ" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit">
+                    </label>
+                    <label style="display:flex;flex-direction:column;gap:6px;font-size:.88rem">
+                        E-mail lub telefon
+                        <input type="text" name="contact" required placeholder="kontakt@domena.pl / nr tel." style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit">
+                    </label>
+                </div>
+
+                <div class="grid-2" style="gap:14px">
+                    <label style="display:flex;flex-direction:column;gap:6px;font-size:.88rem">
+                        Planowany budżet (PLN)
+                        <input type="text" name="budget" placeholder="np. 1500–2500 zł" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit">
+                    </label>
+                    <label style="display:flex;flex-direction:column;gap:6px;font-size:.88rem">
+                        Przeznaczenie
+                        <select name="use_case" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit">
+                            <option value="Gaming">Gaming (gry, FPS, 1080p/1440p)</option>
+                            <option value="Praca / Tworzenie">Praca / montaż / programowanie / 3D</option>
+                            <option value="Biuro / Nauka">Codzienne użytkowanie / nauka / biuro</option>
+                            <option value="Homelab / Serwer">Homelab / serwer / wirtualizacja</option>
+                            <option value="Inne">Inne / dobór pod konkretne części</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label style="display:flex;flex-direction:column;gap:6px;font-size:.88rem">
+                    Szczegóły (gry/programy, preferencje GPU/CPU, odbiór czy wysyłka)
+                    <textarea name="message" required rows="5" placeholder="Napisz, czego oczekujesz, czy masz już jakieś podzespoły albo konkretny termin." style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;resize:vertical"></textarea>
                 </label>
 
-                <label class="pc-order-field">
-                    <span>E-mail lub kontakt (telefon / komunikator)</span>
-                    <input type="text" name="contact" required placeholder="np. kontakt@domena.pl lub nr telefonu">
-                </label>
-            </div>
-
-            <div class="pc-order-row">
-                <label class="pc-order-field">
-                    <span>Planowany budżet (PLN)</span>
-                    <input type="text" name="budget" placeholder="np. 1500–2500 zł">
-                </label>
-
-                <label class="pc-order-field">
-                    <span>Przeznaczenie i wymagania</span>
-                    <select name="use_case">
-                        <option value="Gaming">Gaming (gry, FPS, konkretna rozdzielczość)</option>
-                        <option value="Praca / Tworzenie">Praca / montaż / programowanie / 3D</option>
-                        <option value="Biuro / Nauka">Codzienne użytkowanie / nauka / biuro</option>
-                        <option value="Homelab / Serwer">Homelab / serwer / wirtualizacja</option>
-                        <option value="Inne">Inne / dobór pod konkretne części</option>
-                    </select>
-                </label>
-            </div>
-
-            <label class="pc-order-field">
-                <span>Szczegóły (ulubione gry/programy, preferencje GPU/CPU, odbiór czy wysyłka)</span>
-                <textarea name="details" rows="5" required placeholder="Napisz, czego oczekujesz, czy masz już jakieś części albo konkretny termin."></textarea>
-            </label>
-
-            <div class="pc-order-actions">
-                <button type="submit" class="chip is-active pc-order-submit">Wyślij zapytanie</button>
-                <p id="formStatus" class="pc-order-status" aria-live="polite"></p>
-            </div>
-        </form>
-    </section>
+                <button type="submit" class="btn primary" style="justify-content:center">Wyślij zapytanie o wycenę →</button>
+                <p id="formStatus" class="muted" style="margin:0;font-size:.82rem" aria-live="polite">
+                    Wysyłając formularz, akceptujesz <a href="{{ '/polityka-prywatnosci.md' | relative_url }}" style="color:var(--accent)">politykę prywatności</a>.
+                </p>
+            </form>
+        </section>
+    </div>
 </div>
 
 <script>
@@ -198,19 +85,12 @@ permalink: /zamow-pc.html
 
             form.addEventListener('submit', async function (e) {
                 e.preventDefault();
-                const keyInput = form.querySelector('input[name="access_key"]');
-                if (!keyInput || keyInput.value.includes('TWOJ_WEB3FORMS')) {
-                    status.textContent = 'Uzupełnij klucz Web3Forms w pliku zamow-pc.html przed publikacją formularza.';
-                    return;
-                }
-
                 status.textContent = 'Wysyłanie zapytania...';
-                const data = new FormData(form);
 
                 try {
                     const res = await fetch(form.action, {
                         method: 'POST',
-                        body: data
+                        body: new FormData(form)
                     });
                     const json = await res.json();
                     if (json.success) {
