@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Polityka prywatności i plików cookie
-permalink: /polityka-prywatnosci/
+title: Polityka prywatności
+permalink: /polityka-prywatnosci.html
 ---
 
 <style>
