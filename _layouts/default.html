@@ -7,7 +7,6 @@
     <meta name="author" content="Tobiasz Kajzer">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
     <link rel="ai-catalog" type="application/json" href="{{ '/.well-known/ai-catalog.json' | relative_url }}">
-    <link rel="alternate" type="application/atom+xml" title="DevLabStudy — RSS" href="{{ '/feed.xml' | absolute_url }}">
     <title>{% if page.title %}{{ page.title }} · {% endif %}DevLabStudy</title>
 
     <meta property="og:title" content="{{ page.title | default: 'DevLabStudy' }}">
@@ -819,7 +818,6 @@
                     <ul>
                         <li><a href="{{ '/poradniki.html' | relative_url }}">Poradniki</a></li>
                         <li><a href="{{ '/blog.html' | relative_url }}">Blog</a></li>
-                        <li><a href="{{ '/newsletter.html' | relative_url }}">Newsletter i RSS</a></li>
                         <li><a href="{{ '/homelab.html' | relative_url }}">Homelab</a></li>
                         <li><a href="{{ '/awarie.html' | relative_url }}">Nie działa — działa</a></li>
                         <li><a href="{{ '/linux.html' | relative_url }}">Linux</a></li>
@@ -858,7 +856,6 @@
                     <a href="{{ '/polityka-prywatnosci.html' | relative_url }}">Prywatność</a>
                     <a href="{{ '/regulamin.html' | relative_url }}">Regulamin</a>
                     <a href="{{ '/sitemap.xml' | relative_url }}">Mapa strony</a>
-                    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
                     <a href="#" id="cookieOpen">Cookies</a>
                 </nav>
                 <span class="notranslate" translate="no">© 2026 Tobiasz Kajzer</span>
