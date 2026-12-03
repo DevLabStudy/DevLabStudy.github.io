@@ -1,0 +1,64 @@
+---
+layout: default
+title: DiskScript — bezpieczne skrypty partycjonowania
+description: "DiskScript to język do opisywania układu partycji i generowania skryptów diskpart z domyślnym trybem dry-run."
+permalink: /diskscript.html
+---
+
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow notranslate" translate="no">RUST · STORAGE · WINDOWS</p>
+        <h1><span class="notranslate" translate="no">DiskScript</span></h1>
+        <p>Czytelny język do opisywania partycji. DiskScript waliduje plik wejściowy i generuje skrypt diskpart; wykonanie jest osobnym, świadomym krokiem.</p>
+        <div class="chips" style="margin-top:8px">
+            <a class="btn primary" href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer">Repozytorium GitHub ↗</a>
+            <a class="btn" href="https://github.com/DevLabStudy/DiskScript/tree/main/examples" target="_blank" rel="noopener noreferrer">Przykłady ↗</a>
+        </div>
+    </header>
+
+    <section class="grid-2" style="align-items:start">
+        <div>
+            <h2 class="section-title">Jak działa</h2>
+            <p class="muted">Plik <code>.dscript</code> przechodzi przez lexer, parser, AST i walidator, a następnie backend tworzy skrypt dla Windows <code>diskpart</code>.</p>
+            <pre class="code notranslate" translate="no">.dscript → Lexer → Parser → AST → Validator → diskpart</pre>
+        </div>
+        <div class="notice warn">
+            <strong>Uwaga:</strong> partycjonowanie i formatowanie może bezpowrotnie usunąć dane. Domyślne uruchomienie tylko generuje wynik; przed użyciem <code>--run</code> dokładnie sprawdź numer dysku i kopię zapasową.
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Przykład skryptu</h2>
+        <p class="muted">Przykład deklaruje dysk GPT i dwie partycje. Plik źródłowy oraz pozostałe przykłady są dostępne w repozytorium.</p>
+        <pre class="code notranslate" translate="no">disk 2 {
+    table gpt
+
+    partition instalator {
+        size 16GB
+        format fat32
+        label "INSTALATOR"
+        letter F
+    }
+
+    partition wymienny {
+        size rest
+        format exfat
+        label "Wymienny"
+        letter G
+    }
+}</pre>
+    </section>
+
+    <section>
+        <h2 class="section-title">Uruchomienie</h2>
+        <div class="code-bar"><span class="muted" style="font-size:.9rem">PowerShell lub terminal z Rust/Cargo</span></div>
+        <pre class="code notranslate" translate="no">git clone https://github.com/DevLabStudy/DiskScript.git
+cd DiskScript
+cargo test
+cargo run -- examples/usb.dscript --check
+cargo run -- examples/usb.dscript</pre>
+        <p class="muted">Ostatnia komenda wykonuje walidację i domyślnie pokazuje wygenerowany skrypt bez uruchamiania operacji na dysku. Tryb wykonania opisano w README projektu.</p>
+    </section>
+
+    {% include project-related.html %}
+</div>

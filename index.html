@@ -69,6 +69,49 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
         padding: 56px 0 0
     }
 
+    .h-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 26px
+    }
+
+    .h-metric {
+        min-height: 112px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface)
+    }
+
+        .h-metric b {
+            display: block;
+            font-family: 'JetBrains Mono',monospace;
+            font-size: 1.7rem;
+            line-height: 1.2;
+            color: var(--accent)
+        }
+
+        .h-metric span {
+            display: block;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: .88rem
+        }
+
+        .h-metric a {
+            display: block;
+            margin-top: 9px;
+            color: var(--accent);
+            font-size: .88rem
+        }
+
+    .h-note {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: .82rem
+    }
+
     .h-title {
         font-family: 'JetBrains Mono',monospace;
         font-size: .74rem;
@@ -198,7 +241,7 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 <section class="h-intro">
     <p class="h-meta notranslate" translate="no">
         DEVLABSTUDY · CIESZYN · TOBIASZ KAJZER ·
-        <span class="live">3 węzły Proxmox · 5 projektów Rust</span>
+    <span class="live">homelab dokumentowany na własnym sprzęcie</span>
     </p>
 
     <h1>Cześć, jestem <span class="accent">Tobiasz.</span> Homelab, sieci i narzędzia w Rust.</h1>
@@ -212,8 +255,25 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
         <a href="https://www.youtube.com/channel/{{ site.youtube.channel_id }}" target="_blank" rel="noopener noreferrer">Kanał YouTube ↗</a>
         <a href="{{ '/poradniki.html' | relative_url }}">Poradniki</a>
         <a href="{{ '/homelab.html' | relative_url }}">Inwentarz homelabu</a>
+        <a href="{{ '/roadmap.html' | relative_url }}">Roadmapa 2027</a>
+        <a href="{{ '/newsletter.html' | relative_url }}">RSS / newsletter</a>
         <a class="quiet" href="{{ '/sponsors.html' | relative_url }}">Współpraca</a>
     </div>
+</section>
+
+<section class="h-section" aria-labelledby="lab-metrics-title">
+    <h2 class="h-title" id="lab-metrics-title">LAB W LICZBACH</h2>
+    <div class="h-metrics">
+        <div class="h-metric"><b>3</b><span>węzły Proxmox VE w inwentarzu</span></div>
+        <div class="h-metric"><b>3</b><span>udokumentowane VLAN-y: 10, 20 i 30</span></div>
+        <div class="h-metric"><b>12U</b><span>pojemności w dwóch otwartych szafkach 10″</span></div>
+        <div class="h-metric"><b>{{ site.poradniki | size }}</b><span>opublikowanych poradników</span></div>
+        <div class="h-metric">
+            <b>—</b>
+            <span>Brak publicznej strony statusu homelabu</span>
+        </div>
+    </div>
+    <p class="h-note">Dane pochodzą z opublikowanego inwentarza i dokumentacji. Nie pokazujemy fikcyjnego uptime ani niedziałającej strony statusu.</p>
 </section>
 
 <section class="h-section">
@@ -260,13 +320,13 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
             </a>
         </li>
         <li>
-            <a href="https://github.com/DevLabStudy/DiskScript" target="_blank" rel="noopener noreferrer">
+            <a href="{{ '/diskscript.html' | relative_url }}">
                 <span class="n">05</span>
                 <span>
                     <span class="name notranslate" translate="no">DiskScript</span>
-                    <span class="desc">Inspekcja dysków i automatyzacja pamięci masowej w Linuksie.</span>
+                    <span class="desc">Deklaratywne skrypty partycjonowania dysków dla Windows.</span>
                 </span>
-                <span class="arrow">↗</span>
+                <span class="arrow">→</span>
             </a>
         </li>
     </ul>
@@ -280,10 +340,20 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
         <p class="when notranslate" translate="no">{{ latest.date | date: "%d.%m.%Y" }} · {{ latest.category | default: 'LOG' | upcase }}</p>
         <h3>{{ latest.title }}</h3>
         <p>{{ latest.description | default: latest.excerpt | strip_html | truncate: 160 }}</p>
+        <span class="h-title">Czytaj pełny wpis →</span>
     </a>
     {% else %}
     <p style="color:var(--muted)">Wpisy pojawią się tutaj po publikacji.</p>
     {% endif %}
+</section>
+
+<section class="h-section">
+    <h2 class="h-title">Z PRAKTYKI</h2>
+    <a class="h-feature" href="{{ '/awarie.html' | relative_url }}">
+        <p class="when">NIE DZIAŁA — DZIAŁA</p>
+        <h3>Diagnozy i naprawy z prawdziwego homelabu</h3>
+        <p>Objaw, trop, przyczyna i rozwiązanie — także wtedy, gdy problem jest nadal w trakcie diagnozy.</p>
+    </a>
 </section>
 
 <section class="h-close">

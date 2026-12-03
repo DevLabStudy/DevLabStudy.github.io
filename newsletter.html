@@ -1,0 +1,38 @@
+---
+layout: default
+title: Newsletter i RSS
+description: "Subskrybuj nowe poradniki i wpisy DevLabStudy przez RSS albo newsletter e-mail."
+permalink: /newsletter.html
+---
+
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow">NOWE WPISY · BEZ ŚLEDZENIA</p>
+        <h1>Newsletter i RSS</h1>
+        <p>Nowe wpisy, poradniki i aktualizacje projektu możesz śledzić przez kanał RSS.</p>
+        <div class="chips">
+            <a class="btn primary" href="{{ '/feed.xml' | relative_url }}">Otwórz kanał RSS</a>
+            <a class="btn" href="{{ '/blog.html' | relative_url }}">Przeglądaj wpisy</a>
+        </div>
+    </header>
+
+    <section class="card">
+        <h2 style="font-size:1.15rem">Newsletter e-mail</h2>
+        {% assign newsletter_username = site.newsletter.username | default: '' %}
+        {% if newsletter_username != '' %}
+        <p class="muted">Zapis obsługuje Buttondown. Po wysłaniu formularza może być wymagane potwierdzenie adresu e-mail.</p>
+        <form action="https://buttondown.com/api/emails/embed-subscribe/{{ newsletter_username | escape }}" method="post" style="display:flex;gap:10px;flex-wrap:wrap">
+            <label for="newsletter-email">Adres e-mail</label>
+            <input id="newsletter-email" type="email" name="email" autocomplete="email" required placeholder="ty@przyklad.pl" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit">
+            <input type="hidden" name="embed" value="1">
+            <button type="submit" class="btn primary">Zapisz się</button>
+        </form>
+        {% else %}
+        <p class="muted">Konto Buttondown jest już założone. Aby włączyć formularz, ustaw publiczny identyfikator/username newslettera w konfiguracji strony. Nie umieszczaj tutaj klucza API — formularz korzysta z publicznego endpointu zapisu. Do tego czasu kanał RSS działa bez rejestracji i przekazywania adresu e-mail.</p>
+        {% endif %}
+    </section>
+
+    <section class="notice">
+        <strong>Feed Atom:</strong> <a href="{{ '/feed.xml' | absolute_url }}">{{ '/feed.xml' | absolute_url }}</a>. Dodaj ten adres do czytnika RSS, aby automatycznie otrzymywać nowe wpisy.
+    </section>
+</div>

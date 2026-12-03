@@ -24,13 +24,13 @@ Smartfon został zaadaptowany jako pełnoprawny, mobilny węzeł mojego HomeLabu
 2. **Monitoring (Uptime Kuma):** To na Nokii postawiłem instancję Uptime Kuma, która teraz non-stop pilnuje, czy moje serwery i usługi żyją.
 3. **Tunelowanie (FRP):** Za pomocą klienta FRP Nokia zestawia bezpieczny tunel z moim zewnętrznym VPS-em w Oracle Cloud (Free Tier Always On). 
 
-Dzięki temu, nawet gdy w moim głównym Data Center trwają prace serwisowe, publiczna strona statusu pod adresem `uptime.devlabstudy.ovh` działa nieprzerwanie, pobierając minimalne ilości prądu.
+Monitoring Uptime Kuma działa na tym węźle, ale publiczna strona statusu nie jest obecnie dostępna. Nie udostępniam publicznego uptime, dopóki nie zostanie skonfigurowany działający adres.
 
 ## Aktualizacja architektury i UI strony
 
 W związku z tymi zmianami, mój oficjalny panel i spis maszyn doczekały się aktualizacji. Do pliku konfiguracji infrastruktury (`Inventory`) trafiła oficjalna karta dedykowana Nokii z niestandardową klasą stylów `.mobile`. 
 
-Równocześnie zamknąłem etap migracji do **Oracle Cloud Instance (OCI)**. Status tej infrastruktury został oficjalnie zmieniony z fazy planowania na `In Production / Active`. Na stronie głównej huba oraz w zakładce ekosystemu pojawiły się też bezpośrednie, szybkie odnośniki **LIVE MONITORING**, dzięki którym status całego labu można sprawdzić jednym kliknięciem.
+Równocześnie zamknąłem etap migracji do **Oracle Cloud Instance (OCI)**. Status tej infrastruktury został oficjalnie zmieniony z fazy planowania na `In Production / Active`. Wcześniejsza wersja wpisu wspominała o publicznych odnośnikach do monitoringu; nie prowadzą one do działającej strony statusu i zostały usunięte z portalu.
 
 Lab ciągle ewoluuje. Walka z Dellem pokazała, że redundancja i posiadanie małego, niezależnego węzła ARM (jak ta Nokia) to strzał w dziesiątkę. Kolejny krok? Postawienie na nogi systemu plików na Dellu i powrót do testów wyszukiwarki SearXNG. Stay tuned!
 

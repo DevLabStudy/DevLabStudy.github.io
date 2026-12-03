@@ -1,0 +1,44 @@
+---
+layout: default
+title: Nie działa — działa
+description: "Rzeczywiste awarie i diagnozy z homelabu DevLabStudy: objaw, diagnoza, przyczyna i rozwiązanie."
+permalink: /awarie.html
+---
+
+<div class="page">
+    {% assign wifi_post = site.posts | where: "title", "Nowy bezprzewodowy potwór w HomeLabie!" | first %}
+    {% assign dell_post = site.posts | where: "title", "Ratowanie klastra i Nokia jako serwer? Nietypowy dzień w DevLab" | first %}
+    <header class="page-head">
+        <p class="eyebrow">NOTATNIK DIAGNOSTYCZNY · HOMELAB</p>
+        <h1>Nie działa — działa</h1>
+        <p>Krótki zapis prawdziwych problemów z warsztatu. Oddzielam potwierdzone przyczyny od hipotez, a nierozwiązane usterki oznaczam wprost.</p>
+    </header>
+
+    <section class="card">
+        <p class="eyebrow">01 · ROZWIĄZANE</p>
+        <h2 style="font-size:1.2rem">Wi-Fi zrywało połączenie przy obciążeniu</h2>
+        <div class="list">
+            <div><b>Objaw</b><span>Speedtest potrafił zapchać sieć i przerwać lekcje online.</span></div>
+            <div><b>Diagnoza</b><span>Dotychczasowy TP-Link nie radził sobie z obciążeniem pasma.</span></div>
+            <div><b>Przyczyna</b><span>Ograniczona wydajność starego routera.</span></div>
+            <div><b>Naprawa</b><span>Nowy router Redmi przejął rolę punktu dostępowego dla 5 GHz.</span></div>
+        </div>
+        {% if wifi_post %}<p><a href="{{ wifi_post.url | relative_url }}">Pełna relacja z modernizacji sieci →</a></p>{% endif %}
+    </section>
+
+    <section class="card">
+        <p class="eyebrow">02 · DIAGNOZA POTWIERDZONA, NAPRAWA W TOKU</p>
+        <h2 style="font-size:1.2rem">Proxmox host wpadał w pętlę resetów</h2>
+        <div class="list">
+            <div><b>Objaw</b><span>Dell Optiplex 790 resetował się kilka sekund po starcie.</span></div>
+            <div><b>Diagnoza</b><span>Powrót do poprzedniego CPU nie usunął problemu, więc sama wymiana procesora nie była przyczyną.</span></div>
+            <div><b>Przyczyna</b><span>Uszkodzony system plików po wcześniejszych nagłych odcięciach zasilania powodował Kernel Panic.</span></div>
+            <div><b>Obejście</b><span>Monitoring usług przeniesiono tymczasowo na niezależny węzeł Nokia; naprawa systemu plików była opisana jako dalsze zadanie.</span></div>
+        </div>
+        {% if dell_post %}<p><a href="{{ dell_post.url | relative_url }}">Pełny opis awarii i obejścia →</a></p>{% endif %}
+    </section>
+
+    <section class="notice">
+        <strong>Masz podobny przypadek?</strong> <a href="{{ '/kontakt.html' | relative_url }}">Prześlij opis usterki</a>. Opublikuję tylko zweryfikowane kroki i wyraźnie oznaczę, jeśli diagnoza pozostaje hipotezą.
+    </section>
+</div>

@@ -2,6 +2,11 @@ title: "DevLabStudy Blog"
 description: "Infrastructure, HomeLab, Docker and more."
 markdown: kramdown
 permalink: /blog/:year/:month/:day/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+feed:
+  path: feed.xml
 
 # Adres strony (kluczowy dla poprawnych linków kanonicznych i Open Graph w layoutach)
 url: "https://www.devlabstudy.ovh"
@@ -35,3 +40,7 @@ youtube:
   channel_name: "DevLabStudy"
   subscribers_fallback: 44
   api_endpoint: "https://yt-subs.contact-devlabstudy.workers.dev/"
+
+newsletter:
+  provider: buttondown
+  username: ""
