@@ -1,7 +1,7 @@
 ---
 layout: poradnik
 title: "Jak połączyć Cisco Packet Tracer z GitHub Copilot przez serwer MCP?"
-description: "Zautomatyzuj konfigurację routerów, switchy, VLAN-ów i routingu w Cisco Packet Tracer za pomocą AI. Kompletny poradnik instalacji packet-tracer-mcp na Windows 11 z obejściem blokady Smart App Control."
+description: "Zautomatyzuj konfigurację routerów, switchy, VLAN-ów i routingu w Cisco Packet Tracer za pomocą AI. Kompletny poradnik instalacji wtyczki MCP Control Center oraz serwera packet-tracer-mcp na Windows 11 z obejściem blokady Smart App Control."
 date: 2026-12-03
 category: "Sieci"
 tags: [cisco, packet-tracer, mcp, github-copilot, ai, automatyzacja, windows-11]
@@ -10,24 +10,46 @@ pdf_url: "/assets/downloads/pdfs/packet-tracer-mcp.pdf"
 
 # Integracja Cisco Packet Tracer z GitHub Copilot przez serwer MCP (`packet-tracer-mcp`)
 
-Dokumentacja techniczna obejmująca instalację, konfigurację mostka MCP w aplikacji GitHub Copilot, rozwiązanie problemów z polityką bezpieczeństwa systemu Windows 11 (`os error 4551`) oraz sprawdzone prompty do automatyzacji zadań sieciowych w Cisco Packet Tracer.
+Dokumentacja techniczna obejmująca pobranie i instalację rozszerzenia **MCP Control Center** w programie Cisco Packet Tracer, konfigurację lokalnego serwera MCP w aplikacji GitHub Copilot, obejście blokady bezpieczeństwa systemu Windows 11 (`os error 4551`) oraz gotowe prompty sterujące.
 
 ---
 
 ## 1. Wymagania wstępne
 
 * **System operacyjny:** Windows 10 / Windows 11 (x64)
-* **Cisco Packet Tracer:** Zainstalowana wtyczka **MCP Builder / MCP Control Center** dostępna w menu górnym (`Extensions → MCP BUILDER`).
-* **GitHub Copilot:** Aplikacja desktopowa lub środowisko wspierające lokalne serwery **Model Context Protocol (MCP)**.
-* **Środowisko Python:** Oficjalna, podpisana cyfrowo dystrybucja Python 3.12 (kluczowa dla ominięcia blokad Smart App Control).
+* **Cisco Packet Tracer:** Wersja **8.2 lub nowsza** (przetestowano również na **9.0 / 9.0.1**)
+* **GitHub Copilot:** Aplikacja desktopowa lub środowisko wspierające lokalne serwery **Model Context Protocol (MCP)**
+* **Środowisko Python:** Oficjalna, podpisana cyfrowo dystrybucja **Python 3.12** (niezbędna do ominięcia blokady Smart App Control w Windows 11)
 
 ---
 
-## 2. Rozwiązanie problemu z Windows Smart App Control (`os error 4551`)
+## 2. Pobranie i instalacja rozszerzenia w Cisco Packet Tracer (`MCP-Control-Center.pts`)
 
-### Diagnoza błędu
+Pakiet instalowany przez `pip` zawiera wyłącznie serwer pośredniczący w Pythonie — do działania na żywo wewnątrz Packet Tracera wymagana jest dodatkowa wtyczka **MCP Control Center (V6)** dystrybuowana w sekcji *Releases* repozytorium.
 
-Podczas próby uruchomienia serwera przez menedżer pakietów `uvx` (np. `uvx --python 3.11 packet-tracer-mcp --stdio`), system Windows 11 blokuje dynamicznie generowane i niepodpisane pliki wykonywalne `.exe` oraz biblioteki `.pyd` (np. `_ctypes.pyd`) w katalogu pamięci podręcznej `uv`:
+### Krok 1: Pobranie pliku wtyczki `.pts`
+1. Wejdź na stronę wydania **v0.12.0**:  
+   [https://github.com/Mats2208/MCP-Packet-Tracer/releases/tag/v0.12.0](https://github.com/Mats2208/MCP-Packet-Tracer/releases/tag/v0.12.0)
+2. Przewiń na dół strony do sekcji **Assets** i pobierz plik rozszerzenia:  
+   **`MCP-Control-Center.pts`**
+
+### Krok 2: Instalacja rozszerzenia w katalogu Packet Tracera
+1. Zamknij program **Cisco Packet Tracer**, jeśli jest obecnie uruchomiony.
+2. Skopiuj pobrany plik `MCP-Control-Center.pts` do katalogu `extensions` w folderze instalacyjnym Packet Tracera (wymaga uprawnień administratora):
+   ```text
+   C:\Program Files\Cisco Packet Tracer 8.2.2\extensions\
+   ```
+   *(Uwaga: nazwa folderu może różnić się numerem wersji, np. `Cisco Packet Tracer 9.0.1\extensions\`).*
+3. Uruchom **Cisco Packet Tracer**. Przy pierwszym starcie program wyświetli komunikat:  
+   *"Detected a new script module... Do you want to enable it?"* — kliknij **Yes** (lub aktywuj moduł w menu **Extensions → Scripting → Configure Script Modules**).
+4. Od tej pory w górnym menu dostępna będzie opcja **Extensions → MCP BUILDER** (otwierająca panel *MCP Control Center*).
+
+---
+
+## 3. Instalacja serwera Python i obejście błędu Windows (`os error 4551`)
+
+### Diagnoza błędu Smart App Control
+Podczas próby uruchomienia serwera przez menedżer pakietów `uvx` (`uvx packet-tracer-mcp --stdio`), funkcja **Inteligentna kontrola aplikacji (Smart App Control)** w Windows 11 blokuje niepodpisane cyfrowo pliki wykonywalne `.exe` oraz dynamiczne biblioteki `.pyd` (np. `_ctypes.pyd`) w pamięci podręcznej `uv`:
 
 ```text
 error: Failed to spawn: packet-tracer-mcp
@@ -35,40 +57,33 @@ error: Failed to spawn: packet-tracer-mcp
 ```
 
 ### Rozwiązanie (bez wyłączania zabezpieczeń systemu Windows)
-
-Zamiast uruchamiać niepodpisane binaria z `uv`, należy zainstalować oficjalnie podpisany cyfrowo pakiet **Python 3.12** i wywoływać serwer MCP bezpośrednio jako moduł Pythona (`python.exe -m packet_tracer_mcp.server`).
+Zamiast uruchamiać niepodpisane binaria z `uv`, zainstaluj oficjalnie podpisany cyfrowo pakiet **Python 3.12** i uruchamiaj serwer MCP bezpośrednio jako moduł Pythona (`python.exe -m packet_tracer_mcp.server`).
 
 #### Krok 1: Instalacja oficjalnego Pythona 3.12
-
 W terminalu **PowerShell** wykonaj:
-
 ```powershell
 winget install Python.Python.3.12 --accept-package-agreements --accept-source-agreements
 ```
 
-Sprawdź dokładną ścieżkę do zainstalowanego pliku wykonywalnego `python.exe`:
-
+Odczytaj dokładną ścieżkę do pliku wykonywalnego `python.exe`:
 ```powershell
 py -3.12 -c "import sys; print(sys.executable)"
 ```
-
-Przykładowy wynik (skopiuj go — będzie potrzebny w GitHub Copilot):
-
+Przykładowy wynik (skopiuj go — będzie potrzebny w konfiguracji GitHub Copilota):
 ```text
 C:\Users\<TWOJA_NAZWA_UZYTKOWNIKA>\AppData\Local\Programs\Python\Python312\python.exe
 ```
 
 #### Krok 2: Instalacja pakietu `packet-tracer-mcp`
-
 ```powershell
 py -3.12 -m pip install packet-tracer-mcp
 ```
 
 ---
 
-## 3. Generowanie tokenu bezpieczeństwa (`bridge_token`)
+## 4. Generowanie tokenu bezpieczeństwa (`bridge_token`)
 
-Mostek w Cisco Packet Tracerze wymaga obecności lokalnego pliku uwierzytelniającego `bridge_token` w katalogu `%LOCALAPPDATA%\packet-tracer-mcp\`.
+Mostek *MCP Control Center* w Cisco Packet Tracerze wymaga obecności lokalnego pliku uwierzytelniającego `bridge_token` w katalogu `%LOCALAPPDATA%\packet-tracer-mcp\`.
 
 1. Uruchom jednorazowo serwer w terminalu PowerShell, aby zainicjować katalog i token:
    ```powershell
@@ -83,35 +98,23 @@ Mostek w Cisco Packet Tracerze wymaga obecności lokalnego pliku uwierzytelniaj�
 
 ---
 
-## 4. Konfiguracja w aplikacji GitHub Copilot (krok po kroku)
+## 5. Konfiguracja w aplikacji GitHub Copilot
 
-Połączenie możesz skonfigurować na dwa sposoby: **wyklikując formularz w aplikacji GitHub Copilot** lub **zapisując bezpośrednio plik konfiguracyjny JSON**.
+Połączenie można skonfigurować przez formularz w interfejsie graficznym aplikacji lub bezpośrednio w pliku JSON.
 
 ### Metoda A: Konfiguracja przez interfejs graficzny (GUI) w GitHub Copilot
-
-1. Otwórz aplikację **GitHub Copilot** i przejdź w lewym menu do zakładki **Customize** (lub kliknij ikonę narzędzi w polu czatu) → wybierz **MCP Servers** → kliknij **Add MCP Server** (lub **Edit mcp-config.json**).
+1. Otwórz aplikację **GitHub Copilot** i przejdź do sekcji **Customize → MCP Servers → Add MCP Server**.
 2. Wypełnij pola formularza dokładnie następującymi wartościami:
 
-| Pole w formularzu Copilot | Co wpisać | Przykład / Uwagi |
+| Pole w formularzu Copilot | Co wpisać | Uwagi techniczne |
 | :--- | :--- | :--- |
-| **Server Name / ID** | `packet-tracer` | Dowolna nazwa identyfikująca serwer (bez spacji). |
+| **Server Name / ID** | `packet-tracer` | Dowolny identyfikator serwera (bez spacji). |
 | **Type / Transport** | `stdio` | Komunikacja lokalna przez standardowe wejście/wyjście. |
-| **Command** | `C:\Users\<TWOJA_NAZWA>\AppData\Local\Programs\Python\Python312\python.exe` | Pełna ścieżka zwrócona wcześniej przez polecenie `py -3.12 -c "import sys; print(sys.executable)"`. |
-| **Arguments (Args)** | `-m` (pierwszy argument)<br>`packet_tracer_mcp.server` (drugi argument)<br>`--stdio` (trzeci argument) | Wpisz każdy argument osobno (lub oddzielony spacją w zależności od widoku formularza). |
-| **Environment Variables** | *(pozostaw puste)* | Nie są wymagane żadne dodatkowe zmienne środowiskowe. |
-
-3. Zatwierdź przyciskiem **Save** i kliknij **Try again** / **Restart**, aby uruchomić serwer.
-
----
+| **Command** | `C:\Users\<TWOJA_NAZWA>\AppData\Local\Programs\Python\Python312\python.exe` | Pełna ścieżka do podpisanego cyfrowo `python.exe`. |
+| **Arguments** | `-m packet_tracer_mcp.server --stdio` | Uruchamia moduł serwera z pominięciem blokowanego pliku `.exe`. |
 
 ### Metoda B: Bezpośrednia edycja pliku `mcp-config.json`
-
-Plik konfiguracyjny serwerów MCP dla aplikacji GitHub Copilot znajduje się w lokalizacji:
-`C:\Users\<TWOJA_NAZWA_UZYTKOWNIKA>\.copilot\mcp-config.json`
-
-#### Gotowa zawartość pliku JSON
-
-Pamiętaj, że w formacie JSON ścieżka do `python.exe` musi zawierać **podwójne ukośniki wsteczne (`\\`)**:
+Zapisz poniższą konfigurację w pliku `%USERPROFILE%\.copilot\mcp-config.json` (pamiętając o podwójnych ukośnikach `\\` w ścieżkach Windows):
 
 ```json
 {
@@ -128,64 +131,41 @@ Pamiętaj, że w formacie JSON ścieżka do `python.exe` musi zawierać **podwó
 }
 ```
 
-#### Automatyczny zapis konfiguracji przez PowerShell
+---
 
-```powershell
-$pythonPath = (py -3.12 -c "import sys; print(sys.executable)").Replace('\', '\\')
-$json = "{`"mcpServers`":{`"packet-tracer`":{`"command`":`"$pythonPath`",`"args`":[`"-m`",`"packet_tracer_mcp.server`",`"--stdio`"]}}}"
-Set-Content -Path "$env:USERPROFILE\.copilot\mcp-config.json" -Value $json -Encoding UTF8
-```
+## 6. Uruchomienie i weryfikacja połączenia
+
+1. W **Cisco Packet Tracer** wybierz z górnego menu **Extensions → MCP BUILDER**.
+2. W oknie **MCP Control Center** sprawdź, czy wszystkie trzy wskaźniki świecą się na zielono:
+   * **HTTP bridge :54321 • live**
+   * **File bridge Active**
+   * **Token Loaded**
+3. W **GitHub Copilot** kliknij **Try again** obok serwera `packet-tracer` (czerwony wykrzyknik zniknie), otwórz nową sesję czatu (**`+ New`**) i upewnij się, że aktywny jest tryb lokalny **This computer**.
 
 ---
 
-## 5. Uruchomienie i weryfikacja połączenia
+## 7. Rozwiązywanie typowych problemów
 
-1. **Cisco Packet Tracer:**
-   * Otwórz menu górne **Extensions → MCP BUILDER**.
-   * Jeśli okno było otwarte wcześniej z komunikatem `Security token missing`, zamknij je (`X`) i otwórz ponownie.
-   * Poprawny status w **MCP Control Center**:
-     * `HTTP bridge :54321 · live` (zielony)
-     * `File bridge Active` (zielony)
-     * `Token Loaded` (zielony)
-2. **GitHub Copilot:**
-   * W zakładce **Customize → MCP Servers** sprawdź, czy przy serwerze `packet-tracer` zniknął czerwony wykrzyknik błędu.
-   * Otwórz nową sesję czatu (**`+ New`**) i upewnij się, że w dolnym pasku wybrany jest kontekst lokalny (**`This computer`**).
-   * Przy pierwszym wywołaniu narzędzia przez AI zatwierdź uprawnienie klikając **Allow** (lub *Allow for this session*).
-
----
-
-## 6. Dobre praktyki i rozwiązywanie typowych problemów
-
-| Problem / Objaw | Przyczyna | Rozwiązanie |
+| Objaw / Błąd | Przyczyna | Sposób naprawy |
 | :--- | :--- | :--- |
-| **Agent zapętla się w PowerShellu** (`Write-Output 'Ready'`) | Model w długim wątku zaczyna odpytywać powłokę zamiast wywoływać narzędzia MCP. | Zatrzymaj generowanie (**Stop**) i wpisz: *"Przestań używać PowerShella. Użyj wyłącznie narzędzi z serwera MCP `packet-tracer`."* |
-| **Zerwanie transportu MCP** podczas masowej konfiguracji hostów | Równoległe wysyłanie zbyt wielu komend IP/DHCP do mostka HTTP w jednej chwili. | Wydaj polecenie dokończenia brakujących hostów sekwencyjnie (*"konfiguruj stacje po kolei, nie równolegle"*). |
-| **Brak polskich znaków w Cisco IOS** (np. `Michał` → `Micha`) | Parser CLI w Cisco Packet Tracerze odrzuca znaki spoza ASCII (np. `ł`, `ą`, `ę`). | W nazwach VLAN-ów, haseł i hostów w CLI IOS stosuj nazwy bez polskich znaków diakrytycznych. |
-| **Limit kroków tury agenta** (`Continue Packet Tracer setup`) | Pojedyncza odpowiedź agenta osiągnęła limit wywołań narzędzi (~50–70 wywołań). | Wpisz krótkie polecenie: *"Kontynuuj konfigurację w Packet Tracerze i dokończ brakujące elementy."* |
-| **Utrata konfiguracji po restarcie routera w symulacji** | Konfiguracja pozostała tylko w `running-config` (RAM). | Zawsze wymuszaj na końcu zapisanie konfiguracji do NVRAM komendą `write memory` (`wr`). |
+| Brak opcji `MCP BUILDER` w menu `Extensions` | Brak pliku `.pts` lub brak zgody na uruchomienie skryptu. | Skopiuj `MCP-Control-Center.pts` z wydania `v0.12.0` do folderu `extensions` i włącz go w *Configure Script Modules*. |
+| `os error 4551` przy starcie serwera | Smart App Control blokuje niepodpisany plik `.exe` z pamięci `uv`. | Użyj podpisanego `python.exe` 3.12 z flagą `-m packet_tracer_mcp.server`. |
+| `Security token missing` w Packet Tracerze | Brak pliku `bridge_token` w `AppData\Local\packet-tracer-mcp`. | Uruchom serwer raz w PowerShellu, naciśnij `Ctrl + C` i otwórz ponownie okno *MCP Builder*. |
+| Agent zapętla się na komendach powłoki | Model stracił kontekst narzędzi MCP po chwilowym rozłączeniu. | Zatrzymaj generowanie (*Stop*) i nakaż używanie wyłącznie narzędzi MCP `packet-tracer`. |
+| Brak polskich znaków w nazwach VLAN / haseł | Ograniczenie parsera Cisco IOS w Packet Tracerze (ucina m.in. znak `ł`). | Stosuj w CLI nazwy urządzeń, VLAN-ów i haseł bez polskich znaków diakrytycznych. |
 
 ---
 
-## 7. Szablon sprawdzonego promptu produkcyjnego
+## 8. Szablon promptu sterującego dla agenta AI
 
-Poniższy prompt należy wkleić w nowej sesji czatu GitHub Copilot wraz z załączonym obrazkiem topologii:
+Do nowej sesji czatu w GitHub Copilot dołącz plik z wyliczoną adresacją (`.md`) oraz zrzut ekranu topologii, a następnie wklej poniższe polecenie:
 
 ```text
-Połącz się z Cisco Packet Tracer przez serwer MCP `packet-tracer` i wykonaj kompletne zadanie sieciowe na żywo (show it in Packet Tracer) zgodnie z załączonym obrazkiem topologii oraz poniższą specyfikacją.
-Pracuj wyłącznie przy użyciu narzędzi MCP `packet-tracer` (nie używaj terminala/PowerShella). Najpierw sprawdź dostępne modele urządzeń i portów w Packet Tracerze.
+Połącz się z Cisco Packet Tracer przez serwer MCP `packet-tracer` i wykonaj kompletne zadanie sieciowe na żywo zgodnie z załączoną specyfikacją oraz obrazkiem topologii.
+Pracuj wyłącznie przy użyciu narzędzi MCP `packet-tracer` (nie używaj terminala/PowerShella). Najpierw sprawdź dostępne modele urządzeń i nazwy portów w Packet Tracerze.
 
-DANE DO KONFIGURACJI:
-- Nazwy VLAN-ów: [Imie1, Imie2, ...] (bez polskich znaków)
-- Hasło dostępowe (enable secret, console 0, vty 0 15): [Haslo]
-- Adresacja WAN i LAN (VLSM): [Wklej wyliczone podsieci, maski, bramy i zakresy hostów]
-
-WYMAGANIA TECHNICZNE:
-1. Ustaw nazwy routerów (hostname) zgodnie z topologią i zabezpiecz wszystkie routery oraz switche hasłem.
-2. Na interfejsach Serial DCE ustaw `clock rate 64000`.
-3. Skonfiguruj routing dynamiczny RIPv2 (`router rip`, `version 2`, `no auto-summary`) na wszystkich routerach.
-4. Skonfiguruj sieci VLAN na switchach oraz Router-on-a-Stick (`encapsulation dot1Q`) na podinterfejsach routerów.
-5. Na każdym switchu włącz Port Security (`switchport mode access`, `switchport port-security`) na wybranym porcie dostępowym.
-6. Skonfiguruj pule DHCP na routerach, wykluczając adresy bram oraz statyczne adresy drukarek (`ip dhcp excluded-address`).
-7. Przypisz drukarkom statyczne adresy IP, a komputery PC ustaw na DHCP (konfiguruj końcówki po kolei, nie równolegle).
-8. Zapisz konfigurację w NVRAM na wszystkich urządzeniach (`write memory`) i zweryfikuj komunikację ICMP (`ping`) między wszystkimi sieciami.
+1. Zbuduj topologię, połącz urządzenia i nadaj routerom nazwy zgodne z rysunkiem.
+2. Skonfiguruj adresację VLSM, ustaw `clock rate 64000` na interfejsach Serial DCE, zabezpiecz routery i switche hasłami (`enable secret`, `console 0`, `vty 0 15`) oraz włącz `switchport port-security` na przełącznikach.
+3. Utwórz sieci VLAN oraz podinterfejsy Router-on-a-Stick (`encapsulation dot1Q`), uruchom routing RIPv2 (`version 2`, `no auto-summary`), skonfiguruj pule DHCP z wykluczeniem bram oraz statycznych adresów drukarek (`ip dhcp excluded-address`).
+4. Zapisz konfigurację w NVRAM (`write memory`) i potwierdź pełną komunikację `ping` między wszystkimi podsieciami oraz sieciami VLAN.
 ```

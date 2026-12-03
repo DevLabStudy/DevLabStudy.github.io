@@ -16,7 +16,7 @@ categories: [homelab, status]
 ### 2. Nowy węzeł mobilny: Nokia wchodzi do laboratorium
 * **Status:** Wdrożono do środowiska produkcyjnego jako `Mobile Host`.
 * **System:** Urządzenie działa pod kontrolą systemu **Ubuntu Linux**.
-* **Zastosowanie:** Nokia stała się oficjalnym hostem dla instancji **Uptime Kuma** (odpowiedzialnej za centralny monitoring usług i generowanie publicznej strony statusu) oraz klienta **FRP**, który tuneluje ruch sieciowy z lokalnego labu na zewnętrzny serwer VPS w Oracle Cloud.
+* **Zastosowanie:** Nokia stała się hostem dla instancji **Uptime Kuma** do monitorowania usług oraz klienta **FRP**, który tuneluje ruch sieciowy z lokalnego labu na zewnętrzny serwer VPS w Oracle Cloud. Publiczna strona statusu nie jest obecnie udostępniona.
 
 ### 3. Aktualizacja kodu komponentu (HTML)
 Zaktualizowano klasę odznaki statusu oraz opis stanu instancji w pliku konfiguracyjnym, aby odzwierciedlić aktywne działanie węzła w sieci:
