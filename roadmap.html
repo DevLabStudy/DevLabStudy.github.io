@@ -1,0 +1,43 @@
+---
+layout: default
+title: Roadmapa 2027
+description: "Publiczne kierunki rozwoju projektów i homelabu DevLabStudy na 2027 rok."
+permalink: /roadmap.html
+---
+
+<div class="page">
+    {% assign roadmap_post = site.posts | where: "title", "Aktualizacja ekosystemu DevLabStudy: modernizacja klastra homelab, nowe wersje narzędzi Rust i roadmapa na 2027 rok" | first %}
+    <header class="page-head">
+        <p class="eyebrow">PUBLICZNE PLANY · 2027</p>
+        <h1>Roadmapa DevLabStudy</h1>
+        <p>Plany zebrane w jednym miejscu. To kierunki, nie obietnice terminów — priorytety mogą się zmienić wraz z testami i dostępnością sprzętu.</p>
+    </header>
+
+    <section class="grid-3">
+        <article class="card">
+            <span class="tag">Projekty</span>
+            <h2 style="font-size:1.05rem">DiskScript</h2>
+            <p class="muted">Przygotowanie pierwszych publicznych kompilacji i dystrybucji narzędzia.</p>
+        </article>
+        <article class="card">
+            <span class="tag">Homelab</span>
+            <h2 style="font-size:1.05rem">Dokumentacja i zasilanie</h2>
+            <p class="muted">Materiały pokazujące instalację i okablowanie szafy RACK oraz wdrożenie UPS.</p>
+        </article>
+        <article class="card">
+            <span class="tag">Sieć</span>
+            <h2 style="font-size:1.05rem">Testy 10GbE</h2>
+            <p class="muted">Sprawdzenie sprzętu sieciowego 10GbE SFP+ w środowisku laboratoryjnym.</p>
+        </article>
+    </section>
+
+    <section class="notice">
+        <strong>Źródło:</strong> {% if roadmap_post %}<a href="{{ roadmap_post.url | relative_url }}">wpis z 22 listopada 2026 r. o aktualizacji ekosystemu i planach na 2027</a>{% else %}wpis z 22 listopada 2026 r. o aktualizacji ekosystemu i planach na 2027{% endif %}.
+    </section>
+
+    <section>
+        <h2 class="section-title">Pozostałe projekty</h2>
+        <p class="muted">Pulse Lang, dinstall i Orbit są rozwijane niezależnie. Ich bieżący stan, kod i zgłoszenia znajdują się na stronach projektów oraz w repozytoriach.</p>
+        {% include project-related.html %}
+    </section>
+</div>
