@@ -7,8 +7,14 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 
 <style>
     .h-intro {
-        padding: 56px 0 48px;
-        border-bottom: 1px solid var(--line)
+        position: relative;
+        isolation: isolate;
+        margin-top: 24px;
+        padding: clamp(32px, 5vw, 56px);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 44%), var(--surface);
+        box-shadow: var(--shadow);
     }
 
     .h-meta {
@@ -45,25 +51,55 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 
     .h-links {
         display: flex;
-        gap: 22px;
+        gap: 10px;
         flex-wrap: wrap;
         font-size: .95rem
     }
 
         .h-links a {
-            padding-bottom: 3px;
-            border-bottom: 1px solid var(--accent);
-            transition: opacity .2s
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 8px 11px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            transition: border-color .2s, color .2s, background-color .2s, transform .2s;
         }
 
             .h-links a:hover {
-                opacity: .7
+                border-color: var(--accent);
+                transform: translateY(-1px)
+            }
+
+            .h-links a.h-primary {
+                border-color: var(--accent);
+                background: var(--accent);
+                color: var(--accent-ink);
             }
 
             .h-links a.quiet {
-                border-bottom-color: var(--line);
+                border-color: transparent;
                 color: var(--muted)
             }
+
+    .h-metric {
+        transition: border-color .2s, box-shadow .25s, transform .25s;
+    }
+
+    @media (hover: hover) {
+        .h-metric:hover {
+            border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .h-links a:hover,
+        .h-metric:hover {
+            transform: none;
+        }
+    }
 
     .h-section {
         padding: 56px 0 0
@@ -225,7 +261,7 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 
     @media (max-width:680px) {
         .h-intro {
-            padding: 36px 0 32px
+            padding: 28px 22px
         }
 
         .h-projects a {
@@ -253,7 +289,7 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 
     <div class="h-links">
         <a href="https://www.youtube.com/channel/{{ site.youtube.channel_id }}" target="_blank" rel="noopener noreferrer">Kanał YouTube ↗</a>
-        <a href="{{ '/poradniki.html' | relative_url }}">Poradniki</a>
+        <a class="h-primary" href="{{ '/poradniki.html' | relative_url }}">Przeglądaj poradniki</a>
         <a href="{{ '/homelab.html' | relative_url }}">Inwentarz homelabu</a>
         <a href="{{ '/roadmap.html' | relative_url }}">Roadmapa 2027</a>
         <a class="quiet" href="{{ '/sponsors.html' | relative_url }}">Współpraca</a>
