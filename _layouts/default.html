@@ -337,6 +337,40 @@
                     color: var(--accent-ink);
                 }
 
+        .language-picker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 8px;
+            color: var(--muted);
+            font-size: .78rem;
+        }
+
+        .language-picker select {
+            min-height: 34px;
+            max-width: 132px;
+            padding: 5px 26px 5px 9px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .translate-widget,
+        .visually-hidden {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+
         .menu-toggle {
             display: none;
             background: none;
@@ -740,6 +774,11 @@
                 align-self: flex-start;
             }
 
+            .language-picker {
+                margin: 10px 0 0;
+                align-self: flex-start;
+            }
+
             .footer-grid {
                 grid-template-columns: 1fr 1fr;
             }
@@ -814,6 +853,20 @@
                     <button type="button" data-theme-set="dark" aria-pressed="false">Ciemny</button>
                     <button type="button" data-theme-set="contrast" aria-pressed="false">Kontrast</button>
                 </div>
+
+                <label class="language-picker notranslate" for="langSelector">
+                    Język
+                    <select id="langSelector" name="language" aria-label="Wybierz język strony">
+                        <option value="pl">Polski</option>
+                        <option value="en">English</option>
+                        <option value="de">Deutsch</option>
+                        <option value="fr">Français</option>
+                        <option value="es">Español</option>
+                        <option value="it">Italiano</option>
+                        <option value="cs">Čeština</option>
+                        <option value="uk">Українська</option>
+                    </select>
+                </label>
             </nav>
 
             <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="topbar">Menu</button>
@@ -908,6 +961,10 @@
             <img id="lbImg" alt="">
         </div>
     </div>
+
+    <div id="google_translate_element" class="translate-widget" aria-hidden="true"></div>
+    <span id="languageStatus" class="visually-hidden" role="status" aria-live="polite"></span>
+    <script defer src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
 
     <script>
         (function () {

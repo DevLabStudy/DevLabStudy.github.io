@@ -97,8 +97,8 @@
             btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
         });
 
-        if (window.DevLabI18n && typeof window.DevLabI18n.setLanguage === 'function') {
-            window.DevLabI18n.setLanguage(langCode);
+        if (window.DevLabI18n && typeof window.DevLabI18n.applyLanguage === 'function') {
+            window.DevLabI18n.applyLanguage(langCode);
         } else {
             // Bezpośredni fallback ciasteczka
             document.cookie = `googtrans=/pl/${langCode};path=/`;
