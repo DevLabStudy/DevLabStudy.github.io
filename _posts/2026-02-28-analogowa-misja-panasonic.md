@@ -17,5 +17,5 @@ Wziąłem na warsztat starego Panasonica z lat 90., który dla serwisu był już
 Ten projekt przypomniał mi, dlaczego tak bardzo lubię grzebać w elektronice. To czysta satysfakcja, gdy coś, co miało wylądować na śmietniku, znów zaczyna grać.
 
 <div markdown="0" style="text-align: center; margin-top: 30px;">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/zis5ETtn0lQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); max-width: 100%;"></iframe>
+    <iframe width="560" height="315" data-consent-src="https://www.youtube.com/embed/zis5ETtn0lQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); max-width: 100%;"></iframe>
 </div>

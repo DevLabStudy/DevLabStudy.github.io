@@ -24,5 +24,5 @@ Choć mogłoby się wydawać, że to tylko kilka śrubek, ASUS K70IO wymaga skup
 [![Wymontowane chłodzenie](/assets/images/IMG_20260312_012645.webp)](/assets/images/IMG_20260312_012645.webp)
 
 <div markdown="0" style="text-align: center; margin-top: 30px;">
-    <iframe width="315" height="560" src="https://www.youtube.com/embed/SGagi1ta3wo" title="YouTube Shorts player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);"></iframe>
+    <iframe width="315" height="560" data-consent-src="https://www.youtube.com/embed/SGagi1ta3wo" title="YouTube Shorts player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);"></iframe>
 </div>
