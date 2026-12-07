@@ -16,4 +16,4 @@ Zwykle piszę o tym, co dzieje się wewnątrz systemu **Linux Mint**, ale każdy
 
 Dobry software potrzebuje sprawnego hardware'u. Unboxing tych narzędzi to dla mnie początek nowego rozdziału w budowaniu domowego laboratorium.
 
-<iframe width="315" height="560" src="https://www.youtube.com/embed/mLzDuEJF2WA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="315" height="560" data-consent-src="https://www.youtube.com/embed/mLzDuEJF2WA" title="YouTube Shorts player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
