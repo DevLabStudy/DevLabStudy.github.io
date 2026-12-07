@@ -2,64 +2,55 @@
 layout: default
 title: Polityka prywatności
 permalink: /polityka-prywatnosci.html
+description: Informacje o przetwarzaniu danych i prywatności w serwisie DevLabStudy.
 ---
-
-<style>
-    .legal-content { max-width: 900px; }
-    .legal-content h1 { font-size: 2.5rem; font-weight: 900; margin: 0 0 15px; letter-spacing: -1px; }
-    .legal-date { display: block; margin-bottom: 40px; color: var(--accent-contrast); font: .85rem 'JetBrains Mono', monospace; }
-    .legal-section { margin-bottom: 25px; padding: 30px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); }
-    .legal-section h2 { margin-top: 0; color: var(--accent-blue); font: 1.1rem 'JetBrains Mono', monospace; }
-    .legal-section p, .legal-section li { color: var(--text-muted); font-size: .92rem; line-height: 1.7; }
-    .legal-section ul { margin: 10px 0 0 20px; padding: 0; }
-</style>
 
 <div class="legal-content" markdown="1">
 
-<span class="section-tag">DOKUMENTACJA PRAWNA</span>
+# Polityka prywatności
 
-# Polityka prywatności i plików cookie
+<p class="legal-date">Ostatnia aktualizacja: 7 grudnia 2026 r.</p>
 
-<span class="legal-date">// OSTATNIA AKTUALIZACJA: LISTOPAD 2026</span>
+## 1. Administrator i kontakt
 
-<div class="legal-section" markdown="1">
-## 1. Informacje ogólne
-Niniejsza polityka określa zasady przetwarzania danych użytkowników stron w domenie **devlabstudy.ovh** i jej subdomenach (w tym **pc-hub.devlabstudy.ovh** oraz **webcraft.devlabstudy.ovh**).
+Administratorem danych związanych z serwisem DevLabStudy jest właściciel projektu DevLabStudy. W sprawach prywatności napisz na [privacy@devlabstudy.ovh](mailto:privacy@devlabstudy.ovh) albo skorzystaj z [formularza kontaktowego](/kontakt.html) i wybierz temat „Prywatność i RODO”.
 
-Administratorem serwisów jest właściciel projektu DevLabStudy. Kontakt z administratorem: [formularz kontaktowy](/kontakt) lub [privacy@devlabstudy.ovh](mailto:privacy@devlabstudy.ovh).
-</div>
+Serwis jest publikowany w domenie `devlabstudy.ovh` i jej subdomenach.
 
-<div class="legal-section" markdown="1">
-## 2. Zakres i cel przetwarzania
-Dane przekazane dobrowolnie w formularzu kontaktowym, takie jak imię lub pseudonim oraz adres e-mail, są wykorzystywane wyłącznie do obsługi zapytania i prowadzenia korespondencji.
+## 2. Jakie dane i w jakim celu przetwarzamy
 
-Panel Orbit oraz aplikacje DevLabStudy mogą przetwarzać dane konfiguracji przekazane przez użytkownika, w szczególności adres panelu, dane konta i tokeny API. Dane te są używane do połączenia z wybranym przez użytkownika środowiskiem i nie są sprzedawane ani wykorzystywane do marketingu.
-</div>
+- **Wiadomości z formularza kontaktowego:** imię lub pseudonim, adres e-mail, treść wiadomości i wybrany temat. Dane trafiają do usługi Web3Forms, która obsługuje wysłanie formularza, a następnie do wskazanej skrzynki e-mail. Używamy ich do odpowiedzi i obsługi sprawy. Podanie tych danych jest dobrowolne, ale bez adresu e-mail i treści nie możemy odpowiedzieć.
+- **Dane techniczne połączenia:** dostawca hostingu i zabezpieczeń może przetwarzać adres IP, czas żądania, adres odwiedzanej strony oraz informacje o przeglądarce, aby dostarczyć serwis, wykrywać nadużycia i diagnozować błędy.
+- **Ustawienia strony:** motyw, wybrany język i preferencje prywatności są zapisywane lokalnie w przeglądarce, aby zachować Twój wybór.
+- **Analityka:** może być uruchamiana wyłącznie po wyrażeniu zgody i tylko wtedy, gdy odpowiednie narzędzie jest skonfigurowane w danym wdrożeniu. Zgoda jest przekazywana do Google Consent Mode i Cloudflare Zaraz, jeśli te integracje są dostępne.
+- **Tłumaczenie i filmy:** po włączeniu kategorii „Media i usługi zewnętrzne” przeglądarka może połączyć się z Google Translate lub YouTube. Usługi te otrzymują dane techniczne połączenia, takie jak adres IP i informacje o przeglądarce.
 
-<div class="legal-section" markdown="1">
-## 3. Analityka, Google Tag Manager i treści zewnętrzne
-Serwis wykorzystuje platformę **Google Tag Manager** do zarządzania skryptami analitycznymi i śledzącymi. Za jej pośrednictwem – po uprzednim uzyskaniu świadomej zgody użytkownika (zgodnie z Google Consent Mode v2) – uruchamiane są narzędzia takie jak **Google Analytics 4** oraz **Microsoft Clarity**.
+## 3. Podstawa i okres przetwarzania
 
-Narzędzia te służą do statystycznej oceny ruchu, tworzenia map cieplnych (heatmap) oraz optymalizacji interfejsu i wydajności serwisu.
+Wiadomości obsługujemy w celu odpowiedzi na zapytanie i prowadzenia korespondencji; w zależności od sprawy podstawą może być podjęcie działań przed zawarciem umowy lub prawnie uzasadniony interes administratora. Dane z logów technicznych są przetwarzane w celu zapewnienia bezpieczeństwa i prawidłowego działania serwisu. Dane opcjonalnej analityki i usługi zewnętrzne są uruchamiane na podstawie zgody.
 
-Strony mogą zawierać treści zewnętrzne, np. YouTube, GitHub lub linki do pobierania. Zewnętrzni dostawcy mogą stosować własne pliki cookie i zasady prywatności.
-</div>
+Korespondencję przechowujemy przez czas potrzebny do obsługi sprawy, a później przez okres niezbędny do ustalenia, dochodzenia lub obrony ewentualnych roszczeń. Logi techniczne przechowuje dostawca infrastruktury według własnych okresów retencji. Ustawienia zapisane w przeglądarce pozostają tam do ich zmiany lub usunięcia. Szczegóły ustawień opisuje [polityka cookies](/cookies.html).
 
-<div class="legal-section" markdown="1">
-## 4. Pliki cookie i mechanizm zgody
-Używamy technicznych plików cookie oraz pamięci lokalnej (Local Storage) niezbędnych do działania strony oraz zapamiętywania preferencji prywatności (w tym wyboru w banerze cookie). Pliki analityczne i badawcze uruchamiają się wyłącznie po wyrażeniu zgody („Akceptuj wszystkie”).
+## 4. Odbiorcy i przekazywanie danych
 
-Preferencjami cookie można w każdej chwili zarządzać lub je zmienić za pomocą banera cookie lub klikając odnośnik **// Ustawienia Cookies** w stopce strony.
-</div>
+Do działania strony mogą być zaangażowani dostawcy hostingu i ochrony ruchu, obsługi formularza, poczty, analityki oraz treści zewnętrznych. Każdy z nich przetwarza dane zgodnie z własnymi warunkami i polityką prywatności. Dostawcy mogą działać poza Europejskim Obszarem Gospodarczym; w takim przypadku stosują mechanizmy przekazywania danych wymagane przez właściwe przepisy.
 
-<div class="legal-section" markdown="1">
-## 5. Prawa użytkownika
-Użytkownik ma prawo do żądania dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania lub wniesienia sprzeciwu wobec przetwarzania. W tym celu należy skontaktować się z administratorem za pośrednictwem poczty elektronicznej.
-</div>
+Serwis nie sprzedaje danych osobowych ani nie wykorzystuje ich do wysyłania newslettera.
 
-<div class="legal-section" markdown="1">
-## 6. Zmiany polityki
-Polityka może być aktualizowana wraz ze zmianami serwisu lub przepisów prawnych. Aktualna wersja dokumentu jest zawsze publikowana na tej stronie.
-</div>
+## 5. Zgoda na analitykę i usługi zewnętrzne
+
+Opcjonalne kategorie są domyślnie wyłączone. Możesz je włączyć, zapisać osobny wybór albo odrzucić wszystkie. Zgodę można później zmienić w stopce, wybierając **Ustawienia zgody**. Po cofnięciu zgody strona przestaje uruchamiać kontrolowane przez nią narzędzia i odtwarzacze; pliki lub dane zapisane wcześniej przez zewnętrznego dostawcę mogą wymagać usunięcia w ustawieniach przeglądarki.
+
+Przekazanie wyboru do Google Consent Mode lub Cloudflare Zaraz zależy od obecności i konfiguracji tych integracji poza kodem strony. Ustawienia serwisu nie mogą zablokować skryptów dodanych niezależnie przez dostawcę hostingu ani naprawić ich konfiguracji; administrator wdrożenia musi skonfigurować te narzędzia tak, aby respektowały wybór użytkownika.
+
+## 6. Twoje prawa
+
+W zakresie przewidzianym przepisami możesz żądać dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania, wnieść sprzeciw, a także zażądać przeniesienia danych. Jeżeli przetwarzanie opiera się na zgodzie, możesz ją wycofać w dowolnym momencie; nie wpływa to na zgodność z prawem wcześniejszego przetwarzania. Masz również prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.
+
+W sprawach dotyczących danych napisz na [privacy@devlabstudy.ovh](mailto:privacy@devlabstudy.ovh).
+
+## 7. Bezpieczeństwo i zmiany
+
+Stosujemy środki adekwatne do charakteru serwisu, ale transmisja przez internet nie daje gwarancji całkowitego bezpieczeństwa. Polityka może być aktualizowana wraz ze zmianami strony, dostawców lub przepisów. Aktualna wersja jest publikowana pod tym adresem.
 
 </div>

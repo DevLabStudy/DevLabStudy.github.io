@@ -1,45 +1,42 @@
-# Polityka Plików Cookie (Cookies Policy)
-
-### 1. Informacje ogólne
-Niniejsza Polityka Plików Cookie określa zasady zapisywania i uzyskiwania dostępu do danych na Urządzeniach Użytkowników korzystających ze stron w domenie **devlabstudy.ovh** oraz jej subdomenach (w tym **pc-hub.devlabstudy.ovh** oraz **webcraft.devlabstudy.ovh**).
-
-Administratorem serwisów jest właściciel projektu **DevLabStudy**. Kontakt z administratorem: [formularz kontaktowy](/kontakt) lub [privacy@devlabstudy.ovh](mailto:privacy@devlabstudy.ovh).
-
+---
+layout: default
+title: Polityka cookies
+permalink: /cookies.html
+description: Jak DevLabStudy korzysta z pamięci lokalnej, cookies i zgody na treści zewnętrzne.
 ---
 
-### 2. Czym są pliki cookie?
-Pliki cookie (tzw. „ciasteczka”) to niewielkie pliki tekstowe wysyłane przez serwer WWW i zapisywane na urządzeniu końcowym Użytkownika (komputerze, telefonie lub tablecie). Pozwalają one witrynie zapamiętać określone ustawienia i preferencje Użytkownika.
+<div class="legal-content" markdown="1">
 
----
+# Polityka plików cookie i ustawień prywatności
 
-### 3. Rodzaje stosowanych plików cookie
+<p class="legal-date">Ostatnia aktualizacja: 7 grudnia 2026 r.</p>
 
-W naszych serwisach stosujemy następujące rodzaje ciasteczek oraz pamięci lokalnej:
+## 1. Czym są cookies i pamięć lokalna?
 
-1. **Wymagane (Niezbędne / Techniczne):**
-   - **Nazwa:** `devlab_cookie_consent` (pamięć LocalStorage)
-   - **Cel:** Zapamiętanie Twojego wyboru dotyczącego akceptacji lub odrzucenia plików cookie.
-   - **Czas przechowywania:** Trwałe (do momentu wyczyszczenia pamięci przeglądarki).
-   - **Wymaganie zgody:** Nie (wymagane do prawidłowego działania wyboru prywatności).
+Cookies to niewielkie dane zapisywane przez przeglądarkę. Strona korzysta też z pamięci lokalnej (Local Storage), która przechowuje ustawienia bez wysyłania ich automatycznie przy każdym żądaniu. Zewnętrzni dostawcy mogą stosować własne cookies po uruchomieniu ich usług.
 
-2. **Analityczne, Marketingowe i Badania UX (Opcjonalne / Strony trzecie):**
-   - **Zarządzanie skryptami:** Google Tag Manager (Google Ireland Limited)
-   - **Dostawcy narzędzi:** Google Analytics 4 oraz Microsoft Clarity (Microsoft Corporation)
-   - **Identyfikatory:** `_ga`, `_ga_*`, `_clck`, `_clsk`, a także znaczniki zarządzane przez GTM.
-   - **Cel:** Zbieranie anonimowych statystyk ruchu, liczby odwiedzin, tworzenie map cieplnych (heatmap) oraz analiza interakcji Użytkowników za pośrednictwem systemu Google Tag Manager w celu optymalizacji interfejsu stron.
-   - **Czas przechowywania:** Od sesji do 2 lat.
-   - **Wymaganie zgody:** Tak (uruchamiane wyłącznie po kliknięciu „Akceptuj wszystkie”).
+## 2. Kategorie i konkretne ustawienia
 
----
+| Kategoria | Co obejmuje | Wybór |
+| --- | --- | --- |
+| **Niezbędne** | `devlab_cookie_consent` zapisuje wersjonowany wybór kategorii. `devlab_theme` zapamiętuje motyw, a `devlab_lang` wybrany język. Są przechowywane w pamięci lokalnej przeglądarki. | Zawsze aktywne |
+| **Analityka** | Zgoda na pomiar ruchu przez narzędzia analityczne, jeżeli są włączone w danym wdrożeniu. Możliwe identyfikatory i czas przechowywania zależą od aktywnego dostawcy. | Opcjonalna |
+| **Media i usługi zewnętrzne** | Odtwarzacze YouTube oraz tłumaczenie Google. Po włączeniu przeglądarka łączy się bezpośrednio z tymi usługami; mogą one otrzymać adres IP i ustawiać własne cookies, np. Google może zapisać `googtrans`. | Opcjonalna |
 
-### 4. Google Tag Manager, Microsoft Clarity i Google Consent Mode v2
-1. Domyślnie, przed podjęciem decyzji na banerze, analityczne pliki cookie oraz narzędzia śledzące i tagi ładowane przez **Google Tag Manager** są **całkowicie zablokowane** (tryb `analytics_storage: denied`).
-2. Wybierając opcję **„Wymagane tylko”** lub **„Odrzuć opcjonalne”**, analityczne i badawcze pliki cookie nie zostaną zapisane na Twoim urządzeniu.
-3. Wybierając opcję **„Akceptuj wszystkie”**, wyrażasz zgodę na aktywację tagów analitycznych i badawczych za pośrednictwem Google Tag Managera.
+W serwisie nie ma osobnej kategorii reklamowej. Preferencje zgody pozostają zapisane w przeglądarce do czasu ich zmiany lub wyczyszczenia danych witryny. Strona nie ustala własnego terminu wygaśnięcia tego wpisu.
 
----
+## 3. Jak działa zgoda?
 
-### 5. Jak zmienić preferencje lub zablokować pliki cookie?
-1. **W ramach serwisu:** Klikając odnośnik `// Ustawienia Cookies` w stopce strony, możesz w dowolnym momencie wywołać baner ponownie i zmienić swoją decyzję.
-2. **W przeglądarce:** Każdy Użytkownik może samodzielnie zmienić ustawienia przeglądarki internetowej i całkowicie wyłączyć lub usunąć pliki cookie (np. w sekcji *Prywatność i bezpieczeństwo*).
-3. **Wtyczki blokujące:** Możesz skorzystać z oficjalnych narzędzi blokujących skrypty analityczne, takich jak [Google Analytics Opt-out Add-on](https://tools.google.com/dlpage/gaoptout) lub wbudowanych mechanizmów blokowania śledzenia w nowoczesnych przeglądarkach.
+Przy pierwszej wizycie możesz odrzucić opcjonalne kategorie, zaakceptować wszystkie widoczne kategorie albo rozwinąć szczegóły i zapisać własny wybór. Niezbędne ustawienia są zawsze aktywne. Samo odrzucenie lub brak decyzji nie uruchamia osadzonych filmów ani skryptu tłumaczenia Google.
+
+Po zapisaniu wyboru strona przekazuje stan analityki do Google Consent Mode i Cloudflare Zaraz, jeśli ich integracje są obecne i skonfigurowane. Kod strony nie kontroluje narzędzi dodanych niezależnie w ustawieniach hostingu; administrator wdrożenia musi skonfigurować je tak, aby respektowały zgodę.
+
+Wybór możesz w dowolnym momencie zmienić przez **Ustawienia zgody** w stopce. Po wyłączeniu mediów strona usuwa adres `src` z odtwarzaczy i nie ładuje ich ponownie; jeżeli treść była już przetłumaczona, może zostać odświeżona, aby przywrócić polską wersję.
+
+## 4. Jak zarządzać cookies w przeglądarce?
+
+Możesz usunąć dane witryny albo zablokować cookies w ustawieniach przeglądarki. Usunięcie pamięci lokalnej skasuje także zapisany wybór, motyw i język; przy następnej wizycie ustawienia zostaną wybrane ponownie. Blokowanie cookies może wpływać na działanie usług zewnętrznych.
+
+Więcej informacji o danych osobowych znajdziesz w [polityce prywatności](/polityka-prywatnosci.html).
+
+</div>

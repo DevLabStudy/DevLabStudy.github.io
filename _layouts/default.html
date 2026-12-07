@@ -14,6 +14,18 @@
     <meta property="og:image" content="{{ '/assets/images/social-preview.webp' | absolute_url }}">
     <meta property="og:type" content="website">
 
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+    </script>
+
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M20 16V48M20 16H30A16 16 0 0 1 30 48H20' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M38 16V48H50' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='51' cy='13' r='5' fill='%23facc15'/%3E%3C/svg%3E">
 
     <style>
@@ -115,23 +127,6 @@
             outline: 2px solid var(--accent);
             outline-offset: 3px;
             border-radius: 4px;
-        }
-
-        .skip-link {
-            position: fixed;
-            top: 8px;
-            left: 8px;
-            z-index: 1000;
-            padding: 10px 14px;
-            border-radius: 8px;
-            background: var(--accent);
-            color: var(--accent-ink);
-            transform: translateY(-160%);
-            transition: transform .2s var(--ease);
-        }
-
-        .skip-link:focus {
-            transform: translateY(0);
         }
 
         /* ===== NAGŁÓWEK ===== */
@@ -391,6 +386,74 @@
             padding: 48px 24px 72px;
         }
 
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+            .legal-content h1 {
+                margin: 0 0 16px;
+                font-size: clamp(2rem, 5vw, 3rem);
+                letter-spacing: -.04em;
+                line-height: 1.1;
+            }
+
+            .legal-content h2 {
+                margin: 34px 0 10px;
+                padding-top: 20px;
+                border-top: 1px solid var(--line);
+                font-size: 1.2rem;
+                letter-spacing: -.02em;
+            }
+
+            .legal-content p,
+            .legal-content li {
+                color: var(--muted);
+                line-height: 1.75;
+            }
+
+            .legal-content a {
+                color: var(--accent);
+                text-underline-offset: .2em;
+            }
+
+            .legal-content .legal-date {
+                margin: 0 0 28px;
+                color: var(--muted);
+                font-size: .88rem;
+            }
+
+            .legal-content table {
+                display: block;
+                width: 100%;
+                border-collapse: collapse;
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+                text-align: left;
+            }
+
+            .legal-content th,
+            .legal-content td {
+                padding: 12px;
+                border: 1px solid var(--line);
+                vertical-align: top;
+            }
+
+            .legal-content th {
+                color: var(--text);
+            }
+
+            @media (max-width: 600px) {
+                .legal-content table {
+                    font-size: .82rem;
+                }
+
+                .legal-content th,
+                .legal-content td {
+                    padding: 8px;
+                }
+            }
+
         /* ===== STOPKA ===== */
         .footer {
             border-top: 1px solid var(--line);
@@ -405,8 +468,8 @@
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 1.4fr 1fr 1fr 1fr;
-            gap: 40px;
+            grid-template-columns: 1.35fr repeat(4, 1fr);
+            gap: 32px;
         }
 
             .footer-grid p {
@@ -577,24 +640,31 @@
         /* ===== COOKIES ===== */
         .cookie {
             position: fixed;
-            left: 20px;
-            bottom: 20px;
-            max-width: 560px;
+            left: 50%;
+            bottom: max(16px, env(safe-area-inset-bottom));
+            width: min(680px, calc(100vw - 32px));
+            max-height: calc(100dvh - 32px);
+            overflow-y: auto;
             z-index: 95;
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 18px;
+            border-radius: 18px;
+            padding: clamp(18px, 3vw, 26px);
             box-shadow: var(--shadow);
             display: none;
             flex-direction: column;
-            gap: 14px;
-            font-size: .88rem;
+            gap: 18px;
+            font-size: .9rem;
             color: var(--muted);
+            transform: translate(-50%, 12px);
+            opacity: 0;
+            transition: opacity .2s ease, transform .2s var(--ease);
         }
 
             .cookie.show {
                 display: flex;
+                opacity: 1;
+                transform: translate(-50%, 0);
             }
 
             .cookie a {
@@ -602,15 +672,88 @@
                 text-decoration: underline;
             }
 
+        .cookie-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .cookie-heading h2 {
+            margin: 0;
+            color: var(--text);
+            font-size: 1.15rem;
+            letter-spacing: -.02em;
+        }
+
+        .cookie-heading p {
+            margin: 6px 0 0;
+        }
+
+        .cookie-detail {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+            .cookie-detail summary {
+                padding: 12px 0;
+                color: var(--text);
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+        .cookie-categories {
+            display: grid;
+            gap: 10px;
+            padding: 0 0 14px;
+        }
+
+        .cookie-category {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 4px 16px;
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--bg);
+        }
+
+            .cookie-category strong {
+                color: var(--text);
+                font-size: .9rem;
+            }
+
+            .cookie-category p {
+                grid-column: 1;
+                margin: 0;
+                font-size: .82rem;
+                line-height: 1.5;
+            }
+
+            .cookie-category input {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+                width: 20px;
+                height: 20px;
+                accent-color: var(--accent);
+                cursor: pointer;
+            }
+
+            .cookie-category input:disabled {
+                cursor: not-allowed;
+            }
+
         .cookie-actions {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             flex-wrap: wrap;
-            justify-content: flex-end;
+            justify-content: space-between;
         }
 
         .cookie button {
-            padding: 8px 14px;
+            min-height: 42px;
+            padding: 9px 14px;
             border-radius: 8px;
             border: 1px solid var(--line);
             background: none;
@@ -633,6 +776,50 @@
                 background: var(--accent);
                 color: var(--accent-ink);
                 border-color: transparent;
+            }
+
+        .external-media-consent {
+            display: grid;
+            width: min(100%, var(--embed-width, 560px));
+            aspect-ratio: var(--embed-ratio, 16 / 9);
+            margin: 1.5rem 0;
+        }
+
+            .external-media-consent > * {
+                grid-area: 1 / 1;
+                width: 100%;
+                height: 100%;
+            }
+
+            .external-media-consent iframe {
+                border: 0;
+            }
+
+        .external-media-consent__notice {
+            display: grid;
+            place-content: center;
+            justify-items: center;
+            gap: 12px;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--surface);
+            color: var(--muted);
+            text-align: center;
+        }
+
+            .external-media-consent__notice strong {
+                color: var(--text);
+            }
+
+            .external-media-consent__notice button {
+                padding: 9px 14px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                background: var(--bg);
+                color: var(--text);
+                font: inherit;
+                cursor: pointer;
             }
 
         /* ===== LIGHTBOX ===== */
@@ -780,13 +967,30 @@
             }
 
             .footer-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
         @media (max-width: 520px) {
             .footer-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .cookie {
+                bottom: max(10px, env(safe-area-inset-bottom));
+                width: calc(100vw - 20px);
+                max-height: calc(100dvh - 20px);
+                padding: 16px;
+            }
+
+            .cookie-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .cookie-actions .primary {
+                grid-column: 1 / -1;
+                grid-row: 1;
             }
 
             .topbar-inner {
@@ -807,7 +1011,6 @@
     </style>
 </head>
 <body>
-    <a class="skip-link" href="#content">Pomiń do treści</a>
 
     <header class="topbar" id="topbar">
         <div class="topbar-inner">
@@ -873,7 +1076,7 @@
         </div>
     </header>
 
-    <main id="content" tabindex="-1">
+    <main id="content">
         {{ content }}
     </main>
 
@@ -913,6 +1116,15 @@
                         <li><a href="{{ '/sponsors.html' | relative_url }}">Współpraca</a></li>
                     </ul>
                 </div>
+                <div>
+                    <h2 class="footer-title">Prywatność</h2>
+                    <ul>
+                        <li><a href="{{ '/polityka-prywatnosci.html' | relative_url }}">Polityka prywatności</a></li>
+                        <li><a href="{{ '/cookies.html' | relative_url }}">Pliki cookie</a></li>
+                        <li><a href="{{ '/regulamin.html' | relative_url }}">Regulamin serwisu</a></li>
+                        <li><a href="#" id="cookieOpen">Ustawienia zgody</a></li>
+                    </ul>
+                </div>
             </div>
 
             <div class="footer-bottom">
@@ -923,10 +1135,7 @@
                     <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a13 13 0 0 1-2 1L17.7 21a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.4-13.6zM8.5 15.2c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z" /></svg></a>
                 </div>
                 <nav aria-label="Stopka">
-                    <a href="{{ '/polityka-prywatnosci.html' | relative_url }}">Prywatność</a>
-                    <a href="{{ '/regulamin.html' | relative_url }}">Regulamin</a>
                     <a href="{{ '/sitemap.xml' | relative_url }}">Mapa strony</a>
-                    <a href="#" id="cookieOpen">Cookies</a>
                 </nav>
                 <span class="notranslate" translate="no">© 2026 Tobiasz Kajzer</span>
             </div>
@@ -941,13 +1150,41 @@
         <a href="https://wa.me/48334454122?text=Cze%C5%9B%C4%87!%20Pisz%C4%99%20ze%20strony%20DevLabStudy." target="_blank" rel="noopener noreferrer">Napisz na WhatsApp</a>
     </div>
 
-    <div class="cookie" id="cookie" role="dialog" aria-label="Pliki cookies">
-        <div>Używamy cookies do działania strony oraz analityki. Szczegóły w <a href="{{ '/polityka-prywatnosci.html' | relative_url }}">polityce prywatności</a>.</div>
-        <div class="cookie-actions">
-            <button type="button" id="ckNone">Tylko wymagane</button>
-            <button type="button" id="ckAll" class="primary">Akceptuj</button>
+    <section class="cookie" id="cookie" role="region" aria-labelledby="cookieTitle" aria-describedby="cookieDescription">
+        <div class="cookie-heading">
+            <div>
+                <h2 id="cookieTitle">Twoja prywatność ma znaczenie</h2>
+                <p id="cookieDescription">Niezbędne ustawienia działają zawsze. Pozostałe kategorie włączysz według własnego wyboru.</p>
+            </div>
         </div>
-    </div>
+        <details class="cookie-detail" id="cookieDetails">
+            <summary>Wybierz, na co się zgadzasz</summary>
+            <div class="cookie-categories">
+                <label class="cookie-category">
+                    <strong>Niezbędne</strong>
+                    <p>Zapamiętują Twoje ustawienia prywatności, motyw i język. Nie można ich wyłączyć.</p>
+                    <input type="checkbox" checked disabled aria-label="Niezbędne ustawienia zawsze włączone">
+                </label>
+                <label class="cookie-category" for="consentAnalytics">
+                    <strong>Analityka</strong>
+                    <p>Pozwala na pomiar odwiedzin i korzystania ze strony przez narzędzia analityczne, jeśli są włączone.</p>
+                    <input type="checkbox" id="consentAnalytics">
+                </label>
+                <label class="cookie-category" for="consentMedia">
+                    <strong>Media i usługi zewnętrzne</strong>
+                    <p>Ładuje filmy YouTube i usługę tłumaczenia Google. Dostawcy mogą otrzymać dane urządzenia i adres IP.</p>
+                    <input type="checkbox" id="consentMedia">
+                </label>
+            </div>
+        </details>
+        <p class="cookie-policy">Szczegóły: <a href="{{ '/polityka-prywatnosci.html' | relative_url }}">polityka prywatności</a>, <a href="{{ '/cookies.html' | relative_url }}">polityka cookies</a>.</p>
+        <div class="cookie-actions">
+            <button type="button" id="ckReject">Odrzuć opcjonalne</button>
+            <button type="button" id="ckSave">Zapisz wybór</button>
+            <button type="button" id="ckAll" class="primary">Akceptuj wszystkie</button>
+        </div>
+        <span class="visually-hidden" id="cookieStatus" role="status" aria-live="polite"></span>
+    </section>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd grafiki">
         <div class="lightbox-bar">
@@ -1033,11 +1270,156 @@
 
             /* cookies */
             const ck = document.getElementById('cookie');
-            const save = v => { try { localStorage.setItem('devlab_cookie_consent', v); } catch (_) { } ck.classList.remove('show'); };
-            if (!localStorage.getItem('devlab_cookie_consent')) ck.classList.add('show');
-            document.getElementById('ckAll').addEventListener('click', () => save('all'));
-            document.getElementById('ckNone').addEventListener('click', () => save('necessary'));
-            document.getElementById('cookieOpen').addEventListener('click', e => { e.preventDefault(); ck.classList.add('show'); });
+            const cookieDetails = document.getElementById('cookieDetails');
+            const analyticsToggle = document.getElementById('consentAnalytics');
+            const mediaToggle = document.getElementById('consentMedia');
+            const cookieStatus = document.getElementById('cookieStatus');
+            const consentKey = 'devlab_cookie_consent';
+            const defaultConsent = { version: 2, necessary: true, analytics: false, media: false };
+
+            function readConsent() {
+                try {
+                    const stored = localStorage.getItem(consentKey);
+                    if (stored === 'all') return { version: 2, necessary: true, analytics: true, media: false };
+                    if (stored === 'necessary') return { ...defaultConsent };
+                    if (!stored) return null;
+                    const parsed = JSON.parse(stored);
+                    if (parsed.version !== 2) return null;
+                    return {
+                        version: 2,
+                        necessary: true,
+                        analytics: parsed.analytics === true,
+                        media: parsed.media === true
+                    };
+                } catch (error) {
+                    console.error('Nie można odczytać zapisanych ustawień prywatności.', error);
+                    return null;
+                }
+            }
+
+            const savedConsent = readConsent();
+            let consent = savedConsent || { ...defaultConsent };
+
+            function syncThirdPartyConsent() {
+                if (typeof window.gtag === 'function') {
+                    window.gtag('consent', 'update', {
+                        analytics_storage: consent.analytics ? 'granted' : 'denied',
+                        ad_storage: 'denied',
+                        ad_user_data: 'denied',
+                        ad_personalization: 'denied'
+                    });
+                }
+
+                const api = window.zaraz && window.zaraz.consent;
+                if (!api || typeof api.getAll !== 'function' || typeof api.setAll !== 'function') return;
+                const purposes = api.getAll();
+                if (!purposes || typeof purposes !== 'object') {
+                    console.error('Cloudflare Zaraz zwrócił nieprawidłowe ustawienia zgody.');
+                    return;
+                }
+                const updatedPurposes = Object.fromEntries(
+                    Object.keys(purposes).map(purpose => [
+                        purpose,
+                        ['essential', 'necessary', 'required'].includes(purpose.toLowerCase())
+                            || purpose.toLowerCase() === 'analytics' && consent.analytics
+                    ])
+                );
+                if (Object.keys(updatedPurposes).length) api.setAll(updatedPurposes);
+            }
+
+            function updateEmbeddedMedia() {
+                document.querySelectorAll('iframe[data-consent-src]').forEach(iframe => {
+                    const notice = iframe.parentElement.querySelector('.external-media-consent__notice');
+                    if (consent.media) {
+                        if (!iframe.hasAttribute('src')) iframe.src = iframe.dataset.consentSrc;
+                        iframe.hidden = false;
+                        notice.hidden = true;
+                    } else {
+                        iframe.removeAttribute('src');
+                        iframe.hidden = true;
+                        notice.hidden = false;
+                    }
+                });
+            }
+
+            function saveConsent(nextConsent) {
+                const next = { version: 2, necessary: true, analytics: nextConsent.analytics, media: nextConsent.media };
+                try {
+                    localStorage.setItem(consentKey, JSON.stringify(next));
+                } catch (error) {
+                    cookieStatus.textContent = 'Nie udało się zapisać ustawień. Sprawdź, czy przeglądarka zezwala na pamięć lokalną.';
+                    console.error('Nie można zapisać ustawień prywatności.', error);
+                    return;
+                }
+                consent = next;
+                syncThirdPartyConsent();
+                updateEmbeddedMedia();
+                document.dispatchEvent(new CustomEvent('devlab:media-consent-changed', {
+                    detail: { allowed: consent.media }
+                }));
+                ck.classList.remove('show');
+                cookieStatus.textContent = 'Zapisano ustawienia prywatności.';
+            }
+
+            function openCookieSettings() {
+                analyticsToggle.checked = consent.analytics;
+                mediaToggle.checked = consent.media;
+                cookieDetails.open = true;
+                ck.classList.add('show');
+            }
+
+            window.DevLabCookieConsent = {
+                hasMediaConsent: () => consent.media
+            };
+
+            document.querySelectorAll('iframe[data-consent-src]').forEach(iframe => {
+                const width = Number(iframe.getAttribute('width')) || 560;
+                const height = Number(iframe.getAttribute('height')) || 315;
+                const wrapper = document.createElement('div');
+                wrapper.className = 'external-media-consent';
+                wrapper.style.setProperty('--embed-width', `${width}px`);
+                wrapper.style.setProperty('--embed-ratio', `${width} / ${height}`);
+                const notice = document.createElement('div');
+                notice.className = 'external-media-consent__notice';
+                const heading = document.createElement('strong');
+                heading.textContent = 'Film jest osadzony z YouTube';
+                const description = document.createElement('span');
+                description.textContent = 'Włącz media i usługi zewnętrzne, aby załadować film lub tłumaczenie.';
+                const mediaButton = document.createElement('button');
+                mediaButton.type = 'button';
+                mediaButton.textContent = 'Zmień ustawienia mediów';
+                mediaButton.addEventListener('click', openCookieSettings);
+                notice.append(heading, description, mediaButton);
+                iframe.before(wrapper);
+                wrapper.append(notice, iframe);
+            });
+
+            document.getElementById('ckAll').addEventListener('click', () =>
+                saveConsent({ analytics: true, media: true }));
+            document.getElementById('ckReject').addEventListener('click', () =>
+                saveConsent({ analytics: false, media: false }));
+            document.getElementById('ckSave').addEventListener('click', () =>
+                saveConsent({ analytics: analyticsToggle.checked, media: mediaToggle.checked }));
+            document.getElementById('cookieOpen').addEventListener('click', event => {
+                event.preventDefault();
+                openCookieSettings();
+            });
+            analyticsToggle.addEventListener('change', () => {
+                cookieStatus.textContent = analyticsToggle.checked
+                    ? 'Analityka zostanie włączona po zapisaniu wyboru.'
+                    : 'Analityka zostanie wyłączona po zapisaniu wyboru.';
+            });
+            mediaToggle.addEventListener('change', () => {
+                cookieStatus.textContent = mediaToggle.checked
+                    ? 'Media i usługi zewnętrzne zostaną włączone po zapisaniu wyboru.'
+                    : 'Media i usługi zewnętrzne zostaną wyłączone po zapisaniu wyboru.';
+            });
+            document.addEventListener('zarazConsentAPIReady', syncThirdPartyConsent);
+            ck.classList.toggle('show', !savedConsent);
+            analyticsToggle.checked = consent.analytics;
+            mediaToggle.checked = consent.media;
+            syncThirdPartyConsent();
+            updateEmbeddedMedia();
 
             /* lightbox: tylko gdy na stronie są zdjęcia w treści */
             const proseImgs = document.querySelectorAll('.prose img');

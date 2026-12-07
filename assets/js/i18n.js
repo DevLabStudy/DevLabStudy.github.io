@@ -27,6 +27,10 @@
         document.documentElement.lang = SUPPORTED_LANGS.includes(lang) ? lang : 'pl';
     }
 
+    function hasExternalServicesConsent() {
+        return Boolean(window.DevLabCookieConsent && window.DevLabCookieConsent.hasMediaConsent());
+    }
+
     function applyGoogTransCookie(lang) {
         const safeLang = SUPPORTED_LANGS.includes(lang) ? lang : 'pl';
         const expiry = "expires=Fri, 31 Dec 2030 23:59:59 GMT";
@@ -119,11 +123,9 @@
         }
 
         pendingTargetLang = safeLang;
-        setHtmlLang(safeLang);
         try {
             localStorage.setItem('devlab_lang', safeLang);
         } catch (_) {}
-        applyGoogTransCookie(safeLang);
 
         const selector = document.getElementById('langSelector');
         if (selector && selector.value !== safeLang) {
@@ -131,12 +133,22 @@
         }
 
         if (safeLang === 'pl') {
+            setHtmlLang('pl');
+            applyGoogTransCookie('pl');
             pendingTargetLang = null;
             if (document.body.classList.contains('translated-ltr')) location.reload();
             setLanguageStatus('Wybrano język: Polski.');
             return;
         }
 
+        if (!hasExternalServicesConsent()) {
+            setHtmlLang('pl');
+            setLanguageStatus('Aby przetłumaczyć stronę, włącz osadzone media i usługi zewnętrzne w ustawieniach prywatności.');
+            return;
+        }
+
+        setHtmlLang(safeLang);
+        applyGoogTransCookie(safeLang);
         setLanguageStatus(`Tłumaczenie na język: ${LANG_NAMES[safeLang]}.`);
         loadGoogleTranslateScript();
 
@@ -190,7 +202,8 @@
         }
         activeLang = activeLang || 'pl';
         pendingTargetLang = activeLang;
-        setHtmlLang(activeLang);
+        const externalServicesAllowed = hasExternalServicesConsent();
+        setHtmlLang(activeLang === 'pl' || externalServicesAllowed ? activeLang : 'pl');
 
         if (langSelector) {
             langSelector.value = activeLang;
@@ -201,11 +214,30 @@
             try {
                 localStorage.setItem('devlab_lang', activeLang);
             } catch (_) {}
-            applyGoogTransCookie(activeLang);
+            applyGoogTransCookie(activeLang === 'pl' || externalServicesAllowed ? activeLang : 'pl');
         }
 
-        if (activeLang !== 'pl') applyLanguageSelection(activeLang);
+        if (activeLang !== 'pl' && externalServicesAllowed) {
+            applyLanguageSelection(activeLang);
+        } else if (activeLang !== 'pl') {
+            setLanguageStatus('Wybrany język wymaga zgody na osadzone media i usługi zewnętrzne.');
+        }
     }
+
+    document.addEventListener('devlab:media-consent-changed', event => {
+        const selector = document.getElementById('langSelector');
+        const selectedLang = selector && selector.value || pendingTargetLang || 'pl';
+        if (event.detail && event.detail.allowed) {
+            if (selectedLang !== 'pl') applyLanguageSelection(selectedLang);
+            return;
+        }
+        applyGoogTransCookie('pl');
+        if (document.body.classList.contains('translated-ltr')) {
+            location.reload();
+        } else {
+            setHtmlLang('pl');
+        }
+    });
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initI18n);
