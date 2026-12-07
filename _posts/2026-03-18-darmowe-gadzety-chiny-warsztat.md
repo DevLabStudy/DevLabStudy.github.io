@@ -35,5 +35,5 @@ Z tej paczki płynie jedna ważna lekcja: **mechanika w Chinach jest spoko, elek
 A Wy? Wolicie inwestować w markowe narzędzia, czy tak jak ja, lubicie czasem zaryzykować i znaleźć taką "perełkę" do lutowania za grosze?
 
 <div markdown="0" style="text-align: center; margin-top: 30px;">
-    <iframe width="315" height="560" src="https://www.youtube.com/embed/O1Sy59bnKak" title="YouTube Shorts player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);"></iframe>
+    <iframe width="315" height="560" data-consent-src="https://www.youtube.com/embed/O1Sy59bnKak" title="YouTube Shorts player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);"></iframe>
 </div>
