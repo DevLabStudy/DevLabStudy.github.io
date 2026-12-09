@@ -15,15 +15,15 @@
     <meta property="og:type" content="website">
 
     <script>
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-        window.gtag('consent', 'default', {
-            analytics_storage: 'denied',
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied',
-            wait_for_update: 500
-        });
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+                window.gtag('consent', 'default', {
+                    analytics_storage: 'denied',
+                    ad_storage: 'denied',
+                    ad_user_data: 'denied',
+                    ad_personalization: 'denied',
+                    wait_for_update: 500
+                });
     </script>
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M20 16V48M20 16H30A16 16 0 0 1 30 48H20' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M38 16V48H50' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='51' cy='13' r='5' fill='%23facc15'/%3E%3C/svg%3E">
@@ -80,11 +80,11 @@
     <noscript><link rel="stylesheet" href="{{ '/assets/css/pages.min.css' | relative_url }}"></noscript>
 
     <script>
-        (function () {
-            var t = localStorage.getItem('devlab_theme') || 'light';
-            if (['light', 'dark', 'contrast'].indexOf(t) === -1) t = 'light';
-            document.documentElement.setAttribute('data-theme', t);
-        })();
+                (function () {
+                    var t = localStorage.getItem('devlab_theme') || 'light';
+                    if (['light', 'dark', 'contrast'].indexOf(t) === -1) t = 'light';
+                    document.documentElement.setAttribute('data-theme', t);
+                })();
     </script>
 
     <style>
@@ -341,17 +341,17 @@
             font-size: .78rem;
         }
 
-        .language-picker select {
-            min-height: 34px;
-            max-width: 132px;
-            padding: 5px 26px 5px 9px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            background: var(--surface);
-            color: var(--text);
-            font: inherit;
-            cursor: pointer;
-        }
+            .language-picker select {
+                min-height: 34px;
+                max-width: 132px;
+                padding: 5px 26px 5px 9px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                background: var(--surface);
+                color: var(--text);
+                font: inherit;
+                cursor: pointer;
+            }
 
         .translate-widget,
         .visually-hidden {
@@ -443,16 +443,16 @@
                 color: var(--text);
             }
 
-            @media (max-width: 600px) {
-                .legal-content table {
-                    font-size: .82rem;
-                }
-
-                .legal-content th,
-                .legal-content td {
-                    padding: 8px;
-                }
+        @media (max-width: 600px) {
+            .legal-content table {
+                font-size: .82rem;
             }
+
+            .legal-content th,
+            .legal-content td {
+                padding: 8px;
+            }
+        }
 
         /* ===== STOPKA ===== */
         .footer {
@@ -511,15 +511,15 @@
                 transform: translateY(-2px);
             }
 
-        .footer-contact-cta span {
-            color: var(--muted);
-            font-size: .78rem;
-        }
+            .footer-contact-cta span {
+                color: var(--muted);
+                font-size: .78rem;
+            }
 
-        .footer-contact-cta strong {
-            color: var(--text);
-            font-size: .95rem;
-        }
+            .footer-contact-cta strong {
+                color: var(--text);
+                font-size: .95rem;
+            }
 
         .footer-grid {
             display: grid;
@@ -583,19 +583,24 @@
             gap: 10px;
         }
 
-        .footer-community-links a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--text);
-            font-size: .9rem;
-            text-decoration: none;
-            transition: color .2s;
-        }
-
-            .footer-community-links a:hover {
-                color: var(--accent);
+            .footer-community-links a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: var(--text);
+                font-size: .9rem;
+                text-decoration: none;
+                transition: color .2s;
             }
+
+                .footer-community-links a:hover {
+                    color: var(--accent);
+                }
+
+                    .footer-community-links a:hover .footer-social-badge {
+                        border-color: var(--accent);
+                        color: var(--accent);
+                    }
 
         .footer-social-badge {
             display: grid;
@@ -606,10 +611,15 @@
             border: 1px solid var(--line);
             border-radius: 9px;
             background: var(--bg);
-            color: var(--muted);
-            font-size: .7rem;
-            font-weight: 700;
+            color: var(--text);
+            transition: border-color .2s, color .2s;
         }
+
+            .footer-social-badge svg {
+                width: 16px;
+                height: 16px;
+                display: block;
+            }
 
         .footer-bottom {
             margin-top: 36px;
@@ -804,28 +814,28 @@
             font-weight: 400;
         }
 
-                .cookie-detail summary::-webkit-details-marker {
-                    display: none;
-                }
+        .cookie-detail summary::-webkit-details-marker {
+            display: none;
+        }
 
-                .cookie-detail summary::after {
-                    content: "";
-                    width: 9px;
-                    height: 9px;
-                    flex: 0 0 9px;
-                    border-right: 2px solid currentColor;
-                    border-bottom: 2px solid currentColor;
-                    transform: rotate(45deg) translateY(-2px);
-                    transition: transform .2s var(--ease);
-                }
+        .cookie-detail summary::after {
+            content: "";
+            width: 9px;
+            height: 9px;
+            flex: 0 0 9px;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(45deg) translateY(-2px);
+            transition: transform .2s var(--ease);
+        }
 
-            .cookie-detail[open] summary {
-                border-bottom: 1px solid var(--line);
+        .cookie-detail[open] summary {
+            border-bottom: 1px solid var(--line);
+        }
+
+            .cookie-detail[open] summary::after {
+                transform: rotate(225deg) translate(-2px, -1px);
             }
-
-                .cookie-detail[open] summary::after {
-                    transform: rotate(225deg) translate(-2px, -1px);
-                }
 
         .cookie-categories {
             display: grid;
@@ -901,45 +911,45 @@
                 background: #22c55e;
             }
 
-            .cookie-category input {
-                appearance: none;
-                position: relative;
-                width: 46px;
-                height: 26px;
-                margin: 0;
-                border: 1px solid var(--line);
-                border-radius: 999px;
-                background: var(--line);
-                cursor: pointer;
-                transition: background .2s, border-color .2s;
+        .cookie-category input {
+            appearance: none;
+            position: relative;
+            width: 46px;
+            height: 26px;
+            margin: 0;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--line);
+            cursor: pointer;
+            transition: background .2s, border-color .2s;
+        }
+
+            .cookie-category input::before {
+                content: "";
+                position: absolute;
+                top: 3px;
+                left: 3px;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: var(--surface);
+                box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+                transition: transform .2s var(--ease);
             }
 
-                .cookie-category input::before {
-                    content: "";
-                    position: absolute;
-                    top: 3px;
-                    left: 3px;
-                    width: 18px;
-                    height: 18px;
-                    border-radius: 50%;
-                    background: var(--surface);
-                    box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
-                    transition: transform .2s var(--ease);
-                }
-
-                .cookie-category input:checked {
-                    border-color: var(--accent);
-                    background: var(--accent);
-                }
+            .cookie-category input:checked {
+                border-color: var(--accent);
+                background: var(--accent);
+            }
 
                 .cookie-category input:checked::before {
                     transform: translateX(20px);
                 }
 
-                .cookie-category input:focus-visible {
-                    outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
-                    outline-offset: 3px;
-                }
+            .cookie-category input:focus-visible {
+                outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+                outline-offset: 3px;
+            }
 
             .cookie-category input:disabled {
                 cursor: not-allowed;
@@ -1217,9 +1227,9 @@
                 grid-template-columns: 1fr;
             }
 
-            .cookie-actions .primary {
-                grid-row: 1;
-            }
+                .cookie-actions .primary {
+                    grid-row: 1;
+                }
 
             .cookie-category:not(label) {
                 grid-template-columns: 1fr;
@@ -1258,7 +1268,7 @@
             </a>
 
             <nav class="nav" aria-label="Główna nawigacja">
-                <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page" {% endif %}>Start</a>
+                <a href="{{ '/' | relative_url }}" {% if page.url= ='/' %}aria-current="page" {% endif %}>Start</a>
                 <a href="{{ '/poradniki.html' | relative_url }}" {% if page.url contains 'poradniki' %}aria-current="page" {% endif %}>Poradniki</a>
                 <a href="{{ '/blog.html' | relative_url }}" {% if page.url contains 'blog' %}aria-current="page" {% endif %}>Blog</a>
                 <a href="{{ '/homelab.html' | relative_url }}" {% if page.url contains 'homelab' %}aria-current="page" {% endif %}>Homelab</a>
@@ -1357,10 +1367,30 @@
                 <section class="footer-column">
                     <h2 class="footer-title">Społeczność</h2>
                     <div class="footer-community-links">
-                        <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer"><span class="footer-social-badge" aria-hidden="true">GH</span> Kod i repozytoria</a>
-                        <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer"><span class="footer-social-badge" aria-hidden="true">YT</span> Filmy i testy</a>
-                        <a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer"><span class="footer-social-badge" aria-hidden="true">in</span> LinkedIn</a>
-                        <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer"><span class="footer-social-badge" aria-hidden="true">D</span> Discord</a>
+                        <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer">
+                            <span class="footer-social-badge" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.36 22.9c.57.1.78-.25.78-.55v-2.05c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .97-.31 3.17 1.17a11 11 0 0 1 5.78 0c2.2-1.48 3.17-1.17 3.17-1.17.62 1.57.23 2.73.11 3.02.73.8 1.18 1.82 1.18 3.07 0 4.39-2.68 5.36-5.23 5.64.41.35.77 1.05.77 2.12v3.14c0 .3.2.66.79.55A11.5 11.5 0 0 0 12 .5z" /></svg>
+                            </span>
+                            <span>Kod i repozytoria</span>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer">
+                            <span class="footer-social-badge" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" /></svg>
+                            </span>
+                            <span>Filmy i testy</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/tobiaszkajzer" target="_blank" rel="noopener noreferrer">
+                            <span class="footer-social-badge" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 4A1.97 1.97 0 0 0 3.27 6c0 1.08.88 1.96 1.96 1.96h.02A1.97 1.97 0 1 0 5.25 4zM20.44 13.02c0-2.94-1.57-4.31-3.66-4.31-1.69 0-2.45.93-2.87 1.58V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.87 1.02 1.87 2.51V19.5h3.38v-6.48z" /></svg>
+                            </span>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer">
+                            <span class="footer-social-badge" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.88-1.51.1.1 0 0 0-.11.05 13.8 13.8 0 0 0-.6 1.24 18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.24.1.1 0 0 0-.1-.05A19.74 19.74 0 0 0 3.78 4.37a.09.09 0 0 0-.04.04C.63 9.05-.22 13.59.2 18.07a.11.11 0 0 0 .04.07 19.9 19.9 0 0 0 5.99 3.03.1.1 0 0 0 .11-.04c.46-.63.87-1.3 1.22-2 .02-.04 0-.09-.05-.11a13.1 13.1 0 0 1-1.87-.89.1.1 0 0 1-.01-.17c.13-.09.25-.19.37-.29a.1.1 0 0 1 .1-.01c3.92 1.79 8.17 1.79 12.04 0a.1.1 0 0 1 .11.01c.12.1.25.2.37.29a.1.1 0 0 1 0 .17c-.6.35-1.22.65-1.87.89a.1.1 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.1.1 0 0 0 .11.04 19.83 19.83 0 0 0 6-3.03.1.1 0 0 0 .04-.07c.5-5.19-.84-9.69-3.54-13.66a.08.08 0 0 0-.04-.04zM8.02 15.33c-1.18 0-2.15-1.08-2.15-2.41s.95-2.42 2.15-2.42c1.21 0 2.17 1.1 2.15 2.42 0 1.33-.96 2.41-2.15 2.41zm7.97 0c-1.18 0-2.15-1.08-2.15-2.41s.95-2.42 2.15-2.42c1.21 0 2.17 1.1 2.15 2.42 0 1.33-.94 2.41-2.15 2.41z" /></svg>
+                            </span>
+                            <span>Discord</span>
+                        </a>
                     </div>
                 </section>
                 <section class="footer-column">
@@ -1472,309 +1502,309 @@
     <script defer src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
 
     <script>
-        (function () {
-            const root = document.documentElement;
-            const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                (function () {
+                    const root = document.documentElement;
+                    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            /* motyw */
-            function setTheme(t) {
-                if (['light', 'dark', 'contrast'].indexOf(t) === -1) t = 'light';
-                root.setAttribute('data-theme', t);
-                try { localStorage.setItem('devlab_theme', t); } catch (_) { }
-                document.querySelectorAll('[data-theme-set]').forEach(b =>
-                    b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
-            }
-            setTheme(root.getAttribute('data-theme'));
-            document.querySelectorAll('[data-theme-set]').forEach(b =>
-                b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
+                    /* motyw */
+                    function setTheme(t) {
+                        if (['light', 'dark', 'contrast'].indexOf(t) === -1) t = 'light';
+                        root.setAttribute('data-theme', t);
+                        try { localStorage.setItem('devlab_theme', t); } catch (_) { }
+                        document.querySelectorAll('[data-theme-set]').forEach(b =>
+                            b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
+                    }
+                    setTheme(root.getAttribute('data-theme'));
+                    document.querySelectorAll('[data-theme-set]').forEach(b =>
+                        b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
 
-            /* menu mobilne i rozwijane */
-            const topbar = document.getElementById('topbar');
-            const closeMenus = () => {
-                topbar.classList.remove('open');
-                topbar.querySelectorAll('[data-dd]').forEach(group => {
-                    group.classList.remove('open');
-                    group.querySelector('.nav-btn').setAttribute('aria-expanded', 'false');
-                });
-                document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
-            };
-            document.getElementById('menuToggle').addEventListener('click', e => {
-                e.stopPropagation();
-                const open = topbar.classList.toggle('open');
-                e.currentTarget.setAttribute('aria-expanded', String(open));
-            });
-            document.querySelectorAll('[data-dd] > .nav-btn').forEach(btn => {
-                btn.addEventListener('click', e => {
-                    e.stopPropagation();
-                    const g = btn.parentElement;
-                    const open = !g.classList.contains('open');
-                    document.querySelectorAll('[data-dd]').forEach(x => {
-                        x.classList.remove('open');
-                        x.querySelector('.nav-btn').setAttribute('aria-expanded', 'false');
-                    });
-                    g.classList.toggle('open', open);
-                    btn.setAttribute('aria-expanded', String(open));
-                });
-            });
-            document.addEventListener('click', e => {
-                if (!topbar.contains(e.target)) closeMenus();
-                else if (!e.target.closest('[data-dd]')) {
-                    document.querySelectorAll('[data-dd]').forEach(x => {
-                        x.classList.remove('open');
-                        x.querySelector('.nav-btn').setAttribute('aria-expanded', 'false');
-                    });
-                }
-            });
-
-            /* WhatsApp */
-            const wa = document.getElementById('waBtn'), waP = document.getElementById('waPanel');
-            wa.addEventListener('click', e => {
-                e.stopPropagation();
-                const open = waP.classList.toggle('open');
-                wa.setAttribute('aria-expanded', String(open));
-            });
-            document.addEventListener('click', e => {
-                if (!waP.contains(e.target) && e.target !== wa) waP.classList.remove('open');
-            });
-
-            /* cookies */
-            const ck = document.getElementById('cookie');
-            const cookieDetails = document.getElementById('cookieDetails');
-            const analyticsToggle = document.getElementById('consentAnalytics');
-            const mediaToggle = document.getElementById('consentMedia');
-            const cookieStatus = document.getElementById('cookieStatus');
-            const consentKey = 'devlab_cookie_consent';
-            const defaultConsent = { version: 2, necessary: true, analytics: false, media: false };
-
-            function readConsent() {
-                try {
-                    const stored = localStorage.getItem(consentKey);
-                    if (stored === 'all') return { version: 2, necessary: true, analytics: true, media: false };
-                    if (stored === 'necessary') return { ...defaultConsent };
-                    if (!stored) return null;
-                    const parsed = JSON.parse(stored);
-                    if (parsed.version !== 2) return null;
-                    return {
-                        version: 2,
-                        necessary: true,
-                        analytics: parsed.analytics === true,
-                        media: parsed.media === true
+                    /* menu mobilne i rozwijane */
+                    const topbar = document.getElementById('topbar');
+                    const closeMenus = () => {
+                        topbar.classList.remove('open');
+                        topbar.querySelectorAll('[data-dd]').forEach(group => {
+                            group.classList.remove('open');
+                            group.querySelector('.nav-btn').setAttribute('aria-expanded', 'false');
+                        });
+                        document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
                     };
-                } catch (error) {
-                    console.error('Nie można odczytać zapisanych ustawień prywatności.', error);
-                    return null;
-                }
-            }
-
-            const savedConsent = readConsent();
-            let consent = savedConsent || { ...defaultConsent };
-
-            function syncThirdPartyConsent() {
-                if (typeof window.gtag === 'function') {
-                    window.gtag('consent', 'update', {
-                        analytics_storage: consent.analytics ? 'granted' : 'denied',
-                        ad_storage: 'denied',
-                        ad_user_data: 'denied',
-                        ad_personalization: 'denied'
+                    document.getElementById('menuToggle').addEventListener('click', e => {
+                        e.stopPropagation();
+                        const open = topbar.classList.toggle('open');
+                        e.currentTarget.setAttribute('aria-expanded', String(open));
                     });
-                }
-
-                const api = window.zaraz && window.zaraz.consent;
-                if (!api || typeof api.getAll !== 'function' || typeof api.setAll !== 'function') return;
-                const purposes = api.getAll();
-                if (!purposes || typeof purposes !== 'object') {
-                    console.error('Cloudflare Zaraz zwrócił nieprawidłowe ustawienia zgody.');
-                    return;
-                }
-                const updatedPurposes = Object.fromEntries(
-                    Object.keys(purposes).map(purpose => [
-                        purpose,
-                        ['essential', 'necessary', 'required'].includes(purpose.toLowerCase())
-                            || purpose.toLowerCase() === 'analytics' && consent.analytics
-                    ])
-                );
-                if (Object.keys(updatedPurposes).length) api.setAll(updatedPurposes);
-            }
-
-            function updateEmbeddedMedia() {
-                document.querySelectorAll('iframe[data-consent-src]').forEach(iframe => {
-                    const notice = iframe.parentElement.querySelector('.external-media-consent__notice');
-                    if (consent.media) {
-                        if (!iframe.hasAttribute('src')) iframe.src = iframe.dataset.consentSrc;
-                        iframe.hidden = false;
-                        notice.hidden = true;
-                    } else {
-                        iframe.removeAttribute('src');
-                        iframe.hidden = true;
-                        notice.hidden = false;
-                    }
-                });
-            }
-
-            function saveConsent(nextConsent) {
-                const next = { version: 2, necessary: true, analytics: nextConsent.analytics, media: nextConsent.media };
-                try {
-                    localStorage.setItem(consentKey, JSON.stringify(next));
-                } catch (error) {
-                    cookieStatus.textContent = 'Nie udało się zapisać ustawień. Sprawdź, czy przeglądarka zezwala na pamięć lokalną.';
-                    console.error('Nie można zapisać ustawień prywatności.', error);
-                    return;
-                }
-                consent = next;
-                syncThirdPartyConsent();
-                updateEmbeddedMedia();
-                document.dispatchEvent(new CustomEvent('devlab:media-consent-changed', {
-                    detail: { allowed: consent.media }
-                }));
-                ck.classList.remove('show');
-                cookieStatus.textContent = 'Zapisano ustawienia prywatności.';
-            }
-
-            function openCookieSettings() {
-                analyticsToggle.checked = consent.analytics;
-                mediaToggle.checked = consent.media;
-                cookieDetails.open = true;
-                ck.classList.add('show');
-            }
-
-            window.DevLabCookieConsent = {
-                hasMediaConsent: () => consent.media
-            };
-
-            document.querySelectorAll('iframe[data-consent-src]').forEach(iframe => {
-                const width = Number(iframe.getAttribute('width')) || 560;
-                const height = Number(iframe.getAttribute('height')) || 315;
-                const wrapper = document.createElement('div');
-                wrapper.className = 'external-media-consent';
-                wrapper.style.setProperty('--embed-width', `${width}px`);
-                wrapper.style.setProperty('--embed-ratio', `${width} / ${height}`);
-                const notice = document.createElement('div');
-                notice.className = 'external-media-consent__notice';
-                const heading = document.createElement('strong');
-                heading.textContent = 'Film jest osadzony z YouTube';
-                const description = document.createElement('span');
-                description.textContent = 'Włącz media i usługi zewnętrzne, aby załadować film lub tłumaczenie.';
-                const mediaButton = document.createElement('button');
-                mediaButton.type = 'button';
-                mediaButton.textContent = 'Zmień ustawienia mediów';
-                mediaButton.addEventListener('click', openCookieSettings);
-                notice.append(heading, description, mediaButton);
-                iframe.before(wrapper);
-                wrapper.append(notice, iframe);
-            });
-
-            document.getElementById('ckAll').addEventListener('click', () =>
-                saveConsent({ analytics: true, media: true }));
-            document.getElementById('ckReject').addEventListener('click', () =>
-                saveConsent({ analytics: false, media: false }));
-            document.getElementById('ckSave').addEventListener('click', () =>
-                saveConsent({ analytics: analyticsToggle.checked, media: mediaToggle.checked }));
-            document.getElementById('cookieOpen').addEventListener('click', event => {
-                event.preventDefault();
-                openCookieSettings();
-            });
-            analyticsToggle.addEventListener('change', () => {
-                cookieStatus.textContent = analyticsToggle.checked
-                    ? 'Analityka zostanie włączona po zapisaniu wyboru.'
-                    : 'Analityka zostanie wyłączona po zapisaniu wyboru.';
-            });
-            mediaToggle.addEventListener('change', () => {
-                cookieStatus.textContent = mediaToggle.checked
-                    ? 'Media i usługi zewnętrzne zostaną włączone po zapisaniu wyboru.'
-                    : 'Media i usługi zewnętrzne zostaną wyłączone po zapisaniu wyboru.';
-            });
-            document.addEventListener('zarazConsentAPIReady', syncThirdPartyConsent);
-            ck.classList.toggle('show', !savedConsent);
-            analyticsToggle.checked = consent.analytics;
-            mediaToggle.checked = consent.media;
-            syncThirdPartyConsent();
-            updateEmbeddedMedia();
-
-            /* lightbox: tylko gdy na stronie są zdjęcia w treści */
-            const proseImgs = document.querySelectorAll('.prose img');
-            if (proseImgs.length) {
-                const lb = document.getElementById('lightbox');
-                document.body.appendChild(lb);
-                const stage = document.getElementById('lbStage');
-                const lbImg = document.getElementById('lbImg');
-                const LEVELS = [1, 1.5, 2, 3];
-                let z = 1;
-
-                function applyZoom() {
-                    if (z === 1) {
-                        lbImg.style.width = '';
-                        lb.classList.remove('zoomed');
-                    } else {
-                        lbImg.style.width = (lbImg.naturalWidth || 1000) * z + 'px';
-                        lb.classList.add('zoomed');
-                    }
-                }
-                function setZoom(i) {
-                    z = LEVELS[Math.max(0, Math.min(LEVELS.length - 1, i))];
-                    applyZoom();
-                }
-                function stepZoom(d) { setZoom(LEVELS.indexOf(z) + d); }
-                function openLb(src, alt) {
-                    z = 1;
-                    lbImg.src = src;
-                    lbImg.alt = alt || '';
-                    applyZoom();
-                    lb.classList.add('open');
-                    stage.scrollTop = 0;
-                    stage.scrollLeft = 0;
-                }
-                function closeLb() { lb.classList.remove('open'); }
-
-                proseImgs.forEach(img => {
-                    img.addEventListener('click', e => {
-                        e.preventDefault();
-                        openLb(img.currentSrc || img.src, img.alt);
+                    document.querySelectorAll('[data-dd] > .nav-btn').forEach(btn => {
+                        btn.addEventListener('click', e => {
+                            e.stopPropagation();
+                            const g = btn.parentElement;
+                            const open = !g.classList.contains('open');
+                            document.querySelectorAll('[data-dd]').forEach(x => {
+                                x.classList.remove('open');
+                                x.querySelector('.nav-btn').setAttribute('aria-expanded', 'false');
+                            });
+                            g.classList.toggle('open', open);
+                            btn.setAttribute('aria-expanded', String(open));
+                        });
                     });
-                });
-                lbImg.addEventListener('click', () => {
-                    if (z < LEVELS[LEVELS.length - 1]) stepZoom(1); else setZoom(0);
-                });
-                stage.addEventListener('click', e => { if (e.target === stage) closeLb(); });
-                stage.addEventListener('wheel', e => {
-                    if (!lb.classList.contains('open')) return;
-                    e.preventDefault();
-                    stepZoom(e.deltaY < 0 ? 1 : -1);
-                }, { passive: false });
-                document.getElementById('lbIn').addEventListener('click', () => stepZoom(1));
-                document.getElementById('lbOut').addEventListener('click', () => stepZoom(-1));
-                document.getElementById('lbReset').addEventListener('click', () => setZoom(0));
-                document.getElementById('lbClose').addEventListener('click', closeLb);
+                    document.addEventListener('click', e => {
+                        if (!topbar.contains(e.target)) closeMenus();
+                        else if (!e.target.closest('[data-dd]')) {
+                            document.querySelectorAll('[data-dd]').forEach(x => {
+                                x.classList.remove('open');
+                                x.querySelector('.nav-btn').setAttribute('aria-expanded', 'false');
+                            });
+                        }
+                    });
 
-                document.addEventListener('keydown', e => {
-                    if (lb.classList.contains('open')) {
-                        if (e.key === 'Escape') closeLb();
-                        if (e.key === '+' || e.key === '=') stepZoom(1);
-                        if (e.key === '-') stepZoom(-1);
-                        if (e.key === '0') setZoom(0);
+                    /* WhatsApp */
+                    const wa = document.getElementById('waBtn'), waP = document.getElementById('waPanel');
+                    wa.addEventListener('click', e => {
+                        e.stopPropagation();
+                        const open = waP.classList.toggle('open');
+                        wa.setAttribute('aria-expanded', String(open));
+                    });
+                    document.addEventListener('click', e => {
+                        if (!waP.contains(e.target) && e.target !== wa) waP.classList.remove('open');
+                    });
+
+                    /* cookies */
+                    const ck = document.getElementById('cookie');
+                    const cookieDetails = document.getElementById('cookieDetails');
+                    const analyticsToggle = document.getElementById('consentAnalytics');
+                    const mediaToggle = document.getElementById('consentMedia');
+                    const cookieStatus = document.getElementById('cookieStatus');
+                    const consentKey = 'devlab_cookie_consent';
+                    const defaultConsent = { version: 2, necessary: true, analytics: false, media: false };
+
+                    function readConsent() {
+                        try {
+                            const stored = localStorage.getItem(consentKey);
+                            if (stored === 'all') return { version: 2, necessary: true, analytics: true, media: false };
+                            if (stored === 'necessary') return { ...defaultConsent };
+                            if (!stored) return null;
+                            const parsed = JSON.parse(stored);
+                            if (parsed.version !== 2) return null;
+                            return {
+                                version: 2,
+                                necessary: true,
+                                analytics: parsed.analytics === true,
+                                media: parsed.media === true
+                            };
+                        } catch (error) {
+                            console.error('Nie można odczytać zapisanych ustawień prywatności.', error);
+                            return null;
+                        }
                     }
-                });
-            }
 
-            document.addEventListener('keydown', e => {
-                if (e.key === 'Escape') {
-                    const openDropdown = topbar.querySelector('[data-dd].open .nav-btn');
-                    const mobileMenuOpen = topbar.classList.contains('open');
-                    closeMenus();
-                    if (openDropdown) openDropdown.focus();
-                    else if (mobileMenuOpen) document.getElementById('menuToggle').focus();
-                }
-            });
+                    const savedConsent = readConsent();
+                    let consent = savedConsent || { ...defaultConsent };
 
-            /* wejście elementów przy przewijaniu (klasa .rv) */
-            if (!reduced && 'IntersectionObserver' in window) {
-                const io = new IntersectionObserver(entries => entries.forEach(en => {
-                    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-                }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-                document.querySelectorAll('.rv').forEach(el => io.observe(el));
-            } else {
-                document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
-            }
-        })();
+                    function syncThirdPartyConsent() {
+                        if (typeof window.gtag === 'function') {
+                            window.gtag('consent', 'update', {
+                                analytics_storage: consent.analytics ? 'granted' : 'denied',
+                                ad_storage: 'denied',
+                                ad_user_data: 'denied',
+                                ad_personalization: 'denied'
+                            });
+                        }
+
+                        const api = window.zaraz && window.zaraz.consent;
+                        if (!api || typeof api.getAll !== 'function' || typeof api.setAll !== 'function') return;
+                        const purposes = api.getAll();
+                        if (!purposes || typeof purposes !== 'object') {
+                            console.error('Cloudflare Zaraz zwrócił nieprawidłowe ustawienia zgody.');
+                            return;
+                        }
+                        const updatedPurposes = Object.fromEntries(
+                            Object.keys(purposes).map(purpose => [
+                                purpose,
+                                ['essential', 'necessary', 'required'].includes(purpose.toLowerCase())
+                                    || purpose.toLowerCase() === 'analytics' && consent.analytics
+                            ])
+                        );
+                        if (Object.keys(updatedPurposes).length) api.setAll(updatedPurposes);
+                    }
+
+                    function updateEmbeddedMedia() {
+                        document.querySelectorAll('iframe[data-consent-src]').forEach(iframe => {
+                            const notice = iframe.parentElement.querySelector('.external-media-consent__notice');
+                            if (consent.media) {
+                                if (!iframe.hasAttribute('src')) iframe.src = iframe.dataset.consentSrc;
+                                iframe.hidden = false;
+                                notice.hidden = true;
+                            } else {
+                                iframe.removeAttribute('src');
+                                iframe.hidden = true;
+                                notice.hidden = false;
+                            }
+                        });
+                    }
+
+                    function saveConsent(nextConsent) {
+                        const next = { version: 2, necessary: true, analytics: nextConsent.analytics, media: nextConsent.media };
+                        try {
+                            localStorage.setItem(consentKey, JSON.stringify(next));
+                        } catch (error) {
+                            cookieStatus.textContent = 'Nie udało się zapisać ustawień. Sprawdź, czy przeglądarka zezwala na pamięć lokalną.';
+                            console.error('Nie można zapisać ustawień prywatności.', error);
+                            return;
+                        }
+                        consent = next;
+                        syncThirdPartyConsent();
+                        updateEmbeddedMedia();
+                        document.dispatchEvent(new CustomEvent('devlab:media-consent-changed', {
+                            detail: { allowed: consent.media }
+                        }));
+                        ck.classList.remove('show');
+                        cookieStatus.textContent = 'Zapisano ustawienia prywatności.';
+                    }
+
+                    function openCookieSettings() {
+                        analyticsToggle.checked = consent.analytics;
+                        mediaToggle.checked = consent.media;
+                        cookieDetails.open = true;
+                        ck.classList.add('show');
+                    }
+
+                    window.DevLabCookieConsent = {
+                        hasMediaConsent: () => consent.media
+                    };
+
+                    document.querySelectorAll('iframe[data-consent-src]').forEach(iframe => {
+                        const width = Number(iframe.getAttribute('width')) || 560;
+                        const height = Number(iframe.getAttribute('height')) || 315;
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'external-media-consent';
+                        wrapper.style.setProperty('--embed-width', `${width}px`);
+                        wrapper.style.setProperty('--embed-ratio', `${width} / ${height}`);
+                        const notice = document.createElement('div');
+                        notice.className = 'external-media-consent__notice';
+                        const heading = document.createElement('strong');
+                        heading.textContent = 'Film jest osadzony z YouTube';
+                        const description = document.createElement('span');
+                        description.textContent = 'Włącz media i usługi zewnętrzne, aby załadować film lub tłumaczenie.';
+                        const mediaButton = document.createElement('button');
+                        mediaButton.type = 'button';
+                        mediaButton.textContent = 'Zmień ustawienia mediów';
+                        mediaButton.addEventListener('click', openCookieSettings);
+                        notice.append(heading, description, mediaButton);
+                        iframe.before(wrapper);
+                        wrapper.append(notice, iframe);
+                    });
+
+                    document.getElementById('ckAll').addEventListener('click', () =>
+                        saveConsent({ analytics: true, media: true }));
+                    document.getElementById('ckReject').addEventListener('click', () =>
+                        saveConsent({ analytics: false, media: false }));
+                    document.getElementById('ckSave').addEventListener('click', () =>
+                        saveConsent({ analytics: analyticsToggle.checked, media: mediaToggle.checked }));
+                    document.getElementById('cookieOpen').addEventListener('click', event => {
+                        event.preventDefault();
+                        openCookieSettings();
+                    });
+                    analyticsToggle.addEventListener('change', () => {
+                        cookieStatus.textContent = analyticsToggle.checked
+                            ? 'Analityka zostanie włączona po zapisaniu wyboru.'
+                            : 'Analityka zostanie wyłączona po zapisaniu wyboru.';
+                    });
+                    mediaToggle.addEventListener('change', () => {
+                        cookieStatus.textContent = mediaToggle.checked
+                            ? 'Media i usługi zewnętrzne zostaną włączone po zapisaniu wyboru.'
+                            : 'Media i usługi zewnętrzne zostaną wyłączone po zapisaniu wyboru.';
+                    });
+                    document.addEventListener('zarazConsentAPIReady', syncThirdPartyConsent);
+                    ck.classList.toggle('show', !savedConsent);
+                    analyticsToggle.checked = consent.analytics;
+                    mediaToggle.checked = consent.media;
+                    syncThirdPartyConsent();
+                    updateEmbeddedMedia();
+
+                    /* lightbox: tylko gdy na stronie są zdjęcia w treści */
+                    const proseImgs = document.querySelectorAll('.prose img');
+                    if (proseImgs.length) {
+                        const lb = document.getElementById('lightbox');
+                        document.body.appendChild(lb);
+                        const stage = document.getElementById('lbStage');
+                        const lbImg = document.getElementById('lbImg');
+                        const LEVELS = [1, 1.5, 2, 3];
+                        let z = 1;
+
+                        function applyZoom() {
+                            if (z === 1) {
+                                lbImg.style.width = '';
+                                lb.classList.remove('zoomed');
+                            } else {
+                                lbImg.style.width = (lbImg.naturalWidth || 1000) * z + 'px';
+                                lb.classList.add('zoomed');
+                            }
+                        }
+                        function setZoom(i) {
+                            z = LEVELS[Math.max(0, Math.min(LEVELS.length - 1, i))];
+                            applyZoom();
+                        }
+                        function stepZoom(d) { setZoom(LEVELS.indexOf(z) + d); }
+                        function openLb(src, alt) {
+                            z = 1;
+                            lbImg.src = src;
+                            lbImg.alt = alt || '';
+                            applyZoom();
+                            lb.classList.add('open');
+                            stage.scrollTop = 0;
+                            stage.scrollLeft = 0;
+                        }
+                        function closeLb() { lb.classList.remove('open'); }
+
+                        proseImgs.forEach(img => {
+                            img.addEventListener('click', e => {
+                                e.preventDefault();
+                                openLb(img.currentSrc || img.src, img.alt);
+                            });
+                        });
+                        lbImg.addEventListener('click', () => {
+                            if (z < LEVELS[LEVELS.length - 1]) stepZoom(1); else setZoom(0);
+                        });
+                        stage.addEventListener('click', e => { if (e.target === stage) closeLb(); });
+                        stage.addEventListener('wheel', e => {
+                            if (!lb.classList.contains('open')) return;
+                            e.preventDefault();
+                            stepZoom(e.deltaY < 0 ? 1 : -1);
+                        }, { passive: false });
+                        document.getElementById('lbIn').addEventListener('click', () => stepZoom(1));
+                        document.getElementById('lbOut').addEventListener('click', () => stepZoom(-1));
+                        document.getElementById('lbReset').addEventListener('click', () => setZoom(0));
+                        document.getElementById('lbClose').addEventListener('click', closeLb);
+
+                        document.addEventListener('keydown', e => {
+                            if (lb.classList.contains('open')) {
+                                if (e.key === 'Escape') closeLb();
+                                if (e.key === '+' || e.key === '=') stepZoom(1);
+                                if (e.key === '-') stepZoom(-1);
+                                if (e.key === '0') setZoom(0);
+                            }
+                        });
+                    }
+
+                    document.addEventListener('keydown', e => {
+                        if (e.key === 'Escape') {
+                            const openDropdown = topbar.querySelector('[data-dd].open .nav-btn');
+                            const mobileMenuOpen = topbar.classList.contains('open');
+                            closeMenus();
+                            if (openDropdown) openDropdown.focus();
+                            else if (mobileMenuOpen) document.getElementById('menuToggle').focus();
+                        }
+                    });
+
+                    /* wejście elementów przy przewijaniu (klasa .rv) */
+                    if (!reduced && 'IntersectionObserver' in window) {
+                        const io = new IntersectionObserver(entries => entries.forEach(en => {
+                            if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+                        }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+                        document.querySelectorAll('.rv').forEach(el => io.observe(el));
+                    } else {
+                        document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+                    }
+                })();
     </script>
 
 </body>
