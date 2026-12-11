@@ -50,6 +50,10 @@ permalink: /benchmarks.html
                 <div><b class="notranslate" translate="no">PC #1: Budget 1080p</b><small class="notranslate" translate="no">Ryzen 5 1600AF · RX 570 4GB · 16GB DDR4</small></div>
                 <span class="tag">Raport →</span>
             </a>
+            <a href="{{ '/testy/komputery/pc-2-intel-rx570.html' | relative_url }}" data-type="pc" data-text="pc #2 intel 1080p gaming rig core i5 8500 i5-8500 rx 570 4gb 16gb ddr4">
+                <div><b class="notranslate" translate="no">PC #2: Intel 1080p Gaming Rig</b><small class="notranslate" translate="no">Intel Core i5-8500 · RX 570 4GB · 16GB DDR4</small></div>
+                <span class="tag">Raport →</span>
+            </a>
             {% endif %}
         </div>
     </section>
@@ -78,37 +82,37 @@ permalink: /benchmarks.html
 </div>
 
 <script>
-        (function () {
-            const chips = [...document.querySelectorAll('#chips .chip')];
-            const rows = [...document.querySelectorAll('[data-section] [data-type]')];
-            const sections = [...document.querySelectorAll('[data-section]')];
-            const q = document.getElementById('q');
-            const empty = document.getElementById('empty');
-            let type = 'all';
+            (function () {
+                const chips = [...document.querySelectorAll('#chips .chip')];
+                const rows = [...document.querySelectorAll('[data-section] [data-type]')];
+                const sections = [...document.querySelectorAll('[data-section]')];
+                const q = document.getElementById('q');
+                const empty = document.getElementById('empty');
+                let type = 'all';
 
-            function apply() {
-                const term = q.value.trim().toLowerCase();
-                rows.forEach(r => {
-                    const text = (r.dataset.text || '').toLowerCase();
-                    const ok = (type === 'all' || r.dataset.type === type) && (!term || text.includes(term));
-                    r.hidden = !ok;
-                    r.style.display = ok ? '' : 'none';
-                });
-                sections.forEach(s => {
-                    const hasVisible = [...s.querySelectorAll('[data-type]')].some(r => !r.hidden);
-                    s.hidden = !hasVisible;
-                    s.style.display = hasVisible ? '' : 'none';
-                });
-                empty.classList.toggle('show', rows.every(r => r.hidden));
-            }
+                function apply() {
+                    const term = q.value.trim().toLowerCase();
+                    rows.forEach(r => {
+                        const text = (r.dataset.text || '').toLowerCase();
+                        const ok = (type === 'all' || r.dataset.type === type) && (!term || text.includes(term));
+                        r.hidden = !ok;
+                        r.style.display = ok ? '' : 'none';
+                    });
+                    sections.forEach(s => {
+                        const hasVisible = [...s.querySelectorAll('[data-type]')].some(r => !r.hidden);
+                        s.hidden = !hasVisible;
+                        s.style.display = hasVisible ? '' : 'none';
+                    });
+                    empty.classList.toggle('show', rows.every(r => r.hidden));
+                }
 
-            chips.forEach(ch => ch.addEventListener('click', () => {
-                chips.forEach(c => c.classList.remove('is-active'));
-                ch.classList.add('is-active');
-                type = ch.dataset.type;
-                apply();
-            }));
+                chips.forEach(ch => ch.addEventListener('click', () => {
+                    chips.forEach(c => c.classList.remove('is-active'));
+                    ch.classList.add('is-active');
+                    type = ch.dataset.type;
+                    apply();
+                }));
 
-            q.addEventListener('input', apply);
-        })();
+                q.addEventListener('input', apply);
+            })();
 </script>
