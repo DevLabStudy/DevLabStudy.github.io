@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ DEVLABSTUDY // ENTERPRISE HOMELAB & SYSTEMS HUB
+# DEVLABSTUDY // ENTERPRISE HOMELAB & SYSTEMS HUB
 // Zaawansowana infrastruktura wirtualizacji, sieci hybrydowe i inżynieria systemowa.
 
 [![GitHub Pages Status](https://img.shields.io/badge/status-online-success?style=for-the-badge&logo=github&color=00d2ff)](https://www.devlabstudy.ovh)
@@ -14,17 +14,17 @@
 
 ---
 
-## 🔬 O PROJEKCIE & FILOZOFIA ARCHITEKTURY
+## O PROJEKCIE & FILOZOFIA ARCHITEKTURY
 
 **DevLabStudy** to niezależny, zaawansowany ekosystem technologiczny i domowe laboratorium (Homelab) stworzone z pasji do nowoczesnych sieci, wirtualizacji klasy enterprise, systemów linuksowych oraz optymalizacji sprzętowej. Projekt łączy realne zasoby sprzętowe z nowoczesną chmurą, tworząc elastyczne środowisko testowe i produkcyjne.
 
-* 🌐 **Oficjalny Hub:** [devlabstudy.ovh](https://www.devlabstudy.ovh)
-* 📑 **Rejestr Zmian i Wdrożeń (Blog):** [devlabstudy.ovh/blog](https://www.devlabstudy.ovh/blog)
-* ⚡ **Infrastruktura Sieciowa:** Światłowód 1 Gbps, routing MikroTik, przełączniki zarządzalne 2.5GbE.
+* **Oficjalny Hub:** [devlabstudy.ovh](https://www.devlabstudy.ovh)
+* **Rejestr Zmian i Wdrożeń (Blog):** [devlabstudy.ovh/blog](https://www.devlabstudy.ovh/blog)
+* **Infrastruktura Sieciowa:** Światłowód 1 Gbps, routing MikroTik, przełączniki zarządzalne 2.5GbE.
 
 ---
 
-## 🖥️ ROZDZIELONA INFRASTRUKTURA HOMELABA (HARDWARE & CLUSTER)
+## ROZDZIELONA INFRASTRUKTURA HOMELABA (HARDWARE & CLUSTER)
 
 Infrastruktura oparta jest na wielowęzłowym klastrze wirtualizacji rozlokowanym w szafach RACK (10" oraz 19") oraz stacjach roboczych:
 
@@ -38,7 +38,7 @@ Infrastruktura oparta jest na wielowęzłowym klastrze wirtualizacji rozlokowany
 
 ---
 
-## 🛠️ KOMPLEKSOWY STACK TECHNOLOGICZNY
+## KOMPLEKSOWY STACK TECHNOLOGICZNY
 
 | Kategoria | Technologie & Narzędzia |
 | :--- | :--- |
@@ -51,31 +51,31 @@ Infrastruktura oparta jest na wielowęzłowym klastrze wirtualizacji rozlokowany
 
 ---
 
-## 🌌 ORBIT™ INFRASTRUCTURE STACK
+## ORBIT™ INFRASTRUCTURE STACK
 
-- 🖥️ **Proxmox VE Cluster Management** – Skalowalna wirtualizacja zasobów sprzętowych.
-- 📦 **Dockerized Microservices** – Izolowane środowiska dla aplikacji, monitoringu i testów.
-- 🔄 **Automated Backup & Replication** – Ciągłość działania i bezpieczeństwo danych.
-- 💾 **High-Speed Network Storage** – Szybki dostęp do zasobów przez przełączniki 2.5GbE.
-- 🌐 **Self-Hosted Web Ecosystem** – Własne aplikacje, podstrony i systemy komentarzy.
-- 🤖 **Local AI & Automation Experiments** – Badania nad lokalnymi modelami i automatyzacją.
+- **Proxmox VE Cluster Management** – Skalowalna wirtualizacja zasobów sprzętowych.
+- **Dockerized Microservices** – Izolowane środowiska dla aplikacji, monitoringu i testów.
+- **Automated Backup & Replication** – Ciągłość działania i bezpieczeństwo danych.
+- **High-Speed Network Storage** – Szybki dostęp do zasobów przez przełączniki 2.5GbE.
+- **Self-Hosted Web Ecosystem** – Własne aplikacje, podstrony i systemy komentarzy.
+- **Local AI & Automation Experiments** – Badania nad lokalnymi modelami i automatyzacją.
 
 ---
 
-## 📌 KLUCZOWE PROJEKTY I RAPORTY
+## KLUCZOWE PROJEKTY I RAPORTY
 
-### 🚀 1. Orbit™ Homelab Architecture
+### 1. Orbit™ Homelab Architecture
 Nowoczesna, w pełni kontrolowana infrastruktura samohostowana skupiona na niezawodności, automatyzacji procesów oraz elastyczności klastra Proxmox.
 
-### 💻 2. Hardware Benchmark & PC Lab
+### 2. Hardware Benchmark & PC Lab
 Otwierane cyklicznie raporty analityczne ze składania, optymalizacji i testów wydajnościowych stacji roboczych (np. *Projekt #1: Ryzen 1600AF + RX 570*), wspierane przez żywe arkusze danych Google.
 
-### 🌐 3. DevLabStudy Web Ecosystem
+### 3. DevLabStudy Web Ecosystem
 Własna platforma blogowa oparta na Jekyll, GitHub Pages oraz zoptymalizowanym systemie komponentów w czystym CSS/JS z lokalnym buforem komentarzy.
 
 ---
 
-## 🎯 AKTUALNE CELE STRATEGICZNE (ROADMAP)
+## AKTUALNE CELE STRATEGICZNE (ROADMAP)
 
 - [ ] Rozbudowa klastra Proxmox oraz optymalizacja zasobów węzłów w szafie RACK.
 - [x] Wdrożenie zaawansowanych polityk bezpieczeństwa sieciowego i segmentacji VLAN.
@@ -85,7 +85,7 @@ Własna platforma blogowa oparta na Jekyll, GitHub Pages oraz zoptymalizowanym s
 
 ---
 
-## 📊 GITHUB STATS & METRICS
+## GITHUB STATS & METRICS
 
 <div align="center">
 
