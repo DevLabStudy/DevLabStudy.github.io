@@ -80,26 +80,35 @@ permalink: /benchmarks.html
 <script>
         (function () {
             const chips = [...document.querySelectorAll('#chips .chip')];
-            const rows = [...document.querySelectorAll('[data-type]')];
+            const rows = [...document.querySelectorAll('[data-section] [data-type]')];
             const sections = [...document.querySelectorAll('[data-section]')];
             const q = document.getElementById('q');
             const empty = document.getElementById('empty');
             let type = 'all';
+
             function apply() {
                 const term = q.value.trim().toLowerCase();
                 rows.forEach(r => {
-                    const ok = (type === 'all' || r.dataset.type === type) && (!term || r.dataset.text.includes(term));
+                    const text = (r.dataset.text || '').toLowerCase();
+                    const ok = (type === 'all' || r.dataset.type === type) && (!term || text.includes(term));
                     r.hidden = !ok;
+                    r.style.display = ok ? '' : 'none';
                 });
-                sections.forEach(s => s.hidden = ![...s.querySelectorAll('[data-type]')].some(r => !r.hidden));
+                sections.forEach(s => {
+                    const hasVisible = [...s.querySelectorAll('[data-type]')].some(r => !r.hidden);
+                    s.hidden = !hasVisible;
+                    s.style.display = hasVisible ? '' : 'none';
+                });
                 empty.classList.toggle('show', rows.every(r => r.hidden));
             }
+
             chips.forEach(ch => ch.addEventListener('click', () => {
                 chips.forEach(c => c.classList.remove('is-active'));
                 ch.classList.add('is-active');
                 type = ch.dataset.type;
                 apply();
             }));
+
             q.addEventListener('input', apply);
         })();
 </script>
