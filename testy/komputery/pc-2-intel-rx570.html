@@ -68,67 +68,93 @@ description: "Kompleksowa analiza zestawu opartego na Intel Core i5-8500 i Radeo
         padding: 20px;
     }
 
-    /* TABELA SPECYFIKACJI */
+    /* TABELA SPECYFIKACJI - PANCERNA */
     .custom-table-wrapper {
+        display: block !important;
+        width: 100% !important;
         background: rgba(10, 15, 25, 0.95) !important;
         border: 1px solid rgba(255, 153, 0, 0.3) !important;
-        border-radius: 12px;
-        overflow-x: auto;
+        border-radius: 12px !important;
+        overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
-        margin-bottom: 30px;
+        margin: 0 0 30px 0 !important;
+        padding: 0 !important;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        box-sizing: border-box !important;
     }
 
-    .custom-table {
-        width: 100%;
-        min-width: 520px;
-        border-collapse: collapse;
-        margin: 0 !important;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.88rem;
-        text-align: left;
-        table-layout: fixed;
-    }
-
-        .custom-table th,
-        .custom-table td {
-            padding: 14px 18px;
-            border: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            vertical-align: middle;
-            line-height: 1.5;
-            word-wrap: break-word;
+        .custom-table-wrapper table.custom-table {
+            display: table !important;
+            width: 100% !important;
+            min-width: 480px !important;
+            border-collapse: collapse !important;
+            border-spacing: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            background: transparent !important;
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.88rem !important;
+            text-align: left !important;
+            table-layout: fixed !important;
         }
 
-        .custom-table th {
-            background: rgba(255, 153, 0, 0.12) !important;
-            color: #ff9900 !important;
-            border-bottom: 1px solid rgba(255, 153, 0, 0.3);
-            text-transform: uppercase;
-            font-size: 0.78rem;
-            letter-spacing: 0.5px;
-        }
-
-            .custom-table th:first-child,
-            .custom-table td:first-child {
-                width: 34%;
-                color: #94a3b8 !important;
-                font-weight: 600;
+            .custom-table-wrapper table.custom-table thead {
+                display: table-header-group !important;
             }
 
-            .custom-table th:last-child,
-            .custom-table td:last-child {
-                width: 66%;
-                color: #f1f5f9 !important;
+            .custom-table-wrapper table.custom-table tbody {
+                display: table-row-group !important;
             }
 
-        .custom-table tbody tr:last-child td {
-            border-bottom: none;
-        }
+            .custom-table-wrapper table.custom-table tr {
+                display: table-row !important;
+                background: transparent !important;
+                border: none !important;
+            }
 
-        .custom-table tr:hover td {
-            background: rgba(255, 153, 0, 0.04);
-        }
+            .custom-table-wrapper table.custom-table th,
+            .custom-table-wrapper table.custom-table td {
+                display: table-cell !important;
+                padding: 14px 18px !important;
+                border: none !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+                vertical-align: middle !important;
+                line-height: 1.5 !important;
+                word-wrap: break-word !important;
+                overflow-wrap: break-word !important;
+                box-sizing: border-box !important;
+            }
+
+            .custom-table-wrapper table.custom-table th {
+                background: rgba(255, 153, 0, 0.12) !important;
+                color: #ff9900 !important;
+                border-bottom: 1px solid rgba(255, 153, 0, 0.3) !important;
+                text-transform: uppercase !important;
+                font-size: 0.78rem !important;
+                letter-spacing: 0.5px !important;
+            }
+
+                .custom-table-wrapper table.custom-table th:first-child,
+                .custom-table-wrapper table.custom-table td:first-child {
+                    width: 35% !important;
+                    color: #94a3b8 !important;
+                    font-weight: 600 !important;
+                }
+
+                .custom-table-wrapper table.custom-table th:last-child,
+                .custom-table-wrapper table.custom-table td:last-child {
+                    width: 65% !important;
+                    color: #f1f5f9 !important;
+                }
+
+            .custom-table-wrapper table.custom-table tbody tr:last-child td {
+                border-bottom: none !important;
+            }
+
+            .custom-table-wrapper table.custom-table tbody tr:hover td {
+                background: rgba(255, 153, 0, 0.05) !important;
+            }
 
     /* BANNER GOOGLE SHEETS */
     .sheet-integration-box {
@@ -164,7 +190,7 @@ description: "Kompleksowa analiza zestawu opartego na Intel Core i5-8500 i Radeo
 </style>
 
 <!-- 1. GALERIA ZDJĘĆ ZESTAWU -->
-<div class="report-section-title">// GALERIA & MONTAŻ PC</div>
+<div class="report-section-title">// GALERIA &amp; MONTAŻ PC</div>
 <div class="pc-gallery-grid">
     <div class="gallery-item">
         <img src="/assets/images/otwarty.jpeg" alt="Projekt #2 Wnętrze obudowy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>[ BRAK ZDJĘCIA: otwarty.jpeg ]</div>';">
@@ -213,7 +239,7 @@ description: "Kompleksowa analiza zestawu opartego na Intel Core i5-8500 i Radeo
 <div class="sheet-integration-box">
     <div>
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; color: #fff; font-weight: 800; margin-bottom: 6px;">
-            Pełne Wyniki Testów & Logi Pomiary
+            Pełne Wyniki Testów &amp; Logi Pomiary
         </div>
         <div style="color: #94a3b8; font-size: 0.88rem; max-width: 600px; line-height: 1.6;">
             Wszystkie klatki na sekundę (FPS m.in. Borderlands 3, Fortnite, Rocket League, Batman: Arkham Knight), temperatury pod obciążeniem OCCT/FurMark oraz testy dysków CrystalDiskMark znajdują się w arkuszu.
