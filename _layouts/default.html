@@ -81,7 +81,7 @@
 
     <script>
                 (function () {
-                    var t = localStorage.getItem('devlab_theme') || 'light';
+                    var t = localStorage.getItem('devlab_theme') || '{% if page.url == '/' %}dark{% else %}light{% endif %}';
                     if (['light', 'dark', 'contrast'].indexOf(t) === -1) t = 'light';
                     document.documentElement.setAttribute('data-theme', t);
                 })();
@@ -1258,7 +1258,7 @@
         }
     </style>
 </head>
-<body>
+<body class="{% if page.url == '/' %}home-page{% endif %}">
 
     <header class="topbar" id="topbar">
         <div class="topbar-inner">
@@ -1274,12 +1274,12 @@
                 <a href="{{ '/homelab.html' | relative_url }}" {% if page.url contains 'homelab' %}aria-current="page" {% endif %}>Homelab</a>
                 <a href="{{ '/linux.html' | relative_url }}" {% if page.url contains 'linux' %}aria-current="page" {% endif %}>Linux</a>
                 <a href="{{ '/narzedzia.html' | relative_url }}" {% if page.url contains 'narzedzia' %}aria-current="page" {% endif %}>Narzędzia</a>
-
                 <div class="nav-group" data-dd>
                     <button class="nav-btn" type="button" aria-expanded="false" aria-controls="projects-menu">Projekty ▾</button>
                     <div class="nav-menu" id="projects-menu">
                         <a href="{{ '/pulse.html' | relative_url }}">Pulse Lang<small>Reguły plików w Rust</small></a>
-                        <a href="{{ '/dinstall.html' | relative_url }}">dinstall<small>Wdrożenia Debian i PVE</small></a>
+                        <a href="https://devlabos.devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">DevLabOS<small>Debian 12 · XFCE Dark</small></a>
+                        <a href="https://dinstall.devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">dinstall<small>GTK GUI i tryb CLI</small></a>
                         <a href="{{ '/orbit.html' | relative_url }}">Orbit<small>Panel i benchmarki</small></a>
                         <a href="{{ '/narzedzia.html' | relative_url }}">NetTools<small>Kalkulatory IP i VLAN</small></a>
                         <a href="{{ '/apps.html' | relative_url }}">Aplikacje<small>Wszystkie narzędzia</small></a>
@@ -1357,7 +1357,8 @@
                     <ul>
                         <li><a href="{{ '/pulse.html' | relative_url }}">Pulse Lang</a></li>
                         <li><a href="{{ '/diskscript.html' | relative_url }}">DiskScript</a></li>
-                        <li><a href="{{ '/dinstall.html' | relative_url }}">dinstall</a></li>
+                        <li><a href="https://devlabos.devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">DevLabOS ↗</a></li>
+                        <li><a href="https://dinstall.devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">dinstall ↗</a></li>
                         <li><a href="{{ '/orbit.html' | relative_url }}">Orbit</a></li>
                         <li><a href="{{ '/narzedzia.html' | relative_url }}">Narzędzia sieciowe</a></li>
                         <li><a href="{{ '/apps.html' | relative_url }}">Wszystkie aplikacje</a></li>
