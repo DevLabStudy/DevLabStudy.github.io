@@ -5,6 +5,7 @@ description: "Porzuć skomplikowane przekierowywanie portów i tradycyjne VPN-y.
 date: 2026-11-01
 category: "VPN"
 tags: [homelab, twingate, vpn, zero-trust, zdalny-dostep]
+audio: /nagrania_glosowe/poradniki/2026-11-01-bezpieczny-dostep-twingate/audio/lektor.mp3
 pdf_url: "/assets/downloads/pdfs/twingate.pdf"
 ---
 

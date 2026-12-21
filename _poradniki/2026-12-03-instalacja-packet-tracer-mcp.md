@@ -5,6 +5,7 @@ description: "Zautomatyzuj konfigurację routerów, switchy, VLAN-ów i routingu
 date: 2026-12-03
 category: "Sieci"
 tags: [ai, automatyzacja, cisco, github-copilot, mcp, packet-tracer, windows-11]
+audio: /nagrania_glosowe/poradniki/2026-12-03-instalacja-packet-tracer-mcp/audio/lektor.mp3
 pdf_url: "/assets/downloads/pdfs/packet-tracer-mcp.pdf"
 ---
 

@@ -5,6 +5,7 @@ description: "Kompleksowy poradnik krok po kroku: instalacja vsftpd, konfiguracj
 date: 2026-11-17
 category: "LINUX"
 tags: [chroot, debian, ftp, inf02, linux, sieci, vsftpd, windows-11]
+audio: /nagrania_glosowe/poradniki/2026-11-17-poradnik-vsftpd-debian-windows-11/audio/lektor.mp3
 pdf_url: "/assets/downloads/pdfs/2026-11-17_Poradnik_vsftpd_Debian_Windows_11.pdf"
 ---
 

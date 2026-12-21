@@ -5,6 +5,7 @@ description: "Przejmij pełną kontrolę nad domowym budżetem. Postaw lekki i s
 date: 2026-12-05
 category: "Finanse i Homelab"
 tags: [actual-budget, docker, finanse, homelab, lxc, proxmox, self-hosted]
+audio: /nagrania_glosowe/poradniki/2026-12-05-jak-zainstalowac-actual-budget-proxmox-lxc/audio/lektor.mp3
 pdf_url: "/assets/downloads/pdfs/actual-budget.pdf"
 ---
 

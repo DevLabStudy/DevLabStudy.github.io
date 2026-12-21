@@ -5,6 +5,7 @@ description: "Praktyczny poradnik krok po kroku: konfiguracja interfejsu routera
 date: 2026-11-19
 category: "CISCO"
 tags: [cisco, cisco-ios, dhcp, inf02, packet-tracer, sieci]
+audio: /nagrania_glosowe/poradniki/2026-11-19_Poradnik_DHCP_Cisco_IOS/audio/lektor.mp3
 pdf_url: "/assets/downloads/pdfs/2026-11-19_Poradnik_DHCP_Cisco_IOS.pdf"
 ---
 

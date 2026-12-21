@@ -5,6 +5,7 @@ description: "Praktyczna ściągawka i instrukcja obsługi wiersza poleceń (CLI
 date: 2026-11-16
 category: "LINUX"
 tags: [apt, bash, cli, dnf, inf02, linux, pacman, systemd, terminal, uprawnienia, zsh, zypper]
+audio: /nagrania_glosowe/poradniki/2026-11-16-podstawowe-komendy-linuxa/audio/lektor.mp3
 pdf_url: "/assets/downloads/pdfs/linux-komendy.pdf"
 ---
 

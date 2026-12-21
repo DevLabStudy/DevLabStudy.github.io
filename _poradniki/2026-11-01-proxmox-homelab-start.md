@@ -5,6 +5,7 @@ description: "Kompletny przewodnik po domowej wirtualizacji. Daj drugie życie s
 date: 2026-11-01
 category: "PROXMOX"
 tags: [homelab, linux, lxc, proxmox, proxmox-ve, terminal, virtualizacja]
+audio: /nagrania_glosowe/poradniki/2026-11-01-proxmox-homelab-start/audio/lektor.mp3
 pdf_url: "/assets/downloads/pdfs/proxmox-homelab-guide.pdf"
 ---
 

@@ -4,6 +4,7 @@ title: Benchmark routerów
 permalink: /benchmark-routerow.html
 description: "Porównanie routerów Wi-Fi i urządzeń sieciowych w testach zasięgu, przepustowości i poboru energii."
 tags: [benchmark, homelab, routery, sieci, wifi]
+audio: /nagrania_glosowe/benchmark_routerow/audio/lektor.mp3
 ---
 
 <div class="page">
@@ -38,4 +39,6 @@ tags: [benchmark, homelab, routery, sieci, wifi]
             </tbody>
         </table>
     </div>
+
+    {% include guide-audio.html %}
 </div>
