@@ -4,7 +4,7 @@ title: "Jak szybko skonfigurować serwer DHCP na routerze Cisco IOS w Packet Tra
 description: "Praktyczny poradnik krok po kroku: konfiguracja interfejsu routera, utworzenie puli DHCP (test2) dla sieci 10.0.0.0/24 oraz weryfikacja pobrania adresu IP na PC1 w Cisco Packet Tracer."
 date: 2026-11-19
 category: "CISCO"
-tags: [cisco, cisco-ios, dhcp, packet-tracer, sieci, inf02]
+tags: [cisco, cisco-ios, dhcp, inf02, packet-tracer, sieci]
 pdf_url: "/assets/downloads/pdfs/2026-11-19_Poradnik_DHCP_Cisco_IOS.pdf"
 ---
 

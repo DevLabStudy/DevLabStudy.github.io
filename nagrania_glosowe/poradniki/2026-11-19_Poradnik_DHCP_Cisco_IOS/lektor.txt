@@ -1,0 +1,11 @@
+W tym poradniku konfigurujemy serwer de ha ce pe na routerze Cisco I O S i sprawdzamy, czy komputer pobiera ustawienia sieciowe automatycznie.
+
+W laboratorium komputer pe ce jeden łączy się przez dwa przełączniki z routerem. Router będzie bramą domyślną oraz serwerem de ha ce pe. Używamy podsieci dziesięć kropka zero kropka zero kropka zero z maską dwieście pięćdziesiąt pięć kropka dwieście pięćdziesiąt pięć kropka dwieście pięćdziesiąt pięć kropka zero.
+
+Adres routera ustawiamy na dziesięć kropka zero kropka zero kropka jeden. Następnie włączamy interfejs. Ten adres wykluczamy z puli, aby nie został przydzielony innemu urządzeniu.
+
+Tworzymy pulę o nazwie test dwa. Wskazujemy dla niej sieć i maskę, adres bramy oraz adres serwera de en es. W tym przykładzie bramą i serwerem de en es jest router pod adresem dziesięć kropka zero kropka zero kropka jeden.
+
+Na pe ce jeden otwieramy ustawienia karty sieciowej i wybieramy automatyczne pobieranie konfiguracji. Klient powinien otrzymać adres dziesięć kropka zero kropka zero kropka dwa, właściwą maskę, bramę oraz serwer de en es.
+
+Na koniec sprawdzamy pulę i aktywne dzierżawy w konsoli routera. Poprawne działanie wymaga aktywnego interfejsu, właściwej konfiguracji puli oraz klienta ustawionego na pobieranie adresu automatycznie.

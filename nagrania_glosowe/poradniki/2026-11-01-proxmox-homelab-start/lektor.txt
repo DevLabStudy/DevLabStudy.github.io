@@ -1,0 +1,11 @@
+W tym poradniku zamieniamy starszy komputer w domowy serwer z Proxmox VE i uruchamiamy pierwszy kontener.
+
+Do podstawowego homelabu nie potrzeba drogiego serwera rackowego. Starszy terminal lub laptop z obsługą wirtualizacji może wystarczyć. Przed instalacją sprawdzamy, czy procesor obsługuje Intel V T x albo A M D V. Przygotowujemy nośnik instalacyjny z oficjalnego obrazu Proxmox.
+
+Instalator uruchamiamy z pendrive'a. Wybieramy dysk, ustawiamy hasło administratora, adres sieciowy oraz nazwę hosta. Po zakończeniu instalacji otwieramy panel administracyjny w przeglądarce i sprawdzamy stan serwera.
+
+Proxmox pozwala tworzyć maszyny wirtualne oraz lekkie kontenery L X C. Kontener może uruchomić usługę przy mniejszym narzucie zasobów niż pełna maszyna wirtualna. W panelu wybieramy szablon systemu, określamy procesor, pamięć i dysk, a następnie konfigurujemy sieć.
+
+Po utworzeniu kontenera uruchamiamy go i logujemy się do jego konsoli. Aktualizujemy system, instalujemy potrzebną aplikację i sprawdzamy, czy usługa działa. Zasoby warto dobrać do możliwości sprzętu i pozostawić zapas dla hosta.
+
+Przed wprowadzaniem zmian wykonujemy kopie zapasowe. Dzięki temu starszy komputer może stać się użyteczną platformą do nauki wirtualizacji i uruchamiania własnych usług.

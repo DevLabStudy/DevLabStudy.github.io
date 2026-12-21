@@ -1,0 +1,11 @@
+W tym poradniku instalujemy Actual Budget na własnym serwerze w kontenerze L X C na Proxmoxie. Aplikacja pozwala prowadzić budżet bez korzystania z usługi chmurowej.
+
+Tworzymy kontener z Debianem dwanaście. Ustawiamy nazwę, hasło administratora, zasoby oraz adres sieciowy. W ustawieniach kontenera włączamy funkcję Nesting, która jest wymagana do uruchomienia Dockera.
+
+Po uruchomieniu kontenera sprawdzamy połączenie z bramą i dostęp do rozwiązywania nazw. Następnie aktualizujemy system i instalujemy Docker Engine wraz z wtyczką Docker Compose.
+
+Tworzymy katalog aplikacji oraz konfigurację usługi. Kontener Actual Budget udostępnia interfejs na porcie pięć tysięcy sześć. Dane aplikacji przechowujemy w osobnym katalogu, który można objąć kopią zapasową. Po uruchomieniu sprawdzamy status usługi i otwieramy ją w przeglądarce.
+
+W przypadku dostępu z innego komputera przeglądarka może wymagać szyfrowanego połączenia HTTPS ze względu na funkcje bezpieczeństwa. Można przygotować lokalny certyfikat i skonfigurować lokalne proxy TLS. Certyfikat należy bezpiecznie przechowywać i udostępniać zaufanym urządzeniom.
+
+Po pierwszym uruchomieniu ustawiamy hasło serwera i tworzymy plik budżetu. Regularnie aktualizujemy aplikację, wykonujemy migawki kontenera i kopiujemy katalog danych na inne urządzenie.

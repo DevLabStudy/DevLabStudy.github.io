@@ -1,0 +1,11 @@
+W tym poradniku konfigurujemy bezpieczny, zdalny dostęp do domowej sieci za pomocą Twingate.
+
+Tradycyjna sieć VPN może zapewniać dostęp do całej podsieci. Twingate pozwala ograniczyć dostęp do konkretnych zasobów, na przykład serwera Proxmox, panelu Pi-hole albo domowego serwera plików. Nie wymaga publicznego adresu IP ani przekierowywania portów na routerze, dlatego może działać także za podwójnym NAT-em.
+
+System składa się z usługi zarządzającej w chmurze oraz łącznika uruchomionego w sieci domowej. Łącznik sam nawiązuje szyfrowane połączenie wychodzące. Dzięki temu nie trzeba otwierać portów przychodzących w routerze.
+
+Najpierw zakładamy konto Twingate i tworzymy sieć oraz zdalną sieć, która opisuje nasze domowe środowisko. Następnie generujemy dane autoryzacyjne dla łącznika. Możemy uruchomić oficjalny kontener Docker albo skorzystać z oficjalnego pakietu dla Linuksa, na przykład w systemie Debian lub kontenerze Proxmox.
+
+W panelu dodajemy zasoby, do których chcemy uzyskać dostęp, i przypisujemy je odpowiednim użytkownikom lub grupom. Warto udostępniać tylko te usługi, które są potrzebne.
+
+Na laptopie, tablecie lub telefonie instalujemy oficjalną aplikację Twingate i logujemy się do utworzonej sieci. Po włączeniu połączenia możemy korzystać z dozwolonych usług pod ich lokalnymi adresami. Dostęp pozostaje ograniczony do przypisanych zasobów, zamiast otwierać całą sieć.

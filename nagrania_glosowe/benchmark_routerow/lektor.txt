@@ -1,0 +1,7 @@
+W tym materiale porównujemy routery i urządzenia sieciowe używane w domowym laboratorium.
+
+Zestawienie obejmuje Cudy W R trzy tysiące, TP-Link Archer A X dwadzieścia, dwie wersje TP-Link Archer C sześć, router LTE TP-Link M R sześćset czterdzieści, MikroTik R B dziewięćset pięćdziesiąt jeden G, oraz MikroTik hek-sa ac lite.
+
+Dla każdego urządzenia sprawdzamy standard Wi-Fi, liczbę portów lokalnej sieci i portu internetowego oraz zgodność z OpenWRT. Mierzymy prędkość pobierania i wysyłania w pobliżu routera oraz za ścianą. Notujemy także pobór energii i praktyczne uwagi po testach.
+
+Wyniki pozostają do uzupełnienia po wykonaniu pomiarów i przejrzeniu zrzutów ekranu. Do czasu wprowadzenia danych nie należy traktować pustych pól jako wyników testowych. Porównanie ma pokazać nie tylko maksymalną prędkość, lecz także zasięg, zużycie energii i przydatność każdego modelu w homelabie.

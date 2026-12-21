@@ -1,0 +1,1 @@
+vsftpd, debian, linux, ftp, serwer ftp, windows 11, chroot, konfiguracja sieci, inf02

@@ -1,0 +1,1 @@
+linux, terminal, bash, cli, polecenia linux, uprawnienia plików, systemd, apt, dnf, pacman, zypper, inf02

@@ -1,0 +1,13 @@
+W tym odcinku poznajemy podstawowe polecenia terminala Linux. Przydadzą się podczas pracy na komputerze, serwerze i w kontenerze.
+
+Do sprawdzenia bieżącego katalogu służy polecenie pe wu de. Listę plików wyświetlimy poleceniem el es, a katalog zmienimy poleceniem ce de. Katalog utworzymy poleceniem make dir. Pliki można kopiować i przenosić poleceniami ce pe oraz em ve.
+
+Uprawnienia plików zmieniamy poleceniem ce ha mod, a właściciela poleceniem ce ha ołn. Uprawnienia administratora uzyskujemy przez dodanie na początku polecenia słowa sudo. Komendy zmieniające uprawnienia i usuwające pliki należy wykonywać ostrożnie, po sprawdzeniu ścieżki i skutków.
+
+Pakiety instalujemy odpowiednim menedżerem. Debian i Ubuntu korzystają z apt. Fedora używa de en ef, Arch Linuks korzysta z pacman, a openSUSE z zypper. Przed instalacją warto odświeżyć listę dostępnych pakietów.
+
+Stan procesora, pamięci i procesów sprawdzimy programami top albo htop. Polecenie pe es aux pokazuje procesy, a free przedstawia wykorzystanie pamięci. Miejsce na dyskach sprawdzimy przez de ef, a urządzenia blokowe przez el es blok.
+
+Usługami systemowymi zarządza system de. Polecenie system control status sprawdza stan usługi, restart ją uruchamia ponownie, a enable może włączyć jej start razem z systemem. Dzienniki odczytujemy poleceniem journal control.
+
+Do diagnostyki sieci służą między innymi polecenia ip, es es, ping i curl. Polecenie ip pokazuje adresy oraz trasę domyślną, es es listę portów nasłuchujących, a ping sprawdza łączność z wybranym hostem. Do zdalnego logowania używamy bezpiecznego protokołu es es ha.

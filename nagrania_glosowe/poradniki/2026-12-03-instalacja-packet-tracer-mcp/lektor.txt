@@ -1,0 +1,13 @@
+W tym poradniku łączymy Cisco Packet Tracer z GitHub Copilot za pomocą lokalnego serwera em ce pe.
+
+Do działania potrzebujemy Windowsa dziesięć lub jedenaście, programu Cisco Packet Tracer, aplikacji GitHub Copilot obsługującej lokalne serwery em ce pe oraz oficjalnej dystrybucji Pythona trzy kropka dwanaście.
+
+Najpierw pobieramy rozszerzenie em ce pe Control Center z sekcji wydań projektu i kopiujemy plik wtyczki do katalogu extensions programu Packet Tracer. Po ponownym uruchomieniu programu zezwalamy na aktywację modułu skryptowego. W menu Extensions powinien pojawić się em ce pe Builder.
+
+Następnie instalujemy pakiet serwera em ce pe przy użyciu Pythona. Ten sposób uruchomienia omija problem blokowania niepodpisanego programu przez funkcję Smart App Control w Windowsie. Nie wyłączamy zabezpieczeń systemu.
+
+Uruchamiamy serwer raz, aby utworzył lokalny token dostępu, a następnie zatrzymujemy go. W aplikacji GitHub Copilot dodajemy lokalny serwer transportu standardowego wejścia i wyjścia. Wskazujemy interpreter Pythona oraz moduł packet tracer em ce pe server.
+
+Na koniec otwieramy panel em ce pe Builder w Packet Tracerze i sprawdzamy stan mostka, plików oraz tokenu. W Copilocie ponawiamy połączenie z serwerem i uruchamiamy nową sesję.
+
+Przy pracy z agentem należy ograniczyć jego działania do dostępnych narzędzi em ce pe i wcześniej sprawdzić urządzenia oraz nazwy portów dostępne w symulatorze.

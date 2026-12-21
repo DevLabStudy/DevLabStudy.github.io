@@ -1,0 +1,11 @@
+W tym poradniku konfigurujemy serwer FTP na Debianie i łączymy się z nim z komputera z Windows jedenaście.
+
+Najpierw aktualizujemy listę pakietów i instalujemy serwer es ef tee pee de. Po instalacji sprawdzamy, czy jego usługa działa. Następnie otwieramy plik konfiguracyjny i zezwalamy lokalnym użytkownikom na logowanie oraz zapis. Włączamy też ograniczenie użytkownika do jego katalogu domowego.
+
+Tworzymy osobne konto użytkownika dla połączeń FTP i ustawiamy mu silne hasło. W laboratorium przypisujemy maszynie wirtualnej stały adres z podsieci testowej. Sprawdzamy adres interfejsu i upewniamy się, że komputer z Windowsem znajduje się w tej samej sieci.
+
+Aby spełnić wymagania serwera es ef tee pee de dotyczące katalogu domowego, odbieramy mu prawo zapisu. Następnie tworzymy podkatalog na pliki i przypisujemy go nowemu użytkownikowi. Restartujemy usługę, aby zastosować zmiany.
+
+Na komputerze z Windowsem otwieramy Eksplorator plików i wpisujemy adres serwera w formacie ef tee pee. Logujemy się utworzonym kontem.
+
+Ważne: zwykły FTP nie szyfruje haseł ani przesyłanych plików. Tej konfiguracji należy używać tylko w zaufanej, odizolowanej sieci testowej. Do przesyłania danych przez niezaufaną sieć należy wybrać es ef tee pee albo ef tee pee es.

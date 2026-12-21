@@ -4,7 +4,7 @@ title: "Jak postawić Proxmox VE na starym sprzęcie i skonfigurować pierwszy k
 description: "Kompletny przewodnik po domowej wirtualizacji. Daj drugie życie starym terminalom i laptopom, budując stabilny homelab od zera."
 date: 2026-11-01
 category: "PROXMOX"
-tags: [proxmox, proxmox-ve, wirtualizacja, lxc, kontenery, homelab, terminal, linux]
+tags: [homelab, linux, lxc, proxmox, proxmox-ve, terminal, virtualizacja]
 pdf_url: "/assets/downloads/pdfs/proxmox-homelab-guide.pdf"
 ---
 
@@ -12,7 +12,7 @@ pdf_url: "/assets/downloads/pdfs/proxmox-homelab-guide.pdf"
 
 ---
 
-## 1. Wstęp do wirtualizacji w Domowym Laboratorium
+## 1. Wstęp do wirtualizacji w domowym laboratorium
 
 Posiadanie własnego serwera w domu nie wymaga zakupu drogich, prądożernych maszyn rackowych. Stary terminal (np. Fujitsu Futro S520) czy leciwy laptop z procesorem wspierającym wirtualizację (Intel VT-x / AMD-V) w zupełności wystarczą, aby uruchomić stabilny hiperwizor.
 

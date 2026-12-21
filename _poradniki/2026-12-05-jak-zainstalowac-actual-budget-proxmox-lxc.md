@@ -4,7 +4,7 @@ title: "Jak zainstalować i skonfigurować Actual Budget na własnym serwerze (P
 description: "Przejmij pełną kontrolę nad domowym budżetem. Postaw lekki i szybki serwer finansowy Actual Budget w kontenerze LXC na Debianie 12 bez chmury i abonamentów."
 date: 2026-12-05
 category: "Finanse i Homelab"
-tags: [actual-budget, finanse, homelab, proxmox, lxc, docker, self-hosted]
+tags: [actual-budget, docker, finanse, homelab, lxc, proxmox, self-hosted]
 pdf_url: "/assets/downloads/pdfs/actual-budget.pdf"
 ---
 

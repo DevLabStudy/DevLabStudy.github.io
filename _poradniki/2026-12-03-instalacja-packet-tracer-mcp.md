@@ -4,11 +4,11 @@ title: "Jak połączyć Cisco Packet Tracer z GitHub Copilot przez serwer MCP?"
 description: "Zautomatyzuj konfigurację routerów, switchy, VLAN-ów i routingu w Cisco Packet Tracer za pomocą AI. Kompletny poradnik instalacji wtyczki MCP Control Center oraz serwera packet-tracer-mcp na Windows 11 z obejściem blokady Smart App Control."
 date: 2026-12-03
 category: "Sieci"
-tags: [cisco, packet-tracer, mcp, github-copilot, ai, automatyzacja, windows-11]
+tags: [ai, automatyzacja, cisco, github-copilot, mcp, packet-tracer, windows-11]
 pdf_url: "/assets/downloads/pdfs/packet-tracer-mcp.pdf"
 ---
 
-# Integracja Cisco Packet Tracer z GitHub Copilot przez serwer MCP (`packet-tracer-mcp`)
+## Integracja Cisco Packet Tracer z GitHub Copilot przez serwer MCP (`packet-tracer-mcp`)
 
 Dokumentacja techniczna obejmująca pobranie i instalację rozszerzenia **MCP Control Center** w programie Cisco Packet Tracer, konfigurację lokalnego serwera MCP w aplikacji GitHub Copilot, obejście blokady bezpieczeństwa systemu Windows 11 (`os error 4551`) oraz gotowe prompty sterujące.
 
