@@ -1,71 +1,159 @@
 ---
 layout: default
-title: dinstall — instalator pakietów i homelabu
-description: "dinstall — narzędzie CLI/TUI do instalacji pakietów (apt, dnf, pacman, zypper) i konfiguracji homelabu."
+title: dinstall — instalator pakietów i środowisk
+description: "dinstall — instalator pakietów z interfejsem graficznym i trybem CLI dla popularnych dystrybucji Linux."
 permalink: /dinstall.html
 ---
 
-<div class="page">
-    <header class="page-head">
-        <p class="eyebrow">CLI / TUI · HOMELAB</p>
-        <h1><span class="notranslate" translate="no">dinstall</span></h1>
-        <p>Narzędzie wiersza poleceń i interfejsu tekstowego do zarządzania pakietami oraz przygotowania środowisk homelabowych.</p>
+<style>
+    .dinstall-page {
+        --accent: #b45309;
+        --accent-ink: #fff;
+    }
+
+    html[data-theme="dark"] .dinstall-page {
+        --accent: #f59e0b;
+        --accent-ink: #1c1917;
+    }
+
+    html[data-theme="contrast"] .dinstall-page {
+        --accent: #facc15;
+        --accent-ink: #000;
+    }
+
+    .dinstall-page .project-hero {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(26px, 5vw, 44px);
+        border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+        border-radius: 18px;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface));
+        box-shadow: var(--shadow);
+    }
+
+    .dinstall-page .project-hero::after {
+        content: ">";
+        position: absolute;
+        right: clamp(20px, 5vw, 60px);
+        top: 50%;
+        color: color-mix(in srgb, var(--accent) 18%, transparent);
+        font: 900 clamp(6rem, 18vw, 12rem) "JetBrains Mono", monospace;
+        line-height: 1;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .dinstall-page .project-hero > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .dinstall-page .project-icon {
+        width: 44px;
+        height: 44px;
+        display: inline-grid;
+        place-items: center;
+        margin-bottom: 18px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font: 700 1.1rem "JetBrains Mono", monospace;
+    }
+
+    .dinstall-page .project-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .dinstall-page .feature-card {
+        border-top: 3px solid var(--accent);
+    }
+
+    .dinstall-page .distro-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+        .dinstall-page .project-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="page dinstall-page">
+    <header class="project-hero">
+        <span class="project-icon" aria-hidden="true">&gt;_</span>
+        <p class="eyebrow">LINUX · GTK · CLI</p>
+        <h1 class="notranslate" translate="no">dinstall</h1>
+        <p class="muted" style="max-width:64ch">Instalator pakietów i gotowych środowisk, który rozpoznaje aktywną dystrybucję Linux i prowadzi od wyboru zestawu do gotowej konfiguracji.</p>
+        <div class="project-actions">
+            <a class="btn primary" href="https://github.com/DevLabStudy/dinstall/releases/latest" target="_blank" rel="noopener noreferrer">Najnowsze wydanie ↗</a>
+            <a class="btn" href="https://github.com/DevLabStudy/dinstall" target="_blank" rel="noopener noreferrer">Repozytorium ↗</a>
+        </div>
     </header>
 
     <section>
-        <h2 class="section-title">O projekcie</h2>
-        <p class="muted" style="margin:0;max-width:72ch">Narzędzie rozpoznaje dystrybucję i menedżer pakietów (<code class="notranslate" translate="no">apt</code>, <code class="notranslate" translate="no">dnf</code>, <code class="notranslate" translate="no">pacman</code>, <code class="notranslate" translate="no">zypper</code>), a następnie wdraża zestawy narzędzi i usług sieciowych. Działa na systemach Linux, kontenerach Proxmox LXC i maszynach testowych.</p>
-    </section>
-
-    <section>
-        <h2 class="section-title">Kluczowe funkcje</h2>
-        <div class="grid-2">
-            <div class="card"><b>Wiele dystrybucji</b><p class="muted" style="margin:6px 0 0;font-size:.92rem">Debian/Ubuntu, Fedora/RHEL, Arch i openSUSE — polecenia dopasowane automatycznie.</p></div>
-            <div class="card"><b>Zestawy (bundles)</b><p class="muted" style="margin:6px 0 0;font-size:.92rem">Gotowe pakiety pod usługi sieciowe, np. Kea DHCP i BIND9, oraz narzędzia diagnostyczne.</p></div>
-            <div class="card"><b>Wyszukiwanie</b><p class="muted" style="margin:6px 0 0;font-size:.92rem">Wyszukiwanie pakietów w repozytoriach aktywnego menedżera.</p></div>
-            <div class="card"><b>Uprawnienia</b><p class="muted" style="margin:6px 0 0;font-size:.92rem">Sprawdzanie praw administratora przed instalacją pakietów systemowych.</p></div>
+        <h2 class="section-title">Jedno narzędzie, kilka rodzin Linuxa</h2>
+        <p class="muted" style="margin:0 0 18px;max-width:72ch"><span class="notranslate" translate="no">dinstall</span> dobiera polecenia do zainstalowanego menedżera pakietów. Interfejs graficzny ułatwia wybór zestawów, a tryb CLI sprawdza się w sesji zdalnej, LXC i środowisku testowym.</p>
+        <div class="distro-list" aria-label="Obsługiwane systemy">
+            <span class="tag">Debian / Ubuntu</span>
+            <span class="tag">Fedora / RHEL</span>
+            <span class="tag">Arch Linux</span>
+            <span class="tag">openSUSE</span>
         </div>
     </section>
 
     <section>
-        <h2 class="section-title">Instalacja</h2>
-        <div style="display:flex;flex-direction:column;gap:18px">
-            <div>
-                <h3>Debian i Ubuntu (.deb)</h3>
-                <p class="muted">Po opublikowaniu wydania pobierz pakiet z GitHub Releases i zainstaluj go przez APT:</p>
-                <div class="code-bar"><span class="muted" style="font-size:.9rem">Pakiet .deb</span><button type="button" class="btn sm copy" data-copy="cmd-deb">Kopiuj</button></div>
-                <pre class="code notranslate" translate="no" id="cmd-deb">curl -fLO https://github.com/DevLabStudy/dinstall/releases/latest/download/dinstall_latest_all.deb
-sudo apt install ./dinstall_latest_all.deb</pre>
-            </div>
-            <div>
-                <h3>Fedora, Arch i openSUSE</h3>
-                <p class="muted">Instalator pobiera źródła i umieszcza polecenie <code>dinstall</code> w <code>~/.local/bin</code>. Przed uruchomieniem przejrzyj skrypt.</p>
-                <div class="code-bar"><span class="muted" style="font-size:.9rem">cURL</span><button type="button" class="btn sm copy" data-copy="cmd-curl">Kopiuj</button></div>
-                <pre class="code notranslate" translate="no" id="cmd-curl">curl -fsSLo install.sh https://raw.githubusercontent.com/DevLabStudy/dinstall/main/install.sh
-less install.sh
-bash install.sh</pre>
-            </div>
-            <div>
-                <h3>Uruchomienie ze źródeł</h3>
-                <div class="code-bar"><span class="muted" style="font-size:.9rem">Git + Python 3.9+</span><button type="button" class="btn sm copy" data-copy="cmd-git">Kopiuj</button></div>
-                <pre class="code notranslate" translate="no" id="cmd-git">git clone https://github.com/DevLabStudy/dinstall.git
+        <h2 class="section-title">Najważniejsze funkcje</h2>
+        <div class="grid-3">
+            <article class="card feature-card">
+                <b>Wykrywanie systemu</b>
+                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Automatyczny wybór APT, DNF, Pacman lub Zypper.</p>
+            </article>
+            <article class="card feature-card">
+                <b>Zestawy narzędzi</b>
+                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Gotowe grupy pakietów dla administracji, sieci i usług homelab.</p>
+            </article>
+            <article class="card feature-card">
+                <b>GTK lub terminal</b>
+                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Ten sam proces instalacji dostępny graficznie i z poziomu CLI.</p>
+            </article>
+            <article class="card feature-card">
+                <b>Wyszukiwanie pakietów</b>
+                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Przegląd repozytoriów zgodny z aktywnym menedżerem.</p>
+            </article>
+            <article class="card feature-card">
+                <b>Kontrola uprawnień</b>
+                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Wyraźne sprawdzanie uprawnień przed zmianami systemowymi.</p>
+            </article>
+            <article class="card feature-card">
+                <b>Homelab i LXC</b>
+                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Przewidywalne przygotowanie maszyn wirtualnych i kontenerów.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="section-title">Instalacja i dokumentacja</h2>
+        <p class="muted" style="margin:0 0 16px">Paczki instalacyjne i instrukcje zawsze pobieraj ze strony najnowszego wydania. Nie używaj przypiętych linków do pojedynczych archiwów — nazwy assetów mogą zmieniać się między wersjami.</p>
+        <div class="project-actions" style="margin-top:0">
+            <a class="btn primary" href="https://github.com/DevLabStudy/dinstall/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz z Releases ↗</a>
+            <a class="btn" href="https://github.com/DevLabStudy/dinstall#readme" target="_blank" rel="noopener noreferrer">README i instalacja ↗</a>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="section-title">Uruchomienie ze źródeł</h2>
+        <div class="code-bar"><span class="muted" style="font-size:.9rem">Git + Python</span><button type="button" class="btn sm copy" data-copy="cmd-dinstall">Kopiuj</button></div>
+        <pre class="code notranslate" translate="no" id="cmd-dinstall">git clone https://github.com/DevLabStudy/dinstall.git
 cd dinstall
 python3 dinstall.py</pre>
-            </div>
-        </div>
-        <p class="muted">Wydania i kod źródłowy są dostępne w publicznym repozytorium: <a href="https://github.com/DevLabStudy/dinstall" target="_blank" rel="noopener noreferrer">github.com/DevLabStudy/dinstall ↗</a>.</p>
     </section>
 
-    <section>
-        <h2 class="section-title">Metadane</h2>
-        <div class="list notranslate" translate="no">
-            <div><span class="muted">Wersja</span><b>0.3.0</b></div>
-            <div><span class="muted">Menedżery</span><b>apt, dnf, pacman, zypper</b></div>
-            <div><span class="muted">Komenda</span><b>dinstall</b></div>
-            <div><span class="muted">Repozytorium</span><a href="https://github.com/DevLabStudy/dinstall" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">GitHub / DevLabStudy ↗</a></div>
-            <div><span class="muted">Kod źródłowy</span><a href="https://github.com/DevLabStudy/dinstall/blob/main/dinstall.py" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">dinstall.py ↗</a></div>
-        </div>
-    </section>
     {% include project-related.html %}
 </div>
 
@@ -75,9 +163,9 @@ python3 dinstall.py</pre>
             const el = document.getElementById(btn.dataset.copy);
             if (!el) return;
             try { await navigator.clipboard.writeText(el.textContent); } catch (_) { }
-            const prev = btn.textContent;
+            const previous = btn.textContent;
             btn.textContent = 'Skopiowano';
-            setTimeout(() => btn.textContent = prev, 1400);
+            setTimeout(() => { btn.textContent = previous; }, 1400);
         });
     });
 </script>

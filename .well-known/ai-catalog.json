@@ -92,6 +92,42 @@
       "language": "pl"
     },
     {
+      "id": "devlabos",
+      "name": "DevLabOS",
+      "description": "Dystrybucja oparta na Debianie 12 z XFCE Dark i instalatorem Calamares.",
+      "url": "https://www.devlabstudy.ovh/devlabos.html",
+      "type": "software",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "homelab-control-center",
+      "name": "Homelab Control Center",
+      "description": "Aplikacja desktopowa Windows x64 v1.1.0 do monitorowania hostów i usług.",
+      "url": "https://www.devlabstudy.ovh/homelab-cc.html",
+      "type": "application",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "homelab-control-center-mobile",
+      "name": "Homelab Control Center Mobile",
+      "description": "Klient Android v0.1.0-alpha dla lokalnego API Homelab Control Center.",
+      "url": "https://www.devlabstudy.ovh/homelab-mobile.html",
+      "type": "application",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "devlab-network-toolkit",
+      "name": "DevLab Network Toolkit",
+      "description": "Aplikacja Android v1.1.0 ze skanerem LAN, traceroute i kalkulatorami CIDR/VLSM.",
+      "url": "https://www.devlabstudy.ovh/phone.html",
+      "type": "application",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
       "id": "network-tools",
       "name": "Narzędzia sieciowe",
       "description": "Kalkulatory podsieci IPv4, VLAN 802.1Q, generator haseł i konwertery tekstowe.",

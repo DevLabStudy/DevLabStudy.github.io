@@ -1,0 +1,56 @@
+---
+layout: default
+title: Homelab Control Center Mobile
+description: "Homelab Control Center Mobile — klient Android do monitorowania hostów i usług homelabu."
+permalink: /homelab-mobile.html
+---
+
+<div class="page">
+    <header class="page-head">
+        <p class="eyebrow notranslate" translate="no">ANDROID · KLIENT MOBILNY</p>
+        <h1 class="notranslate" translate="no">Homelab Control Center Mobile</h1>
+        <p>Mobilny panel do hostów i usług zarządzanych przez Homelab Control Center. Aplikacja łączy się z lokalnym API przez HTTPS i do parowania używa kodu QR.</p>
+    </header>
+
+    <div class="notice warn">
+        <strong>Wersja rozwojowa v0.1.0-alpha.</strong>
+        Funkcje, interfejs i format konfiguracji mogą zmieniać się między wydaniami. Pobieraj APK wyłącznie z oficjalnych GitHub Releases.
+    </div>
+
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+        <div>
+            <p class="eyebrow" style="margin:0 0 4px">AKTUALNA WERSJA</p>
+            <h2 class="notranslate" translate="no" style="margin:0;font-size:1.25rem">v0.1.0-alpha · Android</h2>
+        </div>
+        <a class="btn primary" href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz APK ↗</a>
+    </section>
+
+    <section>
+        <h2 class="section-title">Zakres aplikacji</h2>
+        <div class="grid-3">
+            <article class="card">
+                <b>Podgląd hostów</b>
+                <p class="muted" style="margin:7px 0 0">Lista urządzeń, ich stan i podstawowe informacje przesyłane przez klienta Windows.</p>
+            </article>
+            <article class="card">
+                <b>Usługi homelabu</b>
+                <p class="muted" style="margin:7px 0 0">Mobilny dostęp do statusu usług bez publicznego wystawiania panelu.</p>
+            </article>
+            <article class="card">
+                <b>Bezpieczne parowanie</b>
+                <p class="muted" style="margin:7px 0 0">Lokalne HTTPS, fingerprint certyfikatu oraz konfiguracja po zeskanowaniu QR.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="section-title">Połączenie z wersją desktopową</h2>
+        <p class="muted" style="margin:0 0 16px">Aplikacja mobilna wymaga uruchomionego Homelab Control Center w wersji desktopowej z włączonym lokalnym API. Klucz parujący i adres nie są przesyłane do chmury.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn" href="{{ '/homelab-cc.html' | relative_url }}">Homelab Control Center →</a>
+            <a class="btn" href="https://github.com/DevLabStudy/HomelabControlCenterMobile" target="_blank" rel="noopener noreferrer">Repozytorium mobile ↗</a>
+        </div>
+    </section>
+
+    {% include project-related.html %}
+</div>

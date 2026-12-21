@@ -7,15 +7,18 @@
 - [Homelab](https://www.devlabstudy.ovh/homelab.html): Inwentarz szaf rack 10" i 19", routerów MikroTik, przełączników Cisco Catalyst oraz węzłów Proxmox VE.
 - [Benchmarki](https://www.devlabstudy.ovh/benchmarks.html): Wyniki testów wydajnościowych procesorów, kart graficznych i pamięci masowych.
 - [Poradniki](https://www.devlabstudy.ovh/poradniki.html): Przewodniki z administracji Linux, sieci komputerowych i diagnostyki.
-- [Narzędzia](https://www.devlabstudy.ovh/narzedzia): Kalkulatory i narzędzia diagnostyczne dla administratorów sieci.
+- [Narzędzia](https://www.devlabstudy.ovh/narzedzia.html): Kalkulatory i narzędzia diagnostyczne dla administratorów sieci.
 
 ## Oprogramowanie
 - [Orbit](https://www.devlabstudy.ovh/orbit.html): Panel do zarządzania kontenerami Docker i stackami Compose.
 - [Pulse Lang](https://www.devlabstudy.ovh/pulse.html): Język dziedzinowy (DSL) napisany w Rust do automatyzacji sortowania plików.
 - [ScriptDisk](https://www.devlabstudy.ovh/disk.html): Aplikacja Windows do przeglądania nośników i formatowania dysków.
-- [dinstall](https://www.devlabstudy.ovh/dinstall.html): Narzędzie CLI do instalacji pakietów i zestawów na Debianie, Fedorze, Archu i openSUSE.
+- [dinstall](https://www.devlabstudy.ovh/dinstall.html): Instalator pakietów z interfejsem GTK i trybem CLI dla popularnych dystrybucji Linux.
+- [DevLabOS](https://www.devlabstudy.ovh/devlabos.html): Dystrybucja oparta na Debianie 12, z XFCE Dark i instalatorem Calamares.
+- [Homelab Control Center](https://www.devlabstudy.ovh/homelab-cc.html): Aplikacja Windows x64 v1.1.0 do monitorowania hostów i usług.
+- [Homelab Control Center Mobile](https://www.devlabstudy.ovh/homelab-mobile.html): Wersja Android v0.1.0-alpha korzystająca z lokalnego API.
 - [Aplikacje](https://www.devlabstudy.ovh/apps.html): Pełny katalog projektów i narzędzi.
-- [Aplikacja Android](https://www.devlabstudy.ovh/phone.html): DevLab Network Toolkit z traceroute, skanerem LAN i kalkulatorem CIDR/VLSM.
+- [DevLab Network Toolkit](https://www.devlabstudy.ovh/phone.html): Aplikacja Android v1.1.0 z traceroute, skanerem LAN i kalkulatorem CIDR/VLSM.
 
 ## Publikacje i autor
 - [Blog](https://www.devlabstudy.ovh/blog.html): Artykuły z wdrożeń, konfiguracji i testów sprzętu.

@@ -1,7 +1,7 @@
 [
   {
     "title": "HomeLab i RACK (Proxmox VE, MikroTik, Cisco)",
-    "url": "/homelab",
+    "url": "/homelab.html",
     "type": "STRONA",
     "category": "Infrastruktura",
     "keywords": ["homelab", "proxmox", "pve", "rack", "szafa", "klaster", "mikrotik", "cisco", "vlan", "sieci", "lanberg"],
@@ -9,7 +9,7 @@
   },
   {
     "title": "Sieci VLAN i MikroTik",
-    "url": "/homelab",
+    "url": "/homelab.html",
     "type": "STRONA",
     "category": "Sieci",
     "keywords": ["vlan", "802.1q", "mikrotik", "hex", "routing", "firewall", "dhcp", "goście", "iot", "switch", "przełącznik"],
@@ -17,7 +17,7 @@
   },
   {
     "title": "Poradniki i dokumentacja PDF",
-    "url": "/poradniki",
+    "url": "/poradniki.html",
     "type": "PORADNIK",
     "category": "Linux",
     "keywords": ["poradnik", "pdf", "instrukcja", "ftp", "vsftpd", "debian", "windows", "serwer", "pobierz"],
@@ -33,7 +33,7 @@
   },
   {
     "title": "Pulse Lang: język dziedzinowy w Rust",
-    "url": "/pulse",
+    "url": "/pulse.html",
     "type": "PROJEKT",
     "category": "Rust DSL",
     "keywords": ["pulse", "lang", "dsl", "rust", "język", "jezyk", "domain"],
@@ -41,23 +41,47 @@
   },
   {
     "title": "dinstall: CLI do instalacji Debian i Proxmox VE",
-    "url": "/dinstall",
+    "url": "/dinstall.html",
     "type": "PROJEKT",
     "category": "Debian i PVE",
     "keywords": ["dinstall", "installer", "instalator", "debian", "proxmox", "pve", "cli", "pakiety", "wdrożenie"],
     "desc": "Narzędzie do powtarzalnych instalacji i konfiguracji na Debianie oraz węzłach Proxmox VE."
   },
   {
-    "title": "ScriptCraft CLI",
-    "url": "/script",
-    "type": "PROJEKT",
-    "category": "Automatyzacja",
-    "keywords": ["scriptcraft", "cli", "skrypt", "skrypty", "bash", "rust", "automatyzacja"],
-    "desc": "Zestaw narzędzi i skryptów wiersza poleceń do automatyzacji w Rust i Bashu."
+    "title": "DevLabOS: Debian 12 z XFCE Dark",
+    "url": "/devlabos.html",
+    "type": "SYSTEM",
+    "category": "Linux",
+    "keywords": ["devlabos", "linux", "debian", "xfce", "iso", "calamares"],
+    "desc": "Autorska dystrybucja Linux oparta na Debianie 12 z gotowym pulpitem i narzędziami homelab."
+  },
+  {
+    "title": "Homelab Control Center dla Windows",
+    "url": "/homelab-cc.html",
+    "type": "APLIKACJA",
+    "category": "Windows",
+    "keywords": ["homelab", "control", "center", "windows", "wpf", "monitoring", "ssh"],
+    "desc": "Aplikacja Windows x64 v1.1.0 do monitorowania hostów, usług i diagnostyki sieci."
+  },
+  {
+    "title": "Homelab Control Center Mobile",
+    "url": "/homelab-mobile.html",
+    "type": "APLIKACJA",
+    "category": "Android",
+    "keywords": ["homelab", "control", "center", "mobile", "android", "api", "qr"],
+    "desc": "Mobilny klient Android v0.1.0-alpha dla lokalnego API Homelab Control Center."
+  },
+  {
+    "title": "DevLab Network Toolkit dla Androida",
+    "url": "/phone.html",
+    "type": "APLIKACJA",
+    "category": "Sieci",
+    "keywords": ["network", "toolkit", "android", "lan", "traceroute", "udp", "cidr", "vlsm"],
+    "desc": "Aplikacja Android v1.1.0 do diagnostyki sieci i obliczeń podsieci."
   },
   {
     "title": "Testy i benchmarki sprzętu",
-    "url": "/benchmarks",
+    "url": "/benchmarks.html",
     "type": "STRONA",
     "category": "Sprzęt",
     "keywords": ["benchmark", "benchmarki", "testy", "wydajność", "test", "pomiary", "procesor", "karta graficzna", "gpu", "cpu", "dysk"],
@@ -65,7 +89,7 @@
   },
   {
     "title": "Linux i administracja serwerami",
-    "url": "/linux",
+    "url": "/linux.html",
     "type": "STRONA",
     "category": "SysAdmin",
     "keywords": ["linux", "debian", "serwer", "administracja", "sysadmin", "usługi", "systemd", "terminal", "powłoka", "bash"],
@@ -73,7 +97,7 @@
   },
   {
     "title": "Dyski i pamięć masowa (NAS, FygoOS)",
-    "url": "/disk",
+    "url": "/disk.html",
     "type": "STRONA",
     "category": "Storage",
     "keywords": ["dysk", "dyski", "nas", "fygoos", "fygo", "storage", "partycje", "kopie zapasowe", "backup", "zfs", "raid"],
@@ -81,7 +105,7 @@
   },
   {
     "title": "Orbit: panel zarządzania i monitoringu",
-    "url": "/orbit",
+    "url": "/orbit.html",
     "type": "PROJEKT",
     "category": "Aplikacja",
     "keywords": ["orbit", "panel", "dashboard", "monitoring", "aplikacja", "android", "pc"],
@@ -89,7 +113,7 @@
   },
   {
     "title": "WebCraft Studio: strony WWW",
-    "url": "/webcraft",
+    "url": "/uslugi.html",
     "type": "USŁUGA",
     "category": "Web",
     "keywords": ["webcraft", "strony", "www", "web", "strona", "wizytówka", "portfolio", "saas", "abonament"],
@@ -97,7 +121,7 @@
   },
   {
     "title": "O autorze: Tobiasz Kajzer",
-    "url": "/tobiasz/",
+    "url": "/tobiasz.html",
     "type": "INFO",
     "category": "Profil",
     "keywords": ["tobiasz", "kajzer", "autor", "o mnie", "kim jestem", "media kit", "kontakt"],
@@ -105,7 +129,7 @@
   },
   {
     "title": "Partnerzy i współpraca",
-    "url": "/sponsors",
+    "url": "/sponsors.html",
     "type": "INFO",
     "category": "Współpraca",
     "keywords": ["partnerzy", "sponsorzy", "współpraca", "wspolpraca", "lanberg", "fygoos", "tapelark", "kod rabatowy", "afiliacja"],
@@ -113,7 +137,7 @@
   },
   {
     "title": "Blog i dziennik techniczny",
-    "url": "/blog",
+    "url": "/blog.html",
     "type": "BLOG",
     "category": "Wpisy",
     "keywords": ["blog", "wpisy", "dziennik", "notatki", "newsy", "aktualności", "log"],

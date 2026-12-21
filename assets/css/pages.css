@@ -46,6 +46,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 40px;
+	min-width: 0;
 }
 
 	.page > * {
@@ -154,12 +155,6 @@
 	transition: border-color .2s, color .2s, transform .25s cubic-bezier(.16, 1, .3, 1), box-shadow .3s;
 }
 
-	.btn:hover {
-		border-color: var(--accent);
-		transform: translateY(-1px);
-		box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--accent) 70%, transparent);
-	}
-
 	.btn:active {
 		transform: scale(.97);
 	}
@@ -190,11 +185,6 @@ a.card {
 	display: block;
 }
 
-	a.card:hover {
-		border-color: var(--accent);
-		transform: translateY(-2px);
-	}
-
 .grid-2 {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -205,6 +195,34 @@ a.card {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 16px;
+}
+
+.grid-2 > *,
+.grid-3 > * {
+	min-width: 0;
+}
+
+.btn,
+.tag,
+.status {
+	max-width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.btn:hover {
+		border-color: var(--accent);
+		transform: translateY(-1px);
+		box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--accent) 70%, transparent);
+	}
+
+	a.card:hover {
+		border-color: var(--accent);
+		transform: translateY(-2px);
+	}
+
+	.prose img:hover {
+		transform: scale(1.01);
+	}
 }
 
 /* ===== LISTY ===== */
@@ -648,10 +666,6 @@ details > *:not(summary) {
 		transition: transform .4s cubic-bezier(.16, 1, .3, 1);
 	}
 
-		.prose img:hover {
-			transform: scale(1.01);
-		}
-
 	.prose blockquote {
 		margin-left: 0;
 		padding-left: 16px;
@@ -709,6 +723,23 @@ details > *:not(summary) {
 	.search {
 		min-width: 0;
 		width: 100%;
+	}
+
+	.card {
+		padding: 18px;
+	}
+
+	.list > a,
+	.list > div,
+	.post-list a {
+		align-items: flex-start;
+		flex-wrap: wrap;
+		padding: 14px 16px;
+	}
+
+	.code-bar {
+		align-items: flex-start;
+		flex-wrap: wrap;
 	}
 }
 

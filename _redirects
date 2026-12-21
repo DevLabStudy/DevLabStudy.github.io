@@ -1,5 +1,5 @@
 /newsy/*          /updates.html   301
-/devlabos         https://devlabos.devlabstudy.ovh/   301
-/devlabos/*       https://devlabos.devlabstudy.ovh/   301
-/dinstall         https://dinstall.devlabstudy.ovh/   301
-/dinstall/*       https://dinstall.devlabstudy.ovh/   301
+/devlabos         /devlabos.html   301
+/devlabos/*       /devlabos.html   301
+/dinstall         /dinstall.html   301
+/dinstall/*       /dinstall.html   301

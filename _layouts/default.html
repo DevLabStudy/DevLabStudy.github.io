@@ -1128,6 +1128,9 @@
                 right: 0;
                 flex-direction: column;
                 align-items: stretch;
+                max-height: calc(100dvh - 64px);
+                overflow-y: auto;
+                overscroll-behavior: contain;
                 background: var(--bg);
                 border-bottom: 1px solid var(--line);
                 padding: 10px 24px 18px;
@@ -1135,6 +1138,12 @@
 
             .topbar.open .nav {
                 display: flex;
+            }
+
+            .nav > a,
+            .nav-btn {
+                width: 100%;
+                text-align: left;
             }
 
             .topbar-inner {
@@ -1161,7 +1170,7 @@
             }
 
             .nav-group.open .nav-menu {
-                max-height: 600px;
+                max-height: min(720px, calc(100dvh - 140px));
                 padding: 4px 0 8px 12px;
             }
 
@@ -1278,10 +1287,12 @@
                     <button class="nav-btn" type="button" aria-expanded="false" aria-controls="projects-menu">Projekty ▾</button>
                     <div class="nav-menu" id="projects-menu">
                         <a href="{{ '/pulse.html' | relative_url }}">Pulse Lang<small>Reguły plików w Rust</small></a>
-                        <a href="https://devlabos.devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">DevLabOS<small>Debian 12 · XFCE Dark</small></a>
-                        <a href="https://dinstall.devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">dinstall<small>GTK GUI i tryb CLI</small></a>
+                        <a href="{{ '/homelab-cc.html' | relative_url }}">Homelab Control Center<small>Windows x64 · v1.1.0</small></a>
+                        <a href="{{ '/homelab-mobile.html' | relative_url }}">Homelab Control Center Mobile<small>Android · v0.1.0-alpha</small></a>
+                        <a href="{{ '/phone.html' | relative_url }}">DevLab Network Toolkit<small>Android · v1.1.0</small></a>
+                        <a href="{{ '/devlabos.html' | relative_url }}">DevLabOS<small>Debian 12 · XFCE Dark</small></a>
+                        <a href="{{ '/dinstall.html' | relative_url }}">dinstall<small>GTK GUI i tryb CLI</small></a>
                         <a href="{{ '/orbit.html' | relative_url }}">Orbit<small>Panel i benchmarki</small></a>
-                        <a href="{{ '/narzedzia.html' | relative_url }}">NetTools<small>Kalkulatory IP i VLAN</small></a>
                         <a href="{{ '/apps.html' | relative_url }}">Aplikacje<small>Wszystkie narzędzia</small></a>
                         <a href="{{ '/benchmarks.html' | relative_url }}">Benchmarki<small>Wyniki testów sprzętu</small></a>
                     </div>
@@ -1357,8 +1368,11 @@
                     <ul>
                         <li><a href="{{ '/pulse.html' | relative_url }}">Pulse Lang</a></li>
                         <li><a href="{{ '/diskscript.html' | relative_url }}">DiskScript</a></li>
-                        <li><a href="https://devlabos.devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">DevLabOS ↗</a></li>
-                        <li><a href="https://dinstall.devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">dinstall ↗</a></li>
+                        <li><a href="{{ '/homelab-cc.html' | relative_url }}">Homelab Control Center</a></li>
+                        <li><a href="{{ '/homelab-mobile.html' | relative_url }}">Homelab Control Center Mobile</a></li>
+                        <li><a href="{{ '/phone.html' | relative_url }}">DevLab Network Toolkit</a></li>
+                        <li><a href="{{ '/devlabos.html' | relative_url }}">DevLabOS</a></li>
+                        <li><a href="{{ '/dinstall.html' | relative_url }}">dinstall</a></li>
                         <li><a href="{{ '/orbit.html' | relative_url }}">Orbit</a></li>
                         <li><a href="{{ '/narzedzia.html' | relative_url }}">Narzędzia sieciowe</a></li>
                         <li><a href="{{ '/apps.html' | relative_url }}">Wszystkie aplikacje</a></li>
