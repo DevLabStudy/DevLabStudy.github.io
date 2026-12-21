@@ -28,12 +28,12 @@ permalink: /benchmarks.html
 
     <div class="filters">
         <div class="chips" id="chips">
-            <button type="button" class="chip is-active" data-type="all">Wszystkie</button>
-            <button type="button" class="chip" data-type="pc">Komputery</button>
-            <button type="button" class="chip" data-type="mobile">Telefony</button>
-            <button type="button" class="chip" data-type="router">Routery</button>
+            <button type="button" class="chip is-active" data-type="all" aria-pressed="true">Wszystkie</button>
+            <button type="button" class="chip" data-type="pc" aria-pressed="false">Komputery</button>
+            <button type="button" class="chip" data-type="mobile" aria-pressed="false">Telefony</button>
+            <button type="button" class="chip" data-type="router" aria-pressed="false">Routery i sieci</button>
         </div>
-        <label class="search"><input type="search" id="q" placeholder="Szukaj modelu, CPU, GPU…" aria-label="Szukaj"></label>
+        <label class="search"><input type="search" id="q" placeholder="Szukaj urządzenia lub specyfikacji…" aria-label="Szukaj urządzenia lub specyfikacji"></label>
     </div>
 
     <section data-section="pc">
@@ -82,19 +82,42 @@ permalink: /benchmarks.html
     <section data-section="router">
         <h2 class="section-title">Routery i sieci</h2>
         <div class="list">
-            <a href="{{ '/testy/routery/benchmark-routerow/' | relative_url }}"
-               data-type="router"
-               data-text="benchmark routerów cudy wr3000 tp-link archer ax20 archer c6 mr6400 mikrotik openwrt wifi">
-                <div>
-                    <b class="notranslate" translate="no">Benchmark routerów</b>
-                    <small>Porównanie Wi-Fi, portów, OpenWRT, przepustowości i poboru energii.</small>
-                </div>
+            <a href="{{ '/testy/routery/benchmark-routerow/#cudy-wr3000' | relative_url }}" data-type="router">
+                <div><b class="notranslate" translate="no">Cudy WR3000 (AX3000)</b><small>Wi-Fi 6 · wyniki do uzupełnienia</small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            <a href="{{ '/testy/routery/benchmark-routerow/#tp-link-archer-ax20' | relative_url }}" data-type="router">
+                <div><b class="notranslate" translate="no">TP-Link Archer AX20 (AX1800)</b><small>Wi-Fi 6 · wyniki do uzupełnienia</small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            <a href="{{ '/testy/routery/benchmark-routerow/#tp-link-archer-c6-v4' | relative_url }}" data-type="router">
+                <div><b class="notranslate" translate="no">TP-Link Archer C6 v4</b><small>Parametry i wyniki do uzupełnienia</small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            <a href="{{ '/testy/routery/benchmark-routerow/#tp-link-archer-c6-v2' | relative_url }}" data-type="router">
+                <div><b class="notranslate" translate="no">TP-Link Archer C6 v2</b><small>AC1200 Dual-Band · OpenWrt · wyniki do uzupełnienia</small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            <a href="{{ '/testy/routery/benchmark-routerow/#tp-link-mr6400' | relative_url }}" data-type="router">
+                <div><b class="notranslate" translate="no">TP-Link MR6400</b><small>LTE · wyniki do uzupełnienia</small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            <a href="{{ '/testy/routery/benchmark-routerow/#mikrotik-rb951g-2hnd' | relative_url }}" data-type="router">
+                <div><b class="notranslate" translate="no">MikroTik RB951G-2HnD</b><small>Wi-Fi 4 (802.11n) · wyniki do uzupełnienia</small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            <a href="{{ '/testy/routery/benchmark-routerow/#mikrotik-hex-ac-lite' | relative_url }}" data-type="router">
+                <div><b class="notranslate" translate="no">MikroTik hEX ac lite</b><small>Parametry i wyniki do uzupełnienia</small></div>
+                <span class="tag">Raport →</span>
+            </a>
+            <a href="{{ '/hardware/mikrotik-hex-gr3/' | relative_url }}" data-type="router">
+                <div><b class="notranslate" translate="no">MikroTik hEX gr3 (RB750Gr3)</b><small>5 × 1GbE · 256 MB RAM · RouterOS · opis sprzętu</small></div>
                 <span class="tag">Raport →</span>
             </a>
         </div>
     </section>
 
-    <p class="empty" id="empty">Brak raportów spełniających kryteria.</p>
+    <p class="empty" id="empty" role="status">Brak wyników.</p>
 </div>
 
 <script>
@@ -109,7 +132,7 @@ permalink: /benchmarks.html
                 function apply() {
                     const term = q.value.trim().toLowerCase();
                     rows.forEach(r => {
-                        const text = (r.dataset.text || '').toLowerCase();
+                        const text = ((r.dataset.text || '') + ' ' + r.textContent).toLowerCase();
                         const ok = (type === 'all' || r.dataset.type === type) && (!term || text.includes(term));
                         r.hidden = !ok;
                         r.style.display = ok ? '' : 'none';
@@ -123,12 +146,17 @@ permalink: /benchmarks.html
                 }
 
                 chips.forEach(ch => ch.addEventListener('click', () => {
-                    chips.forEach(c => c.classList.remove('is-active'));
+                    chips.forEach(c => {
+                        c.classList.remove('is-active');
+                        c.setAttribute('aria-pressed', 'false');
+                    });
                     ch.classList.add('is-active');
+                    ch.setAttribute('aria-pressed', 'true');
                     type = ch.dataset.type;
                     apply();
                 }));
 
                 q.addEventListener('input', apply);
+                apply();
             })();
 </script>

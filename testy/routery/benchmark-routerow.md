@@ -31,6 +31,10 @@ permalink: /testy/routery/benchmark-routerow/
     .router-benchmark-table td:first-child {
         min-width: 210px;
     }
+
+    .router-benchmark-table tr[id] {
+        scroll-margin-top: 90px;
+    }
 </style>
 
 <h2>Porównanie routerów</h2>
@@ -50,12 +54,12 @@ permalink: /testy/routery/benchmark-routerow/
         </tr>
     </thead>
     <tbody>
-        <tr><th scope="row">Cudy WR3000 (AX3000)</th><td>Wi-Fi 6 (TODO)</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO — wyniki ze screenów</td></tr>
-        <tr><th scope="row">TP-Link Archer AX20 (AX1800)</th><td>Wi-Fi 6</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
-        <tr><th scope="row">TP-Link Archer C6 v4</th><td>TODO</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
-        <tr><th scope="row">TP-Link Archer C6 v2 (OpenWRT)</th><td>TODO</td><td>TODO</td><td>Tak</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
-        <tr><th scope="row">TP-Link MR6400 (LTE)</th><td>TODO</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
-        <tr><th scope="row">MikroTik RB951G-2HnD</th><td>Wi-Fi 4 (802.11n)</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
-        <tr><th scope="row">MikroTik hEX ac lite</th><td>TODO</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
+        <tr id="cudy-wr3000"><th scope="row">Cudy WR3000 (AX3000)</th><td>Wi-Fi 6 (TODO)</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO — wyniki ze screenów</td></tr>
+        <tr id="tp-link-archer-ax20"><th scope="row">TP-Link Archer AX20 (AX1800)</th><td>Wi-Fi 6</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
+        <tr id="tp-link-archer-c6-v4"><th scope="row">TP-Link Archer C6 v4</th><td>TODO</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
+        <tr id="tp-link-archer-c6-v2"><th scope="row">TP-Link Archer C6 v2 (OpenWRT)</th><td>TODO</td><td>TODO</td><td>Tak</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
+        <tr id="tp-link-mr6400"><th scope="row">TP-Link MR6400 (LTE)</th><td>TODO</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
+        <tr id="mikrotik-rb951g-2hnd"><th scope="row">MikroTik RB951G-2HnD</th><td>Wi-Fi 4 (802.11n)</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
+        <tr id="mikrotik-hex-ac-lite"><th scope="row">MikroTik hEX ac lite</th><td>TODO</td><td>TODO</td><td>TODO</td><td>TODO / TODO</td><td>TODO / TODO</td><td>TODO</td><td>TODO</td></tr>
     </tbody>
 </table>
