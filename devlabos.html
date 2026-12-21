@@ -1,145 +1,644 @@
 ---
 layout: default
-title: DevLabOS — system Linux dla homelabu
-description: "DevLabOS — dystrybucja oparta na Debianie 12 z gotowym pulpitem XFCE i narzędziami do pracy w homelabie."
+title: DevLabOS Vanguard — obraz Linux dla homelabu
+description: "DevLabOS Vanguard — stabilny obraz systemu oparty na Debianie 12, XFCE Dark i narzędziach infrastruktury laboratoryjnej."
 permalink: /devlabos.html
 ---
 
 <style>
     .devlabos-page {
-        --accent: #0f766e;
-        --accent-ink: #fff;
+        --os-amber: #a85d08;
+        --os-amber-soft: #f5c46b;
+        --os-green: #25664f;
+        --os-green-bright: #55a37e;
+        --os-ink: #17201c;
+        --os-panel: #f7f4eb;
+        --os-panel-alt: #efe9da;
+        --os-border: #d7cdb9;
+        --os-dark: #1b2822;
+        --os-dark-2: #24362e;
+        --os-light-text: #f7f2e7;
+        --os-shadow: 0 22px 52px -36px rgba(54, 73, 62, .48);
+        min-width: 0;
     }
 
     html[data-theme="dark"] .devlabos-page {
-        --accent: #2dd4bf;
-        --accent-ink: #042f2e;
+        --os-amber: #f4b860;
+        --os-amber-soft: #dca03e;
+        --os-green: #69b68d;
+        --os-green-bright: #86d4aa;
+        --os-ink: #f2eee5;
+        --os-panel: #151b18;
+        --os-panel-alt: #1c251f;
+        --os-border: #35433b;
+        --os-dark: #101713;
+        --os-dark-2: #18251e;
+        --os-light-text: #fbf7ee;
+        --os-shadow: 0 24px 58px -38px rgba(0, 0, 0, .8);
     }
 
     html[data-theme="contrast"] .devlabos-page {
-        --accent: #facc15;
-        --accent-ink: #000;
+        --os-amber: #facc15;
+        --os-amber-soft: #facc15;
+        --os-green: #00ff9d;
+        --os-green-bright: #00ff9d;
+        --os-ink: #fff;
+        --os-panel: #000;
+        --os-panel-alt: #000;
+        --os-border: #fff;
+        --os-dark: #000;
+        --os-dark-2: #000;
+        --os-light-text: #fff;
+        --os-shadow: none;
     }
 
-    .devlabos-page .system-hero {
+    .devlabos-page .os-back {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: -18px;
+        color: var(--muted);
+        font-size: .88rem;
+    }
+
+    .devlabos-page .os-back a {
+        color: var(--os-green);
+        font-weight: 650;
+    }
+
+    .devlabos-page .os-hero {
         position: relative;
         overflow: hidden;
-        padding: clamp(28px, 5vw, 52px);
-        border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
-        border-radius: 18px;
-        background:
-            linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), transparent),
-            var(--surface);
-        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+        align-items: stretch;
+        min-height: 430px;
+        border: 1px solid var(--os-border);
+        border-radius: 4px 28px 4px 28px;
+        background: var(--os-dark);
+        box-shadow: var(--os-shadow);
+        color: var(--os-light-text);
     }
 
-    .devlabos-page .system-hero::before {
+    .devlabos-page .os-hero-copy {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(32px, 6vw, 68px);
+    }
+
+    .devlabos-page .os-overline {
+        margin: 0 0 18px;
+        color: var(--os-amber-soft);
+        font: 700 .74rem "JetBrains Mono", monospace;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+    }
+
+    .devlabos-page .os-hero h1 {
+        margin: 0;
+        max-width: 11ch;
+        color: var(--os-light-text);
+        font-size: clamp(2.7rem, 7vw, 5.4rem);
+        line-height: .94;
+        letter-spacing: -.055em;
+    }
+
+    .devlabos-page .os-hero h1 span {
+        display: block;
+        color: var(--os-amber-soft);
+        font-size: .42em;
+        letter-spacing: .03em;
+        margin-top: 12px;
+    }
+
+    .devlabos-page .os-intro {
+        max-width: 56ch;
+        margin: 24px 0 0;
+        color: color-mix(in srgb, var(--os-light-text) 70%, transparent);
+        font-size: 1.02rem;
+    }
+
+    .devlabos-page .os-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+    }
+
+    .devlabos-page .os-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 43px;
+        padding: 9px 16px;
+        border: 1px solid color-mix(in srgb, var(--os-light-text) 28%, transparent);
+        border-radius: 7px;
+        background: transparent;
+        color: var(--os-light-text);
+        font-weight: 650;
+        transition: transform .22s var(--ease), opacity .2s, border-color .2s;
+    }
+
+    .devlabos-page .os-button.primary {
+        border-color: var(--os-amber-soft);
+        background: var(--os-amber-soft);
+        color: #241707;
+    }
+
+    .devlabos-page .os-stack-visual {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 50px;
+        background:
+            radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--os-green) 30%, transparent), transparent 55%),
+            linear-gradient(145deg, rgba(255, 255, 255, .04), transparent);
+    }
+
+    .devlabos-page .os-stack {
+        width: min(100%, 390px);
+        transform: rotate(-4deg);
+    }
+
+    .devlabos-page .os-layer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-top: -1px;
+        padding: 18px 20px;
+        border: 1px solid rgba(255, 255, 255, .22);
+        background: rgba(255, 255, 255, .06);
+        color: var(--os-light-text);
+        backdrop-filter: blur(8px);
+    }
+
+    .devlabos-page .os-layer:first-child {
+        border-radius: 14px 14px 0 0;
+        background: color-mix(in srgb, var(--os-amber) 25%, transparent);
+    }
+
+    .devlabos-page .os-layer:last-child {
+        border-radius: 0 0 14px 14px;
+        background: color-mix(in srgb, var(--os-green) 25%, transparent);
+    }
+
+    .devlabos-page .os-layer span {
+        color: color-mix(in srgb, var(--os-light-text) 60%, transparent);
+        font: .67rem "JetBrains Mono", monospace;
+    }
+
+    .devlabos-page .os-layer b {
+        font-size: .86rem;
+        letter-spacing: .02em;
+    }
+
+    .devlabos-page .os-meta-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border: 1px solid var(--os-border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--os-panel);
+    }
+
+    .devlabos-page .os-meta {
+        padding: 18px 20px;
+        border-left: 1px solid var(--os-border);
+    }
+
+    .devlabos-page .os-meta:first-child {
+        border-left: 0;
+    }
+
+    .devlabos-page .os-meta small {
+        display: block;
+        color: var(--muted);
+        font: .68rem "JetBrains Mono", monospace;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .devlabos-page .os-meta strong {
+        display: block;
+        margin-top: 5px;
+        color: var(--os-ink);
+        font-size: .95rem;
+    }
+
+    .devlabos-page .os-section-head {
+        display: grid;
+        grid-template-columns: minmax(0, .8fr) minmax(300px, 1.2fr);
+        gap: 36px;
+        align-items: start;
+        margin-bottom: 20px;
+    }
+
+    .devlabos-page .os-section-index {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--os-amber);
+        font: 700 .7rem "JetBrains Mono", monospace;
+        letter-spacing: .08em;
+    }
+
+    .devlabos-page .os-section-head h2 {
+        margin: 0;
+        color: var(--os-ink);
+        font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+        letter-spacing: -.04em;
+    }
+
+    .devlabos-page .os-section-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .98rem;
+    }
+
+    .devlabos-page .os-layers {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .devlabos-page .os-layer-card {
+        position: relative;
+        min-width: 0;
+        min-height: 220px;
+        padding: 24px;
+        border: 1px solid var(--os-border);
+        border-radius: 14px 14px 4px 14px;
+        background: var(--os-panel);
+        transition: transform .25s var(--ease), opacity .2s, border-color .2s;
+    }
+
+    .devlabos-page .os-layer-card::before {
+        content: attr(data-layer);
+        display: block;
+        margin-bottom: 34px;
+        color: var(--os-green);
+        font: 700 .68rem "JetBrains Mono", monospace;
+        letter-spacing: .08em;
+    }
+
+    .devlabos-page .os-layer-card h3 {
+        margin: 0 0 9px;
+        color: var(--os-ink);
+        font-size: 1.08rem;
+    }
+
+    .devlabos-page .os-layer-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .9rem;
+    }
+
+    .devlabos-page .os-spec-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+        gap: 16px;
+    }
+
+    .devlabos-page .os-requirements,
+    .devlabos-page .os-install,
+    .devlabos-page .os-release {
+        border: 1px solid var(--os-border);
+        border-radius: 4px 16px 16px 16px;
+        background: var(--os-panel);
+    }
+
+    .devlabos-page .os-requirements {
+        padding: 8px 22px;
+    }
+
+    .devlabos-page .os-requirement {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 18px;
+        padding: 17px 0;
+        border-bottom: 1px solid var(--os-border);
+    }
+
+    .devlabos-page .os-requirement:last-child {
+        border-bottom: 0;
+    }
+
+    .devlabos-page .os-requirement b {
+        color: var(--os-green);
+        font: 700 .78rem "JetBrains Mono", monospace;
+    }
+
+    .devlabos-page .os-requirement span {
+        color: var(--muted);
+    }
+
+    .devlabos-page .os-install {
+        padding: 24px;
+    }
+
+    .devlabos-page .os-install h3 {
+        margin: 0 0 20px;
+        color: var(--os-ink);
+        font-size: 1.08rem;
+    }
+
+    .devlabos-page .os-step {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 12px;
+        position: relative;
+        padding-bottom: 18px;
+    }
+
+    .devlabos-page .os-step:not(:last-child)::after {
         content: "";
         position: absolute;
-        width: 260px;
-        height: 260px;
-        right: -70px;
-        top: -90px;
-        border: 44px solid color-mix(in srgb, var(--accent) 10%, transparent);
+        top: 26px;
+        bottom: 0;
+        left: 13px;
+        width: 1px;
+        background: var(--os-border);
+    }
+
+    .devlabos-page .os-step-index {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
         border-radius: 50%;
+        background: var(--os-green);
+        color: #fff;
+        font: 700 .72rem "JetBrains Mono", monospace;
+    }
+
+    .devlabos-page .os-step b {
+        color: var(--os-ink);
+    }
+
+    .devlabos-page .os-step p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: .86rem;
+    }
+
+    .devlabos-page .os-release {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 24px;
+        padding: clamp(26px, 5vw, 44px);
+        background: linear-gradient(120deg, var(--os-panel), var(--os-panel-alt));
+    }
+
+    .devlabos-page .os-release::after {
+        content: "ISO";
+        position: absolute;
+        right: 28px;
+        top: -20px;
+        color: color-mix(in srgb, var(--os-amber) 9%, transparent);
+        font: 900 clamp(5rem, 14vw, 9rem) "JetBrains Mono", monospace;
         pointer-events: none;
     }
 
-    .devlabos-page .system-hero > * {
+    .devlabos-page .os-release > * {
         position: relative;
         z-index: 1;
     }
 
-    .devlabos-page .system-mark {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        margin-bottom: 18px;
-        padding: 6px 11px;
-        border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
-        border-radius: 999px;
-        color: var(--accent);
-        font: .72rem "JetBrains Mono", monospace;
-        letter-spacing: .06em;
+    .devlabos-page .os-release h2 {
+        margin: 0 0 7px;
+        color: var(--os-ink);
     }
 
-    .devlabos-page .system-mark::before {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
+    .devlabos-page .os-release p {
+        margin: 0;
+        color: var(--muted);
     }
 
-    .devlabos-page .project-actions {
+    .devlabos-page .os-release .os-button {
+        border-color: var(--os-green);
+        background: var(--os-green);
+        color: #fff;
+    }
+
+    .devlabos-page .os-footer-nav {
         display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 22px;
-    }
-
-    .devlabos-page .system-card {
-        border-left: 4px solid var(--accent);
-    }
-
-    .devlabos-page .system-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: space-between;
         gap: 16px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: .9rem;
     }
 
-    @media (max-width: 720px) {
-        .devlabos-page .system-grid {
+    .devlabos-page .os-footer-nav a {
+        color: var(--os-green);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .devlabos-page .os-button:hover,
+        .devlabos-page .os-layer-card:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .devlabos-page .os-layer-card:hover {
+            border-color: var(--os-green);
+        }
+    }
+
+    @media (max-width: 920px) {
+        .devlabos-page .os-hero {
             grid-template-columns: 1fr;
         }
 
-        .devlabos-page .project-actions .btn {
+        .devlabos-page .os-stack-visual {
+            min-height: 330px;
+            padding: 34px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .devlabos-page .os-meta-strip {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .devlabos-page .os-meta:nth-child(3) {
+            border-left: 0;
+            border-top: 1px solid var(--os-border);
+        }
+
+        .devlabos-page .os-meta:nth-child(4) {
+            border-top: 1px solid var(--os-border);
+        }
+
+        .devlabos-page .os-layers,
+        .devlabos-page .os-spec-grid,
+        .devlabos-page .os-section-head {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .devlabos-page .os-hero-copy {
+            padding: 30px 22px;
+        }
+
+        .devlabos-page .os-actions .os-button,
+        .devlabos-page .os-release .os-button {
             width: 100%;
+        }
+
+        .devlabos-page .os-meta-strip,
+        .devlabos-page .os-release {
+            grid-template-columns: 1fr;
+        }
+
+        .devlabos-page .os-meta {
+            border-left: 0;
+            border-top: 1px solid var(--os-border);
+        }
+
+        .devlabos-page .os-meta:first-child {
+            border-top: 0;
+        }
+
+        .devlabos-page .os-layer {
+            padding: 15px;
+        }
+
+        .devlabos-page .os-requirement {
+            grid-template-columns: 1fr;
+            gap: 5px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .devlabos-page *,
+        .devlabos-page *::before,
+        .devlabos-page *::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
         }
     }
 </style>
 
 <div class="page devlabos-page">
-    <header class="system-hero">
-        <span class="system-mark">DEBIAN 12 · XFCE DARK</span>
-        <h1 class="notranslate" translate="no">DevLabOS 1.0 Vanguard</h1>
-        <p class="muted" style="max-width:64ch">Autorska dystrybucja oparta na Debianie, przygotowana do administracji homelabem, testów sprzętu i codziennej pracy bez długiej konfiguracji po instalacji.</p>
-        <div class="project-actions">
-            <a class="btn primary" href="https://github.com/DevLabStudy/devlabos-vanguard/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz najnowsze ISO ↗</a>
-            <a class="btn" href="https://github.com/DevLabStudy/devlabos-vanguard" target="_blank" rel="noopener noreferrer">Repozytorium ↗</a>
+    <nav class="os-back" aria-label="Nawigacja powrotna">
+        <a href="{{ '/' | relative_url }}">← Strona główna</a>
+        <a href="{{ '/apps.html' | relative_url }}">Katalog aplikacji →</a>
+    </nav>
+
+    <header class="os-hero">
+        <div class="os-hero-copy">
+            <p class="os-overline">INFRASTRUCTURE IMAGE · DEBIAN 12</p>
+            <h1 class="notranslate" translate="no">DevLabOS <span>VANGUARD 1.0</span></h1>
+            <p class="os-intro">Obraz Linuxa do stabilnej pracy laboratoryjnej: przewidywalna baza Debian, lekki pulpit XFCE Dark i warstwa narzędzi przygotowana do administracji, testów oraz monitoringu infrastruktury.</p>
+            <div class="os-actions">
+                <a class="os-button primary" href="https://github.com/DevLabStudy/devlabos-vanguard/releases/latest" target="_blank" rel="noopener noreferrer">Najnowsze wydanie / ISO ↗</a>
+                <a class="os-button" href="https://github.com/DevLabStudy/devlabos-vanguard" target="_blank" rel="noopener noreferrer">Repozytorium ↗</a>
+            </div>
+        </div>
+        <div class="os-stack-visual" aria-label="Warstwy systemu DevLabOS">
+            <div class="os-stack">
+                <div class="os-layer"><span>LAYER 04</span><b>Lab Toolkit</b></div>
+                <div class="os-layer"><span>LAYER 03</span><b>Services</b></div>
+                <div class="os-layer"><span>LAYER 02</span><b>XFCE Dark</b></div>
+                <div class="os-layer"><span>LAYER 01</span><b>Debian 12 · Linux</b></div>
+            </div>
         </div>
     </header>
 
-    <section>
-        <h2 class="section-title">System gotowy do pracy</h2>
-        <div class="system-grid">
-            <article class="card system-card">
-                <b>Stabilna baza Debian 12</b>
-                <p class="muted" style="margin:7px 0 0">Wypróbowane repozytoria i przewidywalny model aktualizacji.</p>
+    <section class="os-meta-strip" aria-label="Parametry obrazu">
+        <div class="os-meta"><small>Baza</small><strong>Debian 12</strong></div>
+        <div class="os-meta"><small>Pulpit</small><strong>XFCE Dark</strong></div>
+        <div class="os-meta"><small>Instalator</small><strong>Calamares</strong></div>
+        <div class="os-meta"><small>Profil</small><strong>Homelab / Admin</strong></div>
+    </section>
+
+    <section aria-labelledby="os-layers-title">
+        <div class="os-section-head">
+            <div>
+                <span class="os-section-index">01 · SYSTEM LAYERS</span>
+                <h2 id="os-layers-title">Cztery warstwy, jeden spójny obraz</h2>
+            </div>
+            <p>DevLabOS nie dodaje ciężkiej warstwy aplikacyjnej przypadkowo. Każdy element — od systemu bazowego po pulpit — ma wspierać stabilne uruchamianie i zarządzanie infrastrukturą.</p>
+        </div>
+        <div class="os-layers">
+            <article class="os-layer-card" data-layer="LAYER 01 / FOUNDATION">
+                <h3>Debian 12 + Linux</h3>
+                <p>Stabilne repozytoria, przewidywalny cykl aktualizacji i sprawdzony model zabezpieczeń.</p>
             </article>
-            <article class="card system-card">
-                <b>XFCE Dark</b>
-                <p class="muted" style="margin:7px 0 0">Lekki pulpit, czytelny wygląd i konfiguracja przyjazna starszemu sprzętowi.</p>
+            <article class="os-layer-card" data-layer="LAYER 02 / DESKTOP">
+                <h3>XFCE Dark</h3>
+                <p>Lekki interfejs o stałym zużyciu zasobów, czytelny na monitorze serwerowni i laptopie technika.</p>
             </article>
-            <article class="card system-card">
-                <b>Instalator Calamares</b>
-                <p class="muted" style="margin:7px 0 0">Graficzna instalacja z partycjonowaniem, użytkownikiem i ustawieniami regionalnymi.</p>
-            </article>
-            <article class="card system-card">
-                <b>Środowisko administracyjne</b>
-                <p class="muted" style="margin:7px 0 0">Dobór narzędzi do sieci, terminala, maszyn wirtualnych i diagnostyki.</p>
+            <article class="os-layer-card" data-layer="LAYER 03 / WORKLOAD">
+                <h3>Usługi i diagnostyka</h3>
+                <p>Środowisko do zarządzania siecią, terminalem, maszynami wirtualnymi i usługami laboratoryjnymi.</p>
             </article>
         </div>
     </section>
 
-    <section class="card">
-        <h2 class="section-title">Pobieranie i weryfikacja</h2>
-        <p class="muted" style="margin:0 0 16px">Aktualne obrazy ISO, informacje o sumach kontrolnych i instrukcje instalacji znajdują się wyłącznie w najnowszym wydaniu GitHub. Przed uruchomieniem ze sprzętu wykonaj kopię ważnych danych i porównaj sumę kontrolną obrazu.</p>
-        <div class="project-actions" style="margin-top:0">
-            <a class="btn primary" href="https://github.com/DevLabStudy/devlabos-vanguard/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases / ISO ↗</a>
-            <a class="btn" href="https://github.com/DevLabStudy/devlabos-vanguard/issues" target="_blank" rel="noopener noreferrer">Zgłoszenia i wsparcie ↗</a>
+    <section aria-labelledby="os-requirements-title">
+        <div class="os-section-head">
+            <div>
+                <span class="os-section-index">02 · DEPLOYMENT PROFILE</span>
+                <h2 id="os-requirements-title">Wymagania i przebieg instalacji</h2>
+            </div>
+            <p>Obraz można użyć na starszej stacji roboczej, maszynie wirtualnej lub sprzęcie przeznaczonym do testów. Wartość wymagań traktuj jako minimum do wygodnej pracy.</p>
+        </div>
+        <div class="os-spec-grid">
+            <div class="os-requirements">
+                <div class="os-requirement"><b>ARCHITEKTURA</b><span>amd64 / x86_64</span></div>
+                <div class="os-requirement"><b>JĄDRO</b><span>Linux 6.1 LTS</span></div>
+                <div class="os-requirement"><b>PROCESOR</b><span>4 wirtualne CPU w profilu testowym QEMU/KVM</span></div>
+                <div class="os-requirement"><b>PAMIĘĆ</b><span>4 GB RAM w profilu testowym; więcej zależnie od workloadu</span></div>
+                <div class="os-requirement"><b>NOŚNIK</b><span>USB co najmniej 4 GB do zapisania obrazu ISO</span></div>
+            </div>
+            <aside class="os-install">
+                <h3>Proces wdrożenia</h3>
+                <div class="os-step">
+                    <span class="os-step-index">1</span>
+                    <div><b>Pobierz ISO</b><p>Użyj najnowszego wydania i zweryfikuj sumę kontrolną.</p></div>
+                </div>
+                <div class="os-step">
+                    <span class="os-step-index">2</span>
+                    <div><b>Uruchom live / installer</b><p>Wybierz nośnik i wykonaj kopię ważnych danych.</p></div>
+                </div>
+                <div class="os-step">
+                    <span class="os-step-index">3</span>
+                    <div><b>Zainstaluj przez Calamares</b><p>Skonfiguruj partycje, użytkownika i ustawienia regionalne.</p></div>
+                </div>
+                <div class="os-step">
+                    <span class="os-step-index">4</span>
+                    <div><b>Zaktualizuj środowisko</b><p>Uruchom aktualizacje i dopasuj zestaw usług do roli maszyny.</p></div>
+                </div>
+            </aside>
         </div>
     </section>
 
-    {% include project-related.html %}
+    <section class="os-release">
+        <div>
+            <h2>Vanguard image release</h2>
+            <p>Ostatni opublikowany obraz pozostaje w linii 1.0 Vanguard. Jeśli nowsze wydanie zawiera wyłącznie kod źródłowy lub overlay, ISO znajdziesz w historii Releases pod tagiem v1.0.0.</p>
+        </div>
+        <a class="os-button" href="https://github.com/DevLabStudy/devlabos-vanguard/releases/latest" target="_blank" rel="noopener noreferrer">Otwórz najnowsze ISO ↗</a>
+    </section>
+
+    <nav class="os-footer-nav" aria-label="Nawigacja projektu">
+        <span>DevLabOS Vanguard · Debian 12 · XFCE Dark</span>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+            <a href="{{ '/' | relative_url }}">Start</a>
+            <a href="{{ '/apps.html' | relative_url }}">Aplikacje</a>
+            <a href="https://github.com/DevLabStudy/devlabos-vanguard/issues" target="_blank" rel="noopener noreferrer">Zgłoszenia ↗</a>
+        </div>
+    </nav>
 </div>

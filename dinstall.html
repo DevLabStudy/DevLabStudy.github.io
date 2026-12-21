@@ -1,171 +1,613 @@
 ---
 layout: default
-title: dinstall — instalator pakietów i środowisk
-description: "dinstall — instalator pakietów z interfejsem graficznym i trybem CLI dla popularnych dystrybucji Linux."
+title: dinstall CLI — instalator pakietów
+description: "dinstall CLI — przewidywalny package runner dla Debiana, Ubuntu, Fedory, Archa i openSUSE."
 permalink: /dinstall.html
 ---
 
 <style>
     .dinstall-page {
-        --accent: #b45309;
-        --accent-ink: #fff;
+        --di-accent: #087f9c;
+        --di-accent-bright: #06b6d4;
+        --di-accent-ink: #fff;
+        --di-panel: #eef8fa;
+        --di-panel-strong: #dceff3;
+        --di-terminal: #102027;
+        --di-terminal-2: #172e37;
+        --di-terminal-text: #d8f7ff;
+        --di-steel: #526a73;
+        --di-border: #b9d5dc;
+        --di-shadow: 0 22px 48px -34px rgba(8, 127, 156, .42);
+        min-width: 0;
     }
 
     html[data-theme="dark"] .dinstall-page {
-        --accent: #f59e0b;
-        --accent-ink: #1c1917;
+        --di-accent: #22d3ee;
+        --di-accent-bright: #67e8f9;
+        --di-accent-ink: #06242b;
+        --di-panel: #101e25;
+        --di-panel-strong: #152a33;
+        --di-terminal: #071318;
+        --di-terminal-2: #0d2028;
+        --di-terminal-text: #d9f8ff;
+        --di-steel: #9ab5bd;
+        --di-border: #28444e;
+        --di-shadow: 0 24px 52px -34px rgba(34, 211, 238, .26);
     }
 
     html[data-theme="contrast"] .dinstall-page {
-        --accent: #facc15;
-        --accent-ink: #000;
+        --di-accent: #00e5ff;
+        --di-accent-bright: #00e5ff;
+        --di-accent-ink: #000;
+        --di-panel: #000;
+        --di-panel-strong: #000;
+        --di-terminal: #000;
+        --di-terminal-2: #000;
+        --di-terminal-text: #fff;
+        --di-steel: #fff;
+        --di-border: #fff;
+        --di-shadow: none;
     }
 
-    .dinstall-page .project-hero {
-        position: relative;
-        overflow: hidden;
-        padding: clamp(26px, 5vw, 44px);
-        border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
-        border-radius: 18px;
-        background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface));
-        box-shadow: var(--shadow);
+    .dinstall-page .di-breadcrumbs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: -22px;
+        color: var(--muted);
+        font: .78rem "JetBrains Mono", monospace;
     }
 
-    .dinstall-page .project-hero::after {
-        content: ">";
-        position: absolute;
-        right: clamp(20px, 5vw, 60px);
-        top: 50%;
-        color: color-mix(in srgb, var(--accent) 18%, transparent);
-        font: 900 clamp(6rem, 18vw, 12rem) "JetBrains Mono", monospace;
-        line-height: 1;
-        transform: translateY(-50%);
-        pointer-events: none;
+    .dinstall-page .di-breadcrumbs a {
+        color: var(--di-accent);
     }
 
-    .dinstall-page .project-hero > * {
-        position: relative;
-        z-index: 1;
+    .dinstall-page .di-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(330px, .92fr);
+        gap: clamp(24px, 5vw, 64px);
+        align-items: center;
+        padding: clamp(28px, 5vw, 58px);
+        border: 1px solid var(--di-border);
+        border-radius: 22px;
+        background:
+            linear-gradient(135deg, color-mix(in srgb, var(--di-accent) 8%, var(--surface)), transparent 58%),
+            var(--surface);
+        box-shadow: var(--di-shadow);
     }
 
-    .dinstall-page .project-icon {
-        width: 44px;
-        height: 44px;
-        display: inline-grid;
-        place-items: center;
-        margin-bottom: 18px;
-        border-radius: 12px;
-        background: var(--accent);
-        color: var(--accent-ink);
-        font: 700 1.1rem "JetBrains Mono", monospace;
+    .dinstall-page .di-kicker {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 16px;
+        color: var(--di-accent);
+        font: 700 .72rem "JetBrains Mono", monospace;
+        letter-spacing: .08em;
+        text-transform: uppercase;
     }
 
-    .dinstall-page .project-actions {
+    .dinstall-page .di-kicker::before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: currentColor;
+    }
+
+    .dinstall-page .di-hero h1 {
+        margin: 0;
+        max-width: 10ch;
+        font-size: clamp(2.6rem, 7vw, 5.2rem);
+        line-height: .96;
+        letter-spacing: -.06em;
+    }
+
+    .dinstall-page .di-hero h1 span {
+        color: var(--di-accent);
+    }
+
+    .dinstall-page .di-intro {
+        max-width: 55ch;
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 1.04rem;
+    }
+
+    .dinstall-page .di-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-top: 22px;
+        margin-top: 28px;
     }
 
-    .dinstall-page .feature-card {
-        border-top: 3px solid var(--accent);
+    .dinstall-page .di-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 9px 15px;
+        border: 1px solid var(--di-border);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+        font-weight: 650;
+        transition: transform .22s var(--ease), opacity .2s, border-color .2s;
     }
 
-    .dinstall-page .distro-list {
+    .dinstall-page .di-button.primary {
+        border-color: var(--di-accent);
+        background: var(--di-accent);
+        color: var(--di-accent-ink);
+    }
+
+    .dinstall-page .di-terminal {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--di-accent) 35%, #0b151a);
+        border-radius: 16px;
+        background: var(--di-terminal);
+        color: var(--di-terminal-text);
+        box-shadow: 0 28px 55px -35px #000;
+    }
+
+    .dinstall-page .di-terminal-bar {
         display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
+        align-items: center;
+        gap: 7px;
+        padding: 11px 14px;
+        border-bottom: 1px solid rgba(216, 247, 255, .1);
+        background: var(--di-terminal-2);
     }
 
-    @media (max-width: 520px) {
-        .dinstall-page .project-actions .btn {
+    .dinstall-page .di-terminal-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #ef4444;
+    }
+
+    .dinstall-page .di-terminal-dot:nth-child(2) {
+        background: #f59e0b;
+    }
+
+    .dinstall-page .di-terminal-dot:nth-child(3) {
+        background: #22c55e;
+    }
+
+    .dinstall-page .di-terminal-label {
+        margin-left: auto;
+        color: #86a6af;
+        font: .7rem "JetBrains Mono", monospace;
+    }
+
+    .dinstall-page .di-terminal pre {
+        overflow-x: auto;
+        margin: 0;
+        padding: 24px;
+        color: inherit;
+        font: .82rem/1.75 "JetBrains Mono", monospace;
+        tab-size: 2;
+    }
+
+    .dinstall-page .di-terminal .prompt {
+        color: var(--di-accent-bright);
+    }
+
+    .dinstall-page .di-terminal .output {
+        color: #89b7c1;
+    }
+
+    .dinstall-page .di-section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+
+    .dinstall-page .di-section-head h2 {
+        margin: 0;
+        font-size: clamp(1.35rem, 3vw, 1.9rem);
+        letter-spacing: -.035em;
+    }
+
+    .dinstall-page .di-section-head p {
+        max-width: 58ch;
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .dinstall-page .di-quick-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(260px, .55fr);
+        gap: 16px;
+    }
+
+    .dinstall-page .di-command-panel,
+    .dinstall-page .di-flags-panel,
+    .dinstall-page .di-matrix,
+    .dinstall-page .di-scenario,
+    .dinstall-page .di-release {
+        border: 1px solid var(--di-border);
+        border-radius: 14px;
+        background: var(--di-panel);
+    }
+
+    .dinstall-page .di-command-panel {
+        overflow: hidden;
+    }
+
+    .dinstall-page .di-command-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--di-border);
+        background: var(--di-panel-strong);
+    }
+
+    .dinstall-page .di-command-head span {
+        color: var(--di-steel);
+        font: .72rem "JetBrains Mono", monospace;
+        text-transform: uppercase;
+    }
+
+    .dinstall-page .di-copy {
+        border: 1px solid var(--di-border);
+        border-radius: 7px;
+        padding: 5px 9px;
+        background: transparent;
+        color: var(--di-accent);
+        cursor: pointer;
+        font: 650 .72rem "JetBrains Mono", monospace;
+    }
+
+    .dinstall-page .di-command-panel pre {
+        overflow-x: auto;
+        margin: 0;
+        padding: 22px;
+        color: var(--text);
+        background: var(--di-terminal);
+        color: var(--di-terminal-text);
+        font: .82rem/1.8 "JetBrains Mono", monospace;
+    }
+
+    .dinstall-page .di-flags-panel {
+        padding: 20px;
+    }
+
+    .dinstall-page .di-flags-panel h3 {
+        margin: 0 0 14px;
+        font-size: 1rem;
+    }
+
+    .dinstall-page .di-flag {
+        padding: 10px 0;
+        border-top: 1px solid var(--di-border);
+    }
+
+    .dinstall-page .di-flag:first-of-type {
+        border-top: 0;
+    }
+
+    .dinstall-page .di-flag code {
+        color: var(--di-accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: .78rem;
+    }
+
+    .dinstall-page .di-flag p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: .84rem;
+    }
+
+    .dinstall-page .di-matrix {
+        overflow-x: auto;
+        padding: 0;
+    }
+
+    .dinstall-page .di-matrix table {
+        width: 100%;
+        min-width: 680px;
+        border-collapse: collapse;
+    }
+
+    .dinstall-page .di-matrix th,
+    .dinstall-page .di-matrix td {
+        padding: 15px 18px;
+        border-bottom: 1px solid var(--di-border);
+        text-align: left;
+    }
+
+    .dinstall-page .di-matrix tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .dinstall-page .di-matrix th {
+        color: var(--di-steel);
+        font: 700 .7rem "JetBrains Mono", monospace;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .dinstall-page .di-matrix td:first-child {
+        color: var(--di-accent);
+        font-weight: 700;
+    }
+
+    .dinstall-page .di-scenarios {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .dinstall-page .di-scenario {
+        min-width: 0;
+        padding: 20px;
+        transition: transform .24s var(--ease), opacity .2s, border-color .2s;
+    }
+
+    .dinstall-page .di-scenario .number {
+        display: block;
+        margin-bottom: 18px;
+        color: var(--di-accent);
+        font: .72rem "JetBrains Mono", monospace;
+    }
+
+    .dinstall-page .di-scenario h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+    }
+
+    .dinstall-page .di-scenario p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .9rem;
+    }
+
+    .dinstall-page .di-release {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 24px;
+        padding: clamp(22px, 4vw, 32px);
+        background: linear-gradient(135deg, var(--di-terminal), var(--di-terminal-2));
+        color: var(--di-terminal-text);
+    }
+
+    .dinstall-page .di-release h2 {
+        margin: 0 0 6px;
+        color: inherit;
+    }
+
+    .dinstall-page .di-release p {
+        margin: 0;
+        color: #9ec3cc;
+    }
+
+    .dinstall-page .di-release .di-button {
+        border-color: rgba(255, 255, 255, .22);
+        background: var(--di-accent-bright);
+        color: var(--di-accent-ink);
+    }
+
+    .dinstall-page .di-return {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-top: 4px;
+        color: var(--muted);
+        font-size: .9rem;
+    }
+
+    .dinstall-page .di-return a {
+        color: var(--di-accent);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .dinstall-page .di-button:hover,
+        .dinstall-page .di-scenario:hover {
+            transform: translateY(-2px);
+            border-color: var(--di-accent);
+        }
+
+        .dinstall-page .di-button:hover {
+            opacity: .9;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .dinstall-page .di-hero,
+        .dinstall-page .di-quick-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dinstall-page .di-hero {
+            padding: 28px;
+        }
+
+        .dinstall-page .di-scenarios {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 560px) {
+        .dinstall-page .di-hero {
+            padding: 22px;
+            border-radius: 16px;
+        }
+
+        .dinstall-page .di-actions .di-button,
+        .dinstall-page .di-release .di-button {
             width: 100%;
+        }
+
+        .dinstall-page .di-release {
+            grid-template-columns: 1fr;
+        }
+
+        .dinstall-page .di-terminal pre,
+        .dinstall-page .di-command-panel pre {
+            padding: 18px;
+            font-size: .75rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .dinstall-page *,
+        .dinstall-page *::before,
+        .dinstall-page *::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
         }
     }
 </style>
 
 <div class="page dinstall-page">
-    <header class="project-hero">
-        <span class="project-icon" aria-hidden="true">&gt;_</span>
-        <p class="eyebrow">LINUX · GTK · CLI</p>
-        <h1 class="notranslate" translate="no">dinstall</h1>
-        <p class="muted" style="max-width:64ch">Instalator pakietów i gotowych środowisk, który rozpoznaje aktywną dystrybucję Linux i prowadzi od wyboru zestawu do gotowej konfiguracji.</p>
-        <div class="project-actions">
-            <a class="btn primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest" target="_blank" rel="noopener noreferrer">Najnowsze wydanie ↗</a>
-            <a class="btn" href="https://github.com/DevLabStudy/dinstall-cli" target="_blank" rel="noopener noreferrer">Repozytorium ↗</a>
+    <nav class="di-breadcrumbs" aria-label="Okruszki">
+        <a href="{{ '/' | relative_url }}">Start</a><span>/</span>
+        <a href="{{ '/apps.html' | relative_url }}">Aplikacje</a><span>/</span>
+        <span>dinstall CLI</span>
+    </nav>
+
+    <header class="di-hero">
+        <div>
+            <p class="di-kicker">CLI · PACKAGE RUNNER · GTK</p>
+            <h1 class="notranslate" translate="no">dinstall<span>_</span></h1>
+            <p class="di-intro">Techniczny instalator pakietów, który wykrywa dystrybucję, wybiera właściwy backend i prowadzi powtarzalne scenariusze z terminala lub interfejsu GTK.</p>
+            <div class="di-actions">
+                <a class="di-button primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest" target="_blank" rel="noopener noreferrer">Najnowsze wydanie ↗</a>
+                <a class="di-button" href="https://github.com/DevLabStudy/dinstall-cli" target="_blank" rel="noopener noreferrer">Repozytorium ↗</a>
+            </div>
+        </div>
+        <div class="di-terminal" aria-label="Przykład uruchomienia dinstall">
+            <div class="di-terminal-bar">
+                <span class="di-terminal-dot"></span><span class="di-terminal-dot"></span><span class="di-terminal-dot"></span>
+                <span class="di-terminal-label">dinstall · session</span>
+            </div>
+            <pre><span class="prompt">$</span> dinstall detect
+<span class="output">os      Debian GNU/Linux 12
+manager apt
+sudo    available
+
+</span><span class="prompt">$</span> dinstall install curl git
+<span class="output">curl  already available
+git   installed
+report: 1 installed, 0 failed</span></pre>
         </div>
     </header>
 
-    <section>
-        <h2 class="section-title">Jedno narzędzie, kilka rodzin Linuxa</h2>
-        <p class="muted" style="margin:0 0 18px;max-width:72ch"><span class="notranslate" translate="no">dinstall</span> dobiera polecenia do zainstalowanego menedżera pakietów. Interfejs graficzny ułatwia wybór zestawów, a tryb CLI sprawdza się w sesji zdalnej, LXC i środowisku testowym.</p>
-        <div class="distro-list" aria-label="Obsługiwane systemy">
-            <span class="tag">Debian / Ubuntu</span>
-            <span class="tag">Fedora / RHEL</span>
-            <span class="tag">Arch Linux</span>
-            <span class="tag">openSUSE</span>
+    <section aria-labelledby="di-quick-title">
+        <div class="di-section-head">
+            <div>
+                <p class="eyebrow" style="color:var(--di-accent)">01 / QUICK START</p>
+                <h2 id="di-quick-title">Od obrazu do gotowego środowiska</h2>
+            </div>
+            <p>Najpierw pobierz asset z Releases, potem uruchom projekt w środowisku zgodnym z wybraną dystrybucją.</p>
         </div>
-    </section>
-
-    <section>
-        <h2 class="section-title">Najważniejsze funkcje</h2>
-        <div class="grid-3">
-            <article class="card feature-card">
-                <b>Wykrywanie systemu</b>
-                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Automatyczny wybór APT, DNF, Pacman lub Zypper.</p>
-            </article>
-            <article class="card feature-card">
-                <b>Zestawy narzędzi</b>
-                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Gotowe grupy pakietów dla administracji, sieci i usług homelab.</p>
-            </article>
-            <article class="card feature-card">
-                <b>GTK lub terminal</b>
-                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Ten sam proces instalacji dostępny graficznie i z poziomu CLI.</p>
-            </article>
-            <article class="card feature-card">
-                <b>Wyszukiwanie pakietów</b>
-                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Przegląd repozytoriów zgodny z aktywnym menedżerem.</p>
-            </article>
-            <article class="card feature-card">
-                <b>Kontrola uprawnień</b>
-                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Wyraźne sprawdzanie uprawnień przed zmianami systemowymi.</p>
-            </article>
-            <article class="card feature-card">
-                <b>Homelab i LXC</b>
-                <p class="muted" style="margin:6px 0 0;font-size:.92rem">Przewidywalne przygotowanie maszyn wirtualnych i kontenerów.</p>
-            </article>
-        </div>
-    </section>
-
-    <section class="card">
-        <h2 class="section-title">Instalacja i dokumentacja</h2>
-        <p class="muted" style="margin:0 0 16px">Paczki instalacyjne i instrukcje zawsze pobieraj ze strony najnowszego wydania. Nie używaj przypiętych linków do pojedynczych archiwów — nazwy assetów mogą zmieniać się między wersjami.</p>
-        <div class="project-actions" style="margin-top:0">
-            <a class="btn primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz z Releases ↗</a>
-            <a class="btn" href="https://github.com/DevLabStudy/dinstall-cli#readme" target="_blank" rel="noopener noreferrer">README i instalacja ↗</a>
-        </div>
-    </section>
-
-    <section class="card">
-        <h2 class="section-title">Uruchomienie ze źródeł</h2>
-        <div class="code-bar"><span class="muted" style="font-size:.9rem">Git + Python</span><button type="button" class="btn sm copy" data-copy="cmd-dinstall">Kopiuj</button></div>
-        <pre class="code notranslate" translate="no" id="cmd-dinstall">git clone https://github.com/DevLabStudy/dinstall-cli.git
-        cd dinstall-cli
+        <div class="di-quick-grid">
+            <div class="di-command-panel">
+                <div class="di-command-head">
+                    <span>shell / source</span>
+                    <button class="di-copy" type="button" data-di-copy="di-source">Kopiuj</button>
+                </div>
+                <pre id="di-source">git clone https://github.com/DevLabStudy/dinstall-cli.git
+cd dinstall-cli
 python3 dinstall.py</pre>
+            </div>
+            <aside class="di-flags-panel">
+                <h3>Profil uruchomienia</h3>
+                <div class="di-flag"><code>detect</code><p>Rozpoznanie systemu i backendu pakietów.</p></div>
+                <div class="di-flag"><code>install</code><p>Instalacja nazwanych pakietów przez backend systemowy.</p></div>
+                <div class="di-flag"><code>search</code><p>Wyszukiwanie pakietu przez aktywny manager.</p></div>
+                <div class="di-flag"><code>info</code><p>Szczegóły pakietu w rozpoznanym repozytorium.</p></div>
+                <div class="di-flag"><code>GUI / CLI</code><p>GTK w sesji graficznej, TUI lub jawnie `--cli` w terminalu.</p></div>
+            </aside>
+        </div>
     </section>
 
-    {% include project-related.html %}
+    <section aria-labelledby="di-matrix-title">
+        <div class="di-section-head">
+            <div>
+                <p class="eyebrow" style="color:var(--di-accent)">02 / DISTRO MATRIX</p>
+                <h2 id="di-matrix-title">Jeden interfejs, właściwy backend</h2>
+            </div>
+            <p>Wybór managera nie wymaga osobnych instrukcji — dinstall dopasowuje operacje do wykrytej rodziny systemu.</p>
+        </div>
+        <div class="di-matrix">
+            <table>
+                <thead>
+                    <tr><th>Rodzina</th><th>Manager</th><th>Tryb</th><th>Środowisko</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Debian / Ubuntu</td><td>APT</td><td>CLI + GTK</td><td>Desktop, VM, LXC</td></tr>
+                    <tr><td>Fedora / RHEL</td><td>DNF / YUM</td><td>CLI + GTK</td><td>Desktop, serwer, VM</td></tr>
+                    <tr><td>Arch Linux</td><td>Pacman</td><td>CLI + GTK</td><td>Workstation, lab</td></tr>
+                    <tr><td>openSUSE</td><td>Zypper</td><td>CLI + GTK</td><td>Desktop, serwer</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section aria-labelledby="di-scenarios-title">
+        <div class="di-section-head">
+            <div>
+                <p class="eyebrow" style="color:var(--di-accent)">03 / SCENARIOS</p>
+                <h2 id="di-scenarios-title">Scenariusze zamiast ręcznej listy komend</h2>
+            </div>
+        </div>
+        <div class="di-scenarios">
+            <article class="di-scenario">
+                <span class="number">SCENARIO 01</span>
+                <h3>Workbench admina</h3>
+                <p>Narzędzia sieciowe, diagnostyczne i powłoka przygotowane do pracy z homelabem.</p>
+            </article>
+            <article class="di-scenario">
+                <span class="number">SCENARIO 02</span>
+                <h3>Nowy węzeł LXC / VM</h3>
+                <p>Powtarzalna instalacja nazwanych pakietów przez wykryty manager systemowy.</p>
+            </article>
+            <article class="di-scenario">
+                <span class="number">SCENARIO 03</span>
+                <h3>Zestawy w TUI / GTK</h3>
+                <p>Wspólne grupy pakietów DHCP, DNS, monitoringu i diagnostyki wybierane w interfejsie.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="di-release">
+        <div>
+            <h2>Stable source. Fresh build.</h2>
+            <p>Paczkę instalacyjną i aktualny changelog pobieraj z jednego kanonicznego miejsca.</p>
+        </div>
+        <a class="di-button" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest" target="_blank" rel="noopener noreferrer">Otwórz Releases ↗</a>
+    </section>
+
+    <nav class="di-return" aria-label="Nawigacja projektu">
+        <a href="{{ '/' | relative_url }}">← Strona główna</a>
+        <a href="{{ '/apps.html' | relative_url }}">Wszystkie aplikacje →</a>
+    </nav>
 </div>
 
 <script>
-    document.querySelectorAll('.copy').forEach(btn => {
-        btn.addEventListener('click', async () => {
-            const el = document.getElementById(btn.dataset.copy);
-            if (!el) return;
-            try { await navigator.clipboard.writeText(el.textContent); } catch (_) { }
-            const previous = btn.textContent;
-            btn.textContent = 'Skopiowano';
-            setTimeout(() => { btn.textContent = previous; }, 1400);
+    document.querySelectorAll('[data-di-copy]').forEach(button => {
+        button.addEventListener('click', async () => {
+            const target = document.getElementById(button.dataset.diCopy);
+            if (!target) return;
+            try {
+                await navigator.clipboard.writeText(target.textContent.trim());
+            } catch (_) {
+                return;
+            }
+            const previous = button.textContent;
+            button.textContent = 'Skopiowano';
+            setTimeout(() => { button.textContent = previous; }, 1400);
         });
     });
 </script>
