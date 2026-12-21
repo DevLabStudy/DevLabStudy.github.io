@@ -31,6 +31,7 @@ permalink: /benchmarks.html
             <button type="button" class="chip is-active" data-type="all">Wszystkie</button>
             <button type="button" class="chip" data-type="pc">Komputery</button>
             <button type="button" class="chip" data-type="mobile">Telefony</button>
+            <button type="button" class="chip" data-type="router">Routery</button>
         </div>
         <label class="search"><input type="search" id="q" placeholder="Szukaj modelu, CPU, GPU…" aria-label="Szukaj"></label>
     </div>
@@ -75,6 +76,21 @@ permalink: /benchmarks.html
                 <span class="tag">Raport →</span>
             </a>
             {% endif %}
+        </div>
+    </section>
+
+    <section data-section="router">
+        <h2 class="section-title">Routery i sieci</h2>
+        <div class="list">
+            <a href="{{ '/testy/routery/benchmark-routerow/' | relative_url }}"
+               data-type="router"
+               data-text="benchmark routerów cudy wr3000 tp-link archer ax20 archer c6 mr6400 mikrotik openwrt wifi">
+                <div>
+                    <b class="notranslate" translate="no">Benchmark routerów</b>
+                    <small>Porównanie Wi-Fi, portów, OpenWRT, przepustowości i poboru energii.</small>
+                </div>
+                <span class="tag">Raport →</span>
+            </a>
         </div>
     </section>
 

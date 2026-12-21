@@ -23,7 +23,9 @@ layout: default
         <div class="card"><span class="muted" style="font-size:.8rem">Autor</span><b class="notranslate" translate="no" style="display:block;margin-top:4px">{{ page.author | default: 'Tobiasz Kajzer' }}</b></div>
     </div>
 
+
     <article class="card prose">
         {{ content }}
     </article>
+    {% include guide-audio.html %}
 </div>
