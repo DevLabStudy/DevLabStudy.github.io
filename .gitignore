@@ -141,5 +141,9 @@ vite.config.ts.timestamp-*
 
 # Jekyll build output
 _site/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
  
  
