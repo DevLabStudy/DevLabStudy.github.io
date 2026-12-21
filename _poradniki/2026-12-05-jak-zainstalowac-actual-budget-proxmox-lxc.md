@@ -6,6 +6,7 @@ date: 2026-12-05
 category: "Finanse i Homelab"
 tags: [actual-budget, docker, finanse, homelab, lxc, proxmox, self-hosted]
 pdf_url: "/assets/downloads/pdfs/actual-budget.pdf"
+audio: "/nagrania_glosowe/poradniki/2026-12-05-jak-zainstalowac-actual-budget-proxmox-lxc/audio/lektor.mp3"
 ---
 
 > **Szukasz nowoczesnego, szybkiego i w 100% prywatnego narzędzia do zarządzania budżetem, które zastąpi rozbudowane arkusze Excela?** W tym poradniku postawisz własny serwer **Actual Budget** na kontenerze LXC (Debian 12) z wykorzystaniem Dockera oraz rozwiążesz problem wymaganego połączenia HTTPS (`SharedArrayBuffer`) w sieci lokalnej — bez wystawiania usługi na publiczną domenę.

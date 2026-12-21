@@ -6,6 +6,7 @@ date: 2026-11-17
 category: "LINUX"
 tags: [chroot, debian, ftp, inf02, linux, sieci, vsftpd, windows-11]
 pdf_url: "/assets/downloads/pdfs/2026-11-17_Poradnik_vsftpd_Debian_Windows_11.pdf"
+audio: "/nagrania_glosowe/poradniki/2026-11-17-poradnik-vsftpd-debian-windows-11/audio/lektor.mp3"
 ---
 
 > **Szukasz niezawodnego sposobu na przesyłanie plików między maszyną wirtualną z Linuksem a systemem Windows 11 w sieci wewnętrznej?** Ten poradnik przeprowadzi Cię przez proces stawiania i konfiguracji serwera FTP od zera.

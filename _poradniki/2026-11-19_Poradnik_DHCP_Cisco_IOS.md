@@ -6,6 +6,7 @@ date: 2026-11-19
 category: "CISCO"
 tags: [cisco, cisco-ios, dhcp, inf02, packet-tracer, sieci]
 pdf_url: "/assets/downloads/pdfs/2026-11-19_Poradnik_DHCP_Cisco_IOS.pdf"
+audio: "/nagrania_glosowe/poradniki/2026-11-19_Poradnik_DHCP_Cisco_IOS/audio/lektor.mp3"
 ---
 
 > **Chcesz szybko uruchomić serwer DHCP na routerze Cisco IOS i sprawdzić, czy komputer w sieci lokalnej automatycznie pobiera adres IP, maskę, bramę oraz DNS?** Poniższy poradnik przeprowadzi Cię przez kompletną konfigurację na topologii w Cisco Packet Tracer z pulą `test2` dla sieci `10.0.0.0/24`.

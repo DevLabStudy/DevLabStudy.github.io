@@ -30,6 +30,7 @@ permalink: /benchmarks.html
         <div class="chips" id="chips">
             <button type="button" class="chip is-active" data-type="all">Wszystkie</button>
             <button type="button" class="chip" data-type="pc">Komputery</button>
+            <button type="button" class="chip" data-type="router">Routery</button>
             <button type="button" class="chip" data-type="mobile">Telefony</button>
         </div>
         <label class="search"><input type="search" id="q" placeholder="Szukaj modelu, CPU, GPU…" aria-label="Szukaj"></label>
@@ -55,6 +56,16 @@ permalink: /benchmarks.html
                 <span class="tag">Raport →</span>
             </a>
             {% endif %}
+        </div>
+    </section>
+
+    <section data-section="router">
+        <h2 class="section-title">Routery</h2>
+        <div class="list">
+            <a href="{{ '/benchmark-routerow.html' | relative_url }}" data-type="router" data-text="routery router wifi cudy tp-link mikrotik openwrt">
+                <div><b>Benchmark routerów</b><small>Zasięg Wi-Fi, przepustowość i pobór energii</small></div>
+                <span class="tag">Raport →</span>
+            </a>
         </div>
     </section>
 

@@ -6,6 +6,7 @@ date: 2026-11-01
 category: "PROXMOX"
 tags: [homelab, linux, lxc, proxmox, proxmox-ve, terminal, virtualizacja]
 pdf_url: "/assets/downloads/pdfs/proxmox-homelab-guide.pdf"
+audio: "/nagrania_glosowe/poradniki/2026-11-01-proxmox-homelab-start/audio/lektor.mp3"
 ---
 
 > **Zastanawiasz się, co zrobić ze starym laptopem lub używanym terminalem biurowym, który tylko kurzy się w szafie?** Zamiast go wyrzucać lub trzymać bezużytycznie, możesz przekształcić go w potężne, domowe laboratorium serwerowe! W tym poradniku dowiesz się, jak krok po kroku zainstalować profesjonalny hiperwizor Proxmox VE, zarządzać zasobami sprzętowymi i uruchomić swoją pierwszą wirtualną usługę w izolowanym kontenerze.

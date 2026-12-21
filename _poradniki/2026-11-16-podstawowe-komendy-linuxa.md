@@ -6,6 +6,7 @@ date: 2026-11-16
 category: "LINUX"
 tags: [apt, bash, cli, dnf, inf02, linux, pacman, systemd, terminal, uprawnienia, zsh, zypper]
 pdf_url: "/assets/downloads/pdfs/linux-komendy.pdf"
+audio: "/nagrania_glosowe/poradniki/2026-11-16-podstawowe-komendy-linuxa/audio/lektor.mp3"
 ---
 
 > **Chcesz swobodnie zarządzać serwerem, kontenerem LXC lub stacją roboczą z poziomu konsoli?** Ten poradnik zbiera najważniejsze polecenia powłoki Bash/Zsh działające niezależnie od używanej dystrybucji Linuxa.
