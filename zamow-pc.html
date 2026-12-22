@@ -1,17 +1,32 @@
 ---
 layout: default
-title: PC na zamówienie
+title: Dobór komputera
+description: "Dobór części, testy obciążeniowe i konfiguracja komputera w oparciu o realny budżet i zastosowanie."
 permalink: /zamow-pc.html
 ---
 
+<style>
+    .order-layout {
+        grid-template-columns: minmax(240px, .85fr) minmax(0, 1.35fr);
+        align-items: start;
+        gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+        .order-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
 <div class="page">
     <header class="page-head">
-        <p class="eyebrow notranslate" translate="no">PC HUB · CUSTOM BUILDS</p>
+        <p class="eyebrow notranslate" translate="no">DEVLABSTUDY · CUSTOM BUILDS</p>
         <h1>Komputer na zamówienie</h1>
         <p>Składanie zestawów gamingowych, roboczych i domowych — od doboru części po testy obciążeniowe, kulturę pracy i konfigurację systemu.</p>
     </header>
 
-    <div class="grid-2" style="grid-template-columns: minmax(240px, .85fr) minmax(0, 1.35fr); align-items: start; gap: 18px">
+    <div class="grid-2 order-layout">
         <aside class="card" style="display:flex;flex-direction:column;gap:14px">
             <p class="muted" style="margin:0;font-size:.9rem">Jak to działa</p>
             <div>
@@ -31,7 +46,7 @@ permalink: /zamow-pc.html
         <section class="card">
             <form action="https://api.web3forms.com/submit" method="POST" id="pcOrderForm" style="display:flex;flex-direction:column;gap:14px">
                 <input type="hidden" name="access_key" value="df7bd377-380f-4c44-b323-35672c45dd0f">
-                <input type="hidden" name="subject" value="[PC HUB] Nowe zapytanie: PC na zamówienie">
+                <input type="hidden" name="subject" value="[DevLabStudy] Nowe zapytanie: dobór komputera">
                 <input type="hidden" name="to_email" value="contact@devlabstudy.ovh">
                 <input type="checkbox" name="botcheck" style="display:none">
 

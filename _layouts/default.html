@@ -12,7 +12,13 @@
     <meta property="og:title" content="{{ page.title | default: 'DevLabStudy' }}">
     <meta property="og:description" content="{{ page.description | default: 'Homelab, sieci i narzędzia w Rust.' }}">
     <meta property="og:image" content="{{ '/assets/images/social-preview.webp' | absolute_url }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:site_name" content="DevLabStudy">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title | default: 'DevLabStudy' }}">
+    <meta name="twitter:description" content="{{ page.description | default: 'Homelab, sieci i narzędzia w Rust.' }}">
+    <meta name="twitter:image" content="{{ '/assets/images/social-preview.webp' | absolute_url }}">
 
     <script>
                 window.dataLayer = window.dataLayer || [];
@@ -104,6 +110,7 @@
         body {
             margin: 0;
             min-height: 100vh;
+            overflow-x: clip;
             display: flex;
             flex-direction: column;
             background: var(--bg);
@@ -1289,10 +1296,12 @@
                         <a href="{{ '/pulse.html' | relative_url }}">Pulse Lang<small>Reguły plików w Rust</small></a>
                         <a href="{{ '/homelab-cc.html' | relative_url }}">Homelab Control Center<small>Windows x64 · v1.1.0</small></a>
                         <a href="{{ '/homelab-mobile.html' | relative_url }}">Homelab Control Center Mobile<small>Android · v0.1.0-alpha</small></a>
-                        <a href="{{ '/phone.html' | relative_url }}">DevLab Network Toolkit<small>Android · v1.1.0</small></a>
-                        <a href="{{ '/devlabos.html' | relative_url }}">DevLabOS<small>Debian 12 · XFCE Dark</small></a>
-                        <a href="{{ '/dinstall.html' | relative_url }}">dinstall<small>GTK GUI i tryb CLI</small></a>
-                        <a href="{{ '/orbit.html' | relative_url }}">Orbit<small>Panel i benchmarki</small></a>
+                        <a href="{{ '/phone.html' | relative_url }}">DevLab Network Toolkit<small>Android · stabilny v1.1.1</small></a>
+                        <a href="{{ '/devlabos.html' | relative_url }}">DevLabOS<small>ISO v1.0 · kod v1.1</small></a>
+                        <a href="{{ '/dinstall.html' | relative_url }}">dinstall<small>v2.1.2 · GTK / CLI</small></a>
+                        <a href="{{ '/orbit.html' | relative_url }}">Orbit<small>Panel Docker i API</small></a>
+                        <a href="{{ '/diskscript.html' | relative_url }}">DiskScript<small>Rust · źródła</small></a>
+                        <a href="{{ '/garmin.html' | relative_url }}">Garmin Connect IQ<small>Aplikacje · testy</small></a>
                         <a href="{{ '/apps.html' | relative_url }}">Aplikacje<small>Wszystkie narzędzia</small></a>
                         <a href="{{ '/benchmarks.html' | relative_url }}">Benchmarki<small>Wyniki testów sprzętu</small></a>
                     </div>
@@ -1374,6 +1383,7 @@
                         <li><a href="{{ '/devlabos.html' | relative_url }}">DevLabOS</a></li>
                         <li><a href="{{ '/dinstall.html' | relative_url }}">dinstall</a></li>
                         <li><a href="{{ '/orbit.html' | relative_url }}">Orbit</a></li>
+                        <li><a href="{{ '/garmin.html' | relative_url }}">Garmin Connect IQ</a></li>
                         <li><a href="{{ '/narzedzia.html' | relative_url }}">Narzędzia sieciowe</a></li>
                         <li><a href="{{ '/apps.html' | relative_url }}">Wszystkie aplikacje</a></li>
                         <li><a href="{{ '/roadmap.html' | relative_url }}">Roadmapa 2027</a></li>

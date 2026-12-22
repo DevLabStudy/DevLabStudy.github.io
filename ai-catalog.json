@@ -76,7 +76,7 @@
     {
       "id": "dinstall",
       "name": "dinstall",
-      "description": "Narzędzie CLI do instalacji pakietów i zestawów na Debianie, Fedorze, Archu i openSUSE.",
+      "description": "dinstall v2.1.2: package runner GTK/TUI/CLI dla APT, DNF/YUM, Pacman i Zypper.",
       "url": "https://www.devlabstudy.ovh/dinstall.html",
       "type": "software",
       "mimeType": "text/html",
@@ -94,7 +94,7 @@
     {
       "id": "devlabos",
       "name": "DevLabOS",
-      "description": "Dystrybucja oparta na Debianie 12 z XFCE Dark i instalatorem Calamares.",
+      "description": "DevLabOS Vanguard: ISO v1.0.0 na Debianie 12, XFCE 4.18 i Calamares; kod/overlay v1.1.",
       "url": "https://www.devlabstudy.ovh/devlabos.html",
       "type": "software",
       "mimeType": "text/html",
@@ -121,7 +121,7 @@
     {
       "id": "devlab-network-toolkit",
       "name": "DevLab Network Toolkit",
-      "description": "Aplikacja Android v1.1.0 ze skanerem LAN, traceroute i kalkulatorami CIDR/VLSM.",
+      "description": "Stabilna aplikacja Android v1.1.1 ze skanerem LAN, traceroute, CIDR/VLSM, HTTP Inspector i publicznym IP.",
       "url": "https://www.devlabstudy.ovh/phone.html",
       "type": "application",
       "mimeType": "text/html",

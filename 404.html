@@ -6,6 +6,12 @@ layout: none
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nie znaleziono strony w serwisie DevLabStudy.">
+    <meta name="robots" content="noindex">
+    <meta property="og:title" content="404 · DevLabStudy">
+    <meta property="og:description" content="Nie znaleziono żądanej strony.">
+    <meta property="og:image" content="https://www.devlabstudy.ovh/assets/images/social-preview.webp">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
     <title>404 - Network Partition Fault | DevLabStudy</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <style>
@@ -30,7 +36,8 @@ layout: none
             justify-content: center;
             padding: 20px;
             box-sizing: border-box;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         .error-card {
@@ -43,6 +50,12 @@ layout: none
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 210, 255, 0.05);
             backdrop-filter: blur(16px);
             box-sizing: border-box;
+        }
+
+        @media (max-width: 520px) {
+            .error-card {
+                padding: 26px 22px;
+            }
         }
 
         .error-header {

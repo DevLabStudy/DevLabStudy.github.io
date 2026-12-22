@@ -25,11 +25,11 @@
   },
   {
     "title": "DiskScript: narzędzie dyskowe CLI w Rust",
-    "url": "https://github.com/DevLabStudy/DiskScript",
+    "url": "/diskscript.html",
     "type": "NARZĘDZIE",
     "category": "Rust CLI",
     "keywords": ["diskscript", "rust", "dysk", "dyski", "partycje", "cli", "linux", "storage", "github"],
-    "desc": "Narzędzie wiersza poleceń w Rust do inspekcji dysków i partycji oraz automatyzacji operacji na dyskach w Linuksie."
+    "desc": "DSL w Rust do walidacji układu partycji i generowania skryptów diskpart dla Windows."
   },
   {
     "title": "Pulse Lang: język dziedzinowy w Rust",
@@ -40,12 +40,12 @@
     "desc": "Autorski język dziedzinowy (DSL) napisany w Rust. Szczegóły i dokumentacja w sekcji projektu."
   },
   {
-    "title": "dinstall: CLI do instalacji Debian i Proxmox VE",
+    "title": "dinstall v2.1.2: package runner dla Linuxa",
     "url": "/dinstall.html",
     "type": "PROJEKT",
-    "category": "Debian i PVE",
-    "keywords": ["dinstall", "installer", "instalator", "debian", "proxmox", "pve", "cli", "pakiety", "wdrożenie"],
-    "desc": "Narzędzie do powtarzalnych instalacji i konfiguracji na Debianie oraz węzłach Proxmox VE."
+    "category": "Linux",
+    "keywords": ["dinstall", "installer", "debian", "fedora", "arch", "opensuse", "cli", "gtk", "pakiety"],
+    "desc": "GUI, TUI i CLI dla APT, DNF/YUM, Pacman oraz Zypper; wydanie v2.1.2."
   },
   {
     "title": "DevLabOS: Debian 12 z XFCE Dark",
@@ -53,7 +53,7 @@
     "type": "SYSTEM",
     "category": "Linux",
     "keywords": ["devlabos", "linux", "debian", "xfce", "iso", "calamares"],
-    "desc": "Autorska dystrybucja Linux oparta na Debianie 12 z gotowym pulpitem i narzędziami homelab."
+    "desc": "ISO v1.0.0 Vanguard na Debianie 12, z XFCE 4.18, Calamares i nowszym overlayem źródłowym v1.1."
   },
   {
     "title": "Homelab Control Center dla Windows",
@@ -77,7 +77,7 @@
     "type": "APLIKACJA",
     "category": "Sieci",
     "keywords": ["network", "toolkit", "android", "lan", "traceroute", "udp", "cidr", "vlsm"],
-    "desc": "Aplikacja Android v1.1.0 do diagnostyki sieci i obliczeń podsieci."
+    "desc": "Stabilna aplikacja Android v1.1.1 do diagnostyki sieci, CIDR/VLSM, HTTP i publicznego IP."
   },
   {
     "title": "Testy i benchmarki sprzętu",
@@ -96,28 +96,20 @@
     "desc": "Konfiguracja usług, powłoki, bezpieczeństwa i sieci w Linuksie."
   },
   {
-    "title": "Dyski i pamięć masowa (NAS, FygoOS)",
-    "url": "/disk.html",
-    "type": "STRONA",
-    "category": "Storage",
-    "keywords": ["dysk", "dyski", "nas", "fygoos", "fygo", "storage", "partycje", "kopie zapasowe", "backup", "zfs", "raid"],
-    "desc": "Pamięć masowa w homelabie, partycjonowanie, kopie zapasowe i systemy plików."
-  },
-  {
     "title": "Orbit: panel zarządzania i monitoringu",
     "url": "/orbit.html",
     "type": "PROJEKT",
     "category": "Aplikacja",
     "keywords": ["orbit", "panel", "dashboard", "monitoring", "aplikacja", "android", "pc"],
-    "desc": "Panel do zarządzania i monitoringu, w wersji na PC. Wersja mobilna jest w przygotowaniu."
+    "desc": "Panel Flask i API do zarządzania kontenerami, obrazami i stackami Docker Compose; dostępny ze źródeł."
   },
   {
-    "title": "WebCraft Studio: strony WWW",
+    "title": "Współpraca z DevLabStudy",
     "url": "/uslugi.html",
     "type": "USŁUGA",
-    "category": "Web",
-    "keywords": ["webcraft", "strony", "www", "web", "strona", "wizytówka", "portfolio", "saas", "abonament"],
-    "desc": "Projektowanie i wdrażanie stron wizytówkowych, portfolio i aplikacji webowych."
+    "category": "Współpraca",
+    "keywords": ["współpraca", "testy", "sprzęt", "poradniki", "homelab", "integracje"],
+    "desc": "Testy sprzętu, dokumentacja techniczna i współpraca przy projektach homelabowych."
   },
   {
     "title": "O autorze: Tobiasz Kajzer",

@@ -1,8 +1,22 @@
 ---
 layout: default
 title: Kontakt
+description: "Kontakt z DevLabStudy: współpraca, wsparcie techniczne, prywatność i społeczność."
 permalink: /kontakt.html
 ---
+
+<style>
+    .contact-layout {
+        grid-template-columns: minmax(240px, .8fr) minmax(0, 1.4fr);
+        align-items: start;
+    }
+
+    @media (max-width: 860px) {
+        .contact-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
 
 <div class="page">
     <header class="page-head">
@@ -11,7 +25,7 @@ permalink: /kontakt.html
         <p>Wybierz dział, a adres docelowy ustawi się w formularzu.</p>
     </header>
 
-    <div class="grid-2" style="grid-template-columns: minmax(240px, .8fr) minmax(0, 1.4fr); align-items: start">
+    <div class="grid-2 contact-layout">
         <aside class="card">
             <p class="muted" style="margin:0 0 14px;font-size:.9rem">Dział</p>
             <div class="chips" id="depts" style="flex-direction:column;flex-wrap:nowrap;gap:8px">
@@ -59,6 +73,18 @@ permalink: /kontakt.html
             </form>
         </section>
     </div>
+
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+        <div>
+            <h2 class="section-title" style="margin-bottom:5px">Szybkie kanały</h2>
+            <p class="muted" style="margin:0">Kod, filmy i aktualizacje projektów publikujemy pod wspólną nazwą DevLabStudy.</p>
+        </div>
+        <div class="chips">
+            <a class="btn" href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn" href="https://www.youtube.com/channel/UCisFPSU_Y8hznpqrcewcJAg" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            <a class="btn" href="https://discord.gg/uwUTgEQcwj" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        </div>
+    </section>
 </div>
 
 <script>

@@ -1,8 +1,8 @@
 ---
 layout: default
-title: ""
+title: "DevLabStudy — homelab, sieci i aplikacje"
 permalink: /
-description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narzędzia w Rust."
+description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, projekty Garmin oraz dokumentowany homelab Proxmox VE."
 ---
 
 <style>
@@ -136,6 +136,38 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
 
     .h-apps {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .h-about {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        gap: 16px;
+    }
+
+    .h-about-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: clamp(24px, 4vw, 36px);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+    }
+
+    .h-about-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.35rem;
+    }
+
+    .h-about-card p {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .h-about-card .h-links {
+        margin-top: auto;
+        padding-top: 22px;
     }
 
     .h-product {
@@ -374,7 +406,8 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
         }
 
         .h-products,
-        .h-apps {
+        .h-apps,
+        .h-about {
             grid-template-columns: 1fr;
         }
     }
@@ -396,20 +429,18 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
     <span class="live">homelab dokumentowany na własnym sprzęcie</span>
     </p>
 
-    <h1>Cześć, jestem <span class="accent">Tobiasz.</span> Homelab, sieci i narzędzia w Rust.</h1>
+    <h1><span class="accent">DevLabStudy.</span> Homelab, sieci i narzędzia.</h1>
 
     <p>
-        Konfiguruję Proxmox VE, segmentuję sieć VLAN na MikroTiku i Cisco, piszę narzędzia CLI.
-        Wszystko testowane na sprzęcie, który stoi w mojej szafie.
+        Aplikacje dla Windows i Androida, narzędzia Linux, projekty Garmin oraz testy wykonywane na własnym homelabie z Proxmox VE, MikroTikiem i Cisco.
     </p>
 
     <div class="h-links">
-        <a href="https://www.youtube.com/channel/{{ site.youtube.channel_id }}" target="_blank" rel="noopener noreferrer">Kanał YouTube ↗</a>
-        <a class="h-primary" href="{{ '/poradniki.html' | relative_url }}">Przeglądaj poradniki</a>
+        <a class="h-primary" href="{{ '/apps.html' | relative_url }}">Otwórz katalog aplikacji</a>
+        <a href="{{ '/poradniki.html' | relative_url }}">Poradniki</a>
         <a href="{{ '/benchmarks.html' | relative_url }}">Benchmarki sprzętu</a>
         <a href="{{ '/homelab.html' | relative_url }}">Inwentarz homelabu</a>
-        <a href="{{ '/roadmap.html' | relative_url }}">Roadmapa 2027</a>
-        <a class="quiet" href="{{ '/sponsors.html' | relative_url }}">Współpraca</a>
+        <a class="quiet" href="https://www.youtube.com/channel/{{ site.youtube.channel_id }}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
     </div>
 </section>
 
@@ -432,8 +463,8 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
     <h2 class="h-title" id="apps-title">APLIKACJE DEVLABSTUDY</h2>
     <div class="h-apps" aria-labelledby="apps-title">
         <article class="h-product">
-            <p class="tag">PC · WINDOWS X64</p>
-            <span class="version">v1.1.0</span>
+            <p class="tag">DESKTOP · WINDOWS X64</p>
+            <span class="version">STABILNA · v1.1.0</span>
             <h3>Homelab <span class="accent">Control Center</span></h3>
             <p>Monitoring hostów i usług, SSH, diagnostyka WMI i parowanie mobilne QR.</p>
             <div class="h-links">
@@ -443,105 +474,79 @@ description: "Tobiasz Kajzer — homelab, Proxmox VE, sieci VLAN/MikroTik i narz
         </article>
         <article class="h-product">
             <p class="tag">ANDROID · MOBILE</p>
-            <span class="version">v0.1.0-alpha</span>
+            <span class="version">W TESTACH · v0.1.0-alpha</span>
             <h3>Homelab Control Center <span class="accent">Mobile</span></h3>
             <p>Mobilny panel do hostów i usług korzystający z lokalnego API i parowania QR.</p>
             <div class="h-links">
                 <a class="h-primary" href="{{ '/homelab-mobile.html' | relative_url }}">Zobacz aplikację</a>
-                <a href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz APK ↗</a>
+                <a href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/tag/v0.1.0-alpha" target="_blank" rel="noopener noreferrer">Pobierz alfę ↗</a>
             </div>
         </article>
         <article class="h-product">
             <p class="tag">ANDROID · NETWORKING</p>
-            <span class="version">v1.1.0</span>
+            <span class="version">STABILNA · v1.1.1</span>
             <h3>DevLab Network <span class="accent">Toolkit</span></h3>
-            <p>Skaner LAN, traceroute, porty UDP oraz kalkulatory CIDR i VLSM.</p>
+            <p>Skaner LAN, traceroute, CIDR/VLSM, HTTP Inspector i publiczny adres IP.</p>
             <div class="h-links">
                 <a class="h-primary" href="{{ '/phone.html' | relative_url }}">Zobacz aplikację</a>
                 <a href="https://github.com/DevLabStudy/DevLabNetworkToolkit/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz APK ↗</a>
             </div>
         </article>
-    </div>
-</section>
-
-<section class="h-section" aria-labelledby="linux-tools-title">
-    <h2 class="h-title" id="linux-tools-title">MÓJ SYSTEM LINUX I NARZĘDZIA</h2>
-    <div class="h-products">
         <article class="h-product">
             <p class="tag">LINUX · DEBIAN 12</p>
-            <h3>DevLabOS 1.0 <span class="accent">(Vanguard)</span></h3>
-            <p>Autorska dystrybucja Linux oparta na Debianie 12, z pulpitem XFCE Dark i instalatorem Calamares.</p>
+            <span class="version">ISO v1.0.0 · KOD v1.1</span>
+            <h3>DevLabOS <span class="accent">Vanguard</span></h3>
+            <p>Debian 12, XFCE 4.18 i Calamares. Aktualny ISO pozostaje w linii 1.0, nowszy kod w repozytorium.</p>
             <div class="h-links">
                 <a class="h-primary" href="{{ '/devlabos.html' | relative_url }}">Strona projektu →</a>
-                <a href="https://github.com/DevLabStudy/devlabos-vanguard/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz ISO ↗</a>
+                <a href="https://github.com/tobiaszkajzer/devlabos/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Pobierz ISO ↗</a>
             </div>
         </article>
         <article class="h-product">
-            <p class="tag">GTK · CLI · APPIMAGE</p>
-            <h3>dinstall</h3>
-            <p>Instalator pakietów z graficznym interfejsem GTK i trybem CLI. Dostępny jako AppImage oraz paczka .deb.</p>
+            <p class="tag">LINUX · GTK / CLI</p>
+            <span class="version">v2.1.2</span>
+            <h3>dinstall <span class="accent">CLI</span></h3>
+            <p>Package runner dla APT, DNF/YUM, Pacman i Zypper. Dostępny jako AppImage, DEB i RPM.</p>
             <div class="h-links">
                 <a class="h-primary" href="{{ '/dinstall.html' | relative_url }}">Strona projektu →</a>
-                <a href="https://github.com/DevLabStudy/dinstall-cli/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a>
+                <a href="https://github.com/tobiaszkajzer/dinstall/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz v2.1.2 ↗</a>
+            </div>
+        </article>
+        <article class="h-product">
+            <p class="tag">GARMIN · CONNECT IQ</p>
+            <span class="version">W TESTACH</span>
+            <h3>Garmin <span class="accent">Apps</span></h3>
+            <p>Tarcza i lista zadań w Monkey C. Publiczna instalacja jest tymczasowo wyłączona.</p>
+            <div class="h-links">
+                <a class="h-primary" href="{{ '/garmin.html' | relative_url }}">Status projektów</a>
+                <a href="https://github.com/DevLabStudy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
         </article>
     </div>
 </section>
 
-<section class="h-section">
-    <h2 class="h-title">PROJEKTY</h2>
-    <ul class="h-projects">
-        <li>
-            <a href="{{ '/homelab.html' | relative_url }}">
-                <span class="n">01</span>
-                <span>
-                    <span class="name">Homelab i sieć</span>
-                    <span class="desc">MikroTik, Cisco, Lanberg PoE+ i trzy węzły Proxmox VE.</span>
-                </span>
-                <span class="arrow">→</span>
-            </a>
-        </li>
-        <li>
-            <a href="{{ '/pulse.html' | relative_url }}">
-                <span class="n">02</span>
-                <span>
-                    <span class="name">Pulse Lang</span>
-                    <span class="desc">Język reguł do sortowania plików, z własnym parserem AST.</span>
-                </span>
-                <span class="arrow">→</span>
-            </a>
-        </li>
-        <li>
-            <a href="{{ '/dinstall.html' | relative_url }}">
-                <span class="n">03</span>
-                <span>
-                    <span class="name">dinstall</span>
-                    <span class="desc">Instalacja pakietów i zestawów na Debianie, Fedorze, Archu i openSUSE.</span>
-                </span>
-                <span class="arrow">→</span>
-            </a>
-        </li>
-        <li>
-            <a href="{{ '/orbit.html' | relative_url }}">
-                <span class="n">04</span>
-                <span>
-                    <span class="name">Orbit Control</span>
-                    <span class="desc">Panel webowy i API do kontenerów Docker i stacków Compose.</span>
-                </span>
-                <span class="arrow">→</span>
-            </a>
-        </li>
-        <li>
-            <a href="{{ '/diskscript.html' | relative_url }}">
-                <span class="n">05</span>
-                <span>
-                    <span class="name notranslate" translate="no">DiskScript</span>
-                    <span class="desc">Deklaratywne skrypty partycjonowania dysków dla Windows.</span>
-                </span>
-                <span class="arrow">→</span>
-            </a>
-        </li>
-    </ul>
+<section class="h-section" aria-labelledby="about-title">
+    <h2 class="h-title" id="about-title">HOMELAB I O MNIE</h2>
+    <div class="h-about">
+        <article class="h-about-card">
+            <p class="tag">INFRASTRUKTURA</p>
+            <h3>Homelab testowany na własnym sprzęcie</h3>
+            <p>Trzy węzły Proxmox VE, segmentacja VLAN, MikroTik, Cisco, sprzęt Lanberg i dokumentowane testy wydajności.</p>
+            <div class="h-links">
+                <a class="h-primary" href="{{ '/homelab.html' | relative_url }}">Zobacz inwentarz</a>
+                <a href="{{ '/benchmarks.html' | relative_url }}">Benchmarki</a>
+            </div>
+        </article>
+        <article class="h-about-card">
+            <p class="tag">O AUTORZE</p>
+            <h3>Tobiasz Kajzer · DevLabStudy</h3>
+            <p>Projekt łączący administrację systemami, sieci, development i testy sprzętu. Kod, poradniki i aplikacje rozwijane są publicznie.</p>
+            <div class="h-links">
+                <a class="h-primary" href="{{ '/tobiasz.html' | relative_url }}">O mnie</a>
+                <a href="{{ '/devlabstudy.html' | relative_url }}">O projekcie</a>
+            </div>
+        </article>
+    </div>
 </section>
 
 <section class="h-section">

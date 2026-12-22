@@ -1,83 +1,158 @@
 ---
 layout: default
 title: Aplikacje i projekty
-description: "Aplikacje DevLabStudy dla Windows, Androida i Linuxa."
+description: "Aktualny katalog aplikacji DevLabStudy dla Windows, Androida, Garmin i Linuxa."
 permalink: /apps.html
 ---
 
 <div class="page">
     <header class="page-head">
-        <p class="eyebrow">KATALOG</p>
+        <p class="eyebrow">KATALOG DEVLABSTUDY</p>
         <h1>Aplikacje i projekty</h1>
-        <p>Narzędzia DevLabStudy dla Windows, Androida i Linuxa. Każdy projekt ma osobną stronę z opisem oraz jednym kanonicznym łączem do najnowszego wydania.</p>
+        <p>Jedno miejsce dla stabilnych wersji, wydań testowych i projektów dostępnych wyłącznie ze źródeł.</p>
+        <div class="chips" style="margin-top:6px">
+            <a class="btn" href="#desktop-mobile">Desktop / Android</a>
+            <a class="btn" href="#linux">Linux</a>
+            <a class="btn" href="#tools">Narzędzia / Garmin</a>
+        </div>
     </header>
 
-    <section>
-        <h2 class="section-title">Główne aplikacje</h2>
+    <section id="desktop-mobile">
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:14px">
+            <div>
+                <p class="eyebrow" style="color:var(--accent);margin:0 0 5px">DESKTOP / ANDROID</p>
+                <h2 class="section-title" style="margin:0">Aplikacje użytkowe</h2>
+            </div>
+            <p class="muted" style="margin:0;max-width:52ch;font-size:.9rem">Wersje oznaczone jako testowe wymagają świadomej instalacji i mogą zmieniać format konfiguracji.</p>
+        </div>
         <div class="grid-3">
-            <article class="card">
-                <span class="status ok">Windows x64 · v1.1.0</span>
-                <h2 class="section-title" style="margin-top:14px"><span class="notranslate" translate="no">Homelab Control Center</span></h2>
-                <p class="muted" style="margin:0 0 16px;font-size:.9rem">Monitoring hostów i usług, SSH, diagnostyka Windows i bezpieczne parowanie mobilne.</p>
-                <a href="{{ '/homelab-cc.html' | relative_url }}" class="btn">Strona aplikacji →</a>
-                <a href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest" target="_blank" rel="noopener noreferrer" class="mono" style="display:block;margin-top:10px;color:var(--accent);font-size:.86rem">Pobierz v1.1.0 ↗</a>
+            <article class="card project-card">
+                <div class="project-card-top">
+                    <span class="tag">Desktop</span>
+                    <span class="status ok">Stabilna · v1.1.0</span>
+                </div>
+                <div class="project-card-copy">
+                    <h2><span class="notranslate" translate="no">Homelab Control Center</span></h2>
+                    <p>Monitoring hostów i usług, SSH, diagnostyka Windows oraz parowanie mobilne przez lokalne HTTPS API.</p>
+                </div>
+                <div class="project-card-actions">
+                    <a href="{{ '/homelab-cc.html' | relative_url }}" class="btn">Szczegóły →</a>
+                    <a href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest" target="_blank" rel="noopener noreferrer" class="btn primary">Pobierz v1.1.0 ↗</a>
+                </div>
             </article>
-            <article class="card">
-                <span class="status ok">Android · v0.1.0-alpha</span>
-                <h2 class="section-title" style="margin-top:14px"><span class="notranslate" translate="no">Homelab Control Center Mobile</span></h2>
-                <p class="muted" style="margin:0 0 16px;font-size:.9rem">Mobilny klient lokalnego API do podglądu hostów i usług homelabu.</p>
-                <a href="{{ '/homelab-mobile.html' | relative_url }}" class="btn">Strona aplikacji →</a>
-                <a href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/latest" target="_blank" rel="noopener noreferrer" class="mono" style="display:block;margin-top:10px;color:var(--accent);font-size:.86rem">Pobierz APK ↗</a>
+
+            <article class="card project-card">
+                <div class="project-card-top">
+                    <span class="tag">Android</span>
+                    <span class="status test">W testach · v0.1.0-alpha</span>
+                </div>
+                <div class="project-card-copy">
+                    <h2><span class="notranslate" translate="no">Homelab Control Center Mobile</span></h2>
+                    <p>Klient lokalnego API do hostów i usług. Pierwsza alfa: QR, TLS fingerprint, token i auto-refresh.</p>
+                </div>
+                <div class="project-card-actions">
+                    <a href="{{ '/homelab-mobile.html' | relative_url }}" class="btn">Szczegóły →</a>
+                    <a href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/tag/v0.1.0-alpha" target="_blank" rel="noopener noreferrer" class="btn">APK alfa ↗</a>
+                </div>
             </article>
-            <article class="card">
-                <span class="status ok">Android · v1.1.0</span>
-                <h2 class="section-title" style="margin-top:14px"><span class="notranslate" translate="no">DevLab Network Toolkit</span></h2>
-                <p class="muted" style="margin:0 0 16px;font-size:.9rem">Skaner LAN, traceroute, UDP oraz kalkulatory CIDR i VLSM w jednej aplikacji.</p>
-                <a href="{{ '/phone.html' | relative_url }}" class="btn">Strona aplikacji →</a>
-                <a href="https://github.com/DevLabStudy/DevLabNetworkToolkit/releases/latest" target="_blank" rel="noopener noreferrer" class="mono" style="display:block;margin-top:10px;color:var(--accent);font-size:.86rem">Pobierz APK ↗</a>
+
+            <article class="card project-card">
+                <div class="project-card-top">
+                    <span class="tag">Android</span>
+                    <span class="status ok">Stabilna · v1.1.1</span>
+                </div>
+                <div class="project-card-copy">
+                    <h2><span class="notranslate" translate="no">DevLab Network Toolkit</span></h2>
+                    <p>Skaner LAN, traceroute, CIDR/VLSM, HTTP Inspector i publiczny adres IP.</p>
+                </div>
+                <div class="project-card-actions">
+                    <a href="{{ '/phone.html' | relative_url }}" class="btn">Szczegóły →</a>
+                    <a href="https://github.com/DevLabStudy/DevLabNetworkToolkit/releases/latest" target="_blank" rel="noopener noreferrer" class="btn primary">Pobierz v1.1.1 ↗</a>
+                </div>
+                <p class="muted" style="margin:12px 0 0;font-size:.78rem">v1.1.2 jest buildem debug do testów, nie wydaniem stabilnym.</p>
             </article>
         </div>
     </section>
 
-    <section>
-        <h2 class="section-title">Linux i administracja</h2>
+    <section id="linux">
+        <div style="margin-bottom:14px">
+            <p class="eyebrow" style="color:var(--accent);margin:0 0 5px">LINUX / INFRASTRUCTURE</p>
+            <h2 class="section-title" style="margin:0">System i pakiety</h2>
+        </div>
         <div class="grid-3">
-            <a href="{{ '/devlabos.html' | relative_url }}" class="card">
-                <span class="tag">Linux · Debian 12</span>
-                <h2 class="section-title" style="margin-top:14px">DevLabOS</h2>
-                <p class="muted" style="margin:0;font-size:.9rem">Autorska dystrybucja z XFCE Dark i instalatorem Calamares.</p>
-            </a>
-            <a href="{{ '/dinstall.html' | relative_url }}" class="card">
-                <span class="tag notranslate" translate="no">Linux · GTK/CLI</span>
-                <h2 class="section-title" style="margin-top:14px"><span class="notranslate" translate="no">dinstall</span></h2>
-                <p class="muted" style="margin:0;font-size:.9rem">Instalator pakietów i zestawów dla kilku rodzin dystrybucji Linux.</p>
-            </a>
-            <a href="{{ '/orbit.html' | relative_url }}" class="card">
-                <span class="tag notranslate" translate="no">Docker</span>
-                <h2 class="section-title" style="margin-top:14px"><span class="notranslate" translate="no">Orbit</span></h2>
-                <p class="muted" style="margin:0;font-size:.9rem">Panel do kontenerów Docker, stacków Compose i podstawowej diagnostyki.</p>
-            </a>
+            <article class="card project-card">
+                <div class="project-card-top">
+                    <span class="tag">Linux</span>
+                    <span class="status ok">ISO v1.0.0 · Vanguard</span>
+                </div>
+                <div class="project-card-copy">
+                    <h2 class="notranslate" translate="no">DevLabOS</h2>
+                    <p>Debian 12, XFCE 4.18 i Calamares. Repozytorium zawiera nowszy overlay v1.1, ale nie opublikowano nowszego ISO.</p>
+                </div>
+                <div class="project-card-actions">
+                    <a href="{{ '/devlabos.html' | relative_url }}" class="btn">Szczegóły →</a>
+                    <a href="https://github.com/tobiaszkajzer/devlabos/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="btn primary">Pobierz ISO ↗</a>
+                </div>
+            </article>
+
+            <article class="card project-card">
+                <div class="project-card-top">
+                    <span class="tag">Linux · GTK / CLI</span>
+                    <span class="status ok">v2.1.2</span>
+                </div>
+                <div class="project-card-copy">
+                    <h2 class="notranslate" translate="no">dinstall CLI</h2>
+                    <p>Package runner dla APT, DNF/YUM, Pacman i Zypper; GUI, TUI, AppImage, DEB i RPM.</p>
+                </div>
+                <div class="project-card-actions">
+                    <a href="{{ '/dinstall.html' | relative_url }}" class="btn">Szczegóły →</a>
+                    <a href="https://github.com/tobiaszkajzer/dinstall/releases/latest" target="_blank" rel="noopener noreferrer" class="btn primary">Pobierz v2.1.2 ↗</a>
+                </div>
+            </article>
+
+            <article class="card project-card">
+                <div class="project-card-top">
+                    <span class="tag">Docker</span>
+                    <span class="status source">Kod źródłowy</span>
+                </div>
+                <div class="project-card-copy">
+                    <h2 class="notranslate" translate="no">Orbit Control</h2>
+                    <p>Panel Flask i API do kontenerów, obrazów oraz stacków Docker Compose.</p>
+                </div>
+                <div class="project-card-actions">
+                    <a href="{{ '/orbit.html' | relative_url }}" class="btn">Szczegóły →</a>
+                    <a href="https://github.com/DevLabStudy/orbit" target="_blank" rel="noopener noreferrer" class="btn">Repozytorium ↗</a>
+                </div>
+            </article>
         </div>
     </section>
 
-    <section>
-        <h2 class="section-title">Pozostałe projekty</h2>
+    <section id="tools">
+        <div style="margin-bottom:14px">
+            <p class="eyebrow" style="color:var(--accent);margin:0 0 5px">DEVELOPMENT / GARMIN</p>
+            <h2 class="section-title" style="margin:0">Narzędzia specjalistyczne</h2>
+        </div>
         <div class="grid-3">
-            <a href="{{ '/pulse.html' | relative_url }}" class="card">
-                <span class="tag">Rust · DSL</span>
-                <h2 class="section-title" style="margin-top:14px">Pulse</h2>
-                <p class="muted" style="margin:0;font-size:.9rem">Język dziedzinowy do reguł i automatycznego sortowania plików.</p>
-            </a>
-            <a href="{{ '/disk.html' | relative_url }}" class="card">
-                <span class="tag">Windows</span>
-                <h2 class="section-title" style="margin-top:14px">ScriptDisk</h2>
-                <p class="muted" style="margin:0;font-size:.9rem">Interfejs do przeglądania nośników i bezpiecznego planowania operacji dyskowych.</p>
-            </a>
-            <a href="{{ '/narzedzia.html' | relative_url }}" class="card">
-                <span class="tag">Web tools</span>
-                <h2 class="section-title" style="margin-top:14px">Narzędzia online</h2>
-                <p class="muted" style="margin:0;font-size:.9rem">Kalkulatory IP, VLAN, generator kluczy i konwertery kodowania.</p>
-            </a>
+            <article class="card project-card">
+                <div class="project-card-top"><span class="tag">Rust · DSL</span><span class="status source">Kod źródłowy</span></div>
+                <div class="project-card-copy"><h2>Pulse Lang</h2><p>Język reguł do deklaratywnego sortowania i przenoszenia plików.</p></div>
+                <div class="project-card-actions"><a href="{{ '/pulse.html' | relative_url }}" class="btn">Szczegóły →</a></div>
+            </article>
+            <article class="card project-card">
+                <div class="project-card-top"><span class="tag">Windows · Rust</span><span class="status source">Kod źródłowy</span></div>
+                <div class="project-card-copy"><h2>DiskScript</h2><p>DSL do walidacji układu partycji i bezpiecznego generowania skryptów diskpart.</p></div>
+                <div class="project-card-actions"><a href="{{ '/diskscript.html' | relative_url }}" class="btn">Szczegóły →</a></div>
+            </article>
+            <article class="card project-card">
+                <div class="project-card-top"><span class="tag">Garmin</span><span class="status test">W testach</span></div>
+                <div class="project-card-copy"><h2>Connect IQ Apps</h2><p>Tarcza i lista zadań w Monkey C; instalacja publiczna jest obecnie wyłączona.</p></div>
+                <div class="project-card-actions"><a href="{{ '/garmin.html' | relative_url }}" class="btn">Status projektów →</a></div>
+            </article>
+            <article class="card project-card">
+                <div class="project-card-top"><span class="tag">Web tools</span><span class="status ok">Online</span></div>
+                <div class="project-card-copy"><h2>Narzędzia sieciowe</h2><p>Kalkulator IPv4, VLAN, generator haseł i konwertery bez instalacji.</p></div>
+                <div class="project-card-actions"><a href="{{ '/narzedzia.html' | relative_url }}" class="btn">Uruchom →</a></div>
+            </article>
         </div>
     </section>
 </div>

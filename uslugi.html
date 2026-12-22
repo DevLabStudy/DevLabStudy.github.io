@@ -1,28 +1,49 @@
 ---
 layout: default
-title: Usługi
+title: Współpraca i możliwości
+description: "Testy sprzętu, dokumentacja techniczna i współpraca z projektami DevLabStudy."
 permalink: /uslugi.html
 ---
 
 <div class="page">
     <header class="page-head">
-        <p class="eyebrow">USŁUGI</p>
-        <h1>Co robię</h1>
-        <p>Wybierz obszar i przejdź do podstrony projektu.</p>
+        <p class="eyebrow">WSPÓŁPRACA</p>
+        <h1>Gdzie DevLabStudy może pomóc</h1>
+        <p>Aktualne obszary współpracy są związane z testami sprzętu, homelabem, dokumentacją techniczną i autorskimi narzędziami.</p>
     </header>
 
-    <div class="grid-2">
-        <a href="{{ '/webcraft.html' | relative_url }}" class="card">
-            <span class="tag">Strony i aplikacje</span>
-            <h2 class="section-title" style="margin-top:14px">WebCraft Studio</h2>
-            <p class="muted" style="margin:0 0 16px;font-size:.92rem">Strony internetowe i aplikacje webowe z naciskiem na wydajność, SEO i przejrzysty układ.</p>
-            <span class="mono" style="color:var(--accent);font-size:.86rem">Przejdź do WebCraft →</span>
-        </a>
-        <a href="{{ '/script.html' | relative_url }}" class="card">
-            <span class="tag">CLI i automatyzacja</span>
-            <h2 class="section-title" style="margin-top:14px">Script</h2>
-            <p class="muted" style="margin:0 0 16px;font-size:.92rem">Narzędzia wiersza poleceń, skrypty automatyzujące i projekty developerskie w Rust oraz Pythonie.</p>
-            <span class="mono" style="color:var(--accent);font-size:.86rem">Przejdź do Script →</span>
-        </a>
+    <div class="grid-3">
+        <article class="card project-card">
+            <div class="project-card-top"><span class="tag">Sprzęt</span><span class="status ok">Aktywne</span></div>
+            <div class="project-card-copy">
+                <h2>Testy i recenzje</h2>
+                <p>Sprawdzenie sprzętu w realnym środowisku, zdjęcia, benchmarki i jasno opisane ograniczenia produktu.</p>
+            </div>
+            <div class="project-card-actions"><a href="{{ '/sponsors.html' | relative_url }}" class="btn primary">Zasady współpracy →</a></div>
+        </article>
+        <article class="card project-card">
+            <div class="project-card-top"><span class="tag">Dokumentacja</span><span class="status ok">Aktywne</span></div>
+            <div class="project-card-copy">
+                <h2>Poradniki i wdrożenia</h2>
+                <p>Praktyczne instrukcje dla Linuxa, Proxmox VE, sieci VLAN i usług uruchamianych w homelabie.</p>
+            </div>
+            <div class="project-card-actions"><a href="{{ '/poradniki.html' | relative_url }}" class="btn">Zobacz poradniki →</a></div>
+        </article>
+        <article class="card project-card">
+            <div class="project-card-top"><span class="tag">Oprogramowanie</span><span class="status source">Kontakt techniczny</span></div>
+            <div class="project-card-copy">
+                <h2>Projekty i integracje</h2>
+                <p>Informacje o Homelab Control Center, Orbit, dinstall, DiskScript i pozostałych otwartych projektach.</p>
+            </div>
+            <div class="project-card-actions"><a href="{{ '/apps.html' | relative_url }}" class="btn">Katalog projektów →</a></div>
+        </article>
     </div>
+
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+        <div>
+            <h2 class="section-title">Masz sprzęt, projekt albo pomysł na test?</h2>
+            <p class="muted" style="margin:0;max-width:60ch">Opisz zakres, termin i oczekiwany rezultat. Dla sponsorowanych testów obowiązują zasady dostępne na stronie partnerów.</p>
+        </div>
+        <a href="{{ '/kontakt.html' | relative_url }}" class="btn primary">Kontakt →</a>
+    </section>
 </div>

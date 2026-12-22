@@ -1,6 +1,7 @@
 ---
 layout: default
 title: DevLab Network Toolkit — aplikacja na Androida
+description: "DevLab Network Toolkit v1.1.1 dla Androida: skaner LAN, traceroute, CIDR/VLSM i HTTP Inspector."
 permalink: /phone.html
 ---
 
@@ -12,19 +13,19 @@ permalink: /phone.html
     </header>
 
     <div class="notice warn" role="alert">
-        <strong>Funkcje podstawowe działają lokalnie.</strong> Funkcje zależne od usług Premium/VIP wymagają aktywnego API; dostępność może zależeć od połączenia z siecią.
+        <strong>Stabilna wersja: v1.1.1.</strong> Build v1.1.2 debug jest dostępny osobno jako wydanie testowe i nie powinien być używany jako domyślna instalacja produkcyjna.
     </div>
 
     <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
         <div>
-            <p class="muted" style="margin:0 0 4px;font-size:.86rem">Najnowsza wersja</p>
-            <h2 style="margin:0;font-size:1.2rem" class="notranslate" translate="no">v1.1.0 · Android</h2>
+            <p class="muted" style="margin:0 0 4px;font-size:.86rem">Najnowsza stabilna wersja</p>
+            <h2 style="margin:0;font-size:1.2rem" class="notranslate" translate="no">v1.1.1 · Android</h2>
         </div>
         <a href="https://github.com/DevLabStudy/DevLabNetworkToolkit/releases/latest" class="btn primary notranslate" translate="no" target="_blank" rel="noopener noreferrer">Pobierz APK ↗</a>
     </div>
 
     <section>
-        <h2 class="section-title">Co oferuje v1.1.0</h2>
+        <h2 class="section-title">Co oferuje v1.1.1</h2>
         <div class="grid-2">
             <div class="card">
                 <b class="notranslate" translate="no">Traceroute — przepisany od zera</b>
@@ -36,12 +37,12 @@ permalink: /phone.html
                 </ul>
             </div>
             <div class="card">
-                <b>Skaner LAN — dokładniejszy</b>
+                <b>Licencja, HTTP i publiczne IP</b>
                 <ul class="muted" style="margin:10px 0 0;padding-left:18px;font-size:.92rem">
-                    <li>Naprawione wycieki gniazd przy dużych skanach</li>
-                    <li>Pasek postępu zgodny z przebiegiem skanowania</li>
-                    <li>Lepsze wykrywanie urządzeń uśpionych</li>
-                    <li>Rozpoznawanie typu urządzenia po nazwie hosta</li>
+                    <li>Bezpieczniejsza aktywacja licencji przez Supabase Edge Function</li>
+                    <li>Przycisk wsparcia i kontaktu w aplikacji</li>
+                    <li>HTTP Inspector do podstawowej diagnostyki żądań</li>
+                    <li>Odczyt publicznego adresu IP</li>
                 </ul>
             </div>
         </div>
@@ -55,8 +56,8 @@ permalink: /phone.html
             <div class="card"><b>Traceroute</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Trasa pakietów do wskazanego hosta, hop po hopie.</p></div>
             <div class="card"><b>Skaner UDP</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Sprawdzanie otwartych portów i usług.</p></div>
             <div class="card"><b>Kalkulator CIDR / VLSM</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Obliczenia podsieci dla administratorów.</p></div>
-            <div class="card"><b>Wbudowana chmura</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Przechowywanie i porządkowanie plików.</p></div>
-            <div class="card"><b>Wersje mobilne</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Pobieraj aktualny APK tylko z oficjalnej strony GitHub Releases.</p></div>
+            <div class="card"><b>HTTP Inspector</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Podstawowa diagnostyka odpowiedzi HTTP z telefonu.</p></div>
+            <div class="card"><b>Publiczne IP</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Szybki odczyt adresu zewnętrznego widocznego przez usługę.</p></div>
         </div>
     </section>
 
@@ -65,7 +66,7 @@ permalink: /phone.html
             <summary>Wydania w GitHub Releases</summary>
             <p class="muted" style="font-size:.9rem">Aktualne i poprzednie wersje aplikacji są dostępne w repozytorium projektu. Przed instalacją starszej usuń nowszą.</p>
             <div class="list" style="margin-top:12px">
-                <div><div><b class="notranslate" translate="no">DevLab Network Toolkit</b><small>Najnowsze oraz archiwalne wydania</small></div><a href="https://github.com/DevLabStudy/DevLabNetworkToolkit/releases/latest" class="btn sm notranslate" translate="no" target="_blank" rel="noopener noreferrer">Otwórz wydania ↗</a></div>
+                <div><div><b class="notranslate" translate="no">DevLab Network Toolkit</b><small>Stabilna v1.1.1 oraz przegląd buildów testowych</small></div><a href="https://github.com/DevLabStudy/DevLabNetworkToolkit/releases" class="btn sm notranslate" translate="no" target="_blank" rel="noopener noreferrer">Otwórz wydania ↗</a></div>
             </div>
         </details>
     </section>
