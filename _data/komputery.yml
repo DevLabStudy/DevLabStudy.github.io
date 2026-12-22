@@ -1,0 +1,14 @@
+- id: pc-1-ryzen-rx570
+  title: "PC #1: Budget 1080p"
+  cpu: "AMD Ryzen 5 1600AF"
+  gpu: "Radeon RX 570 4 GB"
+  ram: "16 GB DDR4"
+  status: "Opublikowany"
+  url: "/testy/komputery/pc-1-ryzen-rx570.html"
+- id: pc-2-intel-rx570
+  title: "PC #2: Intel 1080p Gaming Rig"
+  cpu: "Intel Core i5-8500"
+  gpu: "Radeon RX 570 4 GB"
+  ram: "16 GB DDR4"
+  status: "Opublikowany"
+  url: "/testy/komputery/pc-2-intel-rx570.html"

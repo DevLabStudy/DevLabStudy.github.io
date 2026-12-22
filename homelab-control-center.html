@@ -1,0 +1,270 @@
+---
+layout: default
+title: Homelab Control Center — PC i Android
+description: "Homelab Control Center 1.1.1 dla Windows i klient Android 0.1.1-alpha: monitoring, Orbit, lokalne HTTPS API, QR i auto-update."
+permalink: /homelab-control-center.html
+---
+
+<style>
+    .hcc-product {
+        --hcc-accent: #2563eb;
+        --hcc-accent-ink: #fff;
+        --hcc-green: #16a34a;
+    }
+
+    html[data-theme="dark"] .hcc-product {
+        --hcc-accent: #38bdf8;
+        --hcc-accent-ink: #06131d;
+        --hcc-green: #4ade80;
+    }
+
+    .hcc-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+        gap: clamp(24px, 5vw, 64px);
+        align-items: center;
+        padding: clamp(28px, 5vw, 54px);
+        border: 1px solid color-mix(in srgb, var(--hcc-accent) 30%, var(--line));
+        border-radius: 20px;
+        background: linear-gradient(145deg, color-mix(in srgb, var(--hcc-accent) 9%, var(--surface)), var(--surface));
+        box-shadow: var(--shadow);
+    }
+
+    .hcc-hero h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 7vw, 5rem);
+        line-height: .96;
+        letter-spacing: -.055em;
+    }
+
+    .hcc-hero h1 span {
+        color: var(--hcc-accent);
+    }
+
+    .hcc-powered {
+        display: inline-flex;
+        margin: 18px 0 0;
+        padding: 5px 10px;
+        border: 1px solid color-mix(in srgb, var(--hcc-green) 40%, var(--line));
+        border-radius: 999px;
+        color: var(--hcc-green);
+        font: 700 .72rem "JetBrains Mono", monospace;
+    }
+
+    .hcc-flow {
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--hcc-accent) 32%, var(--line));
+        border-radius: 16px;
+        background: #090d16;
+        color: #e6edf7;
+    }
+
+    .hcc-flow-bar {
+        padding: 11px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, .1);
+        color: #94a3b8;
+        font: .72rem "JetBrains Mono", monospace;
+    }
+
+    .hcc-flow pre {
+        overflow-x: auto;
+        margin: 0;
+        padding: 22px;
+        font: .8rem/1.75 "JetBrains Mono", monospace;
+    }
+
+    .hcc-download {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .hcc-download-card,
+    .hcc-step-card,
+    .hcc-fact {
+        min-width: 0;
+    }
+
+    .hcc-download-card h2 {
+        font-size: 1.25rem;
+    }
+
+    .hcc-steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        counter-reset: hcc-step;
+    }
+
+    .hcc-step-card {
+        counter-increment: hcc-step;
+        padding: 20px;
+    }
+
+    .hcc-step-card::before {
+        content: "0" counter(hcc-step);
+        display: block;
+        margin-bottom: 22px;
+        color: var(--hcc-accent);
+        font: 700 .72rem "JetBrains Mono", monospace;
+    }
+
+    .hcc-facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .hcc-status-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .hcc-command {
+        overflow-x: auto;
+    }
+
+    @media (max-width: 900px) {
+        .hcc-hero,
+        .hcc-download,
+        .hcc-facts {
+            grid-template-columns: 1fr;
+        }
+
+        .hcc-steps {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 560px) {
+        .hcc-hero {
+            padding: 24px 20px;
+        }
+
+        .hcc-steps {
+            grid-template-columns: 1fr;
+        }
+
+        .hcc-download .btn,
+        .hcc-hero .btn {
+            width: 100%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hcc-product *,
+        .hcc-product *::before,
+        .hcc-product *::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
+        }
+    }
+</style>
+
+<div class="page hcc-product">
+    <header class="hcc-hero">
+        <div>
+            <p class="eyebrow">WINDOWS · ANDROID · LOCAL HTTPS</p>
+            <h1 class="notranslate" translate="no">Homelab Control <span>Center</span></h1>
+            <p class="muted" style="margin:22px 0 0;max-width:58ch">Centrum monitoringu hostów, SSH i usług Orbit dla Windows, połączone z klientem Android przez jednorazowy kod QR, fingerprint certyfikatu i lokalne HTTPS API.</p>
+            <span class="hcc-powered">Powered by Orbit</span>
+            <div class="hcc-status-line" style="margin-top:18px">
+                <span class="status ok">PC v1.1.1 · stabilna</span>
+                <span class="status test">Android v0.1.1-alpha · testowa</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+                <a class="btn primary" href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz Setup.exe ↗</a>
+                <a class="btn" href="{{ '/apps.html' | relative_url }}">Wszystkie aplikacje</a>
+            </div>
+        </div>
+        <div class="hcc-flow" aria-label="Architektura połączenia">
+            <div class="hcc-flow-bar">PC ⇄ HTTPS ⇄ ANDROID</div>
+            <pre>PC / Windows x64
+└─ Kestrel ListenAnyIP:8443
+   ├─ GET  /api/v1/health
+   ├─ POST /api/v1/pair
+   ├─ GET  /api/v1/hosts
+   ├─ GET  /api/v1/services
+   └─ WS   /api/v1/ws
+
+Android
+└─ QR: host + port + token + fingerprint</pre>
+        </div>
+    </header>
+
+    <section>
+        <h2 class="section-title">Pobieranie</h2>
+        <div class="hcc-download">
+            <article class="card hcc-download-card">
+                <span class="tag">Desktop · Windows 10/11 x64</span>
+                <h2 style="margin:14px 0 8px">Homelab Control Center v1.1.1</h2>
+                <p class="muted" style="margin:0 0 16px">Instalator Inno Setup, automatyczne aktualizacje, system tray, autostart, monitoring, Orbit i lokalny serwer mobilny.</p>
+                <code style="font-size:.76rem;overflow-wrap:anywhere">HomelabControlCenter-v1.1.1-win-x64-Setup.exe</code>
+                <div class="chips" style="margin-top:14px">
+                    <a class="btn primary" href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest" target="_blank" rel="noopener noreferrer">Setup.exe ↗</a>
+                    <a class="btn" href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256 ↗</a>
+                </div>
+            </article>
+            <article class="card hcc-download-card">
+                <span class="tag">Android · testowa</span>
+                <h2 style="margin:14px 0 8px">Mobile v0.1.1-alpha</h2>
+                <p class="muted" style="margin:0 0 16px">Build debug/alfa do testów parowania QR, TLS, hostów i usług. Android 8.0+; instalacja wymaga zgody na nieznane źródła.</p>
+                <code style="font-size:.76rem;overflow-wrap:anywhere">HomelabControlCenterMobile-v0.1.1-alpha-TEST.apk</code>
+                <div class="chips" style="margin-top:14px">
+                    <a class="btn primary" href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/tag/v0.1.1-alpha" target="_blank" rel="noopener noreferrer">APK testowy ↗</a>
+                    <a class="btn" href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/tag/v0.1.1-alpha" target="_blank" rel="noopener noreferrer">SHA256 / release ↗</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Architektura i bezpieczeństwo</h2>
+        <div class="hcc-facts">
+            <article class="card hcc-fact"><b>Windows / WPF</b><p class="muted" style="margin:7px 0 0">Hosty, ping/latencja, SSH, WMI, Orbit API, tray, autostart i import/eksport bez sekretów.</p></article>
+            <article class="card hcc-fact"><b>Lokalne HTTPS API</b><p class="muted" style="margin:7px 0 0">Kestrel nasłuchuje na interfejsach LAN. Certyfikat self-signed jest przypinany przez fingerprint z QR.</p></article>
+            <article class="card hcc-fact"><b>Android / OkHttp</b><p class="muted" style="margin:7px 0 0">Jednorazowy token parowania, długotrwały token Bearer w EncryptedSharedPreferences, jasne błędy TLS/sieci.</p></article>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Parowanie QR — test poprawności</h2>
+        <div class="hcc-steps">
+            <article class="card hcc-step-card"><b>Uruchom PC</b><p class="muted" style="margin-top:7px">W ustawieniach włącz serwer mobilny na porcie 8443 i sprawdź, czy status pokazuje adres LAN, nie 127.0.0.1.</p></article>
+            <article class="card hcc-step-card"><b>Utwórz nowy QR</b><p class="muted" style="margin-top:7px">Token działa 5 minut i jest zużywany tylko raz. Po nieudanej próbie wygeneruj nowy kod.</p></article>
+            <article class="card hcc-step-card"><b>Skanuj w tej samej sieci</b><p class="muted" style="margin-top:7px">Telefon i komputer muszą mieć trasę do tego samego adresu LAN/VPN. Zapora może wymagać dopuszczenia portu w profilu Private.</p></article>
+            <article class="card hcc-step-card"><b>Zweryfikuj dane</b><p class="muted" style="margin-top:7px">Sprawdź hosty/usługi, ręczne odświeżanie i połączenie z trybem auto-refresh.</p></article>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Diagnoza „connection closed”</h2>
+        <div class="list">
+            <div><div><b>PC pokazuje 127.0.0.1</b><small>Nie używaj localhost. Uruchom ponownie wykrywanie aktywnego adaptera z gateway LAN i wygeneruj nowy QR.</small></div></div>
+            <div><div><b>Certyfikat się nie zgadza</b><small>Wygeneruj nowy QR. Klient pinuje dokładny SHA-256 certyfikatu DER; sam hostname nie zastępuje pinningu.</small></div></div>
+            <div><div><b>Timeout / brak trasy</b><small>Sprawdź połączenie z Wi-Fi/LAN/VPN oraz zaporę Windows. Testuj adres PC na porcie 8443, nie przez publiczny DNS.</small></div>
+            <div><div><b>401 po zeskanowaniu</b><small>QR wygasł albo token został już użyty. Utwórz kolejny kod i nie uruchamiaj wielokrotnie tej samej pary.</small></div></div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="section-title">Automatyczne aktualizacje PC</h2>
+        <p class="muted">Aplikacja sprawdza GitHub Releases, domyślnie pomija prerelease, porównuje semver i pobiera instalator x64 do katalogu tymczasowego. Przed startem aktualizacji wymagane są zgodny rozmiar oraz suma SHA256 z <code>SHA256SUMS.txt</code>. Po potwierdzeniu instalator uruchamia się przez UAC i zamyka aplikację do aktualizacji.</p>
+        <div class="hcc-command code notranslate" translate="no" style="margin-top:14px">Ustawienia → Aktualizacje → Sprawdź teraz
+SHA256: HomelabControlCenter-v1.1.1-win-x64-Setup.exe</div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Repozytoria i dokumentacja</h2>
+        <div class="chips">
+            <a class="btn" href="https://github.com/DevLabStudy/HomelabControlCenter" target="_blank" rel="noopener noreferrer">Repozytorium PC ↗</a>
+            <a class="btn" href="https://github.com/DevLabStudy/HomelabControlCenterMobile" target="_blank" rel="noopener noreferrer">Repozytorium Android ↗</a>
+            <a class="btn" href="https://github.com/DevLabStudy/orbit" target="_blank" rel="noopener noreferrer">Orbit ↗</a>
+            <a class="btn" href="{{ '/poradniki.html' | relative_url }}">Poradniki →</a>
+            <a class="btn" href="{{ '/' | relative_url }}">Strona główna →</a>
+        </div>
+    </section>
+</div>

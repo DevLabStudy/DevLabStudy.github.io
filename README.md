@@ -6,8 +6,8 @@ Publiczna strona ekosystemu DevLabStudy: homelab, poradniki, benchmarki, aplikac
 
 | Projekt | Platforma | Status |
 | --- | --- | --- |
-| Homelab Control Center | Windows x64 | stabilna `v1.1.0` |
-| Homelab Control Center Mobile | Android | testowa `v0.1.0-alpha` |
+| Homelab Control Center | Windows x64 | stabilna `v1.1.1` |
+| Homelab Control Center Mobile | Android | testowa `v0.1.1-alpha` |
 | DevLab Network Toolkit | Android | stabilna `v1.1.1`; `v1.1.2` debug |
 | dinstall | Linux | `v2.1.2`; AppImage, DEB i RPM |
 | DevLabOS | Linux | ISO `v1.0.0`; kod/overlay `v1.1` |

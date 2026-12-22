@@ -103,8 +103,8 @@
     {
       "id": "homelab-control-center",
       "name": "Homelab Control Center",
-      "description": "Aplikacja desktopowa Windows x64 v1.1.0 do monitorowania hostów i usług.",
-      "url": "https://www.devlabstudy.ovh/homelab-cc.html",
+      "description": "Homelab Control Center v1.1.1 dla Windows x64 oraz klient Android v0.1.1-alpha; monitoring, Orbit, QR i auto-update.",
+      "url": "https://www.devlabstudy.ovh/homelab-control-center.html",
       "type": "application",
       "mimeType": "text/html",
       "language": "pl"
@@ -112,7 +112,7 @@
     {
       "id": "homelab-control-center-mobile",
       "name": "Homelab Control Center Mobile",
-      "description": "Klient Android v0.1.0-alpha dla lokalnego API Homelab Control Center.",
+      "description": "Klient Android v0.1.1-alpha dla lokalnego API Homelab Control Center.",
       "url": "https://www.devlabstudy.ovh/homelab-mobile.html",
       "type": "application",
       "mimeType": "text/html",

@@ -15,8 +15,8 @@
 - [DiskScript](https://www.devlabstudy.ovh/diskscript.html): Język Rust do walidacji układu partycji i generowania skryptów diskpart; dostępny ze źródeł.
 - [dinstall](https://www.devlabstudy.ovh/dinstall.html): Package runner v2.1.2 z interfejsem GTK, TUI i CLI dla popularnych dystrybucji Linux.
 - [DevLabOS](https://www.devlabstudy.ovh/devlabos.html): ISO v1.0.0 Vanguard na Debianie 12, XFCE 4.18 i Calamares; kod/overlay v1.1.
-- [Homelab Control Center](https://www.devlabstudy.ovh/homelab-cc.html): Aplikacja Windows x64 v1.1.0 do monitorowania hostów i usług.
-- [Homelab Control Center Mobile](https://www.devlabstudy.ovh/homelab-mobile.html): Wersja Android v0.1.0-alpha korzystająca z lokalnego API.
+- [Homelab Control Center](https://www.devlabstudy.ovh/homelab-control-center.html): Windows x64 v1.1.1 oraz Android v0.1.1-alpha, monitoring, Orbit, lokalne HTTPS i auto-update.
+- [Homelab Control Center Mobile](https://www.devlabstudy.ovh/homelab-mobile.html): Wersja Android v0.1.1-alpha korzystająca z lokalnego API i pinningu TLS.
 - [Aplikacje](https://www.devlabstudy.ovh/apps.html): Pełny katalog projektów i narzędzi.
 - [DevLab Network Toolkit](https://www.devlabstudy.ovh/phone.html): Stabilna aplikacja Android v1.1.1 z traceroute, skanerem LAN, CIDR/VLSM i HTTP Inspector.
 

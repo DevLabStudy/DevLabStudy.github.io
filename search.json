@@ -57,11 +57,11 @@
   },
   {
     "title": "Homelab Control Center dla Windows",
-    "url": "/homelab-cc.html",
+    "url": "/homelab-control-center.html",
     "type": "APLIKACJA",
     "category": "Windows",
     "keywords": ["homelab", "control", "center", "windows", "wpf", "monitoring", "ssh"],
-    "desc": "Aplikacja Windows x64 v1.1.0 do monitorowania hostów, usług i diagnostyki sieci."
+    "desc": "Pakiet PC/Android: HCC v1.1.1, Mobile v0.1.1-alpha, Orbit, QR/TLS i automatyczne aktualizacje."
   },
   {
     "title": "Homelab Control Center Mobile",
@@ -69,7 +69,7 @@
     "type": "APLIKACJA",
     "category": "Android",
     "keywords": ["homelab", "control", "center", "mobile", "android", "api", "qr"],
-    "desc": "Mobilny klient Android v0.1.0-alpha dla lokalnego API Homelab Control Center."
+    "desc": "Mobilny klient Android v0.1.1-alpha dla lokalnego API Homelab Control Center."
   },
   {
     "title": "DevLab Network Toolkit dla Androida",

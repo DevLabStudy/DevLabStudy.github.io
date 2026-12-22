@@ -41,8 +41,8 @@ permalink: /benchmarks.html
         <div class="list">
             {% if pcs %}
             {% for pc in pcs %}
-            <a href="{{ pc.url | relative_url }}" data-type="pc" data-text="{{ pc.title | downcase }} {{ pc.totalCost }}">
-                <div><b class="notranslate" translate="no">{{ pc.title }}</b><small>Koszt całkowity: <span class="notranslate" translate="no">{{ pc.totalCost }} PLN</span></small></div>
+            <a href="{{ pc.url | relative_url }}" data-type="pc" data-text="{{ pc.title | downcase }} {{ pc.cpu | downcase }} {{ pc.gpu | downcase }} {{ pc.ram | downcase }}">
+                <div><b class="notranslate" translate="no">{{ pc.title }}</b><small><span class="notranslate" translate="no">{{ pc.cpu }} · {{ pc.gpu }} · {{ pc.ram }}</span></small></div>
                 <span class="tag">Raport →</span>
             </a>
             {% endfor %}
@@ -64,8 +64,7 @@ permalink: /benchmarks.html
         <div class="list">
             {% if phones %}
             {% for phone in phones %}
-            {% assign phone_path = '/testy/telefony/' | append: phone.id | append: '/' %}
-            <a href="{{ phone_path | relative_url }}" data-type="mobile" data-text="{{ phone.title | downcase }} {{ phone.cpu | downcase }} {{ phone.ram | downcase }} {{ phone.os | downcase }}">
+            <a href="{{ phone.url | relative_url }}" data-type="mobile" data-text="{{ phone.title | downcase }} {{ phone.cpu | downcase }} {{ phone.ram | downcase }} {{ phone.os | downcase }}">
                 <div><b class="notranslate" translate="no">{{ phone.title }}</b><small class="notranslate" translate="no">{{ phone.cpu }} · {{ phone.ram }} RAM · {{ phone.os }}</small></div>
                 <span class="tag">Raport →</span>
             </a>
@@ -82,35 +81,11 @@ permalink: /benchmarks.html
     <section data-section="router">
         <h2 class="section-title">Routery i sieci</h2>
         <div class="list">
-            <a href="{{ '/testy/routery/benchmark-routerow/#cudy-wr3000' | relative_url }}" data-type="router">
-                <div><b class="notranslate" translate="no">Cudy WR3000 (AX3000)</b><small>Wi-Fi 6 · wyniki do uzupełnienia</small></div>
-                <span class="tag">Raport →</span>
+            <a href="{{ '/testy/routery/benchmark-routerow/' | relative_url }}" data-type="router" data-text="benchmark routery cudy tp link mikrotik wifi openwrt sieci w przygotowaniu">
+                <div><b class="notranslate" translate="no">Porównanie routerów Wi-Fi</b><small>Cudy, TP-Link i MikroTik · metodyka i wyniki w przygotowaniu</small></div>
+                <span class="tag">W przygotowaniu →</span>
             </a>
-            <a href="{{ '/testy/routery/benchmark-routerow/#tp-link-archer-ax20' | relative_url }}" data-type="router">
-                <div><b class="notranslate" translate="no">TP-Link Archer AX20 (AX1800)</b><small>Wi-Fi 6 · wyniki do uzupełnienia</small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            <a href="{{ '/testy/routery/benchmark-routerow/#tp-link-archer-c6-v4' | relative_url }}" data-type="router">
-                <div><b class="notranslate" translate="no">TP-Link Archer C6 v4</b><small>Parametry i wyniki do uzupełnienia</small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            <a href="{{ '/testy/routery/benchmark-routerow/#tp-link-archer-c6-v2' | relative_url }}" data-type="router">
-                <div><b class="notranslate" translate="no">TP-Link Archer C6 v2</b><small>AC1200 Dual-Band · OpenWrt · wyniki do uzupełnienia</small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            <a href="{{ '/testy/routery/benchmark-routerow/#tp-link-mr6400' | relative_url }}" data-type="router">
-                <div><b class="notranslate" translate="no">TP-Link MR6400</b><small>LTE · wyniki do uzupełnienia</small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            <a href="{{ '/testy/routery/benchmark-routerow/#mikrotik-rb951g-2hnd' | relative_url }}" data-type="router">
-                <div><b class="notranslate" translate="no">MikroTik RB951G-2HnD</b><small>Wi-Fi 4 (802.11n) · wyniki do uzupełnienia</small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            <a href="{{ '/testy/routery/benchmark-routerow/#mikrotik-hex-ac-lite' | relative_url }}" data-type="router">
-                <div><b class="notranslate" translate="no">MikroTik hEX ac lite</b><small>Parametry i wyniki do uzupełnienia</small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            <a href="{{ '/hardware/mikrotik-hex-gr3/' | relative_url }}" data-type="router">
+            <a href="{{ '/hardware/mikrotik-hex-gr3/' | relative_url }}" data-type="router" data-text="mikrotik hex gr3 rb750gr3 routeros 1gbe">
                 <div><b class="notranslate" translate="no">MikroTik hEX gr3 (RB750Gr3)</b><small>5 × 1GbE · 256 MB RAM · RouterOS · opis sprzętu</small></div>
                 <span class="tag">Raport →</span>
             </a>
@@ -135,12 +110,10 @@ permalink: /benchmarks.html
                         const text = ((r.dataset.text || '') + ' ' + r.textContent).toLowerCase();
                         const ok = (type === 'all' || r.dataset.type === type) && (!term || text.includes(term));
                         r.hidden = !ok;
-                        r.style.display = ok ? '' : 'none';
                     });
                     sections.forEach(s => {
                         const hasVisible = [...s.querySelectorAll('[data-type]')].some(r => !r.hidden);
                         s.hidden = !hasVisible;
-                        s.style.display = hasVisible ? '' : 'none';
                     });
                     empty.classList.toggle('show', rows.every(r => r.hidden));
                 }
