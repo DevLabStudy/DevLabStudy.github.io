@@ -1,7 +1,7 @@
 ---
 layout: default
 title: DevLabOS Vanguard — obraz Linux dla homelabu
-description: "DevLabOS Vanguard — stabilny obraz systemu oparty na Debianie 12, XFCE Dark i narzędziach infrastruktury laboratoryjnej."
+description: "DevLabOS Vanguard — gotowe ISO 1.0.0, kod i overlay 1.1, Debian 12, XFCE Dark oraz aktualizator systemowy."
 permalink: /devlabos.html
 ---
 
@@ -429,6 +429,52 @@ permalink: /devlabos.html
         color: #fff;
     }
 
+    .devlabos-page .os-version-split {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .devlabos-page .os-version-panel {
+        padding: 26px;
+        border: 1px solid var(--os-border);
+        border-radius: 16px 16px 4px 16px;
+        background: var(--os-panel);
+        box-shadow: var(--os-shadow);
+    }
+
+    .devlabos-page .os-version-panel.highlight {
+        border-color: var(--os-green);
+    }
+
+    .devlabos-page .os-version-status {
+        display: inline-flex;
+        padding: 4px 8px;
+        border: 1px solid var(--os-border);
+        border-radius: 999px;
+        color: var(--os-green);
+        font: 700 .68rem "JetBrains Mono", monospace;
+        text-transform: uppercase;
+    }
+
+    .devlabos-page .os-version-panel h2 {
+        margin: 15px 0 10px;
+        color: var(--os-ink);
+        font-size: clamp(1.35rem, 3vw, 1.9rem);
+    }
+
+    .devlabos-page .os-version-panel > p,
+    .devlabos-page .os-version-panel li {
+        color: var(--muted);
+    }
+
+    .devlabos-page .os-version-panel ul {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0 0;
+        padding-left: 20px;
+    }
+
     .devlabos-page .os-footer-nav {
         display: flex;
         justify-content: space-between;
@@ -479,6 +525,7 @@ permalink: /devlabos.html
         }
 
         .devlabos-page .os-layers,
+        .devlabos-page .os-version-split,
         .devlabos-page .os-spec-grid,
         .devlabos-page .os-section-head {
             grid-template-columns: 1fr;
@@ -540,10 +587,10 @@ permalink: /devlabos.html
         <div class="os-hero-copy">
             <p class="os-overline">INFRASTRUCTURE IMAGE · DEBIAN 12</p>
             <h1 class="notranslate" translate="no">DevLabOS <span>VANGUARD 1.0</span></h1>
-            <p class="os-intro">Obraz Linuxa do stabilnej pracy laboratoryjnej: przewidywalna baza Debian, lekki pulpit XFCE Dark i warstwa narzędzi przygotowana do administracji, testów oraz monitoringu infrastruktury.</p>
+            <p class="os-intro">Gotowy obraz Vanguard v1.0.0 do pobrania, a równolegle nowa wersja 1.1 kodu i overlayu z updaterem GTK/CLI, autostartem i integracją desktop. ISO 1.1 ani łatka OTA 1.1 nie zostały jeszcze opublikowane.</p>
             <div class="os-actions">
-                <a class="os-button primary" href="https://github.com/tobiaszkajzer/devlabos/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Pobierz ISO v1.0.0 ↗</a>
-                <a class="os-button" href="https://github.com/DevLabStudy/devlabos-vanguard" target="_blank" rel="noopener noreferrer">Repozytorium ↗</a>
+                <a class="os-button primary" href="https://github.com/DevLabStudy/devlabos-vanguard/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Pobierz ISO v1.0.0 ↗</a>
+                <a class="os-button" href="https://github.com/DevLabStudy/devlabos-vanguard/tree/v1.1" target="_blank" rel="noopener noreferrer">Kod i overlay v1.1 ↗</a>
             </div>
         </div>
         <div class="os-stack-visual" aria-label="Warstwy systemu DevLabOS">
@@ -561,6 +608,47 @@ permalink: /devlabos.html
         <div class="os-meta"><small>Pulpit</small><strong>XFCE Dark</strong></div>
         <div class="os-meta"><small>Instalator</small><strong>Calamares</strong></div>
         <div class="os-meta"><small>Wersje</small><strong>ISO v1.0.0 · kod v1.1</strong></div>
+    </section>
+
+    <section aria-labelledby="os-version-title">
+        <div class="os-section-head">
+            <div>
+                <span class="os-section-index">AKTUALNY STATUS</span>
+                <h2 id="os-version-title">Nie myl wydania ISO z tagiem kodu</h2>
+            </div>
+            <p>Gotowy obraz i nowszy overlay są rozwijane osobno. Tag <code>v1.1</code> nie tworzy automatycznie ISO ani aktualizacji OTA.</p>
+        </div>
+        <div class="os-version-split">
+            <article class="os-version-panel">
+                <span class="os-version-status">Gotowy obraz</span>
+                <h2>Vanguard v1.0.0 ISO</h2>
+                <p>Jedyny opublikowany obraz Live/Calamares. Release zawiera plik ISO i jego checksumę.</p>
+                <ul>
+                    <li>Debian 12 Bookworm, amd64 i Linux 6.1 LTS.</li>
+                    <li>XFCE 4.18 i ciemny motyw Adwaita-dark.</li>
+                    <li>Obraz do pobrania z <code>DevLabStudy/devlabos-vanguard</code>.</li>
+                </ul>
+                <div class="os-actions">
+                    <a class="os-button primary" href="https://github.com/DevLabStudy/devlabos-vanguard/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">ISO + SHA256 ↗</a>
+                </div>
+            </article>
+            <article class="os-version-panel highlight">
+                <span class="os-version-status">Kod / overlay</span>
+                <h2>Wersja 1.1 — bez ISO 1.1</h2>
+                <p>Tag <code>v1.1</code> obejmuje updater i integrację systemową, ale manifest OTA nadal wskazuje 1.0 i nie ma opublikowanej łatki .deb 1.1.</p>
+                <ul>
+                    <li>GTK 3 oraz CLI: <code>--check</code>, <code>--cli</code>, <code>--notify</code>, <code>--version</code>.</li>
+                    <li>Aktywator menu XFCE i autostart notyfikatora.</li>
+                    <li>Plik <code>/etc/devlabos-release</code>, APT, opcjonalny <code>dinstall --update</code>.</li>
+                    <li>Walidacja manifestu i SHA256; pobranie do prywatnego katalogu.</li>
+                    <li>Zmiana wersji dopiero po pomyślnej instalacji paczki.</li>
+                    <li>Repozytorium nie zawiera kompletnej konfiguracji <code>live-build</code>.</li>
+                </ul>
+                <div class="os-actions">
+                    <a class="os-button" href="https://github.com/DevLabStudy/devlabos-vanguard/tree/v1.1" target="_blank" rel="noopener noreferrer">Źródła v1.1 ↗</a>
+                </div>
+            </article>
+        </div>
     </section>
 
     <section aria-labelledby="os-layers-title">
@@ -583,6 +671,10 @@ permalink: /devlabos.html
             <article class="os-layer-card" data-layer="LAYER 03 / WORKLOAD">
                 <h3>Usługi i diagnostyka</h3>
                 <p>Środowisko do zarządzania siecią, terminalem, maszynami wirtualnymi i usługami laboratoryjnymi.</p>
+            </article>
+            <article class="os-layer-card" data-layer="LAYER 04 / UPDATE 1.1">
+                <h3>Updater i integracja desktop</h3>
+                <p>GUI GTK/tryby CLI, launcher XFCE, autostart powiadomień, plik wersji systemu i walidowana ścieżka aktualizacji punktowych.</p>
             </article>
         </div>
     </section>
@@ -628,9 +720,9 @@ permalink: /devlabos.html
     <section class="os-release">
         <div>
             <h2>Vanguard image release</h2>
-            <p>Ostatni opublikowany obraz pozostaje w linii 1.0 Vanguard. Plik ISO jest przechowywany przy historycznym Release v1.0.0, a nowszy kod/overlay v1.1 znajduje się w `DevLabStudy/devlabos-vanguard`.</p>
+            <p>Ostatni opublikowany obraz pozostaje w linii 1.0 Vanguard. ISO i suma SHA256 są teraz przy Release v1.0.0 w <code>DevLabStudy/devlabos-vanguard</code>; kod i overlay 1.1 są dostępne osobno.</p>
         </div>
-        <a class="os-button" href="https://github.com/tobiaszkajzer/devlabos/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Pobierz Vanguard ISO ↗</a>
+        <a class="os-button" href="https://github.com/DevLabStudy/devlabos-vanguard/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Pobierz Vanguard ISO ↗</a>
     </section>
 
     <nav class="os-footer-nav" aria-label="Nawigacja projektu">
