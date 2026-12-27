@@ -120,9 +120,11 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+    align-items: stretch;
   }
 
   .hl-rack-card {
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -132,50 +134,58 @@
     box-shadow: var(--shadow);
   }
 
+  /* Identical 3:4 photo container across every card */
   .hl-photo-wrap {
     position: relative;
     width: 100%;
     aspect-ratio: 3 / 4;
     border-radius: 13px 13px 0 0;
-    overflow: visible;
-    background: #090d16;
+    overflow: hidden;
+    background: #0b0f17;
+    flex-shrink: 0;
+  }
+
+  .hl-photo-wrap > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .hl-photo-wrap--contain {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px;
+    background: #0b0f17;
   }
 
   .hl-img-stage {
     position: relative;
     height: 100%;
+    width: auto;
     aspect-ratio: 475 / 1384;
     max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .hl-photo-wrap img {
-    width: 100%;
+  .hl-img-stage > img {
     height: 100%;
-    object-fit: cover;
-    display: block;
-    border-radius: 13px 13px 0 0;
-  }
-
-  .hl-photo-wrap--contain img {
+    width: auto;
+    max-width: 100%;
     object-fit: contain;
-    border-radius: 8px;
+    display: block;
   }
 
-  /* Bounding-box hotspot around full PC chassis */
+  /* Bounding-box hotspot around full PC/device chassis */
   .hl-hotspot {
     position: absolute;
     z-index: 4;
   }
 
   .hl-hotspot.is-open {
-    z-index: 20;
+    z-index: 15;
   }
 
   .hl-frame {
@@ -185,7 +195,7 @@
     height: 100%;
     padding: 0;
     border-radius: 10px;
-    border: 2px solid rgba(74, 222, 128, 0.55);
+    border: 2px solid rgba(74, 222, 128, 0.6);
     background: transparent;
     cursor: pointer;
     transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -193,22 +203,27 @@
 
   .hl-frame-tag {
     position: absolute;
-    top: -11px;
-    left: 8px;
+    top: -10px;
+    left: 6px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
     padding: 2px 8px;
     border-radius: 999px;
-    border: 1px solid rgba(74, 222, 128, 0.65);
-    background: rgba(11, 16, 27, 0.92);
+    border: 1px solid rgba(74, 222, 128, 0.7);
+    background: rgba(11, 16, 27, 0.94);
     color: #f8fafc;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
     line-height: 1.3;
     white-space: nowrap;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  }
+
+  .hl-hotspot--tag-inside .hl-frame-tag {
+    top: 4px;
+    left: 6px;
   }
 
   .hl-pin-dot {
@@ -220,11 +235,11 @@
   }
 
   .hl-hotspot--offline .hl-frame {
-    border-color: rgba(249, 115, 22, 0.65);
+    border-color: rgba(249, 115, 22, 0.68);
   }
 
   .hl-hotspot--offline .hl-frame-tag {
-    border-color: rgba(249, 115, 22, 0.8);
+    border-color: rgba(249, 115, 22, 0.85);
   }
 
   .hl-hotspot--offline .hl-pin-dot {
@@ -249,82 +264,44 @@
     box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.45), 0 0 22px rgba(239, 68, 68, 0.38), inset 0 0 16px rgba(249, 115, 22, 0.12);
   }
 
-  .hl-hud {
+  /* Hidden template inside hotspot */
+  .hl-hud-tpl {
+    display: none;
+  }
+
+  /* Floating card-level HUD (never clipped by overflow:hidden on photo-wrap) */
+  .hl-card-hud {
     position: absolute;
-    left: 50%;
-    bottom: calc(100% + 12px);
-    transform: translateX(-50%) translateY(6px);
-    width: min(310px, 82vw);
+    left: 10px;
+    right: 10px;
+    bottom: 72px;
     background: rgba(10, 15, 26, 0.97);
     color: #e2e8f0;
-    border: 1px solid rgba(74, 222, 128, 0.45);
+    border: 1px solid rgba(74, 222, 128, 0.5);
     border-radius: 12px;
     padding: 12px 14px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 0.72rem;
     line-height: 1.5;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    transform: translateY(6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
     z-index: 30;
     text-align: left;
   }
 
-  .hl-hotspot--offline .hl-hud {
-    border-color: rgba(249, 115, 22, 0.65);
-  }
-
-  .hl-hotspot--right .hl-hud {
-    left: 0;
-    transform: translateX(-4%) translateY(6px);
-  }
-
-  .hl-hotspot--inside-hud .hl-hud {
-    top: 28px;
-    bottom: auto;
-    left: 50%;
-    transform: translateX(-50%) translateY(-4px);
-  }
-
-  .hl-hotspot.is-open .hl-hud {
+  .hl-card-hud.is-visible {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
 
-  .hl-hotspot--right.is-open .hl-hud {
-    transform: translateX(-4%) translateY(0);
-  }
-
-  .hl-hotspot--inside-hud.is-open .hl-hud {
-    transform: translateX(-50%) translateY(0);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .hl-hotspot:hover .hl-hud,
-    .hl-hotspot:focus-within .hl-hud {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .hl-hotspot--right:hover .hl-hud,
-    .hl-hotspot--right:focus-within .hl-hud {
-      transform: translateX(-4%) translateY(0);
-    }
-
-    .hl-hotspot--inside-hud:hover .hl-hud,
-    .hl-hotspot--inside-hud:focus-within .hl-hud {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .hl-hotspot:hover {
-      z-index: 25;
-    }
+  .hl-card-hud.is-offline {
+    border-color: rgba(249, 115, 22, 0.7);
   }
 
   .hl-hud-title {
@@ -353,8 +330,55 @@
     color: #7dd3fc;
   }
 
-  .hl-hotspot--offline .hl-hud-list {
+  .hl-card-hud.is-offline .hl-hud-list,
+  .hl-mobile-hud-slot.is-offline .hl-hud-list {
     color: #fdba74;
+  }
+
+  .hl-hud-actions {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hl-hud-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: rgba(74, 222, 128, 0.15);
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    color: #4ade80;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .hl-hud-btn:hover,
+  .hl-hud-btn:focus-visible {
+    background: #4ade80;
+    color: #090d16;
+    border-color: #4ade80;
+    outline: none;
+  }
+
+  .hl-card-hud.is-offline .hl-hud-btn,
+  .hl-mobile-hud-slot.is-offline .hl-hud-btn {
+    background: rgba(249, 115, 22, 0.15);
+    border-color: rgba(249, 115, 22, 0.55);
+    color: #fb923c;
+  }
+
+  .hl-card-hud.is-offline .hl-hud-btn:hover,
+  .hl-mobile-hud-slot.is-offline .hl-hud-btn:hover {
+    background: #f97316;
+    color: #090d16;
+    border-color: #f97316;
   }
 
   .hl-caption {
@@ -364,6 +388,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+    margin-top: auto;
   }
 
   .hl-caption b {
@@ -414,7 +439,7 @@
       grid-template-columns: 1fr;
     }
 
-    .hl-hud {
+    .hl-card-hud {
       display: none;
     }
 
@@ -445,7 +470,7 @@
         <span class="hl-badge online">Proxmox VE 9.1.1</span>
       </div>
       <div class="hl-hud-meta">
-        Najedź na obramowaną obudowę wybranego węzła (na telefonie kliknij), aby wyświetlić telemetrię i listę VM/CT.
+        Najedź na obramowaną obudowę wybranego urządzenia (na telefonie kliknij), aby wyświetlić telemetrię, rolę i przejść do inwentarza.
       </div>
       <div class="hl-dc-nodes">
         <span class="hl-dc-pill">pve · ONLINE</span>
@@ -472,6 +497,7 @@
   </div>
 
   <div class="hl-gallery">
+    <!-- 1. Rack 10" (pve + lenovo) -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap">
         <img src="{{ '/assets/images/rack-10-nuc-thinkcentre.jpeg' | relative_url }}" alt="Szafa rack 10 cali — Lenovo ThinkCentre i Intel NUC (pve)" loading="lazy" decoding="async">
@@ -480,7 +506,7 @@
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE lenovo — szczegóły">
             <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>lenovo</span></span>
           </button>
-          <div class="hl-hud" role="tooltip">
+          <div class="hl-hud-tpl">
             <div class="hl-hud-title">
               <span class="hl-node-name">NODE: lenovo</span>
               <span class="hl-badge online">ONLINE</span>
@@ -490,6 +516,9 @@
             <div class="hl-hud-row"><strong>RAM:</strong> 1.62 / 7.65 GiB (21.2%)</div>
             <div class="hl-hud-row"><strong>Dysk:</strong> 3.88 / 67.82 GiB (5.7%)</div>
             <div class="hl-hud-list"><strong>Rola:</strong> Standby / Compute Node</div>
+            <div class="hl-hud-actions">
+              <a class="hl-hud-btn" href="{{ '/homelab.html#inwentarz' | relative_url }}">Przejdź do Homelab →</a>
+            </div>
           </div>
         </div>
 
@@ -497,7 +526,7 @@
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE pve — szczegóły">
             <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>pve</span></span>
           </button>
-          <div class="hl-hud" role="tooltip">
+          <div class="hl-hud-tpl">
             <div class="hl-hud-title">
               <span class="hl-node-name">NODE: pve</span>
               <span class="hl-badge online">ONLINE</span>
@@ -507,6 +536,9 @@
             <div class="hl-hud-row"><strong>RAM:</strong> 9.17 / 15.51 GiB (59.1%)</div>
             <div class="hl-hud-row"><strong>Dysk:</strong> 26.71 / 38.64 GiB (69.1%)</div>
             <div class="hl-hud-list"><strong>VM/CT:</strong> 100 Ubuntu Server, 101 Windows Server 2025, 102 Windows 11, 103 Minecraft, 106 Actual Budget, 108 Debian, 109 Testy-linux</div>
+            <div class="hl-hud-actions">
+              <a class="hl-hud-btn" href="{{ '/homelab.html#inwentarz' | relative_url }}">Przejdź do Homelab →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -514,44 +546,68 @@
         <b>Rack 10" — węzły pve i lenovo</b>
         <span>Lenovo ThinkCentre + Intel NUC, switch 5-port i patch panel Cat.6.</span>
       </div>
+      <div class="hl-card-hud" role="region" aria-live="polite"></div>
       <div class="hl-mobile-hud-slot" aria-live="polite"></div>
     </article>
 
+    <!-- 2. Rack 10" otwarta (HP + Fujitsu QDevice) -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap">
-        <img src="{{ '/assets/images/rack-open-hp-fujitsu.jpeg' | relative_url }}" alt="Otwarta szafa rack 10 cali — komputer HP i Fujitsu" loading="lazy" decoding="async">
+        <img src="{{ '/assets/images/rack-open-hp-fujitsu.jpeg' | relative_url }}" alt="Otwarta szafa rack 10 cali — komputer HP i Fujitsu QDevice" loading="lazy" decoding="async">
 
-        <div class="hl-hotspot hl-hotspot--offline hl-hotspot--right" style="top:15%;left:2%;width:32%;height:71%;" data-node="HP">
+        <div class="hl-hotspot hl-hotspot--offline" style="top:15%;left:2%;width:32%;height:71%;" data-node="HP">
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE HP — szczegóły">
             <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>HP</span></span>
           </button>
-          <div class="hl-hud" role="tooltip">
+          <div class="hl-hud-tpl">
             <div class="hl-hud-title">
               <span class="hl-node-name">NODE: HP</span>
               <span class="hl-badge offline">OFFLINE / SERWIS</span>
             </div>
             <div class="hl-hud-row"><strong>Status:</strong> Brak telemetrii</div>
             <div class="hl-hud-list"><strong>Uwagi:</strong> W trakcie prac serwisowych.</div>
+            <div class="hl-hud-actions">
+              <a class="hl-hud-btn" href="{{ '/homelab.html#inwentarz' | relative_url }}">Przejdź do Homelab →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hl-hotspot" style="top:17%;left:34%;width:21%;height:68%;" data-node="qdevice">
+          <button type="button" class="hl-frame" aria-expanded="false" aria-label="Fujitsu Futro QDevice — szczegóły">
+            <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>QDevice</span></span>
+          </button>
+          <div class="hl-hud-tpl">
+            <div class="hl-hud-title">
+              <span class="hl-node-name">Fujitsu Futro (QDevice)</span>
+              <span class="hl-badge online">ONLINE</span>
+            </div>
+            <div class="hl-hud-row"><strong>Rola:</strong> Proxmox Quorum (QDevice)</div>
+            <div class="hl-hud-list"><strong>Zadanie:</strong> Utrzymuje kworum klastra Proxmox VE.</div>
+            <div class="hl-hud-actions">
+              <a class="hl-hud-btn" href="{{ '/homelab.html#inwentarz' | relative_url }}">Przejdź do Homelab →</a>
+            </div>
           </div>
         </div>
       </div>
       <div class="hl-caption">
         <b>Rack 10" (otwarta) — HP i Fujitsu</b>
-        <span>Pionowy węzeł HP (serwis) obok jednostki Fujitsu Futro.</span>
+        <span>Pionowy węzeł HP (serwis) oraz Fujitsu Futro (Proxmox QDevice).</span>
       </div>
+      <div class="hl-card-hud" role="region" aria-live="polite"></div>
       <div class="hl-mobile-hud-slot" aria-live="polite"></div>
     </article>
 
+    <!-- 3. Dell Vostro SFF (dell) -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap hl-photo-wrap--contain">
         <div class="hl-img-stage">
           <img src="{{ '/assets/images/dell-vostro.jpeg' | relative_url }}" alt="Węzeł dell — Dell Vostro SFF" loading="lazy" decoding="async">
 
-          <div class="hl-hotspot hl-hotspot--inside-hud" style="top:2%;left:4%;width:92%;height:95%;" data-node="dell">
+          <div class="hl-hotspot hl-hotspot--tag-inside" style="top:2%;left:4%;width:92%;height:95%;" data-node="dell">
             <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE dell — szczegóły">
               <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>dell</span></span>
             </button>
-            <div class="hl-hud" role="tooltip">
+            <div class="hl-hud-tpl">
               <div class="hl-hud-title">
                 <span class="hl-node-name">NODE: dell</span>
                 <span class="hl-badge online">ONLINE</span>
@@ -561,6 +617,9 @@
               <div class="hl-hud-row"><strong>RAM:</strong> 1.63 / 7.54 GiB (21.6%)</div>
               <div class="hl-hud-row"><strong>Dysk:</strong> 9.33 / 67.84 GiB (13.8%)</div>
               <div class="hl-hud-list"><strong>VM/CT:</strong> 104 Jellyfin, 107 Debian</div>
+              <div class="hl-hud-actions">
+                <a class="hl-hud-btn" href="{{ '/homelab.html#inwentarz' | relative_url }}">Przejdź do Homelab →</a>
+              </div>
             </div>
           </div>
         </div>
@@ -569,29 +628,105 @@
         <b>Dell Vostro SFF — węzeł dell</b>
         <span>Proxmox VE 9.1.1 · 104 Jellyfin, 107 Debian.</span>
       </div>
+      <div class="hl-card-hud" role="region" aria-live="polite"></div>
       <div class="hl-mobile-hud-slot" aria-live="polite"></div>
     </article>
 
+    <!-- 4. Rack 19" (MikroTik hEX gr3 + Lanberg 24P PoE+) -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap">
-        <img src="{{ '/assets/images/rack-19-lanberg-switch.jpeg' | relative_url }}" alt="Szafa rack 19 cali ze switchem Lanberg 24-port i patch panelem" loading="lazy" decoding="async">
+        <img src="{{ '/assets/images/rack-19-lanberg-switch.jpeg' | relative_url }}" alt="Szafa rack 19 cali — MikroTik hEX gr3 i switch Lanberg 24-port PoE+" loading="lazy" decoding="async">
+
+        <div class="hl-hotspot" style="top:41%;left:41%;width:26%;height:8%;" data-node="mikrotik">
+          <button type="button" class="hl-frame" aria-expanded="false" aria-label="MikroTik hEX gr3 — szczegóły">
+            <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>MikroTik hEX</span></span>
+          </button>
+          <div class="hl-hud-tpl">
+            <div class="hl-hud-title">
+              <span class="hl-node-name">MikroTik hEX gr3</span>
+              <span class="hl-badge online">ONLINE</span>
+            </div>
+            <div class="hl-hud-row"><strong>Model:</strong> RB750Gr3 (5x 1GbE)</div>
+            <div class="hl-hud-list"><strong>Rola:</strong> Główny router / RouterOS</div>
+            <div class="hl-hud-actions">
+              <a class="hl-hud-btn" href="{{ '/homelab.html#inwentarz' | relative_url }}">Przejdź do Homelab →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hl-hotspot" style="top:54%;left:19%;width:69%;height:10%;" data-node="lanberg-24p">
+          <button type="button" class="hl-frame" aria-expanded="false" aria-label="Lanberg RSGE-24P-2GE-2S-250 — szczegóły">
+            <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>Lanberg 24P PoE+</span></span>
+          </button>
+          <div class="hl-hud-tpl">
+            <div class="hl-hud-title">
+              <span class="hl-node-name">Lanberg RSGE-24P-2GE-2S-250</span>
+              <span class="hl-badge online">ONLINE</span>
+            </div>
+            <div class="hl-hud-row"><strong>Rola:</strong> 24-portowy PoE+ core switch</div>
+            <div class="hl-hud-list"><strong>Spec:</strong> 250 W PoE+, 2x 1GbE combo + 2x SFP</div>
+            <div class="hl-hud-actions">
+              <a class="hl-hud-btn" href="{{ '/homelab.html#inwentarz' | relative_url }}">Przejdź do Homelab →</a>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="hl-caption">
         <b>Rack 19" — szafa główna</b>
-        <span>Patch panel Cat.6, switch Lanberg 24-port PoE+ oraz listwa PDU.</span>
+        <span>MikroTik hEX gr3, patch panel Cat.6, switch Lanberg 24-port PoE+ i PDU.</span>
       </div>
+      <div class="hl-card-hud" role="region" aria-live="polite"></div>
+      <div class="hl-mobile-hud-slot" aria-live="polite"></div>
     </article>
 
+    <!-- 5. Rack 10" — sekcja Fujitsu (Futro S520 #1 i #2) -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap">
-        <img src="{{ '/assets/images/rack-fujitsu.jpeg' | relative_url }}" alt="Szafa rack 10 cali z jednostkami Fujitsu Futro i okablowaniem" loading="lazy" decoding="async">
+        <img src="{{ '/assets/images/rack-fujitsu.jpeg' | relative_url }}" alt="Szafa rack 10 cali z jednostkami Fujitsu Futro S520 #1 i #2" loading="lazy" decoding="async">
+
+        <div class="hl-hotspot" style="top:66%;left:32%;width:47%;height:15%;" data-node="futro-1">
+          <button type="button" class="hl-frame" aria-expanded="false" aria-label="Fujitsu Futro S520 #1 — szczegóły">
+            <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>Futro S520 #1</span></span>
+          </button>
+          <div class="hl-hud-tpl">
+            <div class="hl-hud-title">
+              <span class="hl-node-name">Fujitsu Futro S520 (#1)</span>
+              <span class="hl-badge online">ONLINE</span>
+            </div>
+            <div class="hl-hud-row"><strong>Spec:</strong> AMD GX-212ZC, 4GB DDR3L · szafka 10" (wall)</div>
+            <div class="hl-hud-list"><strong>Rola:</strong> Pi-hole + Unbound DNS + Twingate VPN Connector (redundancja DNS/VPN)</div>
+            <div class="hl-hud-actions">
+              <a class="hl-hud-btn" href="{{ '/homelab.html#inwentarz' | relative_url }}">Przejdź do Homelab →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hl-hotspot" style="top:86%;left:34%;width:46%;height:13%;" data-node="futro-2">
+          <button type="button" class="hl-frame" aria-expanded="false" aria-label="Fujitsu Futro S520 #2 — szczegóły">
+            <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>Futro S520 #2</span></span>
+          </button>
+          <div class="hl-hud-tpl">
+            <div class="hl-hud-title">
+              <span class="hl-node-name">Fujitsu Futro S520 (#2)</span>
+              <span class="hl-badge online">ONLINE</span>
+            </div>
+            <div class="hl-hud-row"><strong>Spec:</strong> AMD GX-212ZC, 4GB DDR3L · szafka 10" (wall)</div>
+            <div class="hl-hud-list"><strong>Rola:</strong> Pi-hole + Unbound DNS + Twingate VPN Connector (redundancja DNS/VPN)</div>
+            <div class="hl-hud-actions">
+              <a class="hl-hud-btn" href="{{ '/homelab.html#inwentarz' | relative_url }}">Przejdź do Homelab →</a>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="hl-caption">
         <b>Rack 10" — sekcja Fujitsu</b>
-        <span>Dwa terminale Fujitsu Futro S520, switch, patch panel i PDU.</span>
+        <span>Dwa terminale Fujitsu Futro S520 (#1 i #2), switch, patch panel i PDU.</span>
       </div>
+      <div class="hl-card-hud" role="region" aria-live="polite"></div>
+      <div class="hl-mobile-hud-slot" aria-live="polite"></div>
     </article>
 
+    <!-- 6. Rack 10" otwarta — rezerwa 6U -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap">
         <img src="{{ '/assets/images/rack-open-empty.jpeg' | relative_url }}" alt="Pusta otwarta szafa rack 10 cali przygotowana pod rozbudowę" loading="lazy" decoding="async">
@@ -611,8 +746,26 @@
 
 <script>
   (function () {
+    var hoverCapable = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
     document.querySelectorAll('[data-homelab-gallery]').forEach(function (gallery) {
       var hotspots = gallery.querySelectorAll('.hl-hotspot');
+      var cards = gallery.querySelectorAll('.hl-rack-card');
+      var closeTimer = null;
+
+      function clearCardHud(card) {
+        if (!card) return;
+        var cardHud = card.querySelector('.hl-card-hud');
+        var mobileSlot = card.querySelector('.hl-mobile-hud-slot');
+        if (cardHud) {
+          cardHud.classList.remove('is-visible', 'is-offline');
+          cardHud.innerHTML = '';
+        }
+        if (mobileSlot) {
+          mobileSlot.classList.remove('is-visible', 'is-offline');
+          mobileSlot.innerHTML = '';
+        }
+      }
 
       function closeAll(except) {
         hotspots.forEach(function (hs) {
@@ -622,46 +775,93 @@
             if (btn) btn.setAttribute('aria-expanded', 'false');
           }
         });
-        gallery.querySelectorAll('.hl-mobile-hud-slot').forEach(function (slot) {
-          if (!except || !except.closest('.hl-rack-card').contains(slot)) {
-            slot.classList.remove('is-visible', 'is-offline');
-            slot.innerHTML = '';
+        cards.forEach(function (c) {
+          if (!except || !c.contains(except)) {
+            clearCardHud(c);
           }
         });
       }
 
+      function showHud(hs) {
+        var tpl = hs.querySelector('.hl-hud-tpl');
+        var card = hs.closest('.hl-rack-card');
+        if (!tpl || !card) return;
+        var isOff = hs.classList.contains('hl-hotspot--offline');
+        var cardHud = card.querySelector('.hl-card-hud');
+        var mobileSlot = card.querySelector('.hl-mobile-hud-slot');
+
+        closeAll(hs);
+        hs.classList.add('is-open');
+        var btn = hs.querySelector('.hl-frame');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+
+        if (cardHud) {
+          cardHud.innerHTML = tpl.innerHTML;
+          cardHud.classList.add('is-visible');
+          cardHud.classList.toggle('is-offline', isOff);
+        }
+        if (mobileSlot) {
+          mobileSlot.innerHTML = tpl.innerHTML;
+          mobileSlot.classList.add('is-visible');
+          mobileSlot.classList.toggle('is-offline', isOff);
+        }
+      }
+
+      cards.forEach(function (card) {
+        var cardHud = card.querySelector('.hl-card-hud');
+        if (!cardHud) return;
+        cardHud.addEventListener('mouseenter', function () {
+          if (closeTimer) {
+            clearTimeout(closeTimer);
+            closeTimer = null;
+          }
+        });
+        cardHud.addEventListener('mouseleave', function () {
+          if (!hoverCapable) return;
+          closeTimer = setTimeout(function () {
+            closeAll(null);
+          }, 120);
+        });
+      });
+
       hotspots.forEach(function (hs) {
         var btn = hs.querySelector('.hl-frame');
-        var hud = hs.querySelector('.hl-hud');
-        var card = hs.closest('.hl-rack-card');
-        var mobileSlot = card ? card.querySelector('.hl-mobile-hud-slot') : null;
-        if (!btn || !hud) return;
+        if (!btn) return;
+
+        if (hoverCapable) {
+          hs.addEventListener('mouseenter', function () {
+            if (closeTimer) {
+              clearTimeout(closeTimer);
+              closeTimer = null;
+            }
+            showHud(hs);
+          });
+          hs.addEventListener('mouseleave', function () {
+            closeTimer = setTimeout(function () {
+              closeAll(null);
+            }, 140);
+          });
+        }
 
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
-          var willOpen = !hs.classList.contains('is-open');
-          closeAll(willOpen ? hs : null);
-          if (willOpen) {
-            hs.classList.add('is-open');
-            btn.setAttribute('aria-expanded', 'true');
-            if (mobileSlot) {
-              mobileSlot.innerHTML = hud.innerHTML;
-              mobileSlot.classList.add('is-visible');
-              mobileSlot.classList.toggle('is-offline', hs.classList.contains('hl-hotspot--offline'));
-            }
+          if (closeTimer) {
+            clearTimeout(closeTimer);
+            closeTimer = null;
+          }
+          var alreadyOpen = hs.classList.contains('is-open');
+          if (alreadyOpen && !hoverCapable) {
+            closeAll(null);
           } else {
-            hs.classList.remove('is-open');
-            btn.setAttribute('aria-expanded', 'false');
-            if (mobileSlot) {
-              mobileSlot.classList.remove('is-visible', 'is-offline');
-              mobileSlot.innerHTML = '';
-            }
+            showHud(hs);
           }
         });
       });
 
-      document.addEventListener('click', function () {
-        closeAll(null);
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.hl-card-hud') && !e.target.closest('.hl-mobile-hud-slot')) {
+          closeAll(null);
+        }
       });
     });
   })();
