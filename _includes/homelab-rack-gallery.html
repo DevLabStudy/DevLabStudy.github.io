@@ -128,7 +128,7 @@
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 14px;
-    overflow: visible;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow);
@@ -139,7 +139,6 @@
     position: relative;
     width: 100%;
     aspect-ratio: 3 / 4;
-    border-radius: 13px 13px 0 0;
     overflow: hidden;
     background: #0b0f17;
     flex-shrink: 0;
@@ -182,10 +181,16 @@
   .hl-hotspot {
     position: absolute;
     z-index: 4;
+    transition: opacity 0.2s ease;
   }
 
   .hl-hotspot.is-open {
     z-index: 15;
+  }
+
+  /* Dim inactive labels/frames when HUD is open on the card */
+  .hl-rack-card.has-hud .hl-hotspot:not(.is-open) {
+    opacity: 0.35;
   }
 
   .hl-frame {
@@ -219,6 +224,19 @@
     line-height: 1.3;
     white-space: nowrap;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  }
+
+  .hl-hotspot--tag-br .hl-frame-tag {
+    top: auto;
+    bottom: -10px;
+    left: auto;
+    right: 6px;
+  }
+
+  .hl-hotspot--tag-tr .hl-frame-tag {
+    top: -10px;
+    left: auto;
+    right: 6px;
   }
 
   .hl-hotspot--tag-inside .hl-frame-tag {
@@ -264,18 +282,21 @@
     box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.45), 0 0 22px rgba(239, 68, 68, 0.38), inset 0 0 16px rgba(249, 115, 22, 0.12);
   }
 
-  /* Hidden template inside hotspot */
   .hl-hud-tpl {
     display: none;
   }
 
-  /* Floating card-level HUD (never clipped by overflow:hidden on photo-wrap) */
+  /* Floating card-level HUD anchored at top of photo so it never covers caption */
   .hl-card-hud {
     position: absolute;
+    top: 10px;
     left: 10px;
     right: 10px;
-    bottom: 72px;
-    background: rgba(10, 15, 26, 0.97);
+    max-height: calc(100% - 96px);
+    overflow-y: auto;
+    background: rgba(10, 15, 26, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     color: #e2e8f0;
     border: 1px solid rgba(74, 222, 128, 0.5);
     border-radius: 12px;
@@ -287,8 +308,8 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(6px);
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    transform: translateY(6px) scale(0.98);
+    transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s;
     z-index: 30;
     text-align: left;
   }
@@ -297,7 +318,7 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 
   .hl-card-hud.is-offline {
@@ -500,7 +521,7 @@
     <!-- 1. Rack 10" (pve + lenovo) -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap">
-        <img src="{{ '/assets/images/rack-10-nuc-thinkcentre.jpeg' | relative_url }}" alt="Szafa rack 10 cali — Lenovo ThinkCentre i Intel NUC (pve)" loading="lazy" decoding="async">
+        <img src="{{ '/assets/images/rack-10-nuc-thinkcentre.jpeg' | relative_url }}" alt="Szafa rack 10 cali — Lenovo ThinkCentre i Intel NUC (pve)" width="1204" height="1600" loading="lazy" decoding="async">
 
         <div class="hl-hotspot" style="top:43%;left:14%;width:68%;height:12%;" data-node="lenovo">
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE lenovo — szczegóły">
@@ -522,7 +543,7 @@
           </div>
         </div>
 
-        <div class="hl-hotspot" style="top:57%;left:25%;width:44%;height:11%;" data-node="pve">
+        <div class="hl-hotspot hl-hotspot--tag-br" style="top:57%;left:25%;width:44%;height:11%;" data-node="pve">
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE pve — szczegóły">
             <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>pve</span></span>
           </button>
@@ -553,7 +574,7 @@
     <!-- 2. Rack 10" otwarta (HP + Fujitsu QDevice) -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap">
-        <img src="{{ '/assets/images/rack-open-hp-fujitsu.jpeg' | relative_url }}" alt="Otwarta szafa rack 10 cali — komputer HP i Fujitsu QDevice" loading="lazy" decoding="async">
+        <img src="{{ '/assets/images/rack-open-hp-fujitsu.jpeg' | relative_url }}" alt="Otwarta szafa rack 10 cali — komputer HP i Fujitsu QDevice" width="1204" height="1600" loading="lazy" decoding="async">
 
         <div class="hl-hotspot hl-hotspot--offline" style="top:15%;left:2%;width:32%;height:71%;" data-node="HP">
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE HP — szczegóły">
@@ -572,7 +593,7 @@
           </div>
         </div>
 
-        <div class="hl-hotspot" style="top:17%;left:34%;width:21%;height:68%;" data-node="qdevice">
+        <div class="hl-hotspot hl-hotspot--tag-br" style="top:17%;left:34%;width:21%;height:68%;" data-node="qdevice">
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="Fujitsu Futro QDevice — szczegóły">
             <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>QDevice</span></span>
           </button>
@@ -601,7 +622,7 @@
     <article class="hl-rack-card">
       <div class="hl-photo-wrap hl-photo-wrap--contain">
         <div class="hl-img-stage">
-          <img src="{{ '/assets/images/dell-vostro.jpeg' | relative_url }}" alt="Węzeł dell — Dell Vostro SFF" loading="lazy" decoding="async">
+          <img src="{{ '/assets/images/dell-vostro.jpeg' | relative_url }}" alt="Węzeł dell — Dell Vostro SFF" width="475" height="1384" loading="lazy" decoding="async">
 
           <div class="hl-hotspot hl-hotspot--tag-inside" style="top:2%;left:4%;width:92%;height:95%;" data-node="dell">
             <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE dell — szczegóły">
@@ -635,7 +656,7 @@
     <!-- 4. Rack 19" (MikroTik hEX gr3 + Lanberg 24P PoE+) -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap">
-        <img src="{{ '/assets/images/rack-19-lanberg-switch.jpeg' | relative_url }}" alt="Szafa rack 19 cali — MikroTik hEX gr3 i switch Lanberg 24-port PoE+" loading="lazy" decoding="async">
+        <img src="{{ '/assets/images/rack-19-lanberg-switch.jpeg' | relative_url }}" alt="Szafa rack 19 cali — MikroTik hEX gr3 i switch Lanberg 24-port PoE+" width="1204" height="1600" loading="lazy" decoding="async">
 
         <div class="hl-hotspot" style="top:41%;left:41%;width:26%;height:8%;" data-node="mikrotik">
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="MikroTik hEX gr3 — szczegóły">
@@ -654,7 +675,7 @@
           </div>
         </div>
 
-        <div class="hl-hotspot" style="top:54%;left:19%;width:69%;height:10%;" data-node="lanberg-24p">
+        <div class="hl-hotspot hl-hotspot--tag-br" style="top:54%;left:19%;width:69%;height:10%;" data-node="lanberg-24p">
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="Lanberg RSGE-24P-2GE-2S-250 — szczegóły">
             <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>Lanberg 24P PoE+</span></span>
           </button>
@@ -682,7 +703,7 @@
     <!-- 5. Rack 10" — sekcja Fujitsu (Futro S520 #1 i #2) -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap">
-        <img src="{{ '/assets/images/rack-fujitsu.jpeg' | relative_url }}" alt="Szafa rack 10 cali z jednostkami Fujitsu Futro S520 #1 i #2" loading="lazy" decoding="async">
+        <img src="{{ '/assets/images/rack-fujitsu.jpeg' | relative_url }}" alt="Szafa rack 10 cali z jednostkami Fujitsu Futro S520 #1 i #2" width="1204" height="1600" loading="lazy" decoding="async">
 
         <div class="hl-hotspot" style="top:66%;left:32%;width:47%;height:15%;" data-node="futro-1">
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="Fujitsu Futro S520 #1 — szczegóły">
@@ -701,7 +722,7 @@
           </div>
         </div>
 
-        <div class="hl-hotspot" style="top:86%;left:34%;width:46%;height:13%;" data-node="futro-2">
+        <div class="hl-hotspot hl-hotspot--tag-tr" style="top:86%;left:34%;width:46%;height:13%;" data-node="futro-2">
           <button type="button" class="hl-frame" aria-expanded="false" aria-label="Fujitsu Futro S520 #2 — szczegóły">
             <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>Futro S520 #2</span></span>
           </button>
@@ -729,7 +750,7 @@
     <!-- 6. Rack 10" otwarta — rezerwa 6U -->
     <article class="hl-rack-card">
       <div class="hl-photo-wrap">
-        <img src="{{ '/assets/images/rack-open-empty.jpeg' | relative_url }}" alt="Pusta otwarta szafa rack 10 cali przygotowana pod rozbudowę" loading="lazy" decoding="async">
+        <img src="{{ '/assets/images/rack-open-empty.jpeg' | relative_url }}" alt="Pusta otwarta szafa rack 10 cali przygotowana pod rozbudowę" width="1204" height="1600" loading="lazy" decoding="async">
       </div>
       <div class="hl-caption">
         <b>Rack 10" (otwarta) — rezerwa 6U</b>
@@ -755,6 +776,7 @@
 
       function clearCardHud(card) {
         if (!card) return;
+        card.classList.remove('has-hud');
         var cardHud = card.querySelector('.hl-card-hud');
         var mobileSlot = card.querySelector('.hl-mobile-hud-slot');
         if (cardHud) {
@@ -792,6 +814,7 @@
 
         closeAll(hs);
         hs.classList.add('is-open');
+        card.classList.add('has-hud');
         var btn = hs.querySelector('.hl-frame');
         if (btn) btn.setAttribute('aria-expanded', 'true');
 

@@ -539,13 +539,18 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
             <span class="tag">PC #1 · BUDGET 1080P</span>
             <h3 class="notranslate" translate="no">{{ pc1.title | default: "PC #1: Budget 1080p" }}</h3>
             <ul class="h-pc-specs">
-                <li><b>CPU:</b> {{ pc1.cpu | default: "AMD Ryzen 5 1600AF" }}</li>
-                <li><b>GPU:</b> {{ pc1.gpu | default: "Radeon RX 570 4 GB" }}</li>
-                <li><b>RAM:</b> {{ pc1.ram | default: "16 GB DDR4" }}</li>
+                <li><b>Płyta / CPU:</b> Socket AM4 · {{ pc1.cpu | default: "AMD Ryzen 5 1600AF" }}</li>
+                <li><b>GPU:</b> {{ pc1.gpu | default: "Radeon RX 570 4 GB" }} GDDR5</li>
+                <li><b>RAM:</b> {{ pc1.ram | default: "16 GB DDR4" }} 2400 MHz</li>
+                <li><b>Dyski:</b> Crucial MX200 250 GB SSD</li>
                 <li><b>Testy:</b> OCCT, FurMark (OpenGL/Vulkan), CrystalDiskMark</li>
             </ul>
+            <div class="h-pc-thumbs">
+                <img src="{{ '/assets/images/komp3.webp' | relative_url }}" alt="PC #1 wnętrze obudowy" width="400" height="300" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                <img src="{{ '/assets/images/komp4.webp' | relative_url }}" alt="PC #1 widok zestawu" width="400" height="300" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            </div>
             <div class="h-links">
-                <a class="h-primary" href="{{ pc1.url | default: '/testy/komputery/pc-1-ryzen-rx570.html' | relative_url }}">Raport i wyniki →</a>
+                <a class="h-primary" href="{{ pc1.url | default: '/testy/komputery/pc-1-ryzen-rx570.html' | relative_url }}">Pełny raport →</a>
             </div>
         </article>
 
@@ -554,13 +559,18 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
             <span class="tag">PC #2 · INTEL 1080P</span>
             <h3 class="notranslate" translate="no">{{ pc2.title | default: "PC #2: Intel 1080p Gaming Rig" }}</h3>
             <ul class="h-pc-specs">
-                <li><b>CPU:</b> {{ pc2.cpu | default: "Intel Core i5-8500" }}</li>
-                <li><b>GPU:</b> {{ pc2.gpu | default: "Radeon RX 570 4 GB" }}</li>
-                <li><b>RAM:</b> {{ pc2.ram | default: "16 GB DDR4" }}</li>
+                <li><b>Płyta / CPU:</b> LGA 1151 · {{ pc2.cpu | default: "Intel Core i5-8500" }}</li>
+                <li><b>GPU:</b> {{ pc2.gpu | default: "Radeon RX 570 4 GB" }} (1268 / 1750 MHz)</li>
+                <li><b>RAM:</b> {{ pc2.ram | default: "16 GB DDR4" }} 2666 MHz</li>
                 <li><b>Dyski:</b> ADATA SU800 128 GB + Toshiba P300 1 TB</li>
+                <li><b>Testy:</b> OCCT, FurMark (OpenGL/Vulkan), CrystalDiskMark</li>
             </ul>
+            <div class="h-pc-thumbs">
+                <img src="{{ '/assets/images/otwarty.jpeg' | relative_url }}" alt="PC #2 wnętrze obudowy" width="400" height="300" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                <img src="{{ '/assets/images/ledowy.jpeg' | relative_url }}" alt="PC #2 podświetlenie LED" width="400" height="300" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            </div>
             <div class="h-links">
-                <a class="h-primary" href="{{ pc2.url | default: '/testy/komputery/pc-2-intel-rx570.html' | relative_url }}">Raport i wyniki →</a>
+                <a class="h-primary" href="{{ pc2.url | default: '/testy/komputery/pc-2-intel-rx570.html' | relative_url }}">Pełny raport →</a>
             </div>
         </article>
 
@@ -571,12 +581,12 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
                 <li><b>Płyta / CPU:</b> Gigabyte GA-H81M-HD3 · Intel Core i5-4440</li>
                 <li><b>GPU:</b> Radeon RX 570 8 GB (1268 / 1750 MHz)</li>
                 <li><b>RAM:</b> 16 GB DDR3 1600 MHz</li>
-                <li><b>SSD / HDD:</b> Transcend 370S 128 GB (562.91 / 504.04 MB/s) · HP 1 TB (117.46 / 111.57 MB/s)</li>
-                <li><b>Temperatury (10 min):</b> FurMark OpenGL max 77.0 °C (52 FPS, ~2300 RPM), Vulkan max 76.0 °C (52 FPS, ~2400 RPM), OCCT 77–78 °C (~0.99 V)</li>
+                <li><b>Dyski:</b> Transcend 370S 128 GB (562/504 MB/s) + HP 1 TB</li>
+                <li><b>Testy (10 min):</b> FurMark 76–77 °C (52 FPS), OCCT 77–78 °C</li>
             </ul>
             <div class="h-pc-thumbs">
-                <img src="{{ '/assets/images/pc-3-inside.jpeg' | relative_url }}" alt="PC #3 wnętrze obudowy" loading="lazy" decoding="async" onerror="this.style.display='none'">
-                <img src="{{ '/assets/images/pc-3-rgb.jpeg' | relative_url }}" alt="PC #3 widok z boku z podświetlanym wentylatorem" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                <img src="{{ '/assets/images/pc-3-inside.jpeg' | relative_url }}" alt="PC #3 wnętrze obudowy" width="400" height="300" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                <img src="{{ '/assets/images/pc-3-rgb.jpeg' | relative_url }}" alt="PC #3 widok z boku z podświetlanym wentylatorem" width="400" height="300" loading="lazy" decoding="async" onerror="this.style.display='none'">
             </div>
             <div class="h-links">
                 <a class="h-primary" href="{{ '/testy/komputery/pc-3-intel-rx570-8gb/' | relative_url }}">Pełny raport →</a>
