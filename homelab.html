@@ -26,12 +26,27 @@ permalink: /homelab.html
     </label>
     <p class="empty" id="empty">Brak urządzeń pasujących do wpisanej frazy.</p>
 
+    <div class="notice ok" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+        <span><strong>DevLab Networks:</strong> Pełna baza testów routerów, switchy, konfiguracji RouterOS/IOS i narzędzi IPv4/CIDR.</span>
+        <a class="btn primary sm" href="https://networks.devlabstudy.ovh" target="_blank" rel="noopener">DevLab Networks →</a>
+    </div>
+
     <div class="inv-group" data-group>
         <h2 class="section-title notranslate" translate="no">Rack 19" — szafa główna</h2>
         <div class="grid-3">
             <a href="{{ '/hardware/mikrotik-hex-gr3/' | relative_url }}" class="card item"><span class="status ok">Gateway</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">MikroTik hEX gr3</h3><p class="spec">Model: <b>RB750Gr3 (880 MHz, dual-core)</b></p><p class="spec">Rola: <b>Główny router / RouterOS</b></p><p class="spec">Porty: <b>5x 1GbE, sprzętowe szyfrowanie</b></p></a>
             <a href="{{ '/hardware/lanberg-rsge-24p/' | relative_url }}" class="card item"><span class="status ok">PoE Switch</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Lanberg RSGE-24P-2GE-2S-250</h3><p class="spec">Rola: <b>24-portowy PoE+ core switch</b></p><p class="spec">Budżet PoE: <b>250 W</b></p><p class="spec">Uplinki: <b>2x 1GbE combo + 2x SFP</b></p></a>
             <a href="{{ '/hardware/cisco-catalyst-2960c/' | relative_url }}" class="card item"><span class="status ok">Managed</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">Cisco Catalyst 2960C-8TC-L</h3><p class="spec">Rola: <b>Kompaktowy switch dostępowy / VLAN</b></p><p class="spec">Funkcje: <b>LAN Base IOS, bezwentylatorowy</b></p></a>
+        </div>
+    </div>
+
+    <div class="inv-group" data-group>
+        <h2 class="section-title notranslate" translate="no">Switche labowe i zaplecze sieciowe</h2>
+        <div class="grid-3">
+            <div class="card item"><span class="status ok">2.5G / 10G</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">keepLINK 8× 2.5G + 1× 10G SFP+</h3><p class="spec">Model: <b>KP-9000-9XH-X (fanless)</b></p><p class="spec">Matryca: <b>60 Gb/s</b></p><p class="spec">Rola: <b>Szybszy uplink / serwerownia</b></p></div>
+            <div class="card item"><span class="status ok">EasySmart</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">D-Link DGS-1100-16</h3><p class="spec">Porty: <b>16× 1GbE RJ45 (VLAN, Web UI)</b></p><p class="spec">Matryca: <b>32 Gb/s (23.81 Mpps)</b></p><p class="spec">Chłodzenie: <b>pasywny (~6 W)</b></p></div>
+            <div class="card item"><span class="status ok">Web Smart · 2 szt.</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">2× D-Link DES-1210-28</h3><p class="spec">Porty: <b>24× FE + 2× 1GbE + 2× Combo SFP</b></p><p class="spec">Matryca: <b>12.8 Gb/s (9.5 Mpps)</b></p><p class="spec">Rola: <b>Zarządzalny L2 / VLAN</b></p></div>
+            <div class="card item"><span class="status">Unmanaged</span><h3 class="notranslate" translate="no" style="margin:10px 0 4px;font-size:1rem">NETGEAR GS308</h3><p class="spec">Porty: <b>8× 1GbE RJ45</b></p><p class="spec">Matryca: <b>16 Gb/s (non-blocking)</b></p><p class="spec">Obudowa: <b>metalowa, pasywny (0 dBA)</b></p></div>
         </div>
     </div>
 
