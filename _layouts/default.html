@@ -37,8 +37,8 @@
 
     <style>:root,[data-theme="light"]{--bg:#f7f6f3;--surface:#ffffff;--text:#1c1917;--muted:#5f5a54;--line:#e4e1db;--accent:#1d4ed8;--accent-ink:#ffffff;--shadow:0 1px 2px rgba(28,25,23,.04),0 8px 24px -14px rgba(28,25,23,.14)}[data-theme="dark"]{--bg:#0b0e14;--surface:#141820;--text:#e6e9ef;--muted:#8b93a1;--line:#252b36;--accent:#38bdf8;--accent-ink:#0b0e14;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7)}[data-theme="contrast"]{--bg:#000000;--surface:#000000;--text:#ffffff;--muted:#d4d4d8;--line:#ffffff;--accent:#facc15;--accent-ink:#000000;--shadow:none}:root{--accent-primary:var(--accent);--accent-secondary:var(--accent);--card-bg:var(--surface);--border:var(--line);--border-strong:var(--line);--text-main:var(--text);--text-muted:var(--muted);--bg-body:var(--bg);--card-shadow:var(--shadow)}</style>
 
-    <link rel="preload" href="{{ '/assets/css/pages.min.css' | relative_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{{ '/assets/css/pages.min.css' | relative_url }}"></noscript>
+    <link rel="preload" href="{{ '/assets/css/pages.min.css?v=3' | relative_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ '/assets/css/pages.min.css?v=3' | relative_url }}"></noscript>
 
     <script>
                 (function () {
@@ -71,15 +71,15 @@
                     <div class="nav-menu nav-mega" id="projects-menu">
                         <div class="nav-mega-col">
                             <span class="nav-mega-label">Aplikacje i Narzędzia</span>
-                            <a href="{{ '/homelab-control-center.html' | relative_url }}">Homelab Control Center<small>Windows v1.1.1 · Android test</small></a>
-                            <a href="{{ '/homelab-mobile.html' | relative_url }}">Homelab Control Center Mobile<small>Android · v0.1.1-alpha</small></a>
+                            <a href="{{ '/homelab-control-center.html' | relative_url }}">Homelab Control Center<small>Windows v1.3.0 · Android v1.0.0</small></a>
+                            <a href="{{ '/homelab-mobile.html' | relative_url }}">Homelab Control Center Mobile<small>Android · v1.0.0</small></a>
                             <a href="{{ '/phone.html' | relative_url }}">DevLab Network Toolkit<small>Android · stabilny v1.1.1</small></a>
                             <a href="{{ '/orbit.html' | relative_url }}">Orbit<small>Panel Docker i API</small></a>
                         </div>
                         <div class="nav-mega-col">
                             <span class="nav-mega-label">System i CLI</span>
                             <a href="{{ '/devlabos.html' | relative_url }}">DevLabOS<small>ISO v1.0 · kod v1.1</small></a>
-                            <a href="{{ '/dinstall.html' | relative_url }}">dinstall<small>v2.1.2 · GTK / CLI</small></a>
+                            <a href="{{ '/dinstall.html' | relative_url }}">dinstall<small>v2.1.3 · GTK / CLI</small></a>
                             <a href="{{ '/pulse.html' | relative_url }}">Pulse Lang<small>Reguły plików w Rust</small></a>
                             <a href="{{ '/diskscript.html' | relative_url }}">DiskScript<small>Rust · źródła</small></a>
                         </div>
@@ -309,7 +309,8 @@
 
     <div id="google_translate_element" class="translate-widget" aria-hidden="true"></div>
     <span id="languageStatus" class="visually-hidden" role="status" aria-live="polite"></span>
-    <script defer src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/i18n.js?v=3' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/github-releases.js?v=3' | relative_url }}"></script>
 
     <script>
                 (function () {
