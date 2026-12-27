@@ -412,6 +412,73 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
         }
     }
 
+    .h-pcs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .h-pc-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: clamp(20px, 2.8vw, 26px);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        gap: 10px;
+    }
+
+    .h-pc-card h3 {
+        margin: 0;
+        font-size: 1.15rem;
+        letter-spacing: -.02em;
+    }
+
+    .h-pc-specs {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: .86rem;
+        color: var(--muted);
+    }
+
+    .h-pc-specs b {
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    .h-pc-thumbs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 4px;
+    }
+
+    .h-pc-thumbs img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        display: block;
+    }
+
+    .h-pc-card .h-links {
+        margin-top: auto;
+        padding-top: 10px;
+    }
+
+    @media (max-width: 960px) {
+        .h-pcs {
+            grid-template-columns: 1fr;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .h-product {
             transition: none;
@@ -447,16 +514,75 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
 <section class="h-section" aria-labelledby="lab-metrics-title">
     <h2 class="h-title" id="lab-metrics-title">LAB W LICZBACH</h2>
     <div class="h-metrics">
-        <div class="h-metric"><b>3</b><span>węzły Proxmox VE w inwentarzu</span></div>
+        <div class="h-metric"><b>4</b><span>węzły w klastrze Proxmox VE 9.1.1</span></div>
         <div class="h-metric"><b>3</b><span>udokumentowane VLAN-y: 10, 20 i 30</span></div>
         <div class="h-metric"><b>12U</b><span>pojemności w dwóch otwartych szafkach 10″</span></div>
         <div class="h-metric"><b>{{ site.poradniki | size }}</b><span>opublikowanych poradników</span></div>
         <div class="h-metric">
-            <b>—</b>
-            <span>Brak publicznej strony statusu homelabu</span>
+            <b>~901</b>
+            <span>Mb/s realnego pobierania (ping 11 ms)</span>
         </div>
     </div>
-    <p class="h-note">Dane pochodzą z opublikowanego inwentarza i dokumentacji. Nie pokazujemy fikcyjnego uptime ani niedziałającej strony statusu.</p>
+    <p class="h-note">Dane pochodzą z klastra Proxmox VE 9.1.1 (Datacenter: DevLab) oraz opublikowanego inwentarza.</p>
+</section>
+
+<section class="h-section" id="homelab-rack" aria-labelledby="homelab-rack-title">
+    <h2 class="h-title" id="homelab-rack-title">HOMELAB · PROXMOX VE 9.1.1 &amp; SZAFY RACK</h2>
+    {% include homelab-rack-gallery.html %}
+</section>
+
+<section class="h-section" id="pc-builds" aria-labelledby="pc-builds-title">
+    <h2 class="h-title" id="pc-builds-title">ZŁOŻONE I PRZETESTOWANE KOMPUTERY PC</h2>
+    <div class="h-pcs">
+        {% assign pc1 = site.data.komputery | where: "id", "pc-1-ryzen-rx570" | first %}
+        <article class="h-pc-card">
+            <span class="tag">PC #1 · BUDGET 1080P</span>
+            <h3 class="notranslate" translate="no">{{ pc1.title | default: "PC #1: Budget 1080p" }}</h3>
+            <ul class="h-pc-specs">
+                <li><b>CPU:</b> {{ pc1.cpu | default: "AMD Ryzen 5 1600AF" }}</li>
+                <li><b>GPU:</b> {{ pc1.gpu | default: "Radeon RX 570 4 GB" }}</li>
+                <li><b>RAM:</b> {{ pc1.ram | default: "16 GB DDR4" }}</li>
+                <li><b>Testy:</b> OCCT, FurMark (OpenGL/Vulkan), CrystalDiskMark</li>
+            </ul>
+            <div class="h-links">
+                <a class="h-primary" href="{{ pc1.url | default: '/testy/komputery/pc-1-ryzen-rx570.html' | relative_url }}">Raport i wyniki →</a>
+            </div>
+        </article>
+
+        {% assign pc2 = site.data.komputery | where: "id", "pc-2-intel-rx570" | first %}
+        <article class="h-pc-card">
+            <span class="tag">PC #2 · INTEL 1080P</span>
+            <h3 class="notranslate" translate="no">{{ pc2.title | default: "PC #2: Intel 1080p Gaming Rig" }}</h3>
+            <ul class="h-pc-specs">
+                <li><b>CPU:</b> {{ pc2.cpu | default: "Intel Core i5-8500" }}</li>
+                <li><b>GPU:</b> {{ pc2.gpu | default: "Radeon RX 570 4 GB" }}</li>
+                <li><b>RAM:</b> {{ pc2.ram | default: "16 GB DDR4" }}</li>
+                <li><b>Dyski:</b> ADATA SU800 128 GB + Toshiba P300 1 TB</li>
+            </ul>
+            <div class="h-links">
+                <a class="h-primary" href="{{ pc2.url | default: '/testy/komputery/pc-2-intel-rx570.html' | relative_url }}">Raport i wyniki →</a>
+            </div>
+        </article>
+
+        <article class="h-pc-card">
+            <span class="tag">PC #3 · RX 570 8GB</span>
+            <h3 class="notranslate" translate="no">PC #3 — Intel Core i5-4440 + Radeon RX 570 8GB</h3>
+            <ul class="h-pc-specs">
+                <li><b>Płyta / CPU:</b> Gigabyte GA-H81M-HD3 · Intel Core i5-4440</li>
+                <li><b>GPU:</b> Radeon RX 570 8 GB (1268 / 1750 MHz)</li>
+                <li><b>RAM:</b> 16 GB DDR3 1600 MHz</li>
+                <li><b>SSD / HDD:</b> Transcend 370S 128 GB (562.91 / 504.04 MB/s) · HP 1 TB (117.46 / 111.57 MB/s)</li>
+                <li><b>Temperatury (10 min):</b> FurMark OpenGL max 77.0 °C (52 FPS, ~2300 RPM), Vulkan max 76.0 °C (52 FPS, ~2400 RPM), OCCT 77–78 °C (~0.99 V)</li>
+            </ul>
+            <div class="h-pc-thumbs">
+                <img src="{{ '/assets/images/pc-3-inside.jpeg' | relative_url }}" alt="PC #3 wnętrze obudowy" loading="lazy" decoding="async" onerror="this.style.display='none'">
+                <img src="{{ '/assets/images/pc-3-rgb.jpeg' | relative_url }}" alt="PC #3 widok z boku z podświetlanym wentylatorem" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            </div>
+            <div class="h-links">
+                <a class="h-primary" href="{{ '/testy/komputery/pc-3-intel-rx570-8gb.html' | relative_url }}">Pełny raport →</a>
+            </div>
+        </article>
+    </div>
 </section>
 
 <section class="h-section" aria-labelledby="apps-title">

@@ -1,0 +1,580 @@
+<style>
+  .hl-cluster {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hl-cluster-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .hl-dc-summary,
+  .hl-dell-hud {
+    background: #0b101b;
+    color: #e2e8f0;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 14px;
+    padding: 18px 20px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hl-dc-head,
+  .hl-hud-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 0.78rem;
+  }
+
+  .hl-node-name {
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: 0.03em;
+  }
+
+  .hl-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .hl-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .hl-badge.online {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+  }
+
+  .hl-badge.offline {
+    color: #fb923c;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(249, 115, 22, 0.45);
+  }
+
+  .hl-dc-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hl-dc-pill {
+    font-size: 0.72rem;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: #cbd5e1;
+  }
+
+  .hl-dc-pill.is-off {
+    border-color: rgba(249, 115, 22, 0.4);
+    color: #fdba74;
+  }
+
+  .hl-hud-meta {
+    font-size: 0.74rem;
+    color: #94a3b8;
+    line-height: 1.55;
+  }
+
+  .hl-hud-meta strong {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  .hl-hud-vms {
+    font-size: 0.72rem;
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 8px;
+    padding: 7px 10px;
+    line-height: 1.5;
+  }
+
+  .hl-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .hl-rack-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+  }
+
+  .hl-rack-card.is-featured {
+    grid-column: span 1;
+  }
+
+  .hl-photo-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 13px 13px 0 0;
+    overflow: visible;
+    background: #090d16;
+  }
+
+  .hl-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 13px 13px 0 0;
+  }
+
+  .hl-hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+  }
+
+  .hl-hotspot.is-open {
+    z-index: 20;
+  }
+
+  .hl-pin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1.5px solid #4ade80;
+    background: rgba(11, 16, 27, 0.88);
+    color: #f8fafc;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18), 0 6px 18px rgba(0, 0, 0, 0.55);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .hl-pin-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+  }
+
+  .hl-hotspot--offline .hl-pin {
+    border-color: #f97316;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22), 0 6px 18px rgba(0, 0, 0, 0.55);
+  }
+
+  .hl-hotspot--offline .hl-pin-dot {
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+  }
+
+  .hl-pin:hover,
+  .hl-pin:focus-visible,
+  .hl-hotspot.is-open .hl-pin {
+    transform: scale(1.06);
+    background: #0f172a;
+    outline: none;
+  }
+
+  .hl-hud {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%) translateY(6px);
+    width: min(310px, 82vw);
+    background: rgba(10, 15, 26, 0.97);
+    color: #e2e8f0;
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 30;
+    text-align: left;
+  }
+
+  .hl-hotspot--offline .hl-hud {
+    border-color: rgba(249, 115, 22, 0.65);
+  }
+
+  .hl-hotspot--right .hl-hud {
+    left: 0;
+    transform: translateX(-10%) translateY(6px);
+  }
+
+  .hl-hotspot.is-open .hl-hud {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .hl-hotspot--right.is-open .hl-hud {
+    transform: translateX(-10%) translateY(0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hl-hotspot:hover .hl-hud,
+    .hl-hotspot:focus-within .hl-hud {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hl-hotspot--right:hover .hl-hud,
+    .hl-hotspot--right:focus-within .hl-hud {
+      transform: translateX(-10%) translateY(0);
+    }
+
+    .hl-hotspot:hover {
+      z-index: 25;
+    }
+  }
+
+  .hl-hud-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  }
+
+  .hl-hud-row {
+    margin: 4px 0;
+    color: #cbd5e1;
+  }
+
+  .hl-hud-row strong {
+    color: #f8fafc;
+  }
+
+  .hl-hud-list {
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    color: #7dd3fc;
+  }
+
+  .hl-hotspot--offline .hl-hud-list {
+    color: #fdba74;
+  }
+
+  .hl-caption {
+    padding: 12px 14px;
+    font-size: 0.84rem;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hl-caption b {
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+
+  .hl-mobile-hud-slot {
+    display: none;
+  }
+
+  .hl-net-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .hl-net-bar strong {
+    color: var(--text);
+  }
+
+  .hl-net-bar .hl-accent {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  @media (max-width: 980px) {
+    .hl-cluster-bar {
+      grid-template-columns: 1fr;
+    }
+
+    .hl-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .hl-gallery {
+      grid-template-columns: 1fr;
+    }
+
+    .hl-hud {
+      display: none;
+    }
+
+    .hl-mobile-hud-slot.is-visible {
+      display: block;
+      margin: 0 12px 12px;
+      background: #0b101b;
+      color: #e2e8f0;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.74rem;
+      line-height: 1.5;
+    }
+
+    .hl-mobile-hud-slot.is-offline {
+      border-color: rgba(249, 115, 22, 0.65);
+    }
+  }
+</style>
+
+<div class="hl-cluster" data-homelab-gallery>
+  <div class="hl-cluster-bar">
+    <div class="hl-dc-summary">
+      <div class="hl-dc-head">
+        <span class="hl-node-name">DATACENTER: DevLab</span>
+        <span class="hl-badge online">Proxmox VE 9.1.1</span>
+      </div>
+      <div class="hl-hud-meta">
+        Najedź na oznaczone węzły na zdjęciach szaf rack (na telefonie kliknij znacznik), aby zobaczyć telemetrię i listę VM/CT.
+      </div>
+      <div class="hl-dc-nodes">
+        <span class="hl-dc-pill">pve · ONLINE</span>
+        <span class="hl-dc-pill">lenovo · ONLINE</span>
+        <span class="hl-dc-pill">dell · ONLINE</span>
+        <span class="hl-dc-pill is-off">HP · OFFLINE / SERWIS</span>
+      </div>
+    </div>
+
+    <article class="hl-dell-hud" aria-label="Węzeł Proxmox dell">
+      <div class="hl-hud-head">
+        <span class="hl-node-name">NODE: dell (Dell Vostro SFF)</span>
+        <span class="hl-badge online">ONLINE · Uptime: 2d 12h 33m</span>
+      </div>
+      <div class="hl-hud-meta">
+        <strong>CPU:</strong> Intel Core i5-7400 (4 wątki @ 3.00 GHz) ·
+        <strong>RAM:</strong> 1.63 / 7.54 GiB (21.6%) ·
+        <strong>Dysk:</strong> 9.33 / 67.84 GiB (13.8%)
+      </div>
+      <div class="hl-hud-vms">
+        <strong>VM/CT:</strong> 104 Jellyfin, 107 Debian
+      </div>
+    </article>
+  </div>
+
+  <div class="hl-gallery">
+    <article class="hl-rack-card is-featured">
+      <div class="hl-photo-wrap">
+        <img src="{{ '/assets/images/rack-10-nuc-thinkcentre.jpeg' | relative_url }}" alt="Szafa rack 10 cali — Lenovo ThinkCentre i Intel NUC (pve)" loading="lazy" decoding="async">
+
+        <div class="hl-hotspot" style="left:48%;top:49%;" data-node="lenovo">
+          <button type="button" class="hl-pin" aria-expanded="false" aria-label="NODE lenovo — szczegóły">
+            <span class="hl-pin-dot"></span><span>lenovo</span>
+          </button>
+          <div class="hl-hud" role="tooltip">
+            <div class="hl-hud-title">
+              <span class="hl-node-name">NODE: lenovo</span>
+              <span class="hl-badge online">ONLINE</span>
+            </div>
+            <div class="hl-hud-row"><strong>Uptime:</strong> 1d 22h 34m</div>
+            <div class="hl-hud-row"><strong>CPU:</strong> Intel Core i5-7500T (4 wątki @ 2.70 GHz)</div>
+            <div class="hl-hud-row"><strong>RAM:</strong> 1.62 / 7.65 GiB (21.2%)</div>
+            <div class="hl-hud-row"><strong>Dysk:</strong> 3.88 / 67.82 GiB (5.7%)</div>
+            <div class="hl-hud-list"><strong>Rola:</strong> Standby / Compute Node</div>
+          </div>
+        </div>
+
+        <div class="hl-hotspot" style="left:47%;top:62%;" data-node="pve">
+          <button type="button" class="hl-pin" aria-expanded="false" aria-label="NODE pve — szczegóły">
+            <span class="hl-pin-dot"></span><span>pve</span>
+          </button>
+          <div class="hl-hud" role="tooltip">
+            <div class="hl-hud-title">
+              <span class="hl-node-name">NODE: pve</span>
+              <span class="hl-badge online">ONLINE</span>
+            </div>
+            <div class="hl-hud-row"><strong>Uptime:</strong> 57d 00h 05m</div>
+            <div class="hl-hud-row"><strong>CPU:</strong> Intel Core i5-5250U (4 wątki @ 1.60 GHz)</div>
+            <div class="hl-hud-row"><strong>RAM:</strong> 9.17 / 15.51 GiB (59.1%)</div>
+            <div class="hl-hud-row"><strong>Dysk:</strong> 26.71 / 38.64 GiB (69.1%)</div>
+            <div class="hl-hud-list"><strong>VM/CT:</strong> 100 Ubuntu Server, 101 Windows Server 2025, 102 Windows 11, 103 Minecraft, 106 Actual Budget, 108 Debian, 109 Testy-linux</div>
+          </div>
+        </div>
+      </div>
+      <div class="hl-caption">
+        <b>Rack 10" — węzły pve i lenovo</b>
+        <span>Lenovo ThinkCentre + Intel NUC, switch 5-port i patch panel Cat.6.</span>
+      </div>
+      <div class="hl-mobile-hud-slot" aria-live="polite"></div>
+    </article>
+
+    <article class="hl-rack-card is-featured">
+      <div class="hl-photo-wrap">
+        <img src="{{ '/assets/images/rack-open-hp-fujitsu.jpeg' | relative_url }}" alt="Otwarta szafa rack 10 cali — komputer HP i Fujitsu" loading="lazy" decoding="async">
+
+        <div class="hl-hotspot hl-hotspot--offline hl-hotspot--right" style="left:18%;top:50%;" data-node="HP">
+          <button type="button" class="hl-pin" aria-expanded="false" aria-label="NODE HP — szczegóły">
+            <span class="hl-pin-dot"></span><span>HP</span>
+          </button>
+          <div class="hl-hud" role="tooltip">
+            <div class="hl-hud-title">
+              <span class="hl-node-name">NODE: HP</span>
+              <span class="hl-badge offline">OFFLINE / SERWIS</span>
+            </div>
+            <div class="hl-hud-row"><strong>Status:</strong> Brak telemetrii</div>
+            <div class="hl-hud-list"><strong>Uwagi:</strong> W trakcie prac serwisowych.</div>
+          </div>
+        </div>
+      </div>
+      <div class="hl-caption">
+        <b>Rack 10" (otwarta) — HP i Fujitsu</b>
+        <span>Pionowy węzeł HP (serwis) obok jednostki Fujitsu Futro.</span>
+      </div>
+      <div class="hl-mobile-hud-slot" aria-live="polite"></div>
+    </article>
+
+    <article class="hl-rack-card">
+      <div class="hl-photo-wrap">
+        <img src="{{ '/assets/images/rack-19-lanberg-switch.jpeg' | relative_url }}" alt="Szafa rack 19 cali ze switchem Lanberg 24-port i patch panelem" loading="lazy" decoding="async">
+      </div>
+      <div class="hl-caption">
+        <b>Rack 19" — szafa główna</b>
+        <span>Patch panel Cat.6, switch Lanberg 24-port PoE+ oraz listwa PDU.</span>
+      </div>
+    </article>
+
+    <article class="hl-rack-card">
+      <div class="hl-photo-wrap">
+        <img src="{{ '/assets/images/rack-fujitsu.jpeg' | relative_url }}" alt="Szafa rack 10 cali z jednostkami Fujitsu Futro i okablowaniem" loading="lazy" decoding="async">
+      </div>
+      <div class="hl-caption">
+        <b>Rack 10" — sekcja Fujitsu</b>
+        <span>Dwa terminale Fujitsu Futro S520, switch, patch panel i PDU.</span>
+      </div>
+    </article>
+
+    <article class="hl-rack-card">
+      <div class="hl-photo-wrap">
+        <img src="{{ '/assets/images/rack-open-empty.jpeg' | relative_url }}" alt="Pusta otwarta szafa rack 10 cali przygotowana pod rozbudowę" loading="lazy" decoding="async">
+      </div>
+      <div class="hl-caption">
+        <b>Rack 10" (otwarta) — rezerwa 6U</b>
+        <span>Wolne półki przygotowane pod rozbudowę klastra i storage (2027).</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="hl-net-bar">
+    <span><strong>Łącze:</strong> 1000/100 Mb/s (realny wynik: <span class="hl-accent">~901 / 104 Mb/s</span>, ping <span class="hl-accent">11 ms</span>)</span>
+    <span><strong>Roadmapa 2027:</strong> <span class="hl-accent">4-bay DAS + LTE Failover</span></span>
+  </div>
+</div>
+
+<script>
+  (function () {
+    document.querySelectorAll('[data-homelab-gallery]').forEach(function (gallery) {
+      var hotspots = gallery.querySelectorAll('.hl-hotspot');
+
+      function closeAll(except) {
+        hotspots.forEach(function (hs) {
+          if (hs !== except) {
+            hs.classList.remove('is-open');
+            var btn = hs.querySelector('.hl-pin');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        gallery.querySelectorAll('.hl-mobile-hud-slot').forEach(function (slot) {
+          if (!except || !except.closest('.hl-rack-card').contains(slot)) {
+            slot.classList.remove('is-visible', 'is-offline');
+            slot.innerHTML = '';
+          }
+        });
+      }
+
+      hotspots.forEach(function (hs) {
+        var btn = hs.querySelector('.hl-pin');
+        var hud = hs.querySelector('.hl-hud');
+        var card = hs.closest('.hl-rack-card');
+        var mobileSlot = card ? card.querySelector('.hl-mobile-hud-slot') : null;
+        if (!btn || !hud) return;
+
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var willOpen = !hs.classList.contains('is-open');
+          closeAll(willOpen ? hs : null);
+          if (willOpen) {
+            hs.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            if (mobileSlot) {
+              mobileSlot.innerHTML = hud.innerHTML;
+              mobileSlot.classList.add('is-visible');
+              mobileSlot.classList.toggle('is-offline', hs.classList.contains('hl-hotspot--offline'));
+            }
+          } else {
+            hs.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+            if (mobileSlot) {
+              mobileSlot.classList.remove('is-visible', 'is-offline');
+              mobileSlot.innerHTML = '';
+            }
+          }
+        });
+      });
+
+      document.addEventListener('click', function () {
+        closeAll(null);
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,233 @@
+---
+layout: test-report
+title: "Test Raport: PC #3 i5-4440 + RX 570 8GB | DevLabStudy"
+device_name: "PROJEKT #3: INTEL CORE i5-4440 + RX 570 8GB"
+category: "Komputery PC"
+test_date: "2026-12-27"
+description: "Kompleksowa analiza zestawu opartego na Gigabyte GA-H81M-HD3, Intel Core i5-4440, Radeon RX 570 8GB i 16 GB DDR3. Pomiary temperatur FurMark (OpenGL/Vulkan), OCCT i CrystalDiskMark."
+---
+
+<style>
+    .report-section-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.9rem;
+        color: #ff9900;
+        text-transform: uppercase;
+        margin: 40px 0 20px 0;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+        .report-section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 153, 0, 0.2);
+        }
+
+    .pc-gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-bottom: 35px;
+    }
+
+    .gallery-item {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 153, 0, 0.25);
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+        aspect-ratio: 4 / 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+    .gallery-placeholder {
+        color: #64748b;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .custom-table-wrapper {
+        display: block !important;
+        width: 100% !important;
+        background: rgba(10, 15, 25, 0.95) !important;
+        border: 1px solid rgba(255, 153, 0, 0.3) !important;
+        border-radius: 12px !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 0 30px 0 !important;
+        padding: 0 !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        box-sizing: border-box !important;
+    }
+
+        .custom-table-wrapper table.custom-table {
+            display: table !important;
+            width: 100% !important;
+            min-width: 480px !important;
+            border-collapse: collapse !important;
+            border-spacing: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            background: transparent !important;
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.88rem !important;
+            text-align: left !important;
+            table-layout: fixed !important;
+        }
+
+            .custom-table-wrapper table.custom-table thead {
+                display: table-header-group !important;
+            }
+
+            .custom-table-wrapper table.custom-table tbody {
+                display: table-row-group !important;
+            }
+
+            .custom-table-wrapper table.custom-table tr {
+                display: table-row !important;
+                background: transparent !important;
+                border: none !important;
+            }
+
+            .custom-table-wrapper table.custom-table th,
+            .custom-table-wrapper table.custom-table td {
+                display: table-cell !important;
+                padding: 14px 18px !important;
+                border: none !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+                vertical-align: middle !important;
+                line-height: 1.5 !important;
+                word-wrap: break-word !important;
+                overflow-wrap: break-word !important;
+                box-sizing: border-box !important;
+            }
+
+            .custom-table-wrapper table.custom-table th {
+                background: rgba(255, 153, 0, 0.12) !important;
+                color: #ff9900 !important;
+                border-bottom: 1px solid rgba(255, 153, 0, 0.3) !important;
+                text-transform: uppercase !important;
+                font-size: 0.78rem !important;
+                letter-spacing: 0.5px !important;
+            }
+
+                .custom-table-wrapper table.custom-table th:first-child,
+                .custom-table-wrapper table.custom-table td:first-child {
+                    width: 35% !important;
+                    color: #94a3b8 !important;
+                    font-weight: 600 !important;
+                }
+
+                .custom-table-wrapper table.custom-table th:last-child,
+                .custom-table-wrapper table.custom-table td:last-child {
+                    width: 65% !important;
+                    color: #f1f5f9 !important;
+                }
+
+            .custom-table-wrapper table.custom-table tbody tr:last-child td {
+                border-bottom: none !important;
+            }
+
+            .custom-table-wrapper table.custom-table tbody tr:hover td {
+                background: rgba(255, 153, 0, 0.05) !important;
+            }
+</style>
+
+<!-- 1. GALERIA ZDJĘĆ ZESTAWU -->
+<div class="report-section-title">// GALERIA &amp; MONTAŻ PC</div>
+<div class="pc-gallery-grid">
+    <div class="gallery-item">
+        <img src="/assets/images/pc-3-inside.jpeg" alt="PC #3 Wnętrze obudowy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>[ BRAK ZDJĘCIA: pc-3-inside.jpeg ]</div>';">
+    </div>
+    <div class="gallery-item">
+        <img src="/assets/images/pc-3-rgb.jpeg" alt="PC #3 Widok z boku z podświetlanym wentylatorem" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>[ BRAK ZDJĘCIA: pc-3-rgb.jpeg ]</div>';">
+    </div>
+</div>
+
+<!-- 2. PEŁNA SPECYFIKACJA SPRZĘTOWA -->
+<div class="report-section-title">// SPECYFIKACJA TECHNICZNA ZESTAWU</div>
+<div class="custom-table-wrapper">
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Podzespół</th>
+                <th>Dokładny Model i Konfiguracja</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Płyta główna</td>
+                <td><strong>Gigabyte GA-H81M-HD3</strong></td>
+            </tr>
+            <tr>
+                <td>Procesor (CPU)</td>
+                <td><strong>Intel Core i5-4440</strong></td>
+            </tr>
+            <tr>
+                <td>Karta Graficzna (GPU)</td>
+                <td><strong>AMD Radeon RX 570 8 GB (rdzeń: 1268 MHz, pamięć: 1750 MHz)</strong></td>
+            </tr>
+            <tr>
+                <td>Pamięć RAM</td>
+                <td><strong>16 GB DDR3 1600 MHz</strong></td>
+            </tr>
+            <tr>
+                <td>Dysk 1 (SSD)</td>
+                <td><strong>Transcend 370S 128 GB (CrystalDiskMark Seq odczyt: 562.91 MB/s, zapis: 504.04 MB/s)</strong></td>
+            </tr>
+            <tr>
+                <td>Dysk 2 (HDD)</td>
+                <td><strong>HP MM1000EBKAF 1 TB (Seq odczyt: 117.46 MB/s, zapis: 111.57 MB/s)</strong></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- 3. TEMPERATURY I STABILNOŚĆ (10 MIN) -->
+<div class="report-section-title">// TEMPERATURY I STABILNOŚĆ (10 MIN)</div>
+<div class="custom-table-wrapper">
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Test obciążeniowy</th>
+                <th>Wynik / Temperatury</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>FurMark 1080p OpenGL</td>
+                <td><strong>max 77.0 °C (avg 52 FPS, ~2300 RPM)</strong></td>
+            </tr>
+            <tr>
+                <td>FurMark 1080p Vulkan</td>
+                <td><strong>max 76.0 °C (avg 52 FPS, ~2400 RPM)</strong></td>
+            </tr>
+            <tr>
+                <td>OCCT (CPU + RAM)</td>
+                <td><strong>max 77–78 °C (napięcie rdzenia ~0.99 V)</strong></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

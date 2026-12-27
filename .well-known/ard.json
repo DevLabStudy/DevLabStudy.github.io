@@ -1,0 +1,71 @@
+{
+  "specVersion": "1.0",
+  "name": "DevLabStudy",
+  "description": "Ekosystem technologiczny, dokumentacja homelab (Proxmox VE, Cisco, MikroTik), benchmarki sprzętowe oraz narzędzia CLI prowadzone przez Tobiasza Kajzera.",
+  "url": "https://www.devlabstudy.ovh",
+  "entries": [
+    {
+      "id": "home",
+      "title": "DevLabStudy — strona główna",
+      "url": "https://www.devlabstudy.ovh/",
+      "description": "Homelab Proxmox VE 9.1.1, zestawienia komputerów PC, aplikacje desktopowe i mobilne oraz poradniki.",
+      "type": "webpage",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "homelab",
+      "title": "Infrastruktura Homelab",
+      "url": "https://www.devlabstudy.ovh/homelab.html",
+      "description": "Interaktywna galeria szaf rack 10\" i 19\", węzły Proxmox VE (pve, lenovo, dell, HP), MikroTik, Cisco i Lanberg.",
+      "type": "documentation",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "benchmarks",
+      "title": "Benchmarki sprzętu",
+      "url": "https://www.devlabstudy.ovh/benchmarks.html",
+      "description": "Testy wydajności, temperatur (OCCT, FurMark) i dysków (CrystalDiskMark) zestawów PC i urządzeń.",
+      "type": "dataset",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "apps",
+      "title": "Katalog aplikacji DevLabStudy",
+      "url": "https://www.devlabstudy.ovh/apps.html",
+      "description": "Homelab Control Center, DevLab Network Toolkit, DevLabOS Vanguard, dinstall CLI, Orbit i Pulse.",
+      "type": "application",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "guides",
+      "title": "Poradniki",
+      "url": "https://www.devlabstudy.ovh/poradniki.html",
+      "description": "Poradniki administracyjne Linux, Proxmox VE, Cisco IOS i sieci VLAN.",
+      "type": "documentation",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "blog",
+      "title": "Blog",
+      "url": "https://www.devlabstudy.ovh/blog.html",
+      "description": "Wpisy techniczne z wdrożeń, testów sprzętu i modernizacji homelabu.",
+      "type": "article-feed",
+      "mimeType": "text/html",
+      "language": "pl"
+    },
+    {
+      "id": "llms-txt",
+      "title": "llms.txt",
+      "url": "https://www.devlabstudy.ovh/llms.txt",
+      "description": "Skrócony indeks zasobów DevLabStudy dla agentów i modeli językowych.",
+      "type": "documentation",
+      "mimeType": "text/plain",
+      "language": "pl"
+    }
+  ]
+}

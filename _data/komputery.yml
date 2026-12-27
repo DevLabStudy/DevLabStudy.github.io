@@ -12,3 +12,10 @@
   ram: "16 GB DDR4"
   status: "Opublikowany"
   url: "/testy/komputery/pc-2-intel-rx570.html"
+- id: pc-3-intel-rx570-8gb
+  title: "PC #3: Intel Core i5-4440 + Radeon RX 570 8GB"
+  cpu: "Intel Core i5-4440"
+  gpu: "Radeon RX 570 8 GB"
+  ram: "16 GB DDR3 1600"
+  status: "Opublikowany"
+  url: "/testy/komputery/pc-3-intel-rx570-8gb.html"
