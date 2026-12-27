@@ -132,10 +132,6 @@
     box-shadow: var(--shadow);
   }
 
-  .hl-rack-card.is-featured {
-    grid-column: span 1;
-  }
-
   .hl-photo-wrap {
     position: relative;
     width: 100%;
@@ -143,6 +139,20 @@
     border-radius: 13px 13px 0 0;
     overflow: visible;
     background: #090d16;
+  }
+
+  .hl-photo-wrap--contain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .hl-img-stage {
+    position: relative;
+    height: 100%;
+    aspect-ratio: 475 / 1384;
+    max-width: 100%;
   }
 
   .hl-photo-wrap img {
@@ -153,9 +163,14 @@
     border-radius: 13px 13px 0 0;
   }
 
+  .hl-photo-wrap--contain img {
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  /* Bounding-box hotspot around full PC chassis */
   .hl-hotspot {
     position: absolute;
-    transform: translate(-50%, -50%);
     z-index: 4;
   }
 
@@ -163,35 +178,53 @@
     z-index: 20;
   }
 
-  .hl-pin {
+  .hl-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border-radius: 10px;
+    border: 2px solid rgba(74, 222, 128, 0.55);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hl-frame-tag {
+    position: absolute;
+    top: -11px;
+    left: 8px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
+    gap: 5px;
+    padding: 2px 8px;
     border-radius: 999px;
-    border: 1.5px solid #4ade80;
-    background: rgba(11, 16, 27, 0.88);
+    border: 1px solid rgba(74, 222, 128, 0.65);
+    background: rgba(11, 16, 27, 0.92);
     color: #f8fafc;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18), 0 6px 18px rgba(0, 0, 0, 0.55);
-    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    line-height: 1.3;
     white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
   }
 
   .hl-pin-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: #4ade80;
     box-shadow: 0 0 8px #4ade80;
   }
 
-  .hl-hotspot--offline .hl-pin {
-    border-color: #f97316;
-    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22), 0 6px 18px rgba(0, 0, 0, 0.55);
+  .hl-hotspot--offline .hl-frame {
+    border-color: rgba(249, 115, 22, 0.65);
+  }
+
+  .hl-hotspot--offline .hl-frame-tag {
+    border-color: rgba(249, 115, 22, 0.8);
   }
 
   .hl-hotspot--offline .hl-pin-dot {
@@ -199,18 +232,27 @@
     box-shadow: 0 0 8px #ef4444;
   }
 
-  .hl-pin:hover,
-  .hl-pin:focus-visible,
-  .hl-hotspot.is-open .hl-pin {
-    transform: scale(1.06);
-    background: #0f172a;
+  .hl-frame:hover,
+  .hl-frame:focus-visible,
+  .hl-hotspot.is-open .hl-frame {
     outline: none;
+    border-color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.4), 0 0 22px rgba(74, 222, 128, 0.35), inset 0 0 16px rgba(74, 222, 128, 0.12);
+  }
+
+  .hl-hotspot--offline .hl-frame:hover,
+  .hl-hotspot--offline .hl-frame:focus-visible,
+  .hl-hotspot--offline.is-open .hl-frame {
+    border-color: #f97316;
+    background: rgba(239, 68, 68, 0.12);
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.45), 0 0 22px rgba(239, 68, 68, 0.38), inset 0 0 16px rgba(249, 115, 22, 0.12);
   }
 
   .hl-hud {
     position: absolute;
     left: 50%;
-    bottom: calc(100% + 10px);
+    bottom: calc(100% + 12px);
     transform: translateX(-50%) translateY(6px);
     width: min(310px, 82vw);
     background: rgba(10, 15, 26, 0.97);
@@ -236,7 +278,14 @@
 
   .hl-hotspot--right .hl-hud {
     left: 0;
-    transform: translateX(-10%) translateY(6px);
+    transform: translateX(-4%) translateY(6px);
+  }
+
+  .hl-hotspot--inside-hud .hl-hud {
+    top: 28px;
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
   }
 
   .hl-hotspot.is-open .hl-hud {
@@ -247,7 +296,11 @@
   }
 
   .hl-hotspot--right.is-open .hl-hud {
-    transform: translateX(-10%) translateY(0);
+    transform: translateX(-4%) translateY(0);
+  }
+
+  .hl-hotspot--inside-hud.is-open .hl-hud {
+    transform: translateX(-50%) translateY(0);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -261,7 +314,12 @@
 
     .hl-hotspot--right:hover .hl-hud,
     .hl-hotspot--right:focus-within .hl-hud {
-      transform: translateX(-10%) translateY(0);
+      transform: translateX(-4%) translateY(0);
+    }
+
+    .hl-hotspot--inside-hud:hover .hl-hud,
+    .hl-hotspot--inside-hud:focus-within .hl-hud {
+      transform: translateX(-50%) translateY(0);
     }
 
     .hl-hotspot:hover {
@@ -387,7 +445,7 @@
         <span class="hl-badge online">Proxmox VE 9.1.1</span>
       </div>
       <div class="hl-hud-meta">
-        Najedź na oznaczone węzły na zdjęciach szaf rack (na telefonie kliknij znacznik), aby zobaczyć telemetrię i listę VM/CT.
+        Najedź na obramowaną obudowę wybranego węzła (na telefonie kliknij), aby wyświetlić telemetrię i listę VM/CT.
       </div>
       <div class="hl-dc-nodes">
         <span class="hl-dc-pill">pve · ONLINE</span>
@@ -414,13 +472,13 @@
   </div>
 
   <div class="hl-gallery">
-    <article class="hl-rack-card is-featured">
+    <article class="hl-rack-card">
       <div class="hl-photo-wrap">
         <img src="{{ '/assets/images/rack-10-nuc-thinkcentre.jpeg' | relative_url }}" alt="Szafa rack 10 cali — Lenovo ThinkCentre i Intel NUC (pve)" loading="lazy" decoding="async">
 
-        <div class="hl-hotspot" style="left:48%;top:49%;" data-node="lenovo">
-          <button type="button" class="hl-pin" aria-expanded="false" aria-label="NODE lenovo — szczegóły">
-            <span class="hl-pin-dot"></span><span>lenovo</span>
+        <div class="hl-hotspot" style="top:43%;left:14%;width:68%;height:12%;" data-node="lenovo">
+          <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE lenovo — szczegóły">
+            <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>lenovo</span></span>
           </button>
           <div class="hl-hud" role="tooltip">
             <div class="hl-hud-title">
@@ -435,9 +493,9 @@
           </div>
         </div>
 
-        <div class="hl-hotspot" style="left:47%;top:62%;" data-node="pve">
-          <button type="button" class="hl-pin" aria-expanded="false" aria-label="NODE pve — szczegóły">
-            <span class="hl-pin-dot"></span><span>pve</span>
+        <div class="hl-hotspot" style="top:57%;left:25%;width:44%;height:11%;" data-node="pve">
+          <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE pve — szczegóły">
+            <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>pve</span></span>
           </button>
           <div class="hl-hud" role="tooltip">
             <div class="hl-hud-title">
@@ -459,13 +517,13 @@
       <div class="hl-mobile-hud-slot" aria-live="polite"></div>
     </article>
 
-    <article class="hl-rack-card is-featured">
+    <article class="hl-rack-card">
       <div class="hl-photo-wrap">
         <img src="{{ '/assets/images/rack-open-hp-fujitsu.jpeg' | relative_url }}" alt="Otwarta szafa rack 10 cali — komputer HP i Fujitsu" loading="lazy" decoding="async">
 
-        <div class="hl-hotspot hl-hotspot--offline hl-hotspot--right" style="left:18%;top:50%;" data-node="HP">
-          <button type="button" class="hl-pin" aria-expanded="false" aria-label="NODE HP — szczegóły">
-            <span class="hl-pin-dot"></span><span>HP</span>
+        <div class="hl-hotspot hl-hotspot--offline hl-hotspot--right" style="top:15%;left:2%;width:32%;height:71%;" data-node="HP">
+          <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE HP — szczegóły">
+            <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>HP</span></span>
           </button>
           <div class="hl-hud" role="tooltip">
             <div class="hl-hud-title">
@@ -480,6 +538,36 @@
       <div class="hl-caption">
         <b>Rack 10" (otwarta) — HP i Fujitsu</b>
         <span>Pionowy węzeł HP (serwis) obok jednostki Fujitsu Futro.</span>
+      </div>
+      <div class="hl-mobile-hud-slot" aria-live="polite"></div>
+    </article>
+
+    <article class="hl-rack-card">
+      <div class="hl-photo-wrap hl-photo-wrap--contain">
+        <div class="hl-img-stage">
+          <img src="{{ '/assets/images/dell-vostro.jpeg' | relative_url }}" alt="Węzeł dell — Dell Vostro SFF" loading="lazy" decoding="async">
+
+          <div class="hl-hotspot hl-hotspot--inside-hud" style="top:2%;left:4%;width:92%;height:95%;" data-node="dell">
+            <button type="button" class="hl-frame" aria-expanded="false" aria-label="NODE dell — szczegóły">
+              <span class="hl-frame-tag"><span class="hl-pin-dot"></span><span>dell</span></span>
+            </button>
+            <div class="hl-hud" role="tooltip">
+              <div class="hl-hud-title">
+                <span class="hl-node-name">NODE: dell</span>
+                <span class="hl-badge online">ONLINE</span>
+              </div>
+              <div class="hl-hud-row"><strong>Uptime:</strong> 2d 12h 33m</div>
+              <div class="hl-hud-row"><strong>CPU:</strong> Intel Core i5-7400 (4 wątki @ 3.00 GHz)</div>
+              <div class="hl-hud-row"><strong>RAM:</strong> 1.63 / 7.54 GiB (21.6%)</div>
+              <div class="hl-hud-row"><strong>Dysk:</strong> 9.33 / 67.84 GiB (13.8%)</div>
+              <div class="hl-hud-list"><strong>VM/CT:</strong> 104 Jellyfin, 107 Debian</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hl-caption">
+        <b>Dell Vostro SFF — węzeł dell</b>
+        <span>Proxmox VE 9.1.1 · 104 Jellyfin, 107 Debian.</span>
       </div>
       <div class="hl-mobile-hud-slot" aria-live="polite"></div>
     </article>
@@ -530,7 +618,7 @@
         hotspots.forEach(function (hs) {
           if (hs !== except) {
             hs.classList.remove('is-open');
-            var btn = hs.querySelector('.hl-pin');
+            var btn = hs.querySelector('.hl-frame');
             if (btn) btn.setAttribute('aria-expanded', 'false');
           }
         });
@@ -543,7 +631,7 @@
       }
 
       hotspots.forEach(function (hs) {
-        var btn = hs.querySelector('.hl-pin');
+        var btn = hs.querySelector('.hl-frame');
         var hud = hs.querySelector('.hl-hud');
         var card = hs.closest('.hl-rack-card');
         var mobileSlot = card ? card.querySelector('.hl-mobile-hud-slot') : null;
