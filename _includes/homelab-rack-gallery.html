@@ -116,21 +116,39 @@
     line-height: 1.5;
   }
 
-  /* Shared Inspector Panel directly above the photo grid */
+  /* Shared Inspector Modal (centered modal on desktop, Bottom Sheet on mobile <= 768px) */
   .hl-inspector {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -46%) scale(0.96);
+    width: min(720px, calc(100vw - 32px));
+    max-height: min(85vh, 720px);
+    overflow-y: auto;
+    z-index: 1000;
     background: #0b101b;
     color: #e2e8f0;
     border: 1px solid rgba(74, 222, 128, 0.35);
     border-radius: 14px;
-    padding: 16px 20px;
+    padding: 20px 24px;
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.75);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.85);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, visibility 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hl-inspector.is-sheet-open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .hl-inspector.is-offline {
     border-color: rgba(249, 115, 22, 0.55);
-    box-shadow: 0 14px 34px -18px rgba(239, 68, 68, 0.35);
+    box-shadow: 0 24px 64px -12px rgba(239, 68, 68, 0.35);
   }
 
   .hl-inspector-body {
@@ -489,7 +507,23 @@
   }
 
   .hl-sheet-backdrop {
-    display: none;
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(2, 6, 23, 0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+
+  .hl-sheet-backdrop.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   @media (max-width: 980px) {
@@ -507,49 +541,21 @@
       display: block;
     }
 
-    .hl-sheet-backdrop {
-      display: block;
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(2, 6, 23, 0.68);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.22s ease, visibility 0.22s ease;
-    }
-
-    .hl-sheet-backdrop.is-visible {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
     .hl-inspector {
-      position: fixed;
+      top: auto;
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 1000;
+      width: 100%;
       border-radius: 16px 16px 0 0;
       border-bottom: 0;
       padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
       max-height: 82dvh;
-      overflow-y: auto;
       transform: translateY(105%);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, visibility 0.2s ease;
     }
 
     .hl-inspector.is-sheet-open {
       transform: translateY(0);
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
     }
 
     .hl-inspector-head {
@@ -605,14 +611,9 @@
   <div class="hl-mobile-hint">Kliknij dowolne urządzenie na zdjęciu, aby otworzyć szczegóły.</div>
   <div class="hl-sheet-backdrop" data-sheet-backdrop aria-hidden="true"></div>
 
-  <!-- Shared Inspector Panel (above grid on desktop, Bottom Sheet on mobile <= 768px) -->
-  <section class="hl-inspector" aria-label="Inspektor urządzenia homelab" aria-live="polite">
-    <div class="hl-inspector-body" data-inspector-body>
-      <div class="hl-inspector-empty">
-        <span>Kliknij dowolne urządzenie na zdjęciach poniżej, aby zobaczyć specyfikację i usługi.</span>
-        <a class="hl-hud-btn" href="{{ '/homelab.html#inwentarz' | relative_url }}">Przejdź do Homelab →</a>
-      </div>
-    </div>
+  <!-- Shared Inspector Modal (centered modal on desktop, Bottom Sheet on mobile <= 768px) -->
+  <section class="hl-inspector" role="dialog" aria-modal="true" aria-label="Inspektor urządzenia homelab" aria-live="polite">
+    <div class="hl-inspector-body" data-inspector-body></div>
   </section>
 
   <div class="hl-gallery">
@@ -911,10 +912,12 @@
       if (!inspector || !inspectorBody || !grid) return;
 
       function setSheetOpen(open) {
-        inspector.classList.toggle('is-sheet-open', Boolean(open));
+        var isOpen = Boolean(open);
+        inspector.classList.toggle('is-sheet-open', isOpen);
         if (backdrop) {
-          backdrop.classList.toggle('is-visible', Boolean(open));
+          backdrop.classList.toggle('is-visible', isOpen);
         }
+        document.body.style.overflow = isOpen ? 'hidden' : '';
       }
 
       function swapContent(html, isOffline) {
@@ -938,7 +941,6 @@
           var btn = hs.querySelector('.hl-frame');
           if (btn) btn.setAttribute('aria-expanded', 'false');
         });
-        swapContent(defaultHtml, false);
       }
 
       function selectHotspot(hs) {
