@@ -5,39 +5,150 @@ permalink: /poradniki.html
 description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki w formacie PDF."
 ---
 
+<style>
+    .kb-layout {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+    }
+
+    .kb-sidebar {
+        position: sticky;
+        top: 86px;
+        display: grid;
+        gap: 16px;
+        padding: 20px;
+        border: 1px solid var(--ds-border);
+        border-radius: var(--ds-radius);
+        background: var(--ds-surface);
+    }
+
+    .kb-sidebar h2 {
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .kb-side-nav {
+        display: grid;
+        gap: 6px;
+    }
+
+    .kb-side-nav a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        color: var(--ds-muted);
+        border: 1px solid transparent;
+        transition: background-color var(--ds-transition), border-color var(--ds-transition), color var(--ds-transition);
+    }
+
+    .kb-side-nav a:hover,
+    .kb-side-nav a.is-current {
+        color: var(--ds-accent);
+        background: var(--ds-accent-soft);
+        border-color: color-mix(in srgb, var(--ds-accent) 28%, transparent);
+    }
+
+    .kb-main {
+        display: grid;
+        gap: 22px;
+        min-width: 0;
+    }
+
+    .kb-guides-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .kb-guide-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 20px;
+        border: 1px solid var(--ds-border);
+        border-radius: var(--ds-radius);
+        background: var(--ds-surface);
+        transition: border-color var(--ds-transition), transform var(--ds-transition);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .kb-guide-card:hover {
+            border-color: var(--ds-border-hover);
+            transform: translateY(-2px);
+        }
+    }
+
+    .kb-guide-card:first-child {
+        grid-column: span 2;
+        background: radial-gradient(ellipse 75% 75% at 100% 0%, var(--ds-accent-soft), transparent 65%), var(--ds-surface);
+    }
+
+    @media (max-width: 920px) {
+        .kb-layout { grid-template-columns: 1fr; }
+        .kb-sidebar { position: static; }
+    }
+
+    @media (max-width: 640px) {
+        .kb-guides-grid { grid-template-columns: 1fr; }
+        .kb-guide-card:first-child { grid-column: span 1; }
+    }
+</style>
+
 <div class="page">
-    <header class="page-head">
-        <p class="eyebrow">BAZA WIEDZY</p>
+    <header class="page-head ds-hero-bg" style="padding:28px;border:1px solid var(--ds-border);border-radius:var(--ds-radius-lg);background:var(--ds-surface)">
+        <p class="eyebrow">BAZA WIEDZY · DOKUMENTACJA</p>
         <h1>Poradniki i instrukcje</h1>
         <p>Praktyczne rozwiązania problemów sieciowych i homelabowych. Każdy poradnik ma wersję krok po kroku i PDF.</p>
     </header>
 
-    <div class="filters">
-        <div class="chips" id="chips" role="group" aria-label="Kategorie poradników"></div>
-        <label class="search">
-            <input type="search" id="q" placeholder="Szukaj problemu…" aria-label="Szukaj poradnika">
-        </label>
-    </div>
-
-    <div class="list" id="list">
-        {% assign guides = site.poradniki | sort: "date" | reverse %}
-        {% for g in guides %}
-        <a href="{{ g.url | relative_url }}"
-           data-cat="{{ g.category | default: 'PORADNIK' | strip | upcase }}"
-           data-text="{{ g.title | downcase }} {{ g.description | default: '' | downcase }}{% if g.tags %} {{ g.tags | join: ' ' | downcase }}{% endif %}">
+    <div class="kb-layout">
+        <aside class="kb-sidebar" aria-label="Nawigacja działu wiedzy">
             <div>
-                <b>{{ g.title }}</b>
-                <small>{{ g.description }}</small>
-                <div style="margin-top:8px">
-                    <span class="tag notranslate" translate="no">{{ g.category | default: 'PORADNIK' | strip | upcase }}</span>
-                </div>
+                <p class="eyebrow" style="margin:0 0 6px;color:var(--ds-accent)">MODUŁY WIEDZY</p>
+                <h2>Dokumentacja &amp; Lab</h2>
             </div>
-            <span class="mono muted notranslate" translate="no">PDF →</span>
-        </a>
-        {% endfor %}
-    </div>
+            <nav class="kb-side-nav">
+                <a href="{{ '/poradniki.html' | relative_url }}" class="is-current"><span>Poradniki PDF</span><span class="mono">→</span></a>
+                <a href="{{ '/benchmarks.html' | relative_url }}"><span>Benchmarki sprzętu</span><span class="mono">→</span></a>
+                <a href="https://networks.devlabstudy.ovh/inf02.html" target="_blank" rel="noopener noreferrer"><span>Quiz INF.02</span><span class="mono">↗</span></a>
+                <a href="https://networks.devlabstudy.ovh/konfigi.html" target="_blank" rel="noopener noreferrer"><span>Konfigi RouterOS / IOS</span><span class="mono">↗</span></a>
+            </nav>
+        </aside>
 
-    <p class="empty" id="empty">Brak poradników spełniających kryteria.</p>
+        <div class="kb-main">
+            <div class="filters">
+                <div class="chips" id="chips" role="group" aria-label="Kategorie poradników"></div>
+                <label class="search">
+                    <input type="search" id="q" placeholder="Szukaj problemu…" aria-label="Szukaj poradnika">
+                </label>
+            </div>
+
+            <div class="kb-guides-grid" id="list">
+                {% assign guides = site.poradniki | sort: "date" | reverse %}
+                {% for g in guides %}
+                <a href="{{ g.url | relative_url }}"
+                   class="kb-guide-card"
+                   data-cat="{{ g.category | default: 'PORADNIK' | strip | upcase }}"
+                   data-text="{{ g.title | downcase }} {{ g.description | default: '' | downcase }}{% if g.tags %} {{ g.tags | join: ' ' | downcase }}{% endif %}">
+                    <div>
+                        <span class="tag notranslate" translate="no" style="margin-bottom:10px">{{ g.category | default: 'PORADNIK' | strip | upcase }}</span>
+                        <h3 style="margin:0 0 8px;font-size:1.15rem">{{ g.title }}</h3>
+                        <p class="muted" style="margin:0;font-size:0.9rem">{{ g.description }}</p>
+                    </div>
+                    <span class="mono" style="font-size:0.8rem;color:var(--ds-accent)">Czytaj &amp; PDF →</span>
+                </a>
+                {% endfor %}
+            </div>
+
+            <p class="empty" id="empty">Brak poradników spełniających kryteria.</p>
+        </div>
+    </div>
 </div>
 
 <script>

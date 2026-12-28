@@ -1,28 +1,189 @@
 ---
 layout: default
 title: DevLab Network Toolkit — aplikacja na Androida
-description: "DevLab Network Toolkit v1.1.1 dla Androida: skaner LAN, traceroute, CIDR/VLSM i HTTP Inspector."
+description: "DevLab Network Toolkit dla Androida: skaner LAN, traceroute IPv4, skaner UDP, kalkulator CIDR/VLSM i HTTP Inspector."
 permalink: /phone.html
+favicon: /assets/images/favicon-phone.svg
 ---
 
+<style>
+    .phone-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+        gap: clamp(24px, 4vw, 48px);
+        align-items: center;
+        padding: clamp(26px, 4vw, 44px);
+        border: 1px solid var(--ds-border);
+        border-radius: var(--ds-radius-lg);
+        background: var(--ds-surface);
+        box-shadow: var(--ds-shadow);
+    }
+
+    .phone-hero h1 {
+        margin: 10px 0 14px;
+        font-size: clamp(2rem, 4.4vw, 3rem);
+    }
+
+    .phone-mockup {
+        max-width: 310px;
+        width: 100%;
+        margin-inline: auto;
+        border: 1px solid var(--ds-border-hover);
+        border-radius: 26px;
+        background: var(--ds-surface-code);
+        padding: 14px;
+        box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9);
+    }
+
+    .phone-notch {
+        width: 72px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        margin: 2px auto 14px;
+    }
+
+    .phone-screen {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        background: #090B10;
+        padding: 14px;
+        font-family: var(--ds-font-mono);
+        font-size: 0.75rem;
+        color: #E2E8F0;
+        display: grid;
+        gap: 10px;
+    }
+
+    .phone-screen-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .phone-hop {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    .phone-hop span:last-child {
+        color: var(--ds-status);
+    }
+
+    .phone-features {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .phone-feat-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        border: 1px solid var(--ds-border);
+        border-radius: var(--ds-radius);
+        background: var(--ds-surface);
+        transition: border-color var(--ds-transition), transform var(--ds-transition);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .phone-feat-card:hover {
+            border-color: var(--ds-border-hover);
+            transform: translateY(-2px);
+        }
+    }
+
+    .phone-feat-card h3 {
+        margin: 0;
+        font-size: 1.05rem;
+    }
+
+    .phone-feat-card p {
+        margin: 0;
+        color: var(--ds-muted);
+        font-size: 0.9rem;
+    }
+
+    .phone-release-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        padding: 22px 24px;
+        border: 1px solid var(--ds-border);
+        border-radius: var(--ds-radius);
+        background: var(--ds-surface);
+    }
+
+    @media (max-width: 860px) {
+        .phone-hero { grid-template-columns: 1fr; }
+        .phone-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 580px) {
+        .phone-features { grid-template-columns: 1fr; }
+    }
+</style>
+
 <div class="page">
-    <header class="page-head">
-        <p class="eyebrow notranslate" translate="no">ANDROID · NARZĘDZIA SIECIOWE</p>
-        <h1 class="notranslate" translate="no">DevLab Network Toolkit</h1>
-        <p>Skanuj sieć lokalną, sprawdzaj trasę pakietów i licz adresację na telefonie.</p>
-    </header>
+    <section class="phone-hero ds-hero-bg">
+        <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <span class="tag notranslate" translate="no">ANDROID · NETWORKING</span>
+                <span class="ds-status"><span class="ds-status-dot"></span><span data-gh-repo="DevLabNetworkToolkit" data-gh-prefix="STABILNA · ">STABILNA · v1.1.1</span></span>
+            </div>
+            <h1 class="notranslate" translate="no">DevLab Network Toolkit</h1>
+            <p class="muted" style="font-size:1.04rem;max-width:52ch;margin:0 0 24px">
+                Skanuj sieć lokalną, sprawdzaj trasę pakietów IPv4 hop po hopie, badaj nagłówki HTTP i licz adresację CIDR/VLSM bezpośrednio na telefonie.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px">
+                <a href="https://github.com/DevLabStudy/DevLabNetworkToolkit/releases/latest" class="btn btn-primary notranslate" translate="no" target="_blank" rel="noopener noreferrer">
+                    <svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Pobierz APK (Latest) ↗
+                </a>
+                <a href="https://github.com/DevLabStudy/DevLabNetworkToolkit/releases" class="btn btn-ghost notranslate" translate="no" target="_blank" rel="noopener noreferrer">
+                    Wszystkie wydania ↗
+                </a>
+            </div>
+        </div>
+
+        <div class="phone-mockup" aria-label="Podgląd interfejsu DevLab Network Toolkit">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+                <div class="phone-screen-head">
+                    <span style="color:var(--ds-accent);font-weight:700">TRACEROUTE · IPv4</span>
+                    <span style="color:var(--ds-status)">LIVE</span>
+                </div>
+                <div class="phone-hop"><span>1 · 10.10.10.1</span><span>1.2 ms</span></div>
+                <div class="phone-hop"><span>2 · 192.168.1.1</span><span>3.8 ms</span></div>
+                <div class="phone-hop"><span>3 · 1.1.1.1</span><span>11.0 ms</span></div>
+                <div style="padding-top:6px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;color:var(--ds-muted)">
+                    <span>CIDR /24 · 254 hosty</span>
+                    <span style="color:var(--ds-accent)">HTTP 200</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <div class="notice warn" role="alert">
         <strong>Stabilna wersja: v1.1.1.</strong> Build v1.1.2 debug jest dostępny osobno jako wydanie testowe i nie powinien być używany jako domyślna instalacja produkcyjna.
     </div>
 
-    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <section class="phone-release-bar">
         <div>
             <p class="muted" style="margin:0 0 4px;font-size:.86rem">Najnowsza stabilna wersja</p>
-            <h2 style="margin:0;font-size:1.2rem" class="notranslate" translate="no">v1.1.1 · Android</h2>
+            <h2 style="margin:0;font-size:1.25rem" class="notranslate" translate="no">v1.1.1 · Android APK</h2>
         </div>
-        <a href="https://github.com/DevLabStudy/DevLabNetworkToolkit/releases/latest" class="btn primary notranslate" translate="no" target="_blank" rel="noopener noreferrer">Pobierz APK ↗</a>
-    </div>
+        <a href="https://github.com/DevLabStudy/DevLabNetworkToolkit/releases/latest" class="btn btn-primary notranslate" translate="no" target="_blank" rel="noopener noreferrer">Pobierz APK ↗</a>
+    </section>
 
     <section>
         <h2 class="section-title">Co oferuje v1.1.1</h2>
@@ -51,13 +212,49 @@ permalink: /phone.html
 
     <section>
         <h2 class="section-title">Funkcje</h2>
-        <div class="grid-3">
-            <div class="card"><b>Skaner LAN</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Wykrywanie aktywnych urządzeń w sieci lokalnej.</p></div>
-            <div class="card"><b>Traceroute</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Trasa pakietów do wskazanego hosta, hop po hopie.</p></div>
-            <div class="card"><b>Skaner UDP</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Sprawdzanie otwartych portów i usług.</p></div>
-            <div class="card"><b>Kalkulator CIDR / VLSM</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Obliczenia podsieci dla administratorów.</p></div>
-            <div class="card"><b>HTTP Inspector</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Podstawowa diagnostyka odpowiedzi HTTP z telefonu.</p></div>
-            <div class="card"><b>Publiczne IP</b><p class="muted" style="margin:6px 0 0;font-size:.9rem">Szybki odczyt adresu zewnętrznego widocznego przez usługę.</p></div>
+        <div class="phone-features">
+            <article class="phone-feat-card">
+                <span class="ds-icon-box" aria-hidden="true">
+                    <svg class="ds-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3.6" y1="9" x2="20.4" y2="9"/><line x1="3.6" y1="15" x2="20.4" y2="15"/></svg>
+                </span>
+                <h3>Skaner LAN</h3>
+                <p>Wykrywanie aktywnych urządzeń w sieci lokalnej.</p>
+            </article>
+            <article class="phone-feat-card">
+                <span class="ds-icon-box" aria-hidden="true">
+                    <svg class="ds-icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </span>
+                <h3>Traceroute</h3>
+                <p>Trasa pakietów do wskazanego hosta, hop po hopie.</p>
+            </article>
+            <article class="phone-feat-card">
+                <span class="ds-icon-box" aria-hidden="true">
+                    <svg class="ds-icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>
+                </span>
+                <h3>Skaner UDP</h3>
+                <p>Sprawdzanie otwartych portów i usług.</p>
+            </article>
+            <article class="phone-feat-card">
+                <span class="ds-icon-box" aria-hidden="true">
+                    <svg class="ds-icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+                </span>
+                <h3>Kalkulator CIDR / VLSM</h3>
+                <p>Obliczenia podsieci dla administratorów.</p>
+            </article>
+            <article class="phone-feat-card">
+                <span class="ds-icon-box" aria-hidden="true">
+                    <svg class="ds-icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
+                <h3>HTTP Inspector</h3>
+                <p>Podstawowa diagnostyka odpowiedzi HTTP z telefonu.</p>
+            </article>
+            <article class="phone-feat-card">
+                <span class="ds-icon-box" aria-hidden="true">
+                    <svg class="ds-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+                </span>
+                <h3>Publiczne IP</h3>
+                <p>Szybki odczyt adresu zewnętrznego widocznego przez usługę.</p>
+            </article>
         </div>
     </section>
 
@@ -74,8 +271,8 @@ permalink: /phone.html
     <section>
         <h2 class="section-title">Błędy i kontakt</h2>
         <div class="list">
-            <div><span class="muted">Błędy i support</span><a href="mailto:bledy@devlabstudy.ovh" class="notranslate" translate="no" style="color:var(--accent)">bledy@devlabstudy.ovh</a></div>
-            <div><span class="muted">Kontakt ogólny</span><a href="mailto:devlabstudy@devlabstudy.ovh" class="notranslate" translate="no" style="color:var(--accent)">devlabstudy@devlabstudy.ovh</a></div>
+            <div><span class="muted">Błędy i support</span><a href="mailto:bledy@devlabstudy.ovh" class="notranslate" translate="no" style="color:var(--ds-accent)">bledy@devlabstudy.ovh</a></div>
+            <div><span class="muted">Kontakt ogólny</span><a href="mailto:devlabstudy@devlabstudy.ovh" class="notranslate" translate="no" style="color:var(--ds-accent)">devlabstudy@devlabstudy.ovh</a></div>
         </div>
     </section>
 </div>

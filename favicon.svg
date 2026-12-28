@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1d4ed8"/>
-  <path d="M20 16 V48 M20 16 H30 A16 16 0 0 1 30 48 H20" fill="none" stroke="#ffffff" stroke-width="6"/>
-  <path d="M38 16 V48 H50" fill="none" stroke="#ffffff" stroke-width="6"/>
-  <circle cx="51" cy="13" r="5" fill="#facc15"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#090B10"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#22D3EE" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="14" y="14" width="36" height="12" rx="3" stroke="#22D3EE" stroke-width="3"/>
+  <rect x="14" y="38" width="36" height="12" rx="3" stroke="#22D3EE" stroke-width="3"/>
+  <line x1="22" y1="26" x2="22" y2="38" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+  <line x1="42" y1="26" x2="42" y2="38" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="21" cy="20" r="2.2" fill="#34D399"/>
+  <circle cx="21" cy="44" r="2.2" fill="#34D399"/>
+  <line x1="30" y1="20" x2="43" y2="20" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="44" x2="43" y2="44" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
 </svg>

@@ -5,80 +5,205 @@ description: "Benchmarki DevLabStudy: testy wydajności, temperatur i poboru moc
 permalink: /benchmarks.html
 ---
 
+<style>
+    .kb-layout {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+    }
+
+    .kb-sidebar {
+        position: sticky;
+        top: 86px;
+        display: grid;
+        gap: 16px;
+        padding: 20px;
+        border: 1px solid var(--ds-border);
+        border-radius: var(--ds-radius);
+        background: var(--ds-surface);
+    }
+
+    .kb-sidebar h2 {
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .kb-side-nav {
+        display: grid;
+        gap: 6px;
+    }
+
+    .kb-side-nav a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        color: var(--ds-muted);
+        border: 1px solid transparent;
+        transition: background-color var(--ds-transition), border-color var(--ds-transition), color var(--ds-transition);
+    }
+
+    .kb-side-nav a:hover,
+    .kb-side-nav a.is-current {
+        color: var(--ds-accent);
+        background: var(--ds-accent-soft);
+        border-color: color-mix(in srgb, var(--ds-accent) 28%, transparent);
+    }
+
+    .kb-main {
+        display: grid;
+        gap: 28px;
+        min-width: 0;
+    }
+
+    .kb-cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .kb-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 20px;
+        border: 1px solid var(--ds-border);
+        border-radius: var(--ds-radius);
+        background: var(--ds-surface);
+        transition: border-color var(--ds-transition), transform var(--ds-transition);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .kb-card:hover {
+            border-color: var(--ds-border-hover);
+            transform: translateY(-2px);
+        }
+    }
+
+    .kb-card:first-child {
+        grid-column: span 2;
+        background: radial-gradient(ellipse 75% 75% at 100% 0%, var(--ds-accent-soft), transparent 65%), var(--ds-surface);
+    }
+
+    @media (max-width: 920px) {
+        .kb-layout { grid-template-columns: 1fr; }
+        .kb-sidebar { position: static; }
+    }
+
+    @media (max-width: 640px) {
+        .kb-cards { grid-template-columns: 1fr; }
+        .kb-card:first-child { grid-column: span 1; }
+    }
+</style>
+
 <div class="page">
-    <header class="page-head">
-        <p class="eyebrow notranslate" translate="no">HARDWARE LAB</p>
+    <header class="page-head ds-hero-bg" style="padding:28px;border:1px solid var(--ds-border);border-radius:var(--ds-radius-lg);background:var(--ds-surface)">
+        <p class="eyebrow notranslate" translate="no">HARDWARE LAB · BENCHMARKI &amp; TESTY</p>
         <h1>Benchmarki</h1>
         <p>Wydajność, temperatury, pobór mocy i wyniki w grach oraz zadaniach użytkowych. Wybierz zestaw, aby przejść do raportu.</p>
     </header>
 
-    <section class="cta-box">
-        <div class="list">
-            <a href="{{ '/zamow-pc.html' | relative_url }}">
-                <div>
-                    <b>Chcesz komputer złożony pod siebie lub firmę?</b>
-                    <small>Dobierzemy części, złożymy, przetestujemy w OCCT/FurMark i przygotujemy wycenę — przejdź do formularza.</small>
+    <div class="kb-layout">
+        <aside class="kb-sidebar" aria-label="Nawigacja działu wiedzy">
+            <div>
+                <p class="eyebrow" style="margin:0 0 6px;color:var(--ds-accent)">MODUŁY WIEDZY</p>
+                <h2>Dokumentacja &amp; Lab</h2>
+            </div>
+            <nav class="kb-side-nav">
+                <a href="{{ '/benchmarks.html' | relative_url }}" class="is-current"><span>Benchmarki sprzętu</span><span class="mono">→</span></a>
+                <a href="{{ '/poradniki.html' | relative_url }}"><span>Poradniki PDF</span><span class="mono">→</span></a>
+                <a href="https://networks.devlabstudy.ovh/inf02.html" target="_blank" rel="noopener noreferrer"><span>Quiz INF.02</span><span class="mono">↗</span></a>
+                <a href="{{ '/zamow-pc.html' | relative_url }}"><span>Zamów wycenę PC</span><span class="mono">→</span></a>
+            </nav>
+
+            <div style="padding-top:14px;border-top:1px solid var(--ds-border)">
+                <p class="muted" style="font-size:0.84rem;margin:0 0 10px">Chcesz komputer złożony pod siebie lub firmę?</p>
+                <a href="{{ '/zamow-pc.html' | relative_url }}" class="btn btn-primary sm" style="width:100%">Zamów PC →</a>
+            </div>
+        </aside>
+
+        <div class="kb-main">
+            {% assign pcs = site.data.komputery %}
+            {% assign phones = site.data.telefony %}
+
+            <div class="filters">
+                <div class="chips" id="chips">
+                    <button type="button" class="chip is-active" data-type="all" aria-pressed="true">Wszystkie</button>
+                    <button type="button" class="chip" data-type="pc" aria-pressed="false">Komputery</button>
+                    <button type="button" class="chip" data-type="mobile" aria-pressed="false">Telefony</button>
                 </div>
-                <span class="tag">Zamów PC →</span>
-            </a>
-        </div>
-    </section>
+                <label class="search"><input type="search" id="q" placeholder="Szukaj urządzenia lub specyfikacji…" aria-label="Szukaj urządzenia lub specyfikacji"></label>
+            </div>
 
-    {% assign pcs = site.data.komputery %}
-    {% assign phones = site.data.telefony %}
+            <section data-section="pc">
+                <h2 class="section-title">Komputery</h2>
+                <div class="kb-cards">
+                    {% if pcs %}
+                    {% for pc in pcs %}
+                    <a href="{{ pc.url | relative_url }}" class="kb-card" data-type="pc" data-text="{{ pc.title | downcase }} {{ pc.cpu | downcase }} {{ pc.gpu | downcase }} {{ pc.ram | downcase }}">
+                        <div>
+                            <span class="tag" style="margin-bottom:10px">PC BENCHMARK</span>
+                            <h3 class="notranslate" translate="no" style="margin:0 0 6px;font-size:1.15rem">{{ pc.title }}</h3>
+                            <p class="muted mono notranslate" translate="no" style="margin:0;font-size:0.82rem">{{ pc.cpu }} · {{ pc.gpu }} · {{ pc.ram }}</p>
+                        </div>
+                        <span class="mono" style="font-size:0.82rem;color:var(--ds-accent)">Otwórz raport →</span>
+                    </a>
+                    {% endfor %}
+                    {% else %}
+                    <a href="{{ '/testy/komputery/pc-1-ryzen-rx570/' | relative_url }}" class="kb-card" data-type="pc" data-text="pc #1 budget 1080p ryzen 5 1600af rx 570 4gb 16gb ddr4">
+                        <div>
+                            <span class="tag" style="margin-bottom:10px">PC #1</span>
+                            <h3 class="notranslate" translate="no" style="margin:0 0 6px;font-size:1.15rem">PC #1: Budget 1080p</h3>
+                            <p class="muted mono notranslate" translate="no" style="margin:0;font-size:0.82rem">Ryzen 5 1600AF · RX 570 4GB · 16GB DDR4</p>
+                        </div>
+                        <span class="mono" style="font-size:0.82rem;color:var(--ds-accent)">Otwórz raport →</span>
+                    </a>
+                    <a href="{{ '/testy/komputery/pc-2-intel-rx570/' | relative_url }}" class="kb-card" data-type="pc" data-text="pc #2 intel 1080p gaming rig core i5 8500 i5-8500 rx 570 4gb 16gb ddr4">
+                        <div>
+                            <span class="tag" style="margin-bottom:10px">PC #2</span>
+                            <h3 class="notranslate" translate="no" style="margin:0 0 6px;font-size:1.15rem">PC #2: Intel 1080p Gaming Rig</h3>
+                            <p class="muted mono notranslate" translate="no" style="margin:0;font-size:0.82rem">Intel Core i5-8500 · RX 570 4GB · 16GB DDR4</p>
+                        </div>
+                        <span class="mono" style="font-size:0.82rem;color:var(--ds-accent)">Otwórz raport →</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </section>
 
-    <div class="filters">
-        <div class="chips" id="chips">
-            <button type="button" class="chip is-active" data-type="all" aria-pressed="true">Wszystkie</button>
-            <button type="button" class="chip" data-type="pc" aria-pressed="false">Komputery</button>
-            <button type="button" class="chip" data-type="mobile" aria-pressed="false">Telefony</button>
+            <section data-section="mobile">
+                <h2 class="section-title">Telefony</h2>
+                <div class="kb-cards">
+                    {% if phones %}
+                    {% for phone in phones %}
+                    <a href="{{ phone.url | relative_url }}" class="kb-card" data-type="mobile" data-text="{{ phone.title | downcase }} {{ phone.cpu | downcase }} {{ phone.ram | downcase }} {{ phone.os | downcase }}">
+                        <div>
+                            <span class="tag" style="margin-bottom:10px">MOBILE</span>
+                            <h3 class="notranslate" translate="no" style="margin:0 0 6px;font-size:1.15rem">{{ phone.title }}</h3>
+                            <p class="muted mono notranslate" translate="no" style="margin:0;font-size:0.82rem">{{ phone.cpu }} · {{ phone.ram }} RAM · {{ phone.os }}</p>
+                        </div>
+                        <span class="mono" style="font-size:0.82rem;color:var(--ds-accent)">Otwórz raport →</span>
+                    </a>
+                    {% endfor %}
+                    {% else %}
+                    <a href="{{ '/testy/telefony/moto-g35-5g/' | relative_url }}" class="kb-card" data-type="mobile" data-text="moto g35 5g unisoc t760 mali-g57 8 gb ram android 16">
+                        <div>
+                            <span class="tag" style="margin-bottom:10px">MOBILE</span>
+                            <h3 class="notranslate" translate="no" style="margin:0 0 6px;font-size:1.15rem">Moto G35 5G</h3>
+                            <p class="muted mono notranslate" translate="no" style="margin:0;font-size:0.82rem">Unisoc T760 · Mali-G57 · 8 GB RAM · Android 16</p>
+                        </div>
+                        <span class="mono" style="font-size:0.82rem;color:var(--ds-accent)">Otwórz raport →</span>
+                    </a>
+                    {% endif %}
+                </div>
+            </section>
+
+            <p class="empty" id="empty" role="status">Brak wyników.</p>
         </div>
-        <label class="search"><input type="search" id="q" placeholder="Szukaj urządzenia lub specyfikacji…" aria-label="Szukaj urządzenia lub specyfikacji"></label>
     </div>
-
-    <section data-section="pc">
-        <h2 class="section-title">Komputery</h2>
-        <div class="list">
-            {% if pcs %}
-            {% for pc in pcs %}
-            <a href="{{ pc.url | relative_url }}" data-type="pc" data-text="{{ pc.title | downcase }} {{ pc.cpu | downcase }} {{ pc.gpu | downcase }} {{ pc.ram | downcase }}">
-                <div><b class="notranslate" translate="no">{{ pc.title }}</b><small><span class="notranslate" translate="no">{{ pc.cpu }} · {{ pc.gpu }} · {{ pc.ram }}</span></small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            {% endfor %}
-            {% else %}
-            <a href="{{ '/testy/komputery/pc-1-ryzen-rx570/' | relative_url }}" data-type="pc" data-text="pc #1 budget 1080p ryzen 5 1600af rx 570 4gb 16gb ddr4">
-                <div><b class="notranslate" translate="no">PC #1: Budget 1080p</b><small class="notranslate" translate="no">Ryzen 5 1600AF · RX 570 4GB · 16GB DDR4</small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            <a href="{{ '/testy/komputery/pc-2-intel-rx570/' | relative_url }}" data-type="pc" data-text="pc #2 intel 1080p gaming rig core i5 8500 i5-8500 rx 570 4gb 16gb ddr4">
-                <div><b class="notranslate" translate="no">PC #2: Intel 1080p Gaming Rig</b><small class="notranslate" translate="no">Intel Core i5-8500 · RX 570 4GB · 16GB DDR4</small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            {% endif %}
-        </div>
-    </section>
-
-    <section data-section="mobile">
-        <h2 class="section-title">Telefony</h2>
-        <div class="list">
-            {% if phones %}
-            {% for phone in phones %}
-            <a href="{{ phone.url | relative_url }}" data-type="mobile" data-text="{{ phone.title | downcase }} {{ phone.cpu | downcase }} {{ phone.ram | downcase }} {{ phone.os | downcase }}">
-                <div><b class="notranslate" translate="no">{{ phone.title }}</b><small class="notranslate" translate="no">{{ phone.cpu }} · {{ phone.ram }} RAM · {{ phone.os }}</small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            {% endfor %}
-            {% else %}
-            <a href="{{ '/testy/telefony/moto-g35-5g/' | relative_url }}" data-type="mobile" data-text="moto g35 5g unisoc t760 mali-g57 8 gb ram android 16">
-                <div><b class="notranslate" translate="no">Moto G35 5G</b><small class="notranslate" translate="no">Unisoc T760 · Mali-G57 · 8 GB RAM · Android 16</small></div>
-                <span class="tag">Raport →</span>
-            </a>
-            {% endif %}
-        </div>
-    </section>
-
-    <p class="empty" id="empty" role="status">Brak wyników.</p>
 </div>
 
 <script>
