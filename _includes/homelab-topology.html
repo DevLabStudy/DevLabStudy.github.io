@@ -1,0 +1,332 @@
+<style>
+  .hl-mermaid-shell {
+    margin-top: 22px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+    overflow: hidden;
+    box-shadow: var(--ds-shadow);
+  }
+
+  .hl-mermaid-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--ds-surface-2);
+    border-bottom: 1px solid var(--ds-border);
+  }
+
+  .hl-mermaid-title {
+    font-family: var(--ds-font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ds-accent);
+  }
+
+  .hl-mermaid-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hl-mermaid-viewport {
+    position: relative;
+    height: min(640px, 72vh);
+    min-height: 380px;
+    overflow: hidden;
+    background: var(--ds-bg);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .hl-mermaid-viewport:active {
+    cursor: grabbing;
+  }
+
+  .hl-mermaid-stage {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .hl-mermaid-stage svg {
+    max-width: none !important;
+    height: auto;
+  }
+
+  .hl-mermaid-hint {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ds-surface) 90%, transparent);
+    border: 1px solid var(--ds-border);
+    font-family: var(--ds-font-mono);
+    font-size: 0.7rem;
+    color: var(--ds-muted);
+    pointer-events: none;
+  }
+
+  .hl-mermaid-shell:fullscreen {
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    background: var(--ds-bg);
+  }
+
+  .hl-mermaid-shell:fullscreen .hl-mermaid-viewport {
+    flex: 1 1 auto;
+    height: auto;
+  }
+</style>
+
+<div class="hl-mermaid-shell" id="hlMermaidShell">
+  <div class="hl-mermaid-toolbar">
+    <span class="hl-mermaid-title">TOPOLOGIA SIECI HOMELAB · MERMAID PAN &amp; ZOOM</span>
+    <div class="hl-mermaid-controls" role="group" aria-label="Sterowanie diagramem topologii">
+      <button type="button" class="btn sm" id="hlCopyMermaid">Kopiuj kod Mermaid</button>
+      <button type="button" class="btn sm" id="hlZoomFit">Dopasuj</button>
+      <button type="button" class="btn sm" id="hlZoomOut" aria-label="Pomniejsz diagram">−</button>
+      <button type="button" class="btn sm" id="hlZoomIn" aria-label="Powiększ diagram">+</button>
+      <button type="button" class="btn sm" id="hlFullscreen">Pełny ekran</button>
+    </div>
+  </div>
+  <div class="hl-mermaid-viewport" id="hlMermaidViewport">
+    <div class="hl-mermaid-stage" id="hlMermaidStage">
+      <div id="hlMermaidGraph"></div>
+    </div>
+    <div class="hl-mermaid-hint">Przeciągaj myszką / palcem · Scroll = zoom</div>
+  </div>
+</div>
+
+<script type="text/plain" id="hlMermaidSource">flowchart TD
+    ISP["Router ISP / Wejście sieci"] --> SW_MAIN["Switch główny"]
+
+    %% Gałąź brata
+    SW_MAIN --> BRAT["Router brata<br/>TP-Link Archer C6 v4"]
+
+    %% Gałąź główna - hEX gr3
+    SW_MAIN --> GR3["MikroTik hEX gr3 (RB750Gr3)"]
+    GR3 --> LAN_BIG["Duży switch Lanberg"]
+    GR3 --> LS1005G["TP-Link LS1005G"]
+    GR3 --> SW8_WALL["Switch 8-port (szafka wisząca)"]
+
+    %% Wpięte do switcha w szafce wiszącej
+    SW8_WALL --> S520_1["Fujitsu Futro S520 #1"]
+    SW8_WALL --> S520_2["Fujitsu Futro S520 #2"]
+    SW8_WALL --> AX20["TP-Link Archer AX20"]
+
+    %% Gałąź 1: Switch 8-port z dużego Lanberga
+    LAN_BIG --> SW8_1["Switch 8-port"]
+    SW8_1 --> NUC["Intel NUC (pve)"]
+    SW8_1 --> TC["Lenovo ThinkCentre"]
+
+    %% Urządzenia bezpośrednio w dużym Lanbergu
+    LAN_BIG --> HP["HP (serwis)"]
+    LAN_BIG --> S720["Fujitsu Futro S720"]
+    LAN_BIG --> DELL["Dell Vostro SFF"]
+    LAN_BIG --> PRINTER["Drukarka"]
+    LAN_BIG --> LAN_PC["Lanberg przy PC"]
+    LAN_PC --> PC["Mój PC"]
+
+    %% Gałąź 2: Lab sieciowy (951G-2HnD wpięty w główny switch)
+    SW_MAIN --> RB951["MikroTik RB951G-2HnD"]
+    RB951 --> DES1["D-Link DES-1210-28 #1"]
+    RB951 --> DES2["D-Link DES-1210-28 #2"]
+    RB951 -.->|"kabel pociągnięty (nie wpięty)"| PC
+
+    DES1 <-->|"Link między switchami"| DES2
+
+    DES1 -->|"1GbE"| C2960["Cisco Catalyst 2960"]
+    DES2 -->|"1GbE"| C2960
+
+    DES1 -->|"Port 1GbE"| DGS["D-Link DGS-1100-16"]
+
+    C2960 --> HAP1["MikroTik hAP lite #1"]
+    C2960 --> HAP2["MikroTik hAP lite #2"]
+    C2960 --> C881["Cisco 881"]</script>
+
+<script>
+  (function () {
+    const shell = document.getElementById('hlMermaidShell');
+    const viewport = document.getElementById('hlMermaidViewport');
+    const stage = document.getElementById('hlMermaidStage');
+    const graphEl = document.getElementById('hlMermaidGraph');
+    const sourceEl = document.getElementById('hlMermaidSource');
+    if (!shell || !viewport || !stage || !graphEl || !sourceEl) return;
+
+    const definition = sourceEl.textContent.trim();
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let renderCount = 0;
+
+    function applyTransform() {
+      stage.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + scale + ')';
+    }
+
+    function fitDiagram() {
+      const svg = graphEl.querySelector('svg');
+      if (!svg) return;
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      const sw = svg.getBoundingClientRect().width / scale || 900;
+      const sh = svg.getBoundingClientRect().height / scale || 600;
+      const fit = Math.min((vw - 40) / sw, (vh - 40) / sh, 1.15);
+      scale = Math.max(0.28, fit);
+      tx = (vw - sw * scale) / 2;
+      ty = (vh - sh * scale) / 2;
+      applyTransform();
+    }
+
+    function zoomAt(factor, cx, cy) {
+      const next = Math.min(3.2, Math.max(0.25, scale * factor));
+      const ratio = next / scale;
+      tx = cx - (cx - tx) * ratio;
+      ty = cy - (cy - ty) * ratio;
+      scale = next;
+      applyTransform();
+    }
+
+    function getMermaidThemeConfig() {
+      const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+      if (theme === 'light') {
+        return {
+          theme: 'base',
+          themeVariables: {
+            background: '#F6F8FC',
+            primaryColor: '#FFFFFF',
+            primaryTextColor: '#0F172A',
+            primaryBorderColor: '#0891B2',
+            lineColor: '#0891B2',
+            secondaryColor: '#EEF2F8',
+            tertiaryColor: '#E2E8F0',
+            edgeLabelBackground: '#FFFFFF',
+            fontFamily: 'JetBrains Mono, monospace',
+            fontSize: '13px'
+          }
+        };
+      }
+      if (theme === 'contrast') {
+        return {
+          theme: 'base',
+          themeVariables: {
+            background: '#000000',
+            primaryColor: '#000000',
+            primaryTextColor: '#FFFFFF',
+            primaryBorderColor: '#FACC15',
+            lineColor: '#FACC15',
+            secondaryColor: '#0A0A0A',
+            tertiaryColor: '#000000',
+            edgeLabelBackground: '#000000',
+            fontFamily: 'JetBrains Mono, monospace',
+            fontSize: '13px'
+          }
+        };
+      }
+      return {
+        theme: 'base',
+        themeVariables: {
+          background: '#090B10',
+          primaryColor: '#111622',
+          primaryTextColor: '#F1F5F9',
+          primaryBorderColor: '#22D3EE',
+          lineColor: '#22D3EE',
+          secondaryColor: '#171E2E',
+          tertiaryColor: '#111622',
+          edgeLabelBackground: '#111622',
+          fontFamily: 'JetBrains Mono, monospace',
+          fontSize: '13px'
+        }
+      };
+    }
+
+    async function renderMermaid() {
+      if (!window.mermaid) return;
+      renderCount += 1;
+      const cfg = getMermaidThemeConfig();
+      window.mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'loose',
+        flowchart: { useMaxWidth: false, htmlLabels: true, curve: 'basis' },
+        theme: cfg.theme,
+        themeVariables: cfg.themeVariables
+      });
+      try {
+        const { svg } = await window.mermaid.render('hlMermaidSvg_' + renderCount, definition);
+        graphEl.innerHTML = svg;
+        requestAnimationFrame(fitDiagram);
+      } catch (err) {
+        graphEl.innerHTML = '<pre style="padding:16px;color:var(--ds-muted)">' + definition.replace(/</g, '&lt;') + '</pre>';
+      }
+    }
+
+    function loadMermaid() {
+      if (window.mermaid) {
+        renderMermaid();
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js';
+      s.defer = true;
+      s.onload = renderMermaid;
+      document.head.appendChild(s);
+    }
+
+    viewport.addEventListener('pointerdown', e => {
+      dragging = true;
+      startX = e.clientX - tx;
+      startY = e.clientY - ty;
+      viewport.setPointerCapture(e.pointerId);
+    });
+    viewport.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      tx = e.clientX - startX;
+      ty = e.clientY - startY;
+      applyTransform();
+    });
+    viewport.addEventListener('pointerup', e => {
+      dragging = false;
+      try { viewport.releasePointerCapture(e.pointerId); } catch (_) {}
+    });
+    viewport.addEventListener('wheel', e => {
+      e.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX - rect.left, e.clientY - rect.top);
+    }, { passive: false });
+
+    document.getElementById('hlZoomIn').addEventListener('click', () => zoomAt(1.2, viewport.clientWidth / 2, viewport.clientHeight / 2));
+    document.getElementById('hlZoomOut').addEventListener('click', () => zoomAt(0.83, viewport.clientWidth / 2, viewport.clientHeight / 2));
+    document.getElementById('hlZoomFit').addEventListener('click', fitDiagram);
+    document.getElementById('hlFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) shell.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    document.getElementById('hlCopyMermaid').addEventListener('click', function () {
+      const btn = this;
+      navigator.clipboard?.writeText(definition).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
+    });
+
+    document.addEventListener('devlab:theme-changed', renderMermaid);
+    window.addEventListener('resize', fitDiagram);
+    loadMermaid();
+  })();
+</script>

@@ -18,24 +18,24 @@ html {
 :root,
 [data-theme="dark"] {
   --ds-bg: #090B10;
-  --ds-surface: #10141D;
-  --ds-surface-2: #151B27;
+  --ds-surface: #111622;
+  --ds-surface-2: #171E2E;
   --ds-surface-code: #070A10;
-  --ds-border: rgba(255, 255, 255, 0.08);
-  --ds-border-hover: rgba(255, 255, 255, 0.16);
+  --ds-border: rgba(255, 255, 255, 0.09);
+  --ds-border-hover: rgba(34, 211, 238, 0.34);
   --ds-accent: #22D3EE;
-  --ds-accent-soft: rgba(34, 211, 238, 0.12);
+  --ds-accent-soft: rgba(34, 211, 238, 0.13);
   --ds-accent-ink: #051318;
   --ds-status: #34D399;
-  --ds-status-soft: rgba(52, 211, 153, 0.12);
+  --ds-status-soft: rgba(52, 211, 153, 0.13);
   --ds-warn: #FBBF24;
   --ds-danger: #F87171;
   --ds-text: #F1F5F9;
-  --ds-muted: #94A3B8;
-  --ds-shadow: 0 20px 48px -28px rgba(0, 0, 0, 0.85);
-  --ds-grid-line: rgba(255, 255, 255, 0.035);
-  --ds-grid-dot: rgba(34, 211, 238, 0.18);
-  --ds-glow: rgba(34, 211, 238, 0.14);
+  --ds-muted: #9AA8BE;
+  --ds-shadow: 0 20px 48px -28px rgba(0, 0, 0, 0.88);
+  --ds-grid-line: rgba(255, 255, 255, 0.038);
+  --ds-grid-dot: rgba(34, 211, 238, 0.2);
+  --ds-glow: rgba(34, 211, 238, 0.15);
 
   --ds-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --ds-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

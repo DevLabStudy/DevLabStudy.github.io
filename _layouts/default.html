@@ -339,11 +339,12 @@
 
                     /* motyw */
                     function setTheme(t) {
-                        if (['light', 'dark', 'contrast'].indexOf(t) === -1) t = 'light';
+                        if (['light', 'dark', 'contrast'].indexOf(t) === -1) t = 'dark';
                         root.setAttribute('data-theme', t);
                         try { localStorage.setItem('devlab_theme', t); } catch (_) { }
                         document.querySelectorAll('[data-theme-set]').forEach(b =>
                             b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
+                        document.dispatchEvent(new CustomEvent('devlab:theme-changed', { detail: { theme: t } }));
                     }
                     setTheme(root.getAttribute('data-theme'));
                     document.querySelectorAll('[data-theme-set]').forEach(b =>

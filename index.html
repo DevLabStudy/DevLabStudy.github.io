@@ -123,7 +123,9 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
     }
 
     .h-section {
-        padding: 56px 0 0;
+        margin-top: 52px;
+        padding: 44px 0 0;
+        border-top: 1px solid var(--ds-border);
     }
 
     .h-section-head {
@@ -250,9 +252,11 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 12px;
+        align-items: stretch;
     }
 
     .h-metric {
+        height: 100%;
         padding: 18px;
         border: 1px solid var(--ds-border);
         border-radius: var(--ds-radius);
@@ -293,11 +297,13 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 16px;
+        align-items: stretch;
     }
 
     .h-pc-card {
         display: flex;
         flex-direction: column;
+        height: 100%;
         min-width: 0;
         padding: 22px;
         border: 1px solid var(--ds-border);
@@ -666,6 +672,7 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
         </div>
     </div>
     {% include homelab-rack-gallery.html %}
+    {% include homelab-topology.html %}
 </section>
 
 <!-- PC BUILDS -->
