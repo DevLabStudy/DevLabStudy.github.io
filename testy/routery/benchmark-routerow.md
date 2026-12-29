@@ -1,6 +1,6 @@
 ---
 layout: test-report
-title: "Benchmark routerów Wi-Fi | DevLabStudy"
+title: "Benchmark routerów Wi-Fi"
 device_name: "BENCHMARK ROUTERÓW"
 category: "Routery i sieci"
 test_date: "W trakcie"

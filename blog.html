@@ -2,6 +2,7 @@
 layout: default
 title: Blog
 permalink: /blog.html
+description: "Wpisy techniczne z homelabu, konfiguracji sieci, Proxmox VE i projektów w Rust."
 ---
 
 <div class="page">
@@ -16,8 +17,8 @@ permalink: /blog.html
 
     <div class="filters">
         <div class="chips" id="chips">
-            <button type="button" class="chip is-active" data-cat="">Wszystkie ({{ all_posts | size }})</button>
-            {% for c in cats %}<button type="button" class="chip notranslate" translate="no" data-cat="{{ c | downcase }}">{{ c | upcase }}</button>{% endfor %}
+            <button type="button" class="chip is-active" data-cat="" aria-pressed="true">Wszystkie ({{ all_posts | size }})</button>
+            {% for c in cats %}<button type="button" class="chip notranslate" translate="no" data-cat="{{ c | downcase }}" aria-pressed="false">{{ c | upcase }}</button>{% endfor %}
         </div>
         <label class="search">
             <input type="search" id="q" placeholder="Szukaj wpisu…" aria-label="Szukaj wpisu">
@@ -56,8 +57,12 @@ permalink: /blog.html
             empty.classList.toggle('show', shown === 0);
         }
         chips.forEach(ch => ch.addEventListener('click', () => {
-            chips.forEach(c => c.classList.remove('is-active'));
+            chips.forEach(c => {
+                c.classList.remove('is-active');
+                c.setAttribute('aria-pressed', 'false');
+            });
             ch.classList.add('is-active');
+            ch.setAttribute('aria-pressed', 'true');
             cat = ch.dataset.cat;
             apply();
         }));

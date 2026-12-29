@@ -170,11 +170,16 @@ description: "Darmowe poradniki techniczne, instrukcje homelabowe i ściągawki 
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'chip' + (value === cat ? ' is-active' : '');
+            b.setAttribute('aria-pressed', value === cat ? 'true' : 'false');
             b.dataset.cat = value;
             b.textContent = label + ' (' + count + ')';
             b.addEventListener('click', () => {
                 cat = value;
-                chipsBox.querySelectorAll('.chip').forEach(c => c.classList.toggle('is-active', c.dataset.cat === cat));
+                chipsBox.querySelectorAll('.chip').forEach(c => {
+                    const active = c.dataset.cat === cat;
+                    c.classList.toggle('is-active', active);
+                    c.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
                 apply();
             });
             return b;

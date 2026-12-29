@@ -1,117 +1,59 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-	<url>
-		<loc>https://www.devlabstudy.ovh/</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>daily</changefreq>
-		<priority>1.0</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/homelab.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>weekly</changefreq>
-		<priority>0.8</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/benchmarks.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>weekly</changefreq>
-		<priority>0.8</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/blog.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>weekly</changefreq>
-		<priority>0.8</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/poradniki.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>weekly</changefreq>
-		<priority>0.8</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/updates.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>weekly</changefreq>
-		<priority>0.7</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/orbit.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.7</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/dinstall.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.6</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/pulse.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.6</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/diskscript.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.6</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/sponsors.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.5</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/kontakt.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.5</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/polityka-prywatnosci.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.3</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/regulamin.html</loc>
-		<lastmod>2026-11-13</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.3</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/devlabos.html</loc>
-		<lastmod>2026-12-21</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.8</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/apps.html</loc>
-		<lastmod>2026-12-21</lastmod>
-		<changefreq>weekly</changefreq>
-		<priority>0.8</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/homelab-control-center.html</loc>
-		<lastmod>2026-12-21</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.8</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/homelab-mobile.html</loc>
-		<lastmod>2026-12-21</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.8</priority>
-	</url>
-	<url>
-		<loc>https://www.devlabstudy.ovh/phone.html</loc>
-		<lastmod>2026-12-21</lastmod>
-		<changefreq>monthly</changefreq>
-		<priority>0.8</priority>
-	</url>
+{% assign excluded_names = "404.html,sitemap.xml,robots.txt,search.json,llms.txt,ai-catalog.json,iyq6csa05w60ox2ouz7tjma4owsvlf.html" | split: "," %}
+{% for p in site.pages %}
+  {% assign ext = p.path | split: "." | last | downcase %}
+  {% if p.url and p.sitemap != false %}
+    {% unless excluded_names contains p.name or p.url contains "/assets/" or p.url contains "/.well-known/" or ext == "css" or ext == "js" or ext == "json" or ext == "xml" or ext == "txt" or ext == "yml" %}
+  <url>
+    <loc>{{ p.url | absolute_url }}</loc>
+    {% if p.last_modified_at or p.date %}<lastmod>{{ p.last_modified_at | default: p.date | date_to_xmlschema }}</lastmod>{% endif %}
+  </url>
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+{% for post in site.posts %}
+  {% if post.sitemap != false %}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+  </url>
+  {% endif %}
+{% endfor %}
+{% for item in site.poradniki %}
+  {% if item.sitemap != false %}
+  <url>
+    <loc>{{ item.url | absolute_url }}</loc>
+    {% if item.last_modified_at or item.date %}<lastmod>{{ item.last_modified_at | default: item.date | date_to_xmlschema }}</lastmod>{% endif %}
+  </url>
+  {% endif %}
+{% endfor %}
+{% for item in site.updates %}
+  {% if item.sitemap != false %}
+  <url>
+    <loc>{{ item.url | absolute_url }}</loc>
+    {% if item.last_modified_at or item.date %}<lastmod>{{ item.last_modified_at | default: item.date | date_to_xmlschema }}</lastmod>{% endif %}
+  </url>
+  {% endif %}
+{% endfor %}
+{% for item in site.hardware %}
+  {% if item.sitemap != false %}
+  <url>
+    <loc>{{ item.url | absolute_url }}</loc>
+    {% if item.last_modified_at or item.date %}<lastmod>{{ item.last_modified_at | default: item.date | date_to_xmlschema }}</lastmod>{% endif %}
+  </url>
+  {% endif %}
+{% endfor %}
+{% for item in site.newsy %}
+  {% if item.sitemap != false %}
+  <url>
+    <loc>{{ item.url | absolute_url }}</loc>
+    {% if item.last_modified_at or item.date %}<lastmod>{{ item.last_modified_at | default: item.date | date_to_xmlschema }}</lastmod>{% endif %}
+  </url>
+  {% endif %}
+{% endfor %}
 </urlset>

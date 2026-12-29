@@ -901,8 +901,6 @@
 
 <script>
   (function () {
-    var defaultHtml = '<div class="hl-inspector-empty"><span>Kliknij dowolne urządzenie na zdjęciach poniżej, aby zobaczyć specyfikację i usługi.</span><a class="hl-hud-btn" href="{{ "/homelab.html#inwentarz" | relative_url }}">Przejdź do Homelab →</a></div>';
-
     document.querySelectorAll('[data-homelab-gallery]').forEach(function (gallery) {
       var inspector = gallery.querySelector('.hl-inspector');
       var inspectorBody = gallery.querySelector('[data-inspector-body]');
@@ -920,9 +918,13 @@
         document.body.style.overflow = isOpen ? 'hidden' : '';
       }
 
+      var swapTimer = null;
+
       function swapContent(html, isOffline) {
+        if (swapTimer) clearTimeout(swapTimer);
         inspectorBody.classList.add('is-swapping');
-        setTimeout(function () {
+        swapTimer = setTimeout(function () {
+          swapTimer = null;
           inspector.classList.toggle('is-offline', Boolean(isOffline));
           inspectorBody.innerHTML = html;
           inspectorBody.classList.remove('is-swapping');
