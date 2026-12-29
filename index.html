@@ -536,6 +536,7 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
                     <div>
                         <h3><a href="{{ '/phone.html' | relative_url }}">DevLab Network Toolkit v1.1.3</a></h3>
                         <p>Kieszonkowy skaner LAN, przepisany od zera Traceroute IPv4, skaner portów UDP, kalkulator CIDR/VLSM oraz HTTP Inspector na Androida.</p>
+                        <p class="mono" style="margin-top:8px;font-size:.76rem;color:var(--text-dim)">Dla kogo: administratorzy sieci, technicy terenowi, uczniowie INF.02.</p>
                     </div>
                 </div>
                 <div class="bento-meta-line">
@@ -565,6 +566,7 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
                     <div>
                         <h3><a href="https://networks.devlabstudy.ovh" target="_blank" rel="noopener noreferrer">networks.devlabstudy.ovh</a></h3>
                         <p>Pełna topologia kablowa Mermaid, baza 15 routerów i switchy, generatory konfiguracji MikroTik/Cisco oraz kalkulatory VLSM i PoE.</p>
+                        <p class="mono" style="margin-top:8px;font-size:.76rem;color:var(--text-dim)">Dla kogo: labowicze, osoby projektujące sieci VLAN/PoE i zdające INF.02.</p>
                     </div>
                 </div>
                 <div class="bento-meta-line">
@@ -591,6 +593,7 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
                 </div>
                 <h3 style="margin-top:14px"><a href="{{ '/devlabos.html' | relative_url }}">DevLabOS Vanguard</a></h3>
                 <p>Lekka dystrybucja na bazie Debiana 12, jądra Linux 6.1 LTS, XFCE 4.18 i instalatora Calamares z warstwą narzędziową homelab.</p>
+                <p class="mono" style="margin-top:8px;font-size:.76rem;color:var(--text-dim)">Dla kogo: stacje robocze homelab i starszy sprzęt x86_64.</p>
             </div>
             <div class="bento-actions">
                 <a class="btn btn-primary sm" href="https://devlabos.devlabstudy.ovh" target="_blank" rel="noopener noreferrer">Strona OS ↗</a>
@@ -610,6 +613,7 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
                 </div>
                 <h3 style="margin-top:14px"><a href="{{ '/dinstall.html' | relative_url }}">dinstall CLI</a></h3>
                 <p>Przewidywalny package runner dla APT, DNF/YUM, Pacman i Zypper. Dostępny jako AppImage, DEB, RPM i skrypt headless.</p>
+                <p class="mono" style="margin-top:8px;font-size:.76rem;color:var(--text-dim)">Dla kogo: użytkownicy wielu dystrybucji Linux i skrypty serwerowe.</p>
             </div>
             <div class="bento-actions">
                 <a class="btn btn-primary sm" href="https://dinstall.devlabstudy.ovh" target="_blank" rel="noopener noreferrer">Strona CLI ↗</a>
@@ -629,6 +633,7 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
                 </div>
                 <h3 style="margin-top:14px"><a href="{{ '/benchmarks.html' | relative_url }}">Quizy INF.02 i Benchmarki</a></h3>
                 <p>Ściągawki T568A/B, model OSI vs TCP/IP, interaktywny quiz INF.02, poradniki PDF oraz raporty testów PC i telefonów.</p>
+                <p class="mono" style="margin-top:8px;font-size:.76rem;color:var(--text-dim)">Dla kogo: uczniowie technikum IT i budujący budżetowe zestawy PC.</p>
             </div>
             <div class="bento-actions">
                 <a class="btn btn-primary sm" href="https://networks.devlabstudy.ovh/inf02.html" target="_blank" rel="noopener noreferrer">Quiz INF.02 ↗</a>
@@ -651,9 +656,23 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
         <div class="h-metric"><b>3</b><span>udokumentowane VLAN-y: 10, 20 i 30</span></div>
         <div class="h-metric"><b>12U</b><span>pojemności w dwóch otwartych szafkach 10″</span></div>
         <div class="h-metric"><b>{{ site.poradniki | size }}</b><span>opublikowanych poradników PDF</span></div>
-        <div class="h-metric"><b>~901</b><span>Mb/s realnego pobierania (ping 11 ms)</span></div>
+        <div class="h-metric"><b id="cfYtSubs" data-yt-endpoint="{{ site.youtube.api_endpoint }}">{{ site.youtube.subscribers_fallback }}</b><span>subskrybentów YouTube (live Worker)</span></div>
     </div>
-    <p class="h-note">Dane pochodzą z klastra Proxmox VE 9.1.1 (Datacenter: DevLab) oraz opublikowanego inwentarza.</p>
+    <p class="h-note">Dane pochodzą z klastra Proxmox VE 9.1.1 (Datacenter: DevLab), inwentarza oraz Cloudflare Workera.</p>
+    <script>
+        (function () {
+            const el = document.getElementById('cfYtSubs');
+            const url = el && el.dataset.ytEndpoint;
+            if (!url) return;
+            fetch(url, { mode: 'cors' })
+                .then(r => r.ok ? r.json() : null)
+                .then(d => {
+                    const n = d && (d.subscribers ?? d.subscriberCount ?? d.count);
+                    if (typeof n === 'number' || (typeof n === 'string' && /^\d+$/.test(n))) el.textContent = String(n);
+                })
+                .catch(() => {});
+        })();
+    </script>
 </section>
 
 <!-- HOMELAB RACK GALLERY -->

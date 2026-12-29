@@ -41,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ '/assets/css/design-system.css?v=5' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/design-system.css?v=6' | relative_url }}">
     <link rel="preload" href="{{ '/assets/css/pages.min.css?v=5' | relative_url }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{{ '/assets/css/pages.min.css?v=5' | relative_url }}"></noscript>
 
@@ -690,6 +690,30 @@
                     } else {
                         document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
                     }
+                    /* automatyczny przycisk Kopiuj na blokach kodu */
+                    document.querySelectorAll('main pre').forEach(pre => {
+                        if (pre.closest('.ds-pre-wrap') || pre.querySelector('.ds-code-copy, .copy-btn')) return;
+                        const wrap = document.createElement('div');
+                        wrap.className = 'ds-pre-wrap';
+                        pre.parentNode.insertBefore(wrap, pre);
+                        wrap.appendChild(pre);
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'ds-code-copy';
+                        btn.textContent = 'Kopiuj';
+                        btn.addEventListener('click', () => {
+                            const text = pre.innerText || pre.textContent || '';
+                            navigator.clipboard?.writeText(text.trim()).then(() => {
+                                btn.textContent = 'Skopiowano!';
+                                btn.classList.add('is-copied');
+                                setTimeout(() => {
+                                    btn.textContent = 'Kopiuj';
+                                    btn.classList.remove('is-copied');
+                                }, 1600);
+                            });
+                        });
+                        wrap.appendChild(btn);
+                    });
                 })();
     </script>
 
