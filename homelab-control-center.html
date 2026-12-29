@@ -172,8 +172,8 @@ permalink: /homelab-control-center.html
             <p class="muted" style="margin:22px 0 0;max-width:58ch">Centrum monitoringu hostów, SSH i usług Orbit dla Windows, połączone z klientem Android przez jednorazowy kod QR, fingerprint certyfikatu i lokalne HTTPS API.</p>
             <span class="hcc-powered">Powered by Orbit</span>
             <div class="hcc-status-line" style="margin-top:18px">
-                <span class="status ok" data-gh-repo="HomelabControlCenter" data-gh-prefix="PC " data-gh-suffix=" · stabilna">PC v1.3.0 · stabilna</span>
-                <span class="status ok" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="Android " data-gh-suffix=" · stabilna">Android v1.0.0 · stabilna</span>
+                <span class="status ok" data-gh-repo="HomelabControlCenter" data-gh-prefix="PC " data-gh-suffix=" · stabilna">PC v1.6.2 · stabilna</span>
+                <span class="status ok" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="Android " data-gh-suffix=" · stabilna">Android v1.1.3 · stabilna</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
                 <a class="btn primary" href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz Setup.exe ↗</a>
@@ -187,11 +187,13 @@ permalink: /homelab-control-center.html
    ├─ GET  /api/v1/health
    ├─ POST /api/v1/pair
    ├─ GET  /api/v1/hosts
-   ├─ GET  /api/v1/services
+   ├─ POST /api/v1/hosts/{id}/exec
+   ├─ POST /api/v1/hosts/{id}/wol
+   ├─ GET  /api/v1/docker/containers
    └─ WS   /api/v1/ws
 
 Android
-└─ QR: host + port + token + fingerprint</pre>
+└─ QR / ręczne IP:port + SHA-256 pin</pre>
         </div>
     </header>
 
@@ -200,9 +202,9 @@ Android
         <div class="hcc-download">
             <article class="card hcc-download-card">
                 <span class="tag">Desktop · Windows 10/11 x64</span>
-                <h2 style="margin:14px 0 8px" data-gh-repo="HomelabControlCenter" data-gh-prefix="Homelab Control Center ">Homelab Control Center v1.3.0</h2>
-                <p class="muted" style="margin:0 0 16px">Instalator Inno Setup, automatyczne aktualizacje, system tray, autostart, monitoring, Orbit i lokalny serwer mobilny.</p>
-                <code style="font-size:.76rem;overflow-wrap:anywhere" data-gh-repo="HomelabControlCenter" data-gh-prefix="HomelabControlCenter-" data-gh-suffix="-win-x64-Setup.exe">HomelabControlCenter-v1.3.0-win-x64-Setup.exe</code>
+                <h2 style="margin:14px 0 8px" data-gh-repo="HomelabControlCenter" data-gh-prefix="Homelab Control Center ">Homelab Control Center v1.6.2</h2>
+                <p class="muted" style="margin:0 0 16px">Instalator Inno Setup, motyw Terminal Slate, skaner /24 z ScanResultsWindow, SSH z Windows Terminal, WoL, Orbit i serwer mobilny.</p>
+                <code style="font-size:.76rem;overflow-wrap:anywhere" data-gh-repo="HomelabControlCenter" data-gh-prefix="HomelabControlCenter-" data-gh-suffix="-win-x64-Setup.exe">HomelabControlCenter-v1.6.2-win-x64-Setup.exe</code>
                 <div class="chips" style="margin-top:14px">
                     <a class="btn primary" href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest" target="_blank" rel="noopener noreferrer">Setup.exe ↗</a>
                     <a class="btn" href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256 ↗</a>
@@ -210,9 +212,9 @@ Android
             </article>
             <article class="card hcc-download-card">
                 <span class="tag">Android · stabilna</span>
-                <h2 style="margin:14px 0 8px" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="Mobile ">Mobile v1.0.0</h2>
-                <p class="muted" style="margin:0 0 16px">Klient Android do parowania QR, TLS, hostów i usług. Android 8.0+; instalacja wymaga zgody na nieznane źródła.</p>
-                <code style="font-size:.76rem;overflow-wrap:anywhere" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="HomelabControlCenterMobile-" data-gh-suffix=".apk">HomelabControlCenterMobile-v1.0.0.apk</code>
+                <h2 style="margin:14px 0 8px" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="Mobile ">Mobile v1.1.3</h2>
+                <p class="muted" style="margin:0 0 16px">Klient Android w motywie Terminal Slate: parowanie QR/ręczne, terminal SSH, Wake-on-LAN, edycja MAC i sterowanie kontenerami Docker.</p>
+                <code style="font-size:.76rem;overflow-wrap:anywhere" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="HomelabControlCenterMobile-" data-gh-suffix=".apk">HomelabControlCenterMobile-v1.1.3.apk</code>
                 <div class="chips" style="margin-top:14px">
                     <a class="btn primary" href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz APK ↗</a>
                     <a class="btn" href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/latest" target="_blank" rel="noopener noreferrer">Release / SHA256 ↗</a>
@@ -245,7 +247,7 @@ Android
         <div class="list">
             <div><div><b>PC pokazuje 127.0.0.1</b><small>Nie używaj localhost. Uruchom ponownie wykrywanie aktywnego adaptera z gateway LAN i wygeneruj nowy QR.</small></div></div>
             <div><div><b>Certyfikat się nie zgadza</b><small>Wygeneruj nowy QR. Klient pinuje dokładny SHA-256 certyfikatu DER; sam hostname nie zastępuje pinningu.</small></div></div>
-            <div><div><b>Timeout / brak trasy</b><small>Sprawdź połączenie z Wi-Fi/LAN/VPN oraz zaporę Windows. Testuj adres PC na porcie 8443, nie przez publiczny DNS.</small></div>
+            <div><div><b>Timeout / brak trasy</b><small>Sprawdź połączenie z Wi-Fi/LAN/VPN oraz zaporę Windows. Testuj adres PC na porcie 8443, nie przez publiczny DNS.</small></div></div>
             <div><div><b>401 po zeskanowaniu</b><small>QR wygasł albo token został już użyty. Utwórz kolejny kod i nie uruchamiaj wielokrotnie tej samej pary.</small></div></div>
         </div>
     </section>
@@ -254,7 +256,7 @@ Android
         <h2 class="section-title">Automatyczne aktualizacje PC</h2>
         <p class="muted">Aplikacja sprawdza GitHub Releases, domyślnie pomija prerelease, porównuje semver i pobiera instalator x64 do katalogu tymczasowego. Przed startem aktualizacji wymagane są zgodny rozmiar oraz suma SHA256 z <code>SHA256SUMS.txt</code>. Po potwierdzeniu instalator uruchamia się przez UAC i zamyka aplikację do aktualizacji.</p>
         <div class="hcc-command code notranslate" translate="no" style="margin-top:14px">Ustawienia → Aktualizacje → Sprawdź teraz
-SHA256: HomelabControlCenter-v1.1.1-win-x64-Setup.exe</div>
+SHA256: HomelabControlCenter-v1.6.2-win-x64-Setup.exe</div>
     </section>
 
     <section>

@@ -772,10 +772,10 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
             <div>
                 <div class="bento-top">
                     <span class="tag">WINDOWS X64</span>
-                    <span class="ds-status"><span class="ds-status-dot"></span><span data-gh-repo="HomelabControlCenter" data-gh-prefix="v">v1.3.0</span></span>
+                    <span class="ds-status"><span class="ds-status-dot"></span><span data-gh-repo="HomelabControlCenter" data-gh-prefix="v">v1.6.2</span></span>
                 </div>
                 <h3 style="margin-top:14px"><a href="{{ '/homelab-control-center.html' | relative_url }}">Homelab Control Center</a></h3>
-                <p>Monitoring hostów i usług, SSH, diagnostyka WMI i parowanie mobilne QR.</p>
+                <p>Motyw Terminal Slate, skaner LAN /24 z rozpoznawaniem vendorów, terminal SSH, WoL i parowanie QR.</p>
             </div>
             <div class="bento-actions">
                 <a class="btn btn-primary sm" href="{{ '/homelab-control-center.html' | relative_url }}">Zobacz</a>
@@ -787,10 +787,10 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
             <div>
                 <div class="bento-top">
                     <span class="tag">ANDROID · MOBILE</span>
-                    <span class="ds-status"><span class="ds-status-dot"></span><span data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="v">v1.0.0</span></span>
+                    <span class="ds-status"><span class="ds-status-dot"></span><span data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="v">v1.1.3</span></span>
                 </div>
                 <h3 style="margin-top:14px"><a href="{{ '/homelab-mobile.html' | relative_url }}">Homelab Control Center Mobile</a></h3>
-                <p>Mobilny panel do hostów i usług korzystający z lokalnego API i parowania QR.</p>
+                <p>Zdalny panel Android w palecie Terminal Slate: szybki terminal SSH, Wake-on-LAN, Docker i TLS z QR.</p>
             </div>
             <div class="bento-actions">
                 <a class="btn btn-primary sm" href="{{ '/homelab-mobile.html' | relative_url }}">Zobacz</a>
@@ -868,6 +868,31 @@ description: "Aplikacje DevLabStudy dla Windows i Androida, narzędzia Linux, pr
     </a>
     {% else %}
     <p class="muted">Wpisy pojawią się tutaj po publikacji.</p>
+    {% endif %}
+</section>
+
+<!-- LATEST UPDATES -->
+<section class="h-section" aria-labelledby="updates-title">
+    <div class="h-section-head">
+        <div>
+            <p class="h-title" id="updates-title">AKTUALIZACJE</p>
+            <h2 class="h-heading">Ostatnie aktualizacje</h2>
+        </div>
+        <a class="btn sm" href="{{ '/updates.html' | relative_url }}">Wszystkie aktualizacje <span class="ds-arrow">→</span></a>
+    </div>
+    {% assign latest_update = site.updates | sort: 'date' | reverse | first %}
+    {% if latest_update %}
+    <div class="h-feature">
+        <p class="when notranslate" translate="no">{{ latest_update.date | date: "%d.%m.%Y" }} · {% if latest_update.version %}v{{ latest_update.version }}{% else %}UPDATE{% endif %}</p>
+        <h3><a href="{{ latest_update.url | relative_url }}">{{ latest_update.title }}</a></h3>
+        <p>{{ latest_update.description | default: latest_update.excerpt | strip_html | truncate: 220 }}</p>
+        <div class="bento-actions" style="margin-top:14px">
+            <a class="btn btn-primary sm" href="{{ latest_update.url | relative_url }}">Czytaj aktualizację →</a>
+            <a class="btn sm" href="https://github.com/DevLabStudy/HomelabControlCenter/releases/tag/v1.6.2" target="_blank" rel="noopener noreferrer">PC v1.6.2 ↗</a>
+            <a class="btn sm" href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/tag/v1.1.3" target="_blank" rel="noopener noreferrer">Mobile v1.1.3 ↗</a>
+            <a class="btn sm" href="{{ '/blog/2026/12/29/homelab-control-center-v1-6-2-terminal-slate/' | relative_url }}">Wpis na blogu →</a>
+        </div>
+    </div>
     {% endif %}
 </section>
 
