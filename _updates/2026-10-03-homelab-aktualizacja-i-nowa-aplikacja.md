@@ -21,7 +21,7 @@ Po długim dłubaniu w kodzie i testowaniu, oficjalnie uruchomiłem podstronę p
 * **Co w niej znajdziesz?** Wielowątkowy skaner LAN, skaner portów UDP, kalkulator CIDR/VLSM oraz wbudowaną chmurę.
 * **Skąd pobrać?** Ponieważ wkrótce kończę 16 lat, oficjalna publikacja w Google Play ruszy tuż po dopełnieniu formalności. Na ten moment wersję testową (APK) można pobierać bezpośrednio z nowo utworzonej podstrony.
 
- Sprawdź szczegóły i pobierz aplikację w zakładce **[Apps](/apps/)**!
+ Sprawdź szczegóły i pobierz aplikację w zakładce **[Apps](/apps.html)**!
 
 ---
 
