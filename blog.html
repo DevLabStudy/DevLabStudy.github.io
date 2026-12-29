@@ -13,12 +13,12 @@ description: "Wpisy techniczne z homelabu, konfiguracji sieci, Proxmox VE i proj
     </header>
 
     {% assign all_posts = site.posts | sort: 'date' | reverse %}
-    {% assign cats = site.posts | map: 'category' | compact | uniq %}
+    {% assign seen_cats = "|" %}
 
     <div class="filters">
         <div class="chips" id="chips">
             <button type="button" class="chip is-active" data-cat="" aria-pressed="true">Wszystkie ({{ all_posts | size }})</button>
-            {% for c in cats %}<button type="button" class="chip notranslate" translate="no" data-cat="{{ c | downcase }}" aria-pressed="false">{{ c | upcase }}</button>{% endfor %}
+            {% for post in all_posts %}{% assign c_low = post.category | default: '' | strip | downcase %}{% if c_low != '' %}{% assign c_token = '|' | append: c_low | append: '|' %}{% unless seen_cats contains c_token %}{% assign seen_cats = seen_cats | append: c_low | append: '|' %}<button type="button" class="chip notranslate" translate="no" data-cat="{{ c_low }}" aria-pressed="false">{{ c_low | upcase }}</button>{% endunless %}{% endif %}{% endfor %}
         </div>
         <label class="search">
             <input type="search" id="q" placeholder="Szukaj wpisu…" aria-label="Szukaj wpisu">

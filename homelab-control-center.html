@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Homelab Control Center — PC i Android
-description: "Homelab Control Center 1.1.1 dla Windows i klient Android 0.1.1-alpha: monitoring, Orbit, lokalne HTTPS API, QR i auto-update."
+description: "Homelab Control Center v1.6.4 dla Windows i klient Android v1.1.5: monitoring, Orbit, lokalne HTTPS API, QR i auto-update."
 permalink: /homelab-control-center.html
 ---
 
@@ -28,6 +28,10 @@ permalink: /homelab-control-center.html
         border-radius: 20px;
         background: linear-gradient(145deg, color-mix(in srgb, var(--hcc-accent) 9%, var(--surface)), var(--surface));
         box-shadow: var(--shadow);
+    }
+
+    .hcc-hero > * {
+        min-width: 0;
     }
 
     .hcc-hero h1 {
@@ -172,8 +176,8 @@ permalink: /homelab-control-center.html
             <p class="muted" style="margin:22px 0 0;max-width:58ch">Centrum monitoringu hostów, SSH i usług Orbit dla Windows, połączone z klientem Android przez jednorazowy kod QR, fingerprint certyfikatu i lokalne HTTPS API.</p>
             <span class="hcc-powered">Powered by Orbit</span>
             <div class="hcc-status-line" style="margin-top:18px">
-                <span class="status ok" data-gh-repo="HomelabControlCenter" data-gh-prefix="PC " data-gh-suffix=" · stabilna">PC v1.6.2 · stabilna</span>
-                <span class="status ok" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="Android " data-gh-suffix=" · stabilna">Android v1.1.3 · stabilna</span>
+                <span class="status ok" data-gh-repo="HomelabControlCenter" data-gh-prefix="PC " data-gh-suffix=" · stabilna">PC v1.6.4 · stabilna</span>
+                <span class="status ok" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="Android " data-gh-suffix=" · stabilna">Android v1.1.5 · stabilna</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
                 <a class="btn primary" href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz Setup.exe ↗</a>
@@ -202,9 +206,9 @@ Android
         <div class="hcc-download">
             <article class="card hcc-download-card">
                 <span class="tag">Desktop · Windows 10/11 x64</span>
-                <h2 style="margin:14px 0 8px" data-gh-repo="HomelabControlCenter" data-gh-prefix="Homelab Control Center ">Homelab Control Center v1.6.2</h2>
+                <h2 style="margin:14px 0 8px" data-gh-repo="HomelabControlCenter" data-gh-prefix="Homelab Control Center ">Homelab Control Center v1.6.4</h2>
                 <p class="muted" style="margin:0 0 16px">Instalator Inno Setup, motyw Terminal Slate, skaner /24 z ScanResultsWindow, SSH z Windows Terminal, WoL, Orbit i serwer mobilny.</p>
-                <code style="font-size:.76rem;overflow-wrap:anywhere" data-gh-repo="HomelabControlCenter" data-gh-prefix="HomelabControlCenter-" data-gh-suffix="-win-x64-Setup.exe">HomelabControlCenter-v1.6.2-win-x64-Setup.exe</code>
+                <code style="font-size:.76rem;overflow-wrap:anywhere" data-gh-repo="HomelabControlCenter" data-gh-prefix="HomelabControlCenter-" data-gh-suffix="-win-x64-Setup.exe">HomelabControlCenter-v1.6.4-win-x64-Setup.exe</code>
                 <div class="chips" style="margin-top:14px">
                     <a class="btn primary" href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest" target="_blank" rel="noopener noreferrer">Setup.exe ↗</a>
                     <a class="btn" href="https://github.com/DevLabStudy/HomelabControlCenter/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256 ↗</a>
@@ -212,9 +216,9 @@ Android
             </article>
             <article class="card hcc-download-card">
                 <span class="tag">Android · stabilna</span>
-                <h2 style="margin:14px 0 8px" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="Mobile ">Mobile v1.1.3</h2>
+                <h2 style="margin:14px 0 8px" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="Mobile ">Mobile v1.1.5</h2>
                 <p class="muted" style="margin:0 0 16px">Klient Android w motywie Terminal Slate: parowanie QR/ręczne, terminal SSH, Wake-on-LAN, edycja MAC i sterowanie kontenerami Docker.</p>
-                <code style="font-size:.76rem;overflow-wrap:anywhere" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="HomelabControlCenterMobile-" data-gh-suffix=".apk">HomelabControlCenterMobile-v1.1.3.apk</code>
+                <code style="font-size:.76rem;overflow-wrap:anywhere" data-gh-repo="HomelabControlCenterMobile" data-gh-prefix="HomelabControlCenterMobile-" data-gh-suffix=".apk">HomelabControlCenterMobile-v1.1.5.apk</code>
                 <div class="chips" style="margin-top:14px">
                     <a class="btn primary" href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz APK ↗</a>
                     <a class="btn" href="https://github.com/DevLabStudy/HomelabControlCenterMobile/releases/latest" target="_blank" rel="noopener noreferrer">Release / SHA256 ↗</a>
@@ -256,7 +260,7 @@ Android
         <h2 class="section-title">Automatyczne aktualizacje PC</h2>
         <p class="muted">Aplikacja sprawdza GitHub Releases, domyślnie pomija prerelease, porównuje semver i pobiera instalator x64 do katalogu tymczasowego. Przed startem aktualizacji wymagane są zgodny rozmiar oraz suma SHA256 z <code>SHA256SUMS.txt</code>. Po potwierdzeniu instalator uruchamia się przez UAC i zamyka aplikację do aktualizacji.</p>
         <div class="hcc-command code notranslate" translate="no" style="margin-top:14px">Ustawienia → Aktualizacje → Sprawdź teraz
-SHA256: HomelabControlCenter-v1.6.2-win-x64-Setup.exe</div>
+SHA256: HomelabControlCenter-v1.6.4-win-x64-Setup.exe</div>
     </section>
 
     <section>
