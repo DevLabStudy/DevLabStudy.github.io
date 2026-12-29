@@ -161,7 +161,7 @@
                     <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page" {% endif %}><span>Start</span></a>
                     <a href="{{ '/poradniki.html' | relative_url }}" {% if page.url contains 'poradniki' %}aria-current="page" {% endif %}><span>Poradniki</span></a>
                     <a href="{{ '/blog.html' | relative_url }}" {% if page.url contains 'blog' %}aria-current="page" {% endif %}><span>Blog</span></a>
-                    <a href="{{ '/homelab.html' | relative_url }}" {% if page.url contains 'homelab' %}aria-current="page" {% endif %}><span>Homelab</span></a>
+                    <a href="{{ '/homelab.html' | relative_url }}" {% if page.url == '/homelab.html' or page.url == '/homelab/' %}aria-current="page" {% endif %}><span>Homelab</span></a>
                     <a href="{{ '/linux.html' | relative_url }}" {% if page.url contains 'linux' %}aria-current="page" {% endif %}><span>Linux</span></a>
                     <a href="{{ '/benchmarks.html' | relative_url }}" {% if page.url contains 'benchmarks' %}aria-current="page" {% endif %}><span>Benchmarki</span></a>
                     <a href="{{ '/narzedzia.html' | relative_url }}" {% if page.url contains 'narzedzia' %}aria-current="page" {% endif %}><span>Narzędzia</span></a>

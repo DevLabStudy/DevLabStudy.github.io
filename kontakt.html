@@ -41,6 +41,7 @@ permalink: /kontakt.html
                 <input type="hidden" name="access_key" value="df7bd377-380f-4c44-b323-35672c45dd0f">
                 <input type="hidden" name="subject" id="formSubject" value="[Biznes] Nowa wiadomość z formularza DevLabStudy">
                 <input type="hidden" name="to_email" id="formToEmail" value="contact@devlabstudy.ovh">
+                <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
                 <label style="display:flex;flex-direction:column;gap:6px;font-size:.88rem">
                     Temat
@@ -69,6 +70,7 @@ permalink: /kontakt.html
                 </label>
 
                 <button type="submit" class="btn primary" style="justify-content:center">Wyślij wiadomość →</button>
+                <p id="contactStatus" class="muted" style="margin:0;font-size:.82rem" role="status" aria-live="polite"></p>
                 <p class="muted" style="margin:0;font-size:.82rem">Wysyłając formularz, akceptujesz <a href="{{ '/polityka-prywatnosci.html' | relative_url }}" style="color:var(--accent)">politykę prywatności</a>.</p>
             </form>
         </section>
@@ -97,10 +99,44 @@ permalink: /kontakt.html
             const o = sel.options[sel.selectedIndex];
             subj.value = o.dataset.subject;
             to.value = o.dataset.email;
-            pills.forEach(p => p.classList.toggle('is-active', p.dataset.topic === sel.value));
+            pills.forEach(p => {
+                const active = p.dataset.topic === sel.value;
+                p.classList.toggle('is-active', active);
+                p.setAttribute('aria-pressed', String(active));
+            });
         }
         pills.forEach(p => p.addEventListener('click', () => { sel.value = p.dataset.topic; sync(); }));
         sel.addEventListener('change', sync);
         sync();
+
+        const form = document.getElementById('contactForm');
+        const status = document.getElementById('contactStatus');
+        const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+        if (form && status) {
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                if (submitBtn) submitBtn.disabled = true;
+                status.textContent = 'Wysyłanie wiadomości...';
+                try {
+                    const res = await fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form)
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const json = await res.json();
+                    if (json.success) {
+                        form.reset();
+                        sync();
+                        status.textContent = 'Wiadomość została wysłana. Dziękujemy za kontakt.';
+                    } else {
+                        status.textContent = 'Nie udało się wysłać formularza. Spróbuj ponownie za chwilę.';
+                    }
+                } catch (_) {
+                    status.textContent = 'Błąd połączenia podczas wysyłania formularza.';
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                }
+            });
+        }
     })();
 </script>

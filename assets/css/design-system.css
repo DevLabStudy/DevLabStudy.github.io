@@ -23,7 +23,7 @@ html {
   --bg-terminal:   #090C10;
   --text:          #E6EAEF;
   --text-muted:    #8E98A8;
-  --text-dim:      #5C6675;
+  --text-dim:      #8490A3;
   --border:        rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --accent:        #3898B8;
@@ -88,15 +88,15 @@ html {
   --bg-terminal:   #11151C;
   --text:          #14181F;
   --text-muted:    #525C6B;
-  --text-dim:      #7C8696;
+  --text-dim:      #5D6777;
   --border:        rgba(0, 0, 0, 0.09);
   --border-strong: rgba(0, 0, 0, 0.18);
   --accent:        #0E6D8C;
   --accent-hover:  #0A5670;
   --accent-soft:   rgba(14, 109, 140, 0.09);
   --accent-ink:    #FFFFFF;
-  --status-ok:     #167D50;
-  --status-warn:   #A86812;
+  --status-ok:     #126B44;
+  --status-warn:   #8E560D;
   --status-soft:   rgba(22, 125, 80, 0.1);
   --danger:        #C53030;
 }

@@ -261,7 +261,7 @@
       const cfg = getMermaidThemeConfig();
       window.mermaid.initialize({
         startOnLoad: false,
-        securityLevel: 'loose',
+        securityLevel: 'strict',
         flowchart: { useMaxWidth: false, htmlLabels: true, curve: 'basis' },
         theme: cfg.theme,
         themeVariables: cfg.themeVariables
@@ -284,6 +284,9 @@
       s.src = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js';
       s.defer = true;
       s.onload = renderMermaid;
+      s.onerror = () => {
+        graphEl.innerHTML = '<pre style="padding:16px;color:var(--ds-muted)">Nie udało się załadować diagramu Mermaid. Treść definicji:</pre><pre style="padding:0 16px 16px;color:var(--ds-muted)">' + definition.replace(/</g, '&lt;') + '</pre>';
+      };
       document.head.appendChild(s);
     }
 
@@ -318,15 +321,34 @@
     });
     document.getElementById('hlCopyMermaid').addEventListener('click', function () {
       const btn = this;
-      navigator.clipboard?.writeText(definition).then(() => {
-        const prev = btn.textContent;
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = prev; }, 1600);
-      });
+      if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent;
+      if (btn._copyTimer) clearTimeout(btn._copyTimer);
+      const show = (label) => {
+        btn.textContent = label;
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = btn.dataset.defaultLabel;
+          btn._copyTimer = null;
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(definition).then(() => show('Skopiowano!')).catch(() => show('Błąd kopiowania'));
+      } else {
+        show('Błąd kopiowania');
+      }
     });
 
     document.addEventListener('devlab:theme-changed', renderMermaid);
     window.addEventListener('resize', fitDiagram);
-    loadMermaid();
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          loadMermaid();
+        }
+      }, { rootMargin: '200px' });
+      io.observe(shell);
+    } else {
+      loadMermaid();
+    }
   })();
 </script>

@@ -84,8 +84,9 @@ permalink: /zamow-pc.html
                 </label>
 
                 <button type="submit" class="btn primary" style="justify-content:center">Wyślij zapytanie o wycenę →</button>
-                <p id="formStatus" class="muted" style="margin:0;font-size:.82rem" aria-live="polite">
-                    Wysyłając formularz, akceptujesz <a href="{{ '/polityka-prywatnosci.html' | relative_url }}" style="color:var(--accent)">politykę prywatności</a>
+                <p id="formStatus" class="muted" style="margin:0;font-size:.82rem" role="status" aria-live="polite"></p>
+                <p class="muted" style="margin:0;font-size:.82rem">
+                    Wysyłając formularz, akceptujesz <a href="{{ '/polityka-prywatnosci.html' | relative_url }}" style="color:var(--accent)">politykę prywatności</a>.
                 </p>
             </form>
         </section>
@@ -96,10 +97,12 @@ permalink: /zamow-pc.html
         (function () {
             const form = document.getElementById('pcOrderForm');
             const status = document.getElementById('formStatus');
-            if (!form) return;
+            const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+            if (!form || !status) return;
 
             form.addEventListener('submit', async function (e) {
                 e.preventDefault();
+                if (submitBtn) submitBtn.disabled = true;
                 status.textContent = 'Wysyłanie zapytania...';
 
                 try {
@@ -107,6 +110,7 @@ permalink: /zamow-pc.html
                         method: 'POST',
                         body: new FormData(form)
                     });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
                     const json = await res.json();
                     if (json.success) {
                         form.reset();
@@ -116,6 +120,8 @@ permalink: /zamow-pc.html
                     }
                 } catch (_) {
                     status.textContent = 'Błąd połączenia podczas wysyłania formularza.';
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
                 }
             });
         })();
